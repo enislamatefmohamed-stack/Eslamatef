@@ -11,23 +11,43 @@ class AuthService extends ChangeNotifier {
   User? _currentUser;
   bool _isAdmin = false;
 
+  static const List<String> superAdminEmails = [
+    'islamatef01016834012@gmail.com',
+    'en.islam.atef.mohamed@gmail.com',
+  ];
+
   bool get isFirebaseReady => Firebase.apps.isNotEmpty;
   FirebaseAuth get _auth => FirebaseAuth.instance;
 
   bool get isAdmin => _isAdmin;
 
+  static bool isSuperAdminEmail(String? email) {
+    if (email == null) return false;
+    return superAdminEmails.contains(email.trim().toLowerCase());
+  }
+
   Future<void> checkAdminStatus(User? user) async {
     if (user == null) {
-      _isAdmin = false;
-      notifyListeners();
+      if (_isAdmin) {
+        _isAdmin = false;
+        notifyListeners();
+      }
       return;
     }
-    try {
-      final tokenResult = await user.getIdTokenResult();
-      _isAdmin = tokenResult.claims?['admin'] == true || tokenResult.claims?['role'] == 'admin';
-    } catch (_) {
-      _isAdmin = false;
+    bool nextIsAdmin = isSuperAdminEmail(user.email);
+    if (!nextIsAdmin) {
+      try {
+        final tokenResult = await user.getIdTokenResult();
+        nextIsAdmin = tokenResult.claims?['admin'] == true || tokenResult.claims?['role'] == 'admin';
+      } catch (_) {}
     }
+    if (!nextIsAdmin) {
+      try {
+        final profile = await UserService.instance.getUserProfile(user.uid);
+        nextIsAdmin = profile?['role'] == 'admin';
+      } catch (_) {}
+    }
+    _isAdmin = nextIsAdmin;
     notifyListeners();
   }
 

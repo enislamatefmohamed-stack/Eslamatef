@@ -263,7 +263,13 @@ class _CoursesPageState extends State<CoursesPage> {
         } catch (_) {}
       }
 
-      final courseId = params['course'] ?? params['courseId'] ?? params['id'] ?? params['c'];
+      final courseId = params['course'] ??
+          params['courseId'] ??
+          params['id'] ??
+          params['c'] ??
+          ((uri.pathSegments.length >= 2 && uri.pathSegments[0] == 'courses')
+              ? Uri.decodeComponent(uri.pathSegments[1])
+              : null);
       final lessonId = params['lesson'] ?? params['lessonId'] ?? params['l'];
 
       if (courseId != null && courseId.isNotEmpty) {
@@ -305,9 +311,9 @@ class _CoursesPageState extends State<CoursesPage> {
         final cid = (_activeCourse!['id'] ?? '').toString();
         if (_activeLesson != null) {
           final lid = (_activeLesson!['id'] ?? '').toString();
-          newUrl = '/courses?course=$cid&lesson=$lid';
+          newUrl = '/courses/$cid?lesson=$lid';
         } else {
-          newUrl = '/courses?course=$cid';
+          newUrl = '/courses/$cid';
         }
       } else {
         newUrl = '/courses';
@@ -396,7 +402,7 @@ class _CoursesPageState extends State<CoursesPage> {
 
   bool _isAdmin(User? user) {
     if (user == null) return false;
-    if (user.email == 'islamatef01016834012@gmail.com') return true;
+    if (AuthService.isSuperAdminEmail(user.email) || AuthService.instance.isAdmin) return true;
     final cached = _dataService.members.firstWhere(
       (m) => m['uid'] == user.uid || m['email'] == user.email,
       orElse: () => <String, dynamic>{},
@@ -1166,7 +1172,7 @@ class _CoursesPageState extends State<CoursesPage> {
                 ],
               ),
               child: Text(
-                "دورة مجانية بالكامل ✨",
+                "دورة مجانية · سجّل لمتابعة تقدمك ✨",
                 style: GoogleFonts.cairo(
                   fontSize: 11.5,
                   fontWeight: FontWeight.bold,
@@ -1956,10 +1962,14 @@ class _CoursesPageState extends State<CoursesPage> {
     final quizTitle = lesson['quizTitle'] ?? 'اختبار فهم الدرس';
     final isPaid = lesson['isPaid'] == true || _activeCourse?['isPaid'] == true;
 
-    // Check permissions for lesson
+    // Check permissions for lesson (allow free preview of the first lesson in free courses)
     final courseId = _activeCourse?['id']?.toString() ?? '';
     final lessonId = lesson['id']?.toString() ?? '';
-    if (!_canAccessLesson(courseId: courseId, lessonId: lessonId, isPaid: isPaid)) {
+    final courseLessons = (_activeCourse?['lessons'] as List?) ?? [];
+    final isFirstFreePreview = !isPaid && courseLessons.isNotEmpty &&
+        ((courseLessons.first['id']?.toString() ?? '') == lessonId ||
+            (courseLessons.first['title']?.toString() ?? '') == title);
+    if (!isFirstFreePreview && !_canAccessLesson(courseId: courseId, lessonId: lessonId, isPaid: isPaid)) {
       return _buildLockedScreen(
         context: context,
         title: title,

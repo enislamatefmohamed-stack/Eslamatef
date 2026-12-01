@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
+import '../services/auth_service.dart';
 import '../services/site_data_service.dart';
 import '../widgets/article_content_renderer.dart';
 import '../widgets/interactive_html_view/interactive_html_view.dart';
@@ -66,7 +67,7 @@ class _LessonsPageState extends State<LessonsPage> {
 
   bool _isAdmin(User? user) {
     if (user == null) return false;
-    if (user.email == 'islamatef01016834012@gmail.com') return true;
+    if (AuthService.isSuperAdminEmail(user.email) || AuthService.instance.isAdmin) return true;
     final cached = _dataService.members.firstWhere(
       (m) => m['uid'] == user.uid || m['email'] == user.email,
       orElse: () => <String, dynamic>{},
@@ -341,7 +342,7 @@ class _LessonsPageState extends State<LessonsPage> {
           const SizedBox(height: 32),
 
           if (allLessons.isEmpty)
-            _buildEmptyState("لا توجد دروس أو فيديوهات مضافة بعد", "يمكنك إضافة الدروس والفيديوهات من لوحة التحكم.", isDark)
+            _buildEmptyState("المناهج والدروس قيد التجهيز", "جاري رفع وتنظيم الدروس التعليمية هنا قريباً!", isDark)
           else
             LayoutBuilder(
               builder: (ctx, constraints) {

@@ -18,7 +18,9 @@ flutter config --no-analytics
 echo "Building Flutter Web release..."
 flutter build web --release
 
-echo "Copying presentation files into web output..."
+echo "Copying presentation and SEO shell files into output..."
 cp -r presentation build/web/presentation || true
+cp build/web/index.html api/shell.html || true
+cp build/web/index.html build/web/app-shell.html || true
 
 echo "=== Flutter Web Build Completed Successfully! ==="

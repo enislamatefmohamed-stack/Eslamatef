@@ -978,7 +978,7 @@ class UnifiedAppDrawer extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    "جميع الحقوق محفوظة © 2027 Eslam Atef | Code & AI",
+                    "جميع الحقوق محفوظة © 2026 كود AI | Code & AI",
                     style: GoogleFonts.cairo(fontSize: 11, color: Colors.grey),
                   ),
                 ],
@@ -1155,7 +1155,7 @@ class UnifiedAppFooter extends StatelessWidget {
                 const SizedBox(height: 14),
 
                 Text(
-                  "جميع الحقوق محفوظة © 2027 Eslam Atef | Code & AI",
+                  "جميع الحقوق محفوظة © 2026 كود AI | Code & AI",
                   style: GoogleFonts.cairo(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

@@ -188,15 +188,6 @@ const List<ToolItem> _allTools = [
     color: Color(0xFF10B981),
     file: 'codeai-tclean.html',
   ),
-  ToolItem(
-    id: 'cycle-calculator',
-    title: 'حاسبة الصحة والخصوبة',
-    description: 'حساب مواعيد الدورة الشهرية وفترات الخصوبة والتبويض بدقة مع تقويم توضيحي مريح.',
-    category: 'النصوص والإنتاجية',
-    icon: Icons.calendar_month_rounded,
-    color: Color(0xFFEC4899),
-    file: 'codeai-cycle.html',
-  ),
 ];
 
 class ToolsPage extends StatefulWidget {

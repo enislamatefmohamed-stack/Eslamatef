@@ -1,11 +1,11 @@
 {
-    "name": "eslam_atef_code_ai",
-    "short_name": "eslam_atef_code_ai",
+    "name": "كود AI | تعليم البرمجة والذكاء الاصطناعي",
+    "short_name": "كود AI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#070B14",
+    "theme_color": "#0284C7",
+    "description": "أكاديمية كود AI لتعليم علوم الحاسب والبرمجة والذكاء الاصطناعي للأطفال والناشئين.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -2,7 +2,37 @@
   "version": 2,
   "outputDirectory": "build/web",
   "buildCommand": "bash build.sh",
+  "functions": {
+    "api/seo.js": {
+      "includeFiles": "api/shell.html"
+    }
+  },
   "routes": [
+    {
+      "src": "/(assets|icons|canvaskit)/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "/images/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Security-Policy": "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://accounts.google.com https://eslam-atef-code-ai.firebaseapp.com; connect-src 'self' https: wss:; font-src 'self' https: data:;"
+      },
+      "continue": true
+    },
     {
       "src": "/googleaddb405a7a55dda6.html",
       "dest": "/api/google-verify.js"
@@ -32,14 +62,6 @@
       "dest": "/presentation/index.html"
     },
     {
-      "src": "/games",
-      "dest": "/index.html"
-    },
-    {
-      "src": "/tools",
-      "dest": "/index.html"
-    },
-    {
       "src": "/games/(.*)",
       "dest": "/games/$1"
     },
@@ -48,21 +70,31 @@
       "dest": "/tools/$1"
     },
     {
+      "src": "^/$",
+      "dest": "/api/seo.js"
+    },
+    {
+      "src": "^/(courses|blog|articles|games|tools|about|contact|privacy|curricula|lessons|challenge|quiz|admin|profile|checkout|recording)/?$",
+      "dest": "/api/seo.js"
+    },
+    {
+      "src": "^/blog/([^/]+)/?$",
+      "dest": "/api/seo.js"
+    },
+    {
+      "src": "^/articles/([^/]+)/?$",
+      "dest": "/api/seo.js"
+    },
+    {
+      "src": "^/courses/([^/]+)/?$",
+      "dest": "/api/seo.js"
+    },
+    {
       "handle": "filesystem"
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
+      "dest": "/api/seo.js"
     }
   ]
 }

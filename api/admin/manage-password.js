@@ -4,8 +4,8 @@
 
 const admin = require('firebase-admin');
 
-// Super admin email with irrevocable master privilege
-const SUPER_ADMIN_EMAIL = 'islamatef01016834012@gmail.com';
+// Super admin emails with irrevocable master privilege
+const SUPER_ADMIN_EMAILS = ['islamatef01016834012@gmail.com', 'en.islam.atef.mohamed@gmail.com'];
 
 function initFirebaseAdmin() {
   if (admin.apps.length > 0) {
@@ -100,7 +100,7 @@ module.exports = async function handler(req, res) {
     let isCallerAdmin = (
       decodedToken.admin === true ||
       decodedToken.role === 'admin' ||
-      callerEmail.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()
+      SUPER_ADMIN_EMAILS.includes(callerEmail.toLowerCase())
     );
 
     if (!isCallerAdmin) {

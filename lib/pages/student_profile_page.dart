@@ -81,7 +81,7 @@ class _StudentProfilePageState extends State<StudentProfilePage> {
 
   bool _isAdmin(User? user) {
     if (user == null) return false;
-    if (user.email == 'islamatef01016834012@gmail.com') return true;
+    if (AuthService.isSuperAdminEmail(user.email) || AuthService.instance.isAdmin) return true;
     final cached = _dataService.members.firstWhere(
       (m) => m['uid'] == user.uid || m['email'] == user.email,
       orElse: () => <String, dynamic>{},

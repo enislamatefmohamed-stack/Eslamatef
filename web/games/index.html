@@ -595,17 +595,17 @@ const GAMES=[
   {id:'odd',t:'مين المختلف',cat:'logic',ready:1,sub:'٨ جولات'},
   {id:'seq',t:'الترتيب الصح',cat:'logic',ready:1,sub:''},
   {id:'scale',t:'الميزان',cat:'logic',ready:1,sub:''},
-  {id:'heavy',t:'الأثقل والأخف',cat:'logic',ready:1,sub:'مين الأتقل'},
+  {id:'heavy',t:'الأثقل والأخف',cat:'logic',ready:1,sub:'مين الأثقل'},
   {id:'riddles',t:'ألغاز مصورة',cat:'logic',ready:1,sub:''},
   {id:'chain',t:'تكملة السلسلة',cat:'logic',ready:1,sub:''},
-  {id:'liar',t:'مين بيكدب',cat:'logic',ready:1,sub:'الشكل الدخيل'},
+  {id:'liar',t:'الشكل الدخيل',cat:'logic',ready:1,sub:'الشكل الدخيل'},
   {id:'add',t:'الجمع السريع',cat:'math',ready:1,sub:'جمع سريع'},
   {id:'sub',t:'الطرح',cat:'math',ready:1,sub:'طرح'},
   {id:'count',t:'العد بالمكعبات',cat:'math',ready:1,sub:'عدّ المكعبات'},
   {id:'compare',t:'الأكبر والأصغر',cat:'math',ready:1,sub:'كبير وصغير'},
-  {id:'mult',t:'الضرب بالمصفوفة',cat:'math',ready:1,sub:'ضرب بالمصفوفة'},
+  {id:'mult',t:'الضرب بالمصفوفة',cat:'math',ready:1,sub:'احسب عدد المكعبات في المصفوفة'},
   {id:'missingnum',t:'العدد الناقص',cat:'math',ready:1,sub:'العدد الناقص'},
-  {id:'fractions',t:'الكسور بالبيتزا',cat:'math',ready:1,sub:'الجزء الملوّن'},
+  {id:'fractions',t:'الكسور بالمكعبات',cat:'math',ready:1,sub:'الجزء الملوّن'},
   {id:'shapes',t:'أشكال وألوان',cat:'shape',ready:1,sub:'أشكال وألوان'},
   {id:'tangram',t:'التانجرام',cat:'shape',ready:1,sub:''},
   {id:'shadow',t:'الظل الصح',cat:'shape',ready:1,sub:'طابق الظل'},
@@ -624,11 +624,11 @@ const GAMES=[
   {id:'scramble',t:'الحروف المبعثرة',cat:'word',ready:1,sub:''},
   {id:'opposite',t:'عكس الكلمة',cat:'word',ready:1,sub:''},
   {id:'plural',t:'الجمع والمفرد',cat:'word',ready:1,sub:''},
-  {id:'bridge',t:'لغز الجسر',cat:'create',ready:1,sub:''},
+  {id:'bridge',t:'المكمّل للعشرة',cat:'create',ready:1,sub:'كم مكعب يكمل 10؟'},
   {id:'steps',t:'رتب الخطوات',cat:'create',ready:1,sub:''},
   {id:'story',t:'القصة الناقصة',cat:'create',ready:1,sub:''},
-  {id:'flag',t:'صمم العلم',cat:'create',ready:1,sub:''},
-  {id:'machine',t:'الآلة البسيطة',cat:'create',ready:1,sub:''}
+  {id:'flag',t:'صمم العلم',cat:'create',ready:1,sub:'رتب ألوان العلم مثل النموذج'},
+  {id:'machine',t:'الآلة البسيطة',cat:'create',ready:1,sub:'اختر الرقم المناسب قبل دخول الآلة'}
 ];
 const IMPL={};
 
@@ -638,7 +638,7 @@ function buildLibrary(){
     return `<button class="tile ${g.ready?'ready':''}" data-id="${g.id}">
       ${g.ready?'':'<span class="soon">قريبًا</span>'}
       <div class="thumb" style="--g1:${c.g1};--g2:${c.g2}">${(g.ready&&ICON_G[g.id])||ICON[g.cat]}</div>
-      <b>${g.t}<span class="en">Code AI</span></b>
+      <b>${g.t}<span class="en">كود AI</span></b>
       <span class="meta">${STAR}${c.n}</span>
     </button>`;
   }).join('');
@@ -665,7 +665,7 @@ function openGame(id){
   tweens.length=0; FACES.length=0;
   $('#library').classList.add('hide');
   $('#game').classList.remove('hide');
-  $('#gtitle').innerHTML=meta.t+'<span class="en-h">Code AI</span>';
+  $('#gtitle').innerHTML=meta.t+'<span class="en-h">كود AI</span>';
   $('#gsub').textContent=meta.sub||'';
   $('#gcontrols').innerHTML='';
   $('#modal').classList.remove('show');
@@ -1624,10 +1624,10 @@ IMPL.heavy=makePicker({
     return {
       items:[0,1,2].map(i=>({k:0,c,x:xs[i],y:0.55*sizes[i],sc:sizes[i]})),
       answer:sizes.indexOf(1.45),
-      pill:'مين الأتقل؟'
+      pill:'مين الأثقل؟'
     };
   },
-  endTitle:'ميزانك مظبوط!', endSub:'عرفت الأتقل'
+  endTitle:'ميزانك مظبوط!', endSub:'عرفت الأثقل'
 });
 
 /* ---------- 2. liar: the odd one out ---------- */

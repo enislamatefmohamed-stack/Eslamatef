@@ -328,7 +328,7 @@ class _ContactPageState extends State<ContactPage> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  "نضمن الرد على جميع الاستفسارات والرسائل في أقل من ساعتين خلال أوقات العمل.",
+                  "نحرص على الرد على جميع الاستفسارات والرسائل في أقرب وقت خلال ساعات العمل الرسمية.",
                   style: GoogleFonts.cairo(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,9 +23,9 @@ class SiteDataService extends ChangeNotifier {
       "title": "البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف",
       "titleEn": "Programming & AI for Kids | Zero to Hero",
       "category": "الكورس التأسيسي الشامل",
-      "badge": "متاح الآن بالكامل 🔥",
-      "duration": "14 محاضرة تفاعلية كاملة",
-      "desc": "المدخل الشامل لفهم ما بداخل الكمبيوتر، كيفية عمل الإنترنت والشبكات، الأمان الرقمي، ومدخل الخوارزميات والبرمجة مع 14 محاضرة وواجبات تفاعلية.",
+      "badge": "متاح الآن 🔥",
+      "duration": "10 محاضرات (6 متاحة الآن)",
+      "desc": "المدخل الشامل لفهم ما بداخل الكمبيوتر، كيفية عمل الإنترنت والشبكات، الأمان الرقمي، ومدخل الخوارزميات والبرمجة مع شروحات واختبارات تفاعلية.",
       "image": "assets/images/courses/course_01.png",
       "isPublished": true,
       "isPaid": false,
@@ -155,6 +156,10 @@ class SiteDataService extends ChangeNotifier {
   List<Map<String, dynamic>> _notifications = [];
 
   bool _isInitialized = false;
+  bool _adminListenersBound = false;
+  StreamSubscription? _quizSubStream;
+  StreamSubscription? _challSubStream;
+  StreamSubscription? _membersStream;
 
   bool get isFirebaseReady => Firebase.apps.isNotEmpty;
   FirebaseFirestore get _firestore => FirebaseFirestore.instance;
@@ -331,6 +336,8 @@ class SiteDataService extends ChangeNotifier {
 
       // 2. Connect directly to Firebase Cloud Firestore for Live Sync
       _bindFirestoreListeners();
+      AuthService.instance.addListener(_onAuthChangedForAdminData);
+      _onAuthChangedForAdminData();
     } catch (e) {
       debugPrint("SiteDataService init warning: $e");
       _isInitialized = true;
@@ -412,46 +419,6 @@ class SiteDataService extends ChangeNotifier {
         }
       }, onError: (e) => debugPrint("Firestore quizzes error: $e"));
 
-      // Quiz Submissions Collection
-      _firestore.collection('quiz_submissions').orderBy('date', descending: true).snapshots().listen((snapshot) {
-        if (snapshot.docs.isNotEmpty) {
-          _quizSubmissions = snapshot.docs.map((doc) {
-            final d = doc.data();
-            d['id'] = doc.id;
-            return d;
-          }).toList();
-          _saveQuizSubmissions();
-          notifyListeners();
-        }
-      }, onError: (e) => debugPrint("Firestore quiz_submissions error: $e"));
-
-      // Challenge Submissions Collection (استماع حي لحلول تحدي الأسبوع)
-      _firestore.collection('challenge_submissions').snapshots().listen((snapshot) {
-        if (snapshot.docs.isNotEmpty) {
-          _challengeSubmissions = snapshot.docs.map((doc) {
-            final d = doc.data();
-            d['id'] = doc.id;
-            return d;
-          }).toList();
-          _saveChallengeSubmissions();
-          notifyListeners();
-        }
-      }, onError: (e) => debugPrint("Firestore challenge_submissions error: $e"));
-
-      // Users / Members Collection
-      _firestore.collection('users').snapshots().listen((snapshot) {
-        if (snapshot.docs.isNotEmpty) {
-          _members = snapshot.docs.map((doc) {
-            final d = doc.data();
-            d['id'] = doc.id;
-            d['uid'] = doc.id;
-            return d;
-          }).toList();
-          _saveMembers();
-          notifyListeners();
-        }
-      }, onError: (e) => debugPrint("Firestore users error: $e"));
-
       // Notifications Collection (Real-time live sync)
       _firestore.collection('notifications').snapshots().listen((snapshot) {
         _notifications = snapshot.docs.map((doc) {
@@ -529,6 +496,65 @@ class SiteDataService extends ChangeNotifier {
 
     } catch (e) {
       debugPrint("Error binding Firestore listeners: $e");
+    }
+  }
+
+  void _onAuthChangedForAdminData() {
+    if (!isFirebaseReady) return;
+    final auth = AuthService.instance;
+    final user = auth.currentUser;
+    final isAdmin = user != null && (auth.isAdmin || AuthService.isSuperAdminEmail(user.email));
+
+    if (isAdmin && !_adminListenersBound) {
+      _adminListenersBound = true;
+      _quizSubStream = _firestore.collection('quiz_submissions').orderBy('date', descending: true).snapshots().listen((snapshot) {
+        _quizSubmissions = snapshot.docs.map((doc) {
+          final d = doc.data();
+          d['id'] = doc.id;
+          return d;
+        }).toList();
+        _saveQuizSubmissions();
+        notifyListeners();
+      }, onError: (e) => debugPrint("Firestore quiz_submissions error: $e"));
+
+      _challSubStream = _firestore.collection('challenge_submissions').snapshots().listen((snapshot) {
+        _challengeSubmissions = snapshot.docs.map((doc) {
+          final d = doc.data();
+          d['id'] = doc.id;
+          return d;
+        }).toList();
+        _saveChallengeSubmissions();
+        notifyListeners();
+      }, onError: (e) => debugPrint("Firestore challenge_submissions error: $e"));
+
+      _membersStream = _firestore.collection('users').snapshots().listen((snapshot) {
+        _members = snapshot.docs.map((doc) {
+          final d = doc.data();
+          d['id'] = doc.id;
+          d['uid'] = doc.id;
+          return d;
+        }).toList();
+        _saveMembers();
+        notifyListeners();
+      }, onError: (e) => debugPrint("Firestore users error: $e"));
+    } else if (!isAdmin && _adminListenersBound) {
+      _adminListenersBound = false;
+      _quizSubStream?.cancel();
+      _challSubStream?.cancel();
+      _membersStream?.cancel();
+      _quizSubStream = null;
+      _challSubStream = null;
+      _membersStream = null;
+      _members = [];
+      _quizSubmissions = [];
+      _challengeSubmissions = [];
+      notifyListeners();
+    } else if (!isAdmin) {
+      // Ensure private member cache isn't exposed to unauthenticated/non-admin users
+      if (_members.isNotEmpty) {
+        _members = [];
+        notifyListeners();
+      }
     }
   }
 

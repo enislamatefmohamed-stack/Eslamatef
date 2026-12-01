@@ -262,7 +262,7 @@ class AboutPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          "أؤمن بأن البرمجة ليست مجرد كتابة سطور كود، بل هي مهارة التفكير المنطقي وحل المشكلات وصناعة المستقبل. هدفي في هذه الأكاديمية أن ينشأ أطفالنا وشبابنا على الفهم العميق لأسس التكنولوجيا وكيف تفكر الحواسيب، وبناء مشاريع حقيقية تواكب ثورة الذكاء الاصطناعي لسنة 2027 وما بعدها، بكل شغف واحترافية.",
+          "أؤمن بأن البرمجة ليست مجرد كتابة سطور كود، بل هي مهارة التفكير المنطقي وحل المشكلات وصناعة المستقبل. هدفي في هذه الأكاديمية أن ينشأ أطفالنا وشبابنا على الفهم العميق لأسس التكنولوجيا وكيف تفكر الحواسيب، وبناء مشاريع حقيقية تواكب تطورات الذكاء الاصطناعي لعام 2026 وما بعدها، بكل شغف واحترافية.",
           style: GoogleFonts.cairo(
             fontSize: 14.5,
             height: 1.75,
@@ -276,10 +276,10 @@ class AboutPage extends StatelessWidget {
   // --- Trust Statistics Row ---
   Widget _buildStatsRow(bool isDark, bool isMobile) {
     final stats = [
-      {"number": "+209,000", "label": "طالب ومتعلم مستفيد", "icon": Icons.people_alt_rounded},
-      {"number": "+10 سنوات", "label": "خبرة برمجية وهندسية", "icon": Icons.timeline_rounded},
-      {"number": "8 مسارات", "label": "مناهج متخصصة للأطفال", "icon": Icons.menu_book_rounded},
-      {"number": "4.9 / 5.0", "label": "تقييم أولياء الأمور والطلاب", "icon": Icons.star_rounded},
+      {"number": "8 مسارات", "label": "خطة تعليمية متدرجة من الصفر", "icon": Icons.menu_book_rounded},
+      {"number": "مجاني", "label": "الكورس التأسيسي متاح الآن", "icon": Icons.school_rounded},
+      {"number": "59+ لعبة", "label": "ألعاب ذكاء وتفكير منطقي", "icon": Icons.sports_esports_rounded},
+      {"number": "17 أداة", "label": "أدوات برمجية ومكتبية مجانية", "icon": Icons.handyman_rounded},
     ];
 
     return Container(
@@ -346,7 +346,7 @@ class AboutPage extends StatelessWidget {
         "color": const Color(0xFF818CF8),
       },
       {
-        "title": "مواكبة ثورة الذكاء الاصطناعي 2027",
+        "title": "مواكبة تقنيات الذكاء الاصطناعي 2026",
         "desc": "تدريب عملي على وكلاء الذكاء الاصطناعي (AI Agents)، تعلم الآلة، وبناء تطبيقات تتفاعل بذكاء.",
         "icon": Icons.auto_awesome_rounded,
         "color": const Color(0xFFF59E0B),

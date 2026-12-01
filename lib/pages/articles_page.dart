@@ -32,8 +32,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
   bool _isItemPublished(Map<String, dynamic> item) {
     if (item['status'] == 'مسودة') {
       final auth = AuthService.instance;
-      final userEmail = auth.currentUser?.email?.toLowerCase() ?? '';
-      return auth.isAdmin || userEmail == 'islamatef01016834012@gmail.com';
+      return auth.isAdmin || AuthService.isSuperAdminEmail(auth.currentUser?.email);
     }
 
     if (item['status'] == 'مجدول') {
@@ -43,8 +42,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
           final schedDate = DateTime.parse(schedStr).toLocal();
           if (schedDate.isAfter(DateTime.now())) {
             final auth = AuthService.instance;
-            final userEmail = auth.currentUser?.email?.toLowerCase() ?? '';
-            return auth.isAdmin || userEmail == 'islamatef01016834012@gmail.com';
+            return auth.isAdmin || AuthService.isSuperAdminEmail(auth.currentUser?.email);
           }
         } catch (_) {}
       }
@@ -99,7 +97,13 @@ class _ArticlesPageState extends State<ArticlesPage> {
         }
       }
 
-      final articleId = params['id'] ?? params['article'] ?? params['articleId'];
+      final articleId = params['id'] ??
+          params['article'] ??
+          params['articleId'] ??
+          ((uri.pathSegments.length >= 2 &&
+                  (uri.pathSegments[0] == 'blog' || uri.pathSegments[0] == 'articles'))
+              ? Uri.decodeComponent(uri.pathSegments[1])
+              : null);
       if (articleId != null && articleId.isNotEmpty) {
         final matched = _dataService.articles.where((a) => a['id'].toString() == articleId).toList();
         if (matched.isNotEmpty && _isItemPublished(matched.first)) {
@@ -118,7 +122,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
       String newUrl;
       if (_activeArticle != null) {
         final aid = (_activeArticle!['id'] ?? '').toString();
-        newUrl = '/blog?id=$aid';
+        newUrl = '/blog/$aid';
       } else {
         newUrl = '/blog';
       }

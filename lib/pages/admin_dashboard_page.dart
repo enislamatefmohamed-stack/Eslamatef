@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/site_data_service.dart';
+import '../services/auth_service.dart';
+import '../widgets/auth_modal.dart';
 
 enum AdminSection { home, courses, members, articles }
 
@@ -159,26 +161,145 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 900;
 
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: isDark ? const Color(0xFF0A0F1D) : const Color(0xFFF8FAFC),
-        appBar: _buildTopNavbar(isDark, isMobile),
-        body: SelectionArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 14 : 32,
-              vertical: 24,
+    return ListenableBuilder(
+      listenable: AuthService.instance,
+      builder: (context, _) {
+        final auth = AuthService.instance;
+        final user = auth.currentUser;
+        final isAuthorized = user != null && (auth.isAdmin || AuthService.isSuperAdminEmail(user.email));
+
+        if (!isAuthorized) {
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              backgroundColor: isDark ? const Color(0xFF0A0F1D) : const Color(0xFFF8FAFC),
+              body: Center(
+                child: Container(
+                  constraints: const BoxConstraints(maxWidth: 480),
+                  margin: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(32),
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF0F172A) : Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(isDark ? 0.35 : 0.06),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: (user == null ? const Color(0xFF0284C7) : const Color(0xFFEF4444)).withOpacity(0.12),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          user == null ? Icons.lock_outline_rounded : Icons.gpp_bad_rounded,
+                          size: 44,
+                          color: user == null ? const Color(0xFF0284C7) : const Color(0xFFEF4444),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      Text(
+                        user == null ? "لوحة التحكم محمية" : "غير مصرح لك بالدخول",
+                        style: GoogleFonts.cairo(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: isDark ? Colors.white : const Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        user == null
+                            ? "يرجى تسجيل الدخول بحساب الإدارة المعتمد للوصول إلى لوحة التحكم."
+                            : "الحساب الحالي (${user.email ?? 'غير معروف'}) لا يملك صلاحيات الإدارة.",
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.cairo(
+                          fontSize: 14,
+                          color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                          height: 1.6,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          if (user == null)
+                            ElevatedButton.icon(
+                              onPressed: () => AuthModal.show(context),
+                              icon: const Icon(Icons.login_rounded, size: 18),
+                              label: Text("تسجيل دخول الإدارة", style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF0284C7),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                              ),
+                            )
+                          else
+                            OutlinedButton.icon(
+                              onPressed: () async {
+                                await auth.signOut();
+                              },
+                              icon: const Icon(Icons.logout_rounded, size: 18),
+                              label: Text("تسجيل الخروج", style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: const Color(0xFFEF4444),
+                                side: const BorderSide(color: Color(0xFFEF4444)),
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                              ),
+                            ),
+                          OutlinedButton.icon(
+                            onPressed: () => Navigator.of(context).pushReplacementNamed('/'),
+                            icon: const Icon(Icons.home_rounded, size: 18),
+                            label: Text("العودة للرئيسية", style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: isDark ? Colors.white : const Color(0xFF0F172A),
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
-            child: Center(
-              child: Container(
-                constraints: const BoxConstraints(maxWidth: 1280),
-                child: _buildCurrentSection(isDark, isMobile),
+          );
+        }
+
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            backgroundColor: isDark ? const Color(0xFF0A0F1D) : const Color(0xFFF8FAFC),
+            appBar: _buildTopNavbar(isDark, isMobile),
+            body: SelectionArea(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 14 : 32,
+                  vertical: 24,
+                ),
+                child: Center(
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 1280),
+                    child: _buildCurrentSection(isDark, isMobile),
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 

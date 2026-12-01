@@ -190,8 +190,8 @@ class ArticleContentRenderer extends StatelessWidget {
           var imgUrl = srcMatch.group(1);
           if (imgUrl != null) {
             if (imgUrl.contains('صوره المقال') || imgUrl.contains('صوره%20المقال')) {
-              final artNumMatch = RegExp(r'\b0*(\d{1,3})\b').firstMatch(raw);
-              final n = artNumMatch != null ? (int.tryParse(artNumMatch.group(1)!) ?? 1) : 1;
+              final artNumMatch = RegExp(r'(?:رقم\s*#?|المقال\s*#?|article\s*#?|/articles/)0*(\d{1,3})\b', caseSensitive: false).firstMatch(raw);
+              final n = artNumMatch != null ? (int.tryParse(artNumMatch.group(1)!) ?? 15) : 15;
               final imgNum = RegExp(r'(\d+)\.(?:png|jpg|jpeg|webp)').firstMatch(imgUrl)?.group(1) ?? '1';
               imgUrl = '/images/articles/${n.toString().padLeft(2, '0')}/$imgNum.png';
             } else if (imgUrl.startsWith('assets/images/articles/')) {

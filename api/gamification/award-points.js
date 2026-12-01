@@ -3,7 +3,7 @@
 
 const admin = require('firebase-admin');
 
-const SUPER_ADMIN_EMAIL = 'islamatef01016834012@gmail.com';
+const SUPER_ADMIN_EMAILS = ['islamatef01016834012@gmail.com', 'en.islam.atef.mohamed@gmail.com'];
 
 function initFirebaseAdmin() {
   if (admin.apps.length > 0) return admin.app();
@@ -120,7 +120,7 @@ module.exports = async function handler(req, res) {
   const isCallerAdmin = (
     decodedToken.admin === true ||
     decodedToken.role === 'admin' ||
-    callerEmail === SUPER_ADMIN_EMAIL.toLowerCase()
+    SUPER_ADMIN_EMAILS.includes(callerEmail)
   );
 
   const db = admin.firestore();

@@ -754,7 +754,7 @@ class _QuizPageState extends State<QuizPage> {
             ),
             const SizedBox(height: 20),
             Text(
-              "لا توجد أسئلة مضافة حالياً في بنك الأسئلة",
+              "الاختبارات التفاعلية قريباً",
               style: GoogleFonts.cairo(
                 fontSize: isMobile ? 20 : 24,
                 fontWeight: FontWeight.w900,
@@ -764,7 +764,7 @@ class _QuizPageState extends State<QuizPage> {
             ),
             const SizedBox(height: 10),
             Text(
-              "تم تفريغ الأسئلة الوهمية — يمكنك إضافة أسئلة كويز تفاعلية حقيقية مع خياراتها وتفسيرها العلمي من لوحة التحكم.",
+              "جاري تجهيز بنك الأسئلة التفاعلي وتحديات البرمجة ليتم إتاحتها هنا قريباً.",
               style: GoogleFonts.cairo(
                 fontSize: 14,
                 color: isDark ? AppColors.textSecondary : AppColors.textSecondaryLight,

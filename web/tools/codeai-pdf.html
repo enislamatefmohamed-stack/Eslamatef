@@ -96,7 +96,7 @@ textarea.in{min-height:120px;resize:vertical}
 .qrbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;place-items:center}
 .qrbox canvas{max-width:100%;height:auto;image-rendering:pixelated}
 .note{color:var(--mut);font-size:13px;margin-top:8px}
-</style></head><body class="codeai"><div id="root"><div class="codeai-root"><div class="top"><div class="top-in"><a class="brand" href="/tools"><span class="logo">&lt;/&gt;</span><span>كود إيه آي<small>Think. Code. Build with AI.</small></span></a></div></div><div class="wrap"><div class="wrap"><section class="hero"><div class="chips"><span class="chip">مجاني</span><span class="chip">الملفات مبتسيبش جهازك</span></div>
+</style></head><body class="codeai"><div id="root"><div class="codeai-root"><div class="top"><div class="top-in"><a class="brand" href="/tools"><span class="logo">&lt;/&gt;</span><span>كود AI<small>Think. Code. Build with AI.</small></span></a></div></div><div class="wrap"><div class="wrap"><section class="hero"><div class="chips"><span class="chip">مجاني</span><span class="chip">الملفات مبتسيبش جهازك</span></div>
 <h1>دمج وتقسيم PDF</h1><p>اجمع كذا ملف PDF في ملف واحد، أو اقسم ملف واستخرج الصفحات اللي عايزها.</p></section>
 <div class="card"><div class="card-h" style="gap:8px"><button class="pill on" id="tm" type="button">دمج</button><button class="pill" id="ts" type="button">تقسيم</button></div><div class="card-b">
 <div id="pm"><div class="drop" id="dzm"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><b>اسحب ملفات PDF هنا أو اضغط للاختيار</b><span>الترتيب اللي تحت هو ترتيب الدمج. استخدم الأسهم للتغيير.</span></div>
@@ -106,7 +106,7 @@ textarea.in{min-height:120px;resize:vertical}
 <input type="file" id="fs" accept="application/pdf" hidden><div class="files" id="ls"></div>
 <div id="sopt" hidden style="margin-top:14px"><div class="field"><label>الصفحات اللي عايزها (مثال: 1-3, 5, 8-10)</label><input class="in" id="rg" dir="ltr" placeholder="1-3, 5"></div>
 <button class="btn" id="split" type="button">استخرج الصفحات</button> <button class="btn sec" id="each" type="button">كل صفحة في ملف</button> <span id="ms" class="note"></span></div></div>
-</div></div><div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة (اضغط على الزرار يفتح الملف في تبويب جديد وتحفظه من هناك)</div><div class="card-b" id="hostlist"></div></div><footer>كود إيه آي | أدوات مجانية</footer></div>
+</div></div><div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة (اضغط على الزرار يفتح الملف في تبويب جديد وتحفظه من هناك)</div><div class="card-b" id="hostlist"></div></div><footer>كود AI | أدوات مجانية</footer></div>
 </div></div><script>
 const PDFLib=(function(){var exports={},module={exports:exports};!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************

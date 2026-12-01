@@ -96,7 +96,7 @@ textarea.in{min-height:120px;resize:vertical}
 .qrbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;place-items:center}
 .qrbox canvas{max-width:100%;height:auto;image-rendering:pixelated}
 .note{color:var(--mut);font-size:13px;margin-top:8px}
-</style></head><body class="codeai"><div id="root"><div class="codeai-root"><div class="top"><div class="top-in"><a class="brand" href="/tools"><span class="logo">&lt;/&gt;</span><span>كود إيه آي<small>Think. Code. Build with AI.</small></span></a></div></div><div class="wrap"><div class="wrap"><section class="hero"><div class="chips"><span class="chip">مجاني</span><span class="chip">بيشتغل حتى والتبويب في الخلفية</span></div>
+</style></head><body class="codeai"><div id="root"><div class="codeai-root"><div class="top"><div class="top-in"><a class="brand" href="/tools"><span class="logo">&lt;/&gt;</span><span>كود AI<small>Think. Code. Build with AI.</small></span></a></div></div><div class="wrap"><div class="wrap"><section class="hero"><div class="chips"><span class="chip">مجاني</span><span class="chip">بيشتغل حتى والتبويب في الخلفية</span></div>
 <h1>مؤقت بومودورو</h1><p>ركّز 25 دقيقة، ارتاح 5. كرر 4 مرات وخد راحة طويلة. الإحصائيات بتتحفظ على جهازك.</p></section>
 <div class="grid ed2">
 <div class="card"><div class="card-b" style="text-align:center">
@@ -116,7 +116,7 @@ textarea.in{min-height:120px;resize:vertical}
 <div class="stats" id="stats"></div><div class="files" id="log"></div>
 <button class="btn sec" id="clr" type="button" style="margin-top:10px">امسح إحصائيات اليوم</button></div></div>
 </div>
-<div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة (اضغط على الزرار يفتح الملف في تبويب جديد وتحفظه من هناك)</div><div class="card-b" id="hostlist"></div></div><footer>كود إيه آي | أدوات مجانية</footer></div>
+<div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة (اضغط على الزرار يفتح الملف في تبويب جديد وتحفظه من هناك)</div><div class="card-b" id="hostlist"></div></div><footer>كود AI | أدوات مجانية</footer></div>
 </div></div><script>
 
 const $=id=>document.getElementById(id);
@@ -147,7 +147,7 @@ const M={f:"تركيز",s:"راحة قصيرة",l:"راحة طويلة"};let mod
 const dur=m=>Math.max(0.05,+$("m_"+m).value||1)*60;
 const fm=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 function beep(){if(!$("snd").checked)return;try{const C=new (window.AudioContext||window.webkitAudioContext)();[0,0.25,0.5].forEach(t=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=880;g.gain.value=0.15;o.connect(g);g.connect(C.destination);o.start(C.currentTime+t);o.stop(C.currentTime+t+0.18)});setTimeout(()=>C.close(),1500)}catch(e){}}
-function draw(){const total=dur(mode);$("tm").textContent=fm(left);$("lb").textContent=M[mode];$("ring").style.strokeDashoffset=339.3*(1-left/total);document.title=(run?fm(left)+" - ":"")+"بومودورو | كود إيه آي";
+function draw(){const total=dur(mode);$("tm").textContent=fm(left);$("lb").textContent=M[mode];$("ring").style.strokeDashoffset=339.3*(1-left/total);document.title=(run?fm(left)+" - ":"")+"بومودورو | كود AI";
  $("go").textContent=run?"إيقاف مؤقت":(left<total?"كمّل":"ابدأ");[...$("modes").children].forEach(b=>b.className="pill"+(b.dataset.m===mode?" on":""));
  $("cy").textContent="الجلسة رقم "+(cyc%4+1)+" من 4";
  $("stats").innerHTML='<div class="stat"><b>'+done+'</b><span>جلسة تركيز</span></div><div class="stat"><b>'+Math.round(mins)+'</b><span>دقيقة تركيز</span></div>';

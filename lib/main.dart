@@ -60,55 +60,39 @@ class EslamAtefApp extends StatelessWidget {
             final path = uri.path;
 
             Widget page;
-            switch (path) {
-              case '/courses':
-                page = const CoursesPage();
-                break;
-              case '/lessons':
-              case '/curricula':
-                page = const LessonsPage();
-                break;
-              case '/blog':
-              case '/articles':
-                page = const ArticlesPage();
-                break;
-              case '/games':
-                page = const GamesPage();
-                break;
-              case '/tools':
-                page = const ToolsPage();
-                break;
-              case '/challenge':
-                page = const WeeklyChallengePage();
-                break;
-              case '/quiz':
-                page = const QuizPage();
-                break;
-              case '/about':
-                page = const AboutPage();
-                break;
-              case '/privacy':
-                page = const PrivacyPage();
-                break;
-              case '/contact':
-                page = const ContactPage();
-                break;
-              case '/recording':
-                page = const RecordingStudioPage();
-                break;
-              case '/admin':
-                page = const AdminDashboardPage();
-                break;
-              case '/profile':
-                page = const StudentProfilePage();
-                break;
-              case '/checkout':
-                page = const CheckoutPage();
-                break;
-              case '/':
-              default:
-                page = const HomePage();
-                break;
+            if (path == '/courses' || path.startsWith('/courses/')) {
+              page = const CoursesPage();
+            } else if (path == '/lessons' || path == '/curricula') {
+              page = const LessonsPage();
+            } else if (path == '/blog' ||
+                path == '/articles' ||
+                path.startsWith('/blog/') ||
+                path.startsWith('/articles/')) {
+              page = const ArticlesPage();
+            } else if (path == '/games') {
+              page = const GamesPage();
+            } else if (path == '/tools') {
+              page = const ToolsPage();
+            } else if (path == '/challenge') {
+              page = const WeeklyChallengePage();
+            } else if (path == '/quiz') {
+              page = const QuizPage();
+            } else if (path == '/about') {
+              page = const AboutPage();
+            } else if (path == '/privacy') {
+              page = const PrivacyPage();
+            } else if (path == '/contact') {
+              page = const ContactPage();
+            } else if (path == '/recording') {
+              page = const RecordingStudioPage();
+            } else if (path == '/admin') {
+              page = const AdminDashboardPage();
+            } else if (path == '/profile') {
+              page = const StudentProfilePage();
+            } else if (path == '/checkout') {
+              page = const CheckoutPage();
+            } else {
+              page = const HomePage();
             }
 
             return MaterialPageRoute(

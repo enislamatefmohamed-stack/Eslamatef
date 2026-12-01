@@ -46,8 +46,8 @@ void registerHtmlViewFactory(String viewId, String rawHtml, {bool isDark = false
       (m) => '<img${m[1]}src="https://${m[2]}" referrerpolicy="no-referrer"',
     );
 
-    // Resolve local "صوره المقال/X.png" to website route "/images/articles/XX/X.png" if article number is present
-    final artNumMatch = RegExp(r'(?:رقم\s*#?|المقال\s*#?|article\s*#?|#)0*(\d{1,3})', caseSensitive: false).firstMatch(rawHtml);
+    // Resolve local "صوره المقال/X.png" to website route "/images/articles/XX/X.png" if explicit article number is present (avoid matching CSS #hex colors)
+    final artNumMatch = RegExp(r'(?:رقم\s*#?|المقال\s*#?|article\s*#?|/articles/)0*(\d{1,3})\b', caseSensitive: false).firstMatch(rawHtml);
     if (artNumMatch != null) {
       final artNum = int.tryParse(artNumMatch.group(1)!) ?? 1;
       final artPad = artNum.toString().padLeft(2, '0');
@@ -136,15 +136,30 @@ void registerHtmlViewFactory(String viewId, String rawHtml, {bool isDark = false
     }
 ''';
 
+    final anchorScript = '''
+<script>
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a');
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  if (href.startsWith('#') && href.length > 1) {
+    e.preventDefault();
+    var target = document.getElementById(href.slice(1)) || document.querySelector('[name="' + href.slice(1) + '"]');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+</script>
+''';
+
     if (processed.toLowerCase().contains('<html') || processed.toLowerCase().contains('<!doctype')) {
-      // Document already contains <html>; inject no-referrer meta and responsive base CSS into <head>
+      // Document already contains <html>; inject no-referrer meta, responsive base CSS, and smooth anchor script
       if (processed.toLowerCase().contains('<head')) {
         fullDoc = processed.replaceFirst(
           RegExp(r'<head[^>]*>', caseSensitive: false),
-          '<head><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><style>$commonCss</style>',
+          '<head><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><style>$commonCss</style>$anchorScript',
         );
       } else {
-        fullDoc = '<meta name="referrer" content="no-referrer"><style>$commonCss</style>$processed';
+        fullDoc = '<meta name="referrer" content="no-referrer"><style>$commonCss</style>$anchorScript$processed';
       }
     } else {
       fullDoc = '''
@@ -163,6 +178,7 @@ $commonCss
 </head>
 <body>
   $processed
+  $anchorScript
 </body>
 </html>
 ''';
