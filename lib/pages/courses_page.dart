@@ -1346,7 +1346,7 @@ class _CoursesPageState extends State<CoursesPage> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      "سيتم إضافة ورفع المحاضرات قريباً من لوحة التحكم 🚀",
+                      "سيتم إضافة ورفع المحاضرات قريباً 🚀",
                       style: GoogleFonts.cairo(
                         fontSize: 13.5,
                         color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
@@ -1473,6 +1473,14 @@ class _CoursesPageState extends State<CoursesPage> {
     final title = lesson['title'] ?? 'محاضرة تعليمية';
     final ytUrl = (lesson['youtubeUrl'] ?? lesson['videoUrl'] ?? '').toString().trim();
     final hasActiveVideo = ytUrl.isNotEmpty;
+    final courseId = (course['id'] ?? '').toString();
+    final lessonId = (lesson['id'] ?? '').toString();
+    final isPaid = lesson['isPaid'] == true || course['isPaid'] == true;
+    final courseLessons = (course['lessons'] as List?) ?? [];
+    final isFirstFreePreview = !isPaid && courseLessons.isNotEmpty &&
+        ((courseLessons.first['id']?.toString() ?? '') == lessonId ||
+            (courseLessons.first['title']?.toString() ?? '') == title);
+    final canAccess = isFirstFreePreview || _canAccessLesson(courseId: courseId, lessonId: lessonId, isPaid: isPaid);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -1488,11 +1496,11 @@ class _CoursesPageState extends State<CoursesPage> {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           child: Row(
             children: [
-              // Icon (Lock or Play matching the screenshot style)
+              // Icon (Play when unlocked, Lock when registration/enrollment required)
               Icon(
-                hasActiveVideo ? Icons.play_circle_fill_rounded : Icons.lock_outline_rounded,
+                (hasActiveVideo && canAccess) ? Icons.play_circle_fill_rounded : Icons.lock_outline_rounded,
                 size: 20,
-                color: hasActiveVideo ? const Color(0xFF00E5FF) : Colors.grey.shade400,
+                color: (hasActiveVideo && canAccess) ? const Color(0xFF00E5FF) : Colors.grey.shade400,
               ),
               const SizedBox(width: 12),
 
@@ -1508,6 +1516,24 @@ class _CoursesPageState extends State<CoursesPage> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+              if (isFirstFreePreview && !isEnrolled) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF10B981).withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    "معاينة مجانية",
+                    style: GoogleFonts.cairo(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF10B981),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

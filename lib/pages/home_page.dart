@@ -46,7 +46,7 @@ class _HomePageState extends State<HomePage> {
   void _startArticlesAutoScroll() {
     _articlesAutoScrollTimer?.cancel();
     _articlesAutoScrollTimer = Timer.periodic(const Duration(milliseconds: 38), (timer) {
-      if (!_articlesScrollCtrl.hasClients) return;
+      if (!mounted || !_articlesScrollCtrl.hasClients || _articlesScrollCtrl.positions.length != 1) return;
       final maxExtent = _articlesScrollCtrl.position.maxScrollExtent;
       final current = _articlesScrollCtrl.offset;
       if (current >= maxExtent) {
@@ -60,7 +60,7 @@ class _HomePageState extends State<HomePage> {
   void _startCoursesAutoScroll() {
     _coursesAutoScrollTimer?.cancel();
     _coursesAutoScrollTimer = Timer.periodic(const Duration(milliseconds: 38), (timer) {
-      if (!_coursesScrollCtrl.hasClients) return;
+      if (!mounted || !_coursesScrollCtrl.hasClients || _coursesScrollCtrl.positions.length != 1) return;
       final maxExtent = _coursesScrollCtrl.position.maxScrollExtent;
       final current = _coursesScrollCtrl.offset;
       if (current >= maxExtent) {

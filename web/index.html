@@ -81,8 +81,8 @@
   <meta name="apple-mobile-web-app-title" content="كود AI">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="assets/assets/images/logo.jpeg"/>
-  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/jpeg" href="/assets/assets/images/logo.jpeg"/>
+  <link rel="manifest" href="/manifest.json">
   <style>
     html, body {
       background-color: #070b14;
@@ -92,6 +92,10 @@
       height: 100%;
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    /* Keep Flutter DOM overlay in LTR coordinate space so HtmlElementView aligns properly while <html lang="ar" dir="rtl"> stays intact */
+    flutter-view, flt-glass-pane, flt-scene-host, flt-platform-view-slot {
+      direction: ltr !important;
     }
     #loading-indicator {
       position: fixed;
@@ -138,7 +142,7 @@
     }
   </style>
 </head>
-<body>
+<body dir="ltr">
   <div id="loading-indicator">
     <div class="instant-line"></div>
     <div class="brand-hint">Eslam Atef</div>

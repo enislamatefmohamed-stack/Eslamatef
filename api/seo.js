@@ -265,7 +265,7 @@ function injectHeadAndContent(shellHtml, opts) {
 
   // Inject semantic SEO content container before Flutter bootstrap (removed on flutter-first-frame)
   if (seoBodyHtml) {
-    const block = `<div id="seo-content" style="position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 16px;color:#e2e8f0;font-family:Cairo,sans-serif;direction:rtl;text-align:right;line-height:1.8;">${seoBodyHtml}</div>`;
+    const block = `<div id="seo-content" dir="rtl" style="position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 16px;color:#e2e8f0;font-family:Cairo,sans-serif;direction:rtl;text-align:right;line-height:1.8;">${seoBodyHtml}</div>`;
     if (html.includes('<script src="flutter_bootstrap.js"')) {
       html = html.replace('<script src="flutter_bootstrap.js"', `${block}\n  <script src="flutter_bootstrap.js"`);
     } else {
@@ -574,5 +574,9 @@ module.exports = async function handler(req, res) {
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', cacheControl);
+  res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   return res.status(status).send(outHtml);
 };

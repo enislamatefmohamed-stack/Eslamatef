@@ -88,6 +88,9 @@ void registerHtmlViewFactory(String viewId, String rawHtml, {bool isDark = false
       user-select: text !important;
       -webkit-user-select: text !important;
     }
+    .article-header, .article-header h1, .article-header p, .article-header .lead {
+      color: #F8FAFC !important;
+    }
     article, main, section, header, figure, footer {
       max-width: 100%;
       box-sizing: border-box;

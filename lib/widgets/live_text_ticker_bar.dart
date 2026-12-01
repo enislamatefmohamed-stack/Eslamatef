@@ -30,7 +30,7 @@ class _LiveTextTickerBarState extends State<LiveTextTickerBar> {
   void _startScrolling() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(milliseconds: 40), (timer) {
-      if (_isPaused || !_scrollController.hasClients) return;
+      if (!mounted || _isPaused || !_scrollController.hasClients || _scrollController.positions.length != 1) return;
       final maxExtent = _scrollController.position.maxScrollExtent;
       final current = _scrollController.offset;
       if (current >= maxExtent) {
