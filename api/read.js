@@ -178,7 +178,7 @@ module.exports = async function handler(req, res) {
       const title = x.title || d.title;
       const others = arts.filter((y) => y._id !== a && live(y)).slice(0, 8);
       const hero = heroBlock(esc(title), `${esc(x.category || '')} ${esc(String(x.createdAt || '').slice(0, 10))}`, `<a class="btn cy" href="/#/blog/${encodeURIComponent(a)}">اقرأه في المنصة التفاعلية</a>`, true);
-      const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read#articles">المقالات</a></div><article class="panel prose">${d.body.replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
+      const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read#articles">المقالات</a></div><article class="panel prose">${d.body.replace(/<h1[\s\S]*?<\/h1>/i, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
 <h2 class="sec">مقالات أخرى</h2><div class="grid">${others.map((y) => `<a class="card" href="/read/article/${encodeURIComponent(y._id)}"><div class="b"><span class="tag">${esc(y.category || 'مقال')}</span><h3>${esc(y.title)}</h3></div></a>`).join('')}</div></main>`;
       const image = imgUrl(x.imageUrl || x.image, host);
       return send(res, 200, page({ host, path: `/read/article/${encodeURIComponent(a)}`, title: `${title} | منصة إسلام عاطف`,
@@ -205,7 +205,7 @@ ${c.duration ? `<p><span class="tag">${esc(c.duration)}</span></p>` : ''}
       const yt = l.youtubeUrl || l.videoUrl || '';
       const hero = heroBlock(esc(l.title), `من كورس: ${esc(c.title)}`, `<a class="btn cy" href="/courses?course=${encodeURIComponent(a)}&lesson=${encodeURIComponent(b)}">افتح الدرس في المنصة</a>`, true);
       const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read/course/${encodeURIComponent(a)}">${esc(c.title)}</a></div>
-${yt ? `<p><a class="btn" href="${esc(yt)}" rel="noopener">شاهد الفيديو على يوتيوب</a></p>` : ''}<article class="panel prose">${d.body.replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
+${yt ? `<p><a class="btn" href="${esc(yt)}" rel="noopener">شاهد الفيديو على يوتيوب</a></p>` : ''}<article class="panel prose">${d.body.replace(/<h1[\s\S]*?<\/h1>/i, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
 <h2 class="sec">باقي محاضرات الكورس</h2><ul class="lessons">${lessonLinks}</ul></main>`;
       return send(res, 200, page({ host, path: `/read/lesson/${encodeURIComponent(a)}/${encodeURIComponent(b)}`, title: `${l.title} | ${c.title}`, description: desc(d.text), body, hero,
         ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, inLanguage: 'ar', isPartOf: { '@type': 'Course', name: c.title } } }));
