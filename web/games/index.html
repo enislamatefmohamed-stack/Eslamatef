@@ -198,6 +198,8 @@ body{transition:background .4s}
 .modal-card h2{color:#3b2a6b}
 .toast{font-size:22px}
 @media (min-width:700px){.gbtn.opt{font-size:24px;min-height:72px}}
+body.embed #game .top{display:none}
+body.embed #game{padding:0;gap:0}
 </style>
 </head>
 <body>
@@ -4232,6 +4234,7 @@ register({id:'reversi',t:'ريفرسي',sub:'اقلب أقراص الكمبيو�
 
   /* deep link for screenshots: ?game=memory&state=mid */
   const q=new URLSearchParams(location.search);
+  if(q.get('embed')) document.body.classList.add('embed');
   const gid=q.get('game');
   if(gid){
     openGame(gid);
