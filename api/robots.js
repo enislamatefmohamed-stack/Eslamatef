@@ -8,6 +8,9 @@ module.exports = (req, res) => {
   const robotsContent = `# Robots.txt for Eslam Atef | Code & AI Platform
 User-agent: *
 Allow: /
+Allow: /read
+Allow: /games/
+Allow: /tools/
 Allow: /courses
 Allow: /courses?*
 Allow: /curricula
