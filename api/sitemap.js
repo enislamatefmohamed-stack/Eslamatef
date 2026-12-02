@@ -41,14 +41,10 @@ module.exports = async function handler(req, res) {
   // 1. Core Platform Pages
   const urlEntries = [
     { loc: `${baseUrl}/`, lastmod: nowIso, changefreq: 'daily', priority: '1.0' },
-    { loc: `${baseUrl}/courses`, lastmod: nowIso, changefreq: 'daily', priority: '0.95' },
-    { loc: `${baseUrl}/curricula`, lastmod: nowIso, changefreq: 'daily', priority: '0.90' },
-    { loc: `${baseUrl}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.90' },
-    { loc: `${baseUrl}/challenge`, lastmod: nowIso, changefreq: 'weekly', priority: '0.85' },
-    { loc: `${baseUrl}/quiz`, lastmod: nowIso, changefreq: 'weekly', priority: '0.85' },
-    { loc: `${baseUrl}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.80' },
-    { loc: `${baseUrl}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.80' },
-    { loc: `${baseUrl}/privacy`, lastmod: nowIso, changefreq: 'monthly', priority: '0.50' },
+    { loc: `${baseUrl}/read`, lastmod: nowIso, changefreq: 'daily', priority: '0.95' },
+    { loc: `${baseUrl}/games/code-ai-games.html`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
+    ...['codeai-audfix','codeai-b64','codeai-compress','codeai-converter','codeai-cycle','codeai-htmled','codeai-img2pdf','codeai-pdf','codeai-pdfcomp','codeai-pdfimg','codeai-pdftext','codeai-pomo','codeai-pyexp','codeai-qr','codeai-recorder','codeai-repeat','codeai-sitemap','codeai-tclean']
+      .map((t) => ({ loc: `${baseUrl}/tools/${t}.html`, lastmod: nowIso, changefreq: 'monthly', priority: '0.70' })),
   ];
 
   // 2. Fetch Live Courses & Lessons directly from Firestore (Live & Automated)
@@ -73,7 +69,7 @@ module.exports = async function handler(req, res) {
 
       // Add Course URL
       urlEntries.push({
-        loc: `${baseUrl}/courses?course=${encodeURIComponent(courseId)}`,
+        loc: `${baseUrl}/read/course/${encodeURIComponent(courseId)}`,
         lastmod: updatedTime,
         changefreq: 'weekly',
         priority: '0.90',
@@ -101,7 +97,7 @@ module.exports = async function handler(req, res) {
         if (lScheduled && new Date(lScheduled) > new Date()) continue;
 
         urlEntries.push({
-          loc: `${baseUrl}/courses?course=${encodeURIComponent(courseId)}&lesson=${encodeURIComponent(lessonId)}`,
+          loc: `${baseUrl}/read/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}`,
           lastmod: updatedTime,
           changefreq: 'weekly',
           priority: '0.85',
@@ -133,7 +129,7 @@ module.exports = async function handler(req, res) {
       const updatedTime = doc.updateTime || nowIso;
 
       urlEntries.push({
-        loc: `${baseUrl}/blog?id=${encodeURIComponent(articleId)}`,
+        loc: `${baseUrl}/read/article/${encodeURIComponent(articleId)}`,
         lastmod: updatedTime,
         changefreq: 'weekly',
         priority: '0.85',
