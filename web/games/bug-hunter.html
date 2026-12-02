@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صائد الأخطاء — Code AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f9ff;font-family:system-ui,Segoe UI,Tahoma,Arial,sans-serif;color:#10243d}
+#app{max-width:720px;margin:0 auto;padding:20px}h1{text-align:center;margin:8px 0}.sub{text-align:center;color:#4a6180;margin:0 0 12px}
+.bh-screen { display: flex; flex-direction: column; gap: 14px; padding: 8px 0 16px; text-align: right; }
+.bh-bug-hero { font-size: 64px; text-align: center; }
+.bh-h2 { margin: 0; font-size: 26px; text-align: center; }
+.bh-h3 { margin: 0; font-size: 20px; }
+.bh-p { margin: 0; line-height: 1.7; font-size: 16px; }
+.bh-ask { font-weight: 600; }
+.bh-topbar { display: flex; justify-content: space-between; gap: 8px; }
+.bh-chip { background: #e6f2ff; color: #0b4a8f; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+.bh-chip-score { background: #fff3d1; color: #7a5200; }
+.bh-progress { display: flex; gap: 6px; justify-content: center; }
+.bh-dot { width: 18px; height: 8px; border-radius: 4px; background: #d9dee5; }
+.bh-dot-done { background: #2e9e5b; }
+.bh-dot-now { background: #1e7be0; }
+.bh-code { display: flex; flex-direction: column; gap: 8px; background: #10243d; border-radius: 16px; padding: 12px; }
+.bh-line { display: flex; align-items: center; gap: 12px; min-height: 48px; width: 100%; padding: 8px 12px; border: 2px solid transparent; border-radius: 10px; background: #1a3556; color: #eaf3ff; font: inherit; text-align: left; cursor: pointer; }
+.bh-line code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; white-space: pre; overflow-x: auto; flex: 1; }
+.bh-lineno { color: #7fa6d6; min-width: 18px; }
+.bh-line:hover:not(:disabled) { border-color: #5aa9ff; }
+.bh-line-hit { background: #2e9e5b; border-color: #9ef0bd; }
+.bh-line-miss { background: #b3363f; border-color: #ff9aa2; }
+.bh-line-dim { opacity: 0.5; }
+.bh-bug-caught { font-size: 22px; }
+.bh-result { display: flex; flex-direction: column; gap: 10px; background: #effaf3; border-radius: 16px; padding: 16px; }
+.bh-bug-big { font-size: 36px; text-align: center; }
+.bh-hint { margin: 0; color: #b3363f; font-weight: 600; text-align: center; }
+.bh-btn { min-height: 48px; border: 0; border-radius: 14px; padding: 12px 20px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+.bh-btn-go { background: #1e7be0; color: #fff; }
+.bh-stars { display: flex; justify-content: center; gap: 6px; font-size: 40px; }
+.bh-star-off { filter: grayscale(1); opacity: 0.35; }
+.bh-final { text-align: center; font-size: 18px; }
+</style></head><body><div id="app"></div>
+<script>
+const levels=[{"title": "المستوى 1", "lines": ["name = \"Sara\"", "print(nam)"], "bug": 1, "why": "المتغير اسمه name مش nam. الحاسوب بيدور على nam ومش لاقيه، فبيطلع خطأ NameError."}, {"title": "المستوى 2", "lines": ["age = 7", "if age > 5", "    print(\"big\")"], "bug": 1, "why": "سطر if ناقصه النقطتين : في الآخر. من غيرها بايثون مش بيفهم إن فيه شرط."}, {"title": "المستوى 3", "lines": ["for i in range(5):", "print(i)"], "bug": 1, "why": "سطر الطباعة لازم يتزاح مسافة للداخل (indentation) عشان يبقى جوه اللوب."}, {"title": "المستوى 4", "lines": ["colors = [\"red\", \"green\", \"blue\"]", "print(colors[3])"], "bug": 1, "why": "القائمة فيها 3 عناصر بأرقام 0 و1 و2. مفيش عنصر رقم 3، فبيحصل IndexError."}, {"title": "المستوى 5", "lines": ["def say_hello()", "    print(\"hello\")"], "bug": 0, "why": "تعريف الدالة def ناقصه النقطتين : في آخر السطر."}, {"title": "المستوى 6", "lines": ["x = \"5\"", "y = 3", "print(x + y)"], "bug": 2, "why": "x نص (string) وy رقم. مينفعش نجمع نص على رقم، لازم نحول: int(x) + y."}, {"title": "المستوى 7", "lines": ["import math", "print(math.sqrt(16))", "print(mth.pi)"], "bug": 2, "why": "اسم المكتبة math مش mth. الحرفين ناقصين فبايثون مش بيعرفها."}, {"title": "المستوى 8", "lines": ["score = 10", "while score > 0:", "    print(score)"], "bug": 2, "why": "قيمة score مش بتتغير جوه اللوب، فالشرط يفضل صح للأبد: لوب لا نهائي! لازم score -= 1."}, {"title": "المستوى 9", "lines": ["nums = [1, 2, 3]", "total = 0", "for n in nums", "    total += n"], "bug": 2, "why": "سطر for ناقصه النقطتين : في الآخر."}, {"title": "المستوى 10", "lines": ["password = \"1234\"", "if password = \"1234\":", "    print(\"open\")"], "bug": 1, "why": "علامة = بتخزن قيمة. المقارنة جوه if لازم تكون بعلامتين ==."}];
+let phase='start',idx=0,score=0,picked=null,mistakes=0,wrong=null;
+const app=document.getElementById('app');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+ let h='<h1>🐛 صائد الأخطاء — Code AI</h1><p class="sub">لعبة ذكاء: '+levels.length+' مستويات</p><div class="bh-screen">';
+ if(phase==='start'){h+='<div class="bh-bug-hero">🐛</div><h2 class="bh-h2">فين الغلطة؟</h2><p class="bh-p">في كل مستوى هتشوف كود بايثون حقيقي فيه خطأ واحد بس. اقرأ السطور كويس ودوس على السطر الغلط عشان تصطاد الحشرة. لو عرفت من أول محاولة بتاخد 15 نقطة!</p><button class="bh-btn bh-btn-go" onclick="start()">يلا نبدأ 🚀</button>';}
+ else if(phase==='play'){const L=levels[idx];
+  h+='<div class="bh-topbar"><span class="bh-chip">'+L.title+' من '+levels.length+'</span><span class="bh-chip bh-chip-score">⭐ '+score+'</span></div><div class="bh-progress">';
+  levels.forEach((_,i)=>{h+='<span class="bh-dot'+(i<idx?' bh-dot-done':i===idx?' bh-dot-now':'')+'"></span>'});
+  h+='</div><p class="bh-p bh-ask">دوس على السطر اللي فيه الغلطة 🐛</p><div class="bh-code" dir="ltr">';
+  L.lines.forEach((ln,i)=>{let c='bh-line';if(picked===i)c+=' bh-line-hit';else if(wrong===i)c+=' bh-line-miss';else if(picked!==null)c+=' bh-line-dim';
+   h+='<button class="'+c+'" '+(picked!==null?'disabled':'')+' onclick="pick('+i+')"><span class="bh-lineno">'+(i+1)+'</span><code>'+esc(ln)+'</code>'+(picked===i?'<span class="bh-bug-caught">🐛</span>':'')+'</button>'});
+  h+='</div>';
+  if(picked!==null){h+='<div class="bh-result"><div class="bh-bug-big">🎉🐛🎉</div><h3 class="bh-h3">اصطدت الحشرة!</h3><p class="bh-p">'+L.why+'</p><button class="bh-btn bh-btn-go" onclick="next()">'+(idx+1>=levels.length?'شوف نتيجتك 🏁':'المستوى اللي بعده ⬅')+'</button></div>';}
+  else if(mistakes>0){h+='<p class="bh-hint">لأ ده مش هو… جرب سطر تاني 🤔</p>';}
+ } else {const max=levels.length*15;const st=score>=max-15?3:score>=max-45?2:1;
+  h+='<div class="bh-bug-hero">🏆</div><h2 class="bh-h2">خلصت كل المستويات!</h2><div class="bh-stars">';
+  for(let s=1;s<=3;s++)h+='<span class="bh-star'+(s<=st?'':' bh-star-off')+'">⭐</span>';
+  h+='</div><p class="bh-p bh-final">نتيجتك: <strong>'+score+'</strong> من '+max+' نقطة</p><p class="bh-p">'+(st===3?'ممتاز! عينك بتلمس الغلطات زي المبرمجين المحترفين 👏':st===2?'برافو! لسه شوية تدريب وهتبقى صائد أخطاء محترف 💪':'بداية حلوة! العب تاني وهتلاقي عينك بتتمرن على الغلطات 🐛')+'</p><button class="bh-btn bh-btn-go" onclick="start()">العب تاني 🔄</button>';}
+ app.innerHTML=h+'</div>';
+}
+function start(){phase='play';idx=0;score=0;picked=null;mistakes=0;wrong=null;render()}
+function pick(i){if(phase!=='play'||picked!==null)return;const L=levels[idx];
+ if(i===L.bug){picked=i;score+=mistakes===0?15:10}else{wrong=i;mistakes++;score=Math.max(0,score-5);setTimeout(()=>{wrong=null;render()},700)}render()}
+function next(){if(idx+1>=levels.length){phase='done'}else{idx++;picked=null;mistakes=0;wrong=null}render()}
+render();
+</script></body></html>
