@@ -89,7 +89,14 @@ class _AutoResizingHtmlWidgetState extends State<AutoResizingHtmlWidget> {
       var el = document.getElementById(targetId) || document.getElementsByName(targetId)[0];
       if (!el) return;
       var y = el.getBoundingClientRect().top + (window.pageYOffset || 0);
-      window.parent.postMessage({ type: 'flutter_html_scrollto', id: '${widget.id}', y: y }, '*');
+      var sendScroll = function() {
+        try {
+          var yy = el.getBoundingClientRect().top + (window.pageYOffset || 0);
+          window.parent.postMessage({ type: 'flutter_html_scrollto', id: '${widget.id}', y: yy }, '*');
+        } catch(err2) {}
+      };
+      sendScroll();
+      setTimeout(sendScroll, 700);
     } catch(err) {}
   }, true);
 
