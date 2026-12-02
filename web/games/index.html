@@ -3516,7 +3516,7 @@ IMPL.chess=function(){
     g.translate(0,0,-0.10);
     return g;
   }
-  function buildPiece(type,color){
+  function makePiece(type,color){
     const g=new THREE.Group();
     const body=color==='w'?COL.white:COL.blue;
     const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),36);
@@ -3550,6 +3550,13 @@ IMPL.chess=function(){
     return g;
   }
 
+  const protoCache={};
+  function buildPiece(type,color){
+    const k=type+color;
+    if(!protoCache[k]) protoCache[k]=makePiece(type,color);
+    return protoCache[k].clone(true);
+  }
+
   /* ---------- state ---------- */
   let B=newBoard(), turn='w';
   let rights={wk:true,wq:true,bk:true,bq:true};
@@ -3561,7 +3568,7 @@ IMPL.chess=function(){
 
   function hud(msg){
     $('#gcontrols').innerHTML='<div class="ctl-col">'+
-      '<div class="pill-row"><div class="pill big"><span class="qwrap">'+msg+'</span></div></div>'+
+      '<div class="pill-row"><div class="pill big" style="height:46px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span class="qwrap" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">'+msg+'</span></div></div>'+
       '<div class="pill-row"><div class="pill">إنت '+ar(capW)+'</div><div class="pill">الكمبيوتر '+ar(capB)+'</div></div></div>';
   }
 
@@ -3570,8 +3577,8 @@ IMPL.chess=function(){
     for(let r=0;r<8;r++)for(let f=0;f<8;f++){
       const p=B[IX(f,r)]; if(!p)continue;
       const g=buildPiece(p.t,p.c);
-      g.position.set(worldX(f),0.12,worldZ(r));
-      if(selected&&selected.f===f&&selected.r===r) g.position.y=0.26;
+      g.position.set(worldX(f),0.135,worldZ(r));
+      if(selected&&selected.f===f&&selected.r===r) g.position.y=0.30;
       g.userData={f,r};
       pieceGroup.add(g); meshMap.set(keyOf(f,r),g);
     }
@@ -3635,7 +3642,7 @@ IMPL.chess=function(){
     const y0=mover.position.y;
     G.to(mover.position,{y:y0+0.30},110,()=>{
       G.to(mover.position,{x:worldX(m.f1),z:worldZ(m.r1)},230,()=>{
-        G.to(mover.position,{y:0.12},100,done);
+        G.to(mover.position,{y:0.135},100,done);
       });
     });
     if(m.castle){
@@ -3663,8 +3670,16 @@ IMPL.chess=function(){
 
   function layout(){
     camera.fov=44; camera.updateProjectionMatrix();
-    camera.position.set(0,17.6,12.7);
-    camera.lookAt(0,0,-0.85);
+    /* the board is 9.7 wide and 9.7 deep; at this tilt it projects to
+       H on screen, and the near edge sits halfD*cos closer to the camera,
+       so the distance has to cover the fit plus that near-edge depth. */
+    const tilt=64*Math.PI/180, ct=Math.cos(tilt), st=Math.sin(tilt);
+    const halfW=4.85, halfD=4.85, pieceAllow=0.62;
+    const H=halfD*st+pieceAllow*ct;
+    const fit=G.fit(halfW*2,H*2,1.02);
+    const d=fit+halfD*ct;
+    camera.position.set(0,0.2+d*st,d*ct);
+    camera.lookAt(0,0.2,0);
   }
   layout(); startGame();
 
