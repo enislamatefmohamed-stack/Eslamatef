@@ -3670,24 +3670,20 @@ IMPL.chess=function(){
 
   function layout(){
     camera.fov=44; camera.updateProjectionMatrix();
-    /* Play view fills the frame: the near edge of the board spans the full
-       width, then the camera pulls back only as far as the free height
-       (above the controls strip) actually needs. */
-    const tilt=68*Math.PI/180, ct=Math.cos(tilt), st=Math.sin(tilt);
-    const halfW=4.85, halfD=4.85, pieceH=1.05;
+    /* Fit the board to the space that is actually free: the full width,
+       and the height left above the controls strip. The near edge sits
+       halfD*cos closer to the camera, so add that back to the distance. */
+    const tilt=64*Math.PI/180, ct=Math.cos(tilt), st=Math.sin(tilt);
+    const halfW=4.85, halfD=4.85, pieceAllow=0.80;
+    const H=halfD*st+pieceAllow*ct;
     const ctrl=$('#gcontrols');
     const used=ctrl?Math.max(0,innerHeight-ctrl.getBoundingClientRect().top):0;
-    const availH=Math.max(200,innerHeight-used-4);
+    const availH=Math.max(150,innerHeight-used-10);
     const tanH=Math.tan(camera.fov*Math.PI/360);
     const asp=Math.max(0.3,camera.aspect);
-    const nearMin=halfW/(tanH*asp*0.995);
-    let d=nearMin+halfD*ct;
-    for(let i=0;i<40;i++){
-      const dn=d-halfD*ct, df=d+halfD*ct;
-      const hNorm=(halfD*st/tanH)*(1/df+1/dn)+(pieceH*ct/tanH)/d;
-      if(hNorm*innerHeight*0.5<=availH*0.5*0.985) break;
-      d*=1.03;
-    }
+    const dH=H*innerHeight/(0.94*availH*tanH);
+    const dW=halfW/(tanH*asp*0.96);
+    const d=Math.max(dH,dW)+halfD*ct*1.06;
     camera.position.set(0,0.2+d*st,d*ct);
     camera.lookAt(0,0.2,0);
   }
