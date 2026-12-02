@@ -897,7 +897,7 @@ class _GamesPageState extends State<GamesPage> {
                 key: ValueKey('player_${game.id}_$_reloadTick'),
                 src: src,
                 id: 'game_player_${game.id}_$_reloadTick',
-                height: constraints.maxHeight,
+                height: constraints.maxHeight - (isMobile ? 6 : 10),
               );
             },
           ),
