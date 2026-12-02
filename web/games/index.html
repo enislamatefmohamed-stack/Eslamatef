@@ -3670,14 +3670,20 @@ IMPL.chess=function(){
 
   function layout(){
     camera.fov=44; camera.updateProjectionMatrix();
-    /* the board is 9.7 wide and 9.7 deep; at this tilt it projects to
-       H on screen, and the near edge sits halfD*cos closer to the camera,
-       so the distance has to cover the fit plus that near-edge depth. */
+    /* Fit the board to the space that is actually free: the full width,
+       and the height left above the controls strip. The near edge sits
+       halfD*cos closer to the camera, so add that back to the distance. */
     const tilt=64*Math.PI/180, ct=Math.cos(tilt), st=Math.sin(tilt);
-    const halfW=4.85, halfD=4.85, pieceAllow=0.62;
+    const halfW=4.85, halfD=4.85, pieceAllow=0.80;
     const H=halfD*st+pieceAllow*ct;
-    const fit=G.fit(halfW*2,H*2,1.02);
-    const d=fit+halfD*ct;
+    const ctrl=$('#gcontrols');
+    const used=ctrl?Math.max(0,innerHeight-ctrl.getBoundingClientRect().top):0;
+    const availH=Math.max(150,innerHeight-used-10);
+    const tanH=Math.tan(camera.fov*Math.PI/360);
+    const asp=Math.max(0.3,camera.aspect);
+    const dH=H*innerHeight/(0.94*availH*tanH);
+    const dW=halfW/(tanH*asp*0.96);
+    const d=Math.max(dH,dW)+halfD*ct*1.06;
     camera.position.set(0,0.2+d*st,d*ct);
     camera.lookAt(0,0.2,0);
   }
