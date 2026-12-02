@@ -123,6 +123,99 @@ class _GamesPageState extends State<GamesPage> {
     final isMobile = screenWidth < 850;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    // Featured game card: Bug Hunter (صائد الأخطاء) — opens the standalone static page
+    final Widget bugHunterText = Column(
+      crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'لعبة جديدة: صائد الأخطاء — Code AI',
+          style: GoogleFonts.cairo(
+            fontSize: isMobile ? 17 : 21,
+            fontWeight: FontWeight.w900,
+            color: Colors.white,
+          ),
+          textAlign: isMobile ? TextAlign.center : TextAlign.start,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '10 مستويات · اقرأ كود بايثون حقيقي ودوس على السطر اللي فيه الغلطة',
+          style: GoogleFonts.cairo(
+            fontSize: isMobile ? 12.5 : 14,
+            color: const Color(0xFFCFE6F7),
+            height: 1.5,
+          ),
+          textAlign: isMobile ? TextAlign.center : TextAlign.start,
+        ),
+      ],
+    );
+    final Widget bugHunterButton = ElevatedButton.icon(
+      onPressed: () {
+        if (kIsWeb) {
+          html.window.open('/games/bug-hunter.html', '_blank');
+        }
+      },
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF00E5FF),
+        foregroundColor: const Color(0xFF06263F),
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      icon: const Icon(Icons.play_arrow_rounded, size: 22),
+      label: Text(
+        'العب صائد الأخطاء',
+        style: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.w900),
+      ),
+    );
+    final Widget bugHunterCard = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 12 : 36,
+        vertical: isMobile ? 16 : 20,
+      ),
+      child: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 1100),
+          padding: EdgeInsets.all(isMobile ? 16 : 22),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              colors: [Color(0xFF0F2E4C), Color(0xFF14456F)],
+            ),
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.18),
+                blurRadius: 24,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: isMobile
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('\u{1F41B}', style: TextStyle(fontSize: 40)),
+                    const SizedBox(height: 8),
+                    bugHunterText,
+                    const SizedBox(height: 12),
+                    bugHunterButton,
+                  ],
+                )
+              : Row(
+                  children: [
+                    const Text('\u{1F41B}', style: TextStyle(fontSize: 46)),
+                    const SizedBox(width: 18),
+                    Expanded(child: bugHunterText),
+                    const SizedBox(width: 16),
+                    bugHunterButton,
+                  ],
+                ),
+        ),
+      ),
+    );
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -291,6 +384,8 @@ class _GamesPageState extends State<GamesPage> {
                             ),
                           ),
                         ),
+
+                        bugHunterCard,
 
                         // Embedded Game Player Section
                         Padding(
