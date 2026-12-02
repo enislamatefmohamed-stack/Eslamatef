@@ -55,6 +55,9 @@ class _AutoResizingHtmlWidgetState extends State<AutoResizingHtmlWidget> {
       _registeredHtmlViews.add(_viewId);
 
       final resizeScript = '''
+<style>
+.article-header p, .article-header .lead { color: rgba(255, 255, 255, 0.92) !important; }
+</style>
 <script>
 (function() {
   function sendHeight() {
@@ -73,6 +76,22 @@ class _AutoResizingHtmlWidgetState extends State<AutoResizingHtmlWidget> {
       }
     } catch(e) {}
   }
+
+  // In-article anchor links (table of contents): scroll inside the article instead of navigating the app
+  document.addEventListener('click', function(e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var href = a.getAttribute('href') || '';
+      if (href.length < 2) return;
+      var targetId = decodeURIComponent(href.slice(1));
+      var el = document.getElementById(targetId) || document.getElementsByName(targetId)[0];
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + (window.pageYOffset || 0);
+      window.parent.postMessage({ type: 'flutter_html_scrollto', id: '${widget.id}', y: y }, '*');
+    } catch(err) {}
+  }, true);
 
   // Fast direct mouse wheel scrolling forwarder
   window.addEventListener('wheel', function(e) {
@@ -246,6 +265,16 @@ class _AutoResizingHtmlWidgetState extends State<AutoResizingHtmlWidget> {
                 _currentHeight = h + 25; // padding
               });
             }
+          }
+        } else if (data is Map && data['type'] == 'flutter_html_scrollto' && data['id'] == widget.id) {
+          final y = (data['y'] as num?)?.toDouble() ?? 0.0;
+          final scrollable = Scrollable.maybeOf(context);
+          final box = context.findRenderObject();
+          if (mounted && scrollable != null && box is RenderBox) {
+            final pos = scrollable.position;
+            final top = box.localToGlobal(Offset.zero).dy;
+            final target = (pos.pixels + top + y - 90).clamp(pos.minScrollExtent, pos.maxScrollExtent).toDouble();
+            pos.animateTo(target, duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
           }
         } else if (data is Map && data['type'] == 'flutter_html_wheel' && data['id'] == widget.id) {
           final dy = (data['deltaY'] as num?)?.toDouble() ?? 0.0;
