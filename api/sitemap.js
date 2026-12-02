@@ -16,19 +16,25 @@ function escapeXml(unsafe) {
 }
 
 async function fetchFirestoreCollection(collectionName) {
-  const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/${collectionName}?key=${FIREBASE_API_KEY}`;
+  const out = [];
+  let token = '';
   try {
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    if (!res.ok) {
-      console.warn(`Firestore REST ${collectionName} returned status ${res.status}`);
-      return [];
+    for (let i = 0; i < 20; i++) {
+      const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/${collectionName}?pageSize=100&key=${FIREBASE_API_KEY}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`;
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) {
+        console.warn('Firestore REST ' + collectionName + ' returned status ' + res.status);
+        break;
+      }
+      const data = await res.json();
+      out.push(...(data.documents || []));
+      token = data.nextPageToken;
+      if (!token) break;
     }
-    const data = await res.json();
-    return data.documents || [];
   } catch (err) {
-    console.error(`Error fetching ${collectionName} from Firestore REST:`, err.message);
-    return [];
+    console.error('Error fetching ' + collectionName + ' from Firestore REST:', err.message);
   }
+  return out;
 }
 
 module.exports = async function handler(req, res) {
