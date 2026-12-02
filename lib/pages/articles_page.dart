@@ -57,6 +57,7 @@ class _ArticlesPageState extends State<ArticlesPage> {
   void initState() {
     super.initState();
     _dataService.addListener(_onDataChanged);
+    articlesResetSignal.addListener(_onArticlesReset);
 
     try {
       _popStateSubscription = html.window.onPopState.listen((event) {
@@ -153,9 +154,18 @@ class _ArticlesPageState extends State<ArticlesPage> {
   @override
   void dispose() {
     _popStateSubscription?.cancel();
+    articlesResetSignal.removeListener(_onArticlesReset);
     _commentCtrl.dispose();
     _dataService.removeListener(_onDataChanged);
     super.dispose();
+  }
+
+  void _onArticlesReset() {
+    if (!mounted) return;
+    if (_activeArticle != null) {
+      setState(() => _activeArticle = null);
+      _syncUrl(replace: true);
+    }
   }
 
   void _handleBack() {
