@@ -536,7 +536,8 @@ class _GamesPageState extends State<GamesPage> {
           child: SafeArea(
             child: Column(
               children: [
-                UnifiedAppHeader(
+                if (_active == null)
+                  UnifiedAppHeader(
                   currentRoute: '/games',
                   pageTitle: 'الألعاب — ألعاب برمجية وذكاء تفاعلية',
                   showBackButton: true,
