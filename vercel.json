@@ -16,6 +16,10 @@
       "dest": "/api/sitemap.js"
     },
     {
+      "src": "/read/?(.*)",
+      "dest": "/api/read.js?p=$1"
+    },
+    {
       "src": "/preview",
       "dest": "/api/preview.js"
     },
