@@ -541,6 +541,9 @@ class UnifiedAppHeader extends StatelessWidget implements PreferredSizeWidget {
 // ---------------------------------------------------------------------------
 // Reusable Interactive Nav Button with smooth hover animation & pointer cursor
 // ---------------------------------------------------------------------------
+/// Bumped when the user taps the already-active "المقالات" button, so an open article returns to the list.
+final ValueNotifier<int> articlesResetSignal = ValueNotifier<int>(0);
+
 class InteractiveNavButton extends StatefulWidget {
   final String title;
   final String route;
@@ -610,7 +613,12 @@ class _InteractiveNavButtonState extends State<InteractiveNavButton> {
       onExit: (_) => setState(() => _isHovered = false),
       child: GestureDetector(
         onTap: () {
-          if (widget.isActive) return;
+          if (widget.isActive) {
+            if (widget.route == '/blog' || widget.route == '/articles') {
+              articlesResetSignal.value++;
+            }
+            return;
+          }
           Navigator.of(context).pushNamed(widget.route);
         },
         child: AnimatedContainer(
