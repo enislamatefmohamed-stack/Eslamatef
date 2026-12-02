@@ -66,7 +66,54 @@ function parseDoc(html) {
 const desc = (t) => esc((t || '').slice(0, 155));
 const imgUrl = (p, host) => !p ? '' : /^https?:/.test(p) ? p : `https://${host}/${String(p).replace(/^\/+/, '')}`;
 
-function page({ host, path, title, description, body, ld, image }) {
+const CSS = `
+:root{--p:#0284C7;--pl:#38BDF8;--cy:#00E5FF;--bg:#F8FAFC;--bd:#E2E8F0;--ink:#0F172A;--mut:#475569;--dk:#0B0F19}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+a{color:var(--p);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--bd)}
+.top .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)!important;text-decoration:none!important}
+.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.brand b{display:block;font-size:1rem;line-height:1.2;font-family:system-ui,sans-serif}.brand small{color:var(--cy);font-weight:700;font-size:.72rem;font-family:system-ui,sans-serif;text-shadow:0 0 1px #0891b2}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav a{color:var(--mut);padding:6px 12px;border-radius:8px;font-weight:600;font-size:.95rem}.nav a:hover{background:#EFF6FF;color:var(--p);text-decoration:none}
+.btn{display:inline-block;background:var(--p);color:#fff!important;padding:9px 20px;border-radius:12px;font-weight:700;text-decoration:none!important;border:0}
+.btn.cy{background:var(--cy);color:var(--dk)!important;padding:13px 30px;font-size:1.05rem;box-shadow:0 0 22px rgba(0,229,255,.35)}
+.btn.ol{background:transparent;border:1px solid rgba(0,229,255,.6);color:#fff!important;padding:12px 26px}
+.hero{position:relative;color:#fff;text-align:center;padding:64px 16px 72px;background:#0B0F19 url(/assets/assets/images/hero_classroom.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,25,.78),rgba(11,15,25,.9))}
+.hero>*{position:relative}.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.5;margin:14px 0}.hero h1 em{font-style:normal;color:var(--cy)}
+.hero p{max-width:720px;margin:0 auto 22px;color:#e2e8f0;font-size:1.05rem}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);padding:4px 16px;border-radius:99px;font-weight:700;font-size:.85rem}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero.sm{padding:40px 16px 44px}.hero.sm h1{font-size:clamp(1.4rem,4vw,2.1rem)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px}
+.wrap.n{max-width:820px}
+h2.sec{font-size:1.5rem;margin:34px 0 14px;display:flex;align-items:center;gap:10px}h2.sec:before{content:"";width:5px;height:1.4em;background:var(--p);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)!important;text-decoration:none!important;transition:.15s}
+.card:hover{box-shadow:0 8px 24px rgba(2,132,199,.14);transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#E0F2FE}
+.card .b{padding:14px 16px 16px}.card h3{margin:0 0 6px;font-size:1.02rem;line-height:1.6}.card p{margin:0;color:var(--mut);font-size:.88rem;line-height:1.7}
+.tag{display:inline-block;background:#E0F2FE;color:#0369a1;border-radius:99px;padding:1px 12px;font-size:.75rem;font-weight:700;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 16px;font-weight:600;color:var(--ink)!important}.chip:hover{border-color:var(--p);color:var(--p)!important;text-decoration:none}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px 22px;margin:16px 0}
+.prose{font-size:1.05rem}.prose h2,.prose h3{margin:1.6em 0 .5em;line-height:1.5}.prose h2{border-right:4px solid var(--p);padding-right:12px}
+.prose img{max-width:100%;height:auto;border-radius:12px}.prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow:auto;direction:ltr;text-align:left}
+.prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px}
+.prose blockquote{margin:1em 0;padding:8px 16px;background:#F0F9FF;border-right:4px solid var(--pl);border-radius:8px}
+.crumbs{font-size:.85rem;color:var(--mut);margin-bottom:10px}
+.lessons{list-style:none;padding:0;margin:0;counter-reset:l}.lessons li{counter-increment:l;margin:8px 0}
+.lessons a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.lessons a:before{content:counter(l);min-width:32px;height:32px;border-radius:50%;background:#E0F2FE;color:#0369a1;font-weight:800;display:grid;place-items:center}
+.cta{background:linear-gradient(135deg,#0284C7,#818CF8);color:#fff;border-radius:20px;padding:28px 20px;text-align:center;margin:36px 0}
+.cta .btn{background:#fff;color:var(--p)!important}
+footer{background:var(--dk);color:#cbd5e1;padding:26px 16px;text-align:center;font-size:.9rem;margin-top:30px}footer a{color:var(--pl);margin:0 10px}
+@media(max-width:640px){.top .in{gap:8px}.nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow:auto;flex-wrap:nowrap}.nav a{white-space:nowrap}.hero{padding:44px 14px 52px}}
+`;
+
+function page({ host, path, title, description, body, ld, image, hero, ogType }) {
   const url = `https://${host}${path}`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -74,19 +121,25 @@ function page({ host, path, title, description, body, ld, image }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}">
+<meta name="theme-color" content="#0284C7">
+<meta property="og:type" content="${ogType || 'website'}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${description}"><meta property="og:url" content="${esc(url)}">
-${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+<meta property="og:image" content="${esc(image || `https://${host}/assets/assets/images/logo.jpeg`)}">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
-<style>body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#fff;color:#1e293b;line-height:1.9}
-header,footer{background:#0b1220;color:#fff;padding:14px 20px}header a,footer a{color:#7dd3fc;margin:0 10px;text-decoration:none}
-main{max-width:860px;margin:0 auto;padding:20px}h1{font-size:1.7rem;line-height:1.4}a{color:#0369a1}
-.app{display:inline-block;background:#0369a1;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;margin:10px 0}
-img{max-width:100%;height:auto}li{margin:6px 0}</style></head><body>
-<header><a href="/read">منصة إسلام عاطف | Code &amp; AI</a><a href="/read#courses">الكورسات</a><a href="/read#articles">المقالات</a><a href="/read#games">الألعاب</a><a href="/read#tools">الأدوات</a></header>
-<main>${body}</main>
-<footer><a href="/">فتح المنصة التفاعلية</a><a href="/read">كل المحتوى</a></footer></body></html>`;
+<style>${CSS}</style></head><body>
+<div class="top"><div class="in">
+<a class="brand" href="/read"><img src="/assets/assets/images/logo.jpeg" alt="Eslam Atef Code &amp; AI" width="40" height="40"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="nav"><a href="/read#courses">الكورسات</a><a href="/read#articles">المقالات</a><a href="/read#games">الألعاب</a><a href="/read#tools">الأدوات</a></nav>
+<a class="btn" href="/">فتح المنصة</a></div></div>
+${hero || ''}
+${body}
+<footer><p><a href="/">المنصة التفاعلية</a><a href="/read">كل المحتوى</a><a href="https://www.youtube.com/@EslamAtefCodeAI" rel="noopener">يوتيوب</a><a href="https://t.me/EslamAtefAI" rel="noopener">تيليجرام</a><a href="https://facebook.com/EslamAtefCodeAI" rel="noopener">فيسبوك</a></p><p>Eslam Atef | Code &amp; AI - Think. Code. Build with AI.</p></footer></body></html>`;
 }
+const heroBlock = (h1, p, acts, sm) => `<section class="hero${sm ? ' sm' : ''}"><span class="pill">أكاديمية Eslam Atef | Code &amp; AI</span><h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}<div class="acts">${acts || ''}</div></section>`;
+const assetUrl = (p) => !p ? '' : /^https?:/.test(p) ? p : '/' + (String(p).startsWith('assets/') ? 'assets/' : '') + String(p).replace(/^\/+/, '');
 
 function send(res, code, html, cache) {
   res.statusCode = code;
@@ -104,54 +157,60 @@ module.exports = async function handler(req, res) {
       const [arts, courses] = await Promise.all([list('articles'), list('courses')]);
       const A = arts.filter(live).sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)));
       const C = courses.filter(live).sort((x, y) => String(x.number).localeCompare(String(y.number)));
-      const body = `<h1>منصة إسلام عاطف | تعليم البرمجة والذكاء الاصطناعي</h1>
-<p>كورسات ومقالات وألعاب وأدوات مجانية في البرمجة والذكاء الاصطناعي للأطفال والمبتدئين مع مستر إسلام عاطف.</p>
-<a class="app" href="/">افتح المنصة التفاعلية</a>
-<h2 id="courses">الكورسات</h2><ul>${C.map((c) => `<li><a href="/read/course/${encodeURIComponent(c._id)}">${esc(c.title)}</a> - ${esc(c.desc || '').slice(0, 120)}</li>`).join('')}</ul>
-<h2 id="articles">المقالات</h2><ul>${A.map((x) => `<li><a href="/read/article/${encodeURIComponent(x._id)}">${esc(x.title)}</a></li>`).join('')}</ul>
-<h2 id="games">الألعاب</h2><ul><li><a href="/games/code-ai-games.html">مكتبة ألعاب الذكاء للأطفال</a></li></ul>
-<h2 id="tools">الأدوات</h2><ul>${TOOLS.map(([f, n]) => `<li><a href="/tools/${f}.html">${esc(n)}</a></li>`).join('')}</ul>`;
+      const cardC = (c) => `<a class="card" href="/read/course/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
+      const cardA = (x) => `<a class="card" href="/read/article/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
+      const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون وروبلوكس والذكاء الاصطناعي، مع م. إسلام عاطف.',
+        '<a class="btn cy" href="/">ابدأ التعلّم في المنصة</a><a class="btn ol" href="#courses">استكشف الكورسات</a>');
+      const body = `<main class="wrap">
+<h2 class="sec" id="courses">الكورسات</h2><div class="grid">${C.map(cardC).join('')}</div>
+<h2 class="sec" id="articles">المقالات</h2><div class="grid">${A.map(cardA).join('')}</div>
+<h2 class="sec" id="games">الألعاب</h2><div class="chips"><a class="chip" href="/games/code-ai-games.html">مكتبة ألعاب الذكاء للأطفال</a></div>
+<h2 class="sec" id="tools">الأدوات المجانية</h2><div class="chips">${TOOLS.map(([f, n]) => `<a class="chip" href="/tools/${f}.html">${esc(n)}</a>`).join('')}</div>
+<div class="cta"><h2 style="margin:0 0 8px">جرّب المنصة التفاعلية</h2><p style="margin:0 0 14px">محاضرات فيديو واختبارات وتحديات يومية.</p><a class="btn" href="/">افتح المنصة</a></div></main>`;
       return send(res, 200, page({ host, path: '/read', title: 'منصة إسلام عاطف | كورسات ومقالات وألعاب وأدوات برمجة وذكاء اصطناعي',
-        description: desc('كورسات ومقالات وألعاب وأدوات مجانية في البرمجة والذكاء الاصطناعي للأطفال والمبتدئين مع مستر إسلام عاطف.'), body }));
+        description: desc('كورسات ومقالات وألعاب وأدوات مجانية في البرمجة والذكاء الاصطناعي للأطفال والمبتدئين مع مستر إسلام عاطف.'), body, hero }));
     }
     if (kind === 'article' && a) {
       const arts = await list('articles');
       const x = arts.find((y) => y._id === a && live(y));
-      if (!x) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<h1>الصفحة غير موجودة</h1><a href="/read">كل المحتوى</a>' }), 'no-store');
+      if (!x) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
       const d = parseDoc(x.content || x.htmlCode);
       const title = x.title || d.title;
       const others = arts.filter((y) => y._id !== a && live(y)).slice(0, 8);
-      const body = `<article><h1>${esc(title)}</h1><p>${esc(x.category || '')} ${esc(String(x.createdAt || '').slice(0, 10))}</p>${d.body}</article>
-<a class="app" href="/#/blog/${encodeURIComponent(a)}">اقرأه في المنصة التفاعلية</a>
-<h2>مقالات أخرى</h2><ul>${others.map((y) => `<li><a href="/read/article/${encodeURIComponent(y._id)}">${esc(y.title)}</a></li>`).join('')}</ul>`;
+      const hero = heroBlock(esc(title), `${esc(x.category || '')} ${esc(String(x.createdAt || '').slice(0, 10))}`, `<a class="btn cy" href="/#/blog/${encodeURIComponent(a)}">اقرأه في المنصة التفاعلية</a>`, true);
+      const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read#articles">المقالات</a></div><article class="panel prose">${d.body.replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
+<h2 class="sec">مقالات أخرى</h2><div class="grid">${others.map((y) => `<a class="card" href="/read/article/${encodeURIComponent(y._id)}"><div class="b"><span class="tag">${esc(y.category || 'مقال')}</span><h3>${esc(y.title)}</h3></div></a>`).join('')}</div></main>`;
       const image = imgUrl(x.imageUrl || x.image, host);
       return send(res, 200, page({ host, path: `/read/article/${encodeURIComponent(a)}`, title: `${title} | منصة إسلام عاطف`,
-        description: desc(x.summary || d.text), body, image,
+        description: desc(x.summary || d.text), body, image, hero, ogType: 'article',
         ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } } }));
     }
     if ((kind === 'course' && a) || (kind === 'lesson' && a && b)) {
       const courses = await list('courses');
       const c = courses.find((y) => y._id === a && live(y));
-      if (!c) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<h1>الصفحة غير موجودة</h1><a href="/read">كل المحتوى</a>' }), 'no-store');
+      if (!c) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
       const lessons = (c.lessons || []).filter((l) => l && l.id && live(l));
       const lessonLinks = lessons.map((l) => `<li><a href="/read/lesson/${encodeURIComponent(a)}/${encodeURIComponent(l.id)}">${esc(l.title)}</a></li>`).join('');
       if (kind === 'course') {
-        const body = `<h1>${esc(c.title)}</h1><p>${esc(c.desc || '')}</p><p>${esc(c.duration || '')}</p>
-<h2>المحاضرات</h2><ul>${lessonLinks || '<li>قريبا</li>'}</ul><a class="app" href="/courses?course=${encodeURIComponent(a)}">افتح الكورس في المنصة</a><p><a href="/read">كل المحتوى</a></p>`;
-        return send(res, 200, page({ host, path: `/read/course/${encodeURIComponent(a)}`, title: `${c.title} | منصة إسلام عاطف`, description: desc(c.desc), body,
+        const hero = heroBlock(esc(c.title), esc(c.desc || ''), `<a class="btn cy" href="/courses?course=${encodeURIComponent(a)}">افتح الكورس في المنصة</a>`, true);
+        const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read#courses">الكورسات</a></div>
+${c.duration ? `<p><span class="tag">${esc(c.duration)}</span></p>` : ''}
+<h2 class="sec">المحاضرات</h2><ul class="lessons">${lessonLinks || '<li>قريبا</li>'}</ul></main>`;
+        return send(res, 200, page({ host, path: `/read/course/${encodeURIComponent(a)}`, title: `${c.title} | منصة إسلام عاطف`, description: desc(c.desc), body, hero,
           ld: { '@context': 'https://schema.org', '@type': 'Course', name: c.title, description: c.desc, inLanguage: 'ar', isAccessibleForFree: true, provider: { '@type': 'Person', name: 'Eslam Atef' } } }));
       }
       const l = lessons.find((y) => y.id === b);
       if (!l) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<h1>الدرس غير موجود</h1><a href="/read">كل المحتوى</a>' }), 'no-store');
       const d = parseDoc(l.content || l.htmlCode);
       const yt = l.youtubeUrl || l.videoUrl || '';
-      const body = `<h1>${esc(l.title)}</h1><p>من كورس: <a href="/read/course/${encodeURIComponent(a)}">${esc(c.title)}</a></p>
-${yt ? `<p><a href="${esc(yt)}" rel="noopener">شاهد الفيديو على يوتيوب</a></p>` : ''}${d.body}
-<h2>باقي محاضرات الكورس</h2><ul>${lessonLinks}</ul><a class="app" href="/courses?course=${encodeURIComponent(a)}&lesson=${encodeURIComponent(b)}">افتح الدرس في المنصة</a>`;
-      return send(res, 200, page({ host, path: `/read/lesson/${encodeURIComponent(a)}/${encodeURIComponent(b)}`, title: `${l.title} | ${c.title}`, description: desc(d.text), body,
+      const hero = heroBlock(esc(l.title), `من كورس: ${esc(c.title)}`, `<a class="btn cy" href="/courses?course=${encodeURIComponent(a)}&lesson=${encodeURIComponent(b)}">افتح الدرس في المنصة</a>`, true);
+      const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read/course/${encodeURIComponent(a)}">${esc(c.title)}</a></div>
+${yt ? `<p><a class="btn" href="${esc(yt)}" rel="noopener">شاهد الفيديو على يوتيوب</a></p>` : ''}<article class="panel prose">${d.body.replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
+<h2 class="sec">باقي محاضرات الكورس</h2><ul class="lessons">${lessonLinks}</ul></main>`;
+      return send(res, 200, page({ host, path: `/read/lesson/${encodeURIComponent(a)}/${encodeURIComponent(b)}`, title: `${l.title} | ${c.title}`, description: desc(d.text), body, hero,
         ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, inLanguage: 'ar', isPartOf: { '@type': 'Course', name: c.title } } }));
     }
-    return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<h1>الصفحة غير موجودة</h1><a href="/read">كل المحتوى</a>' }), 'no-store');
+    return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
   } catch (e) {
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
