@@ -287,7 +287,9 @@ const camera=new THREE.PerspectiveCamera(42,1,0.1,300);
 let VW=1,VH=1;
 function resize(){
   const r=canvas.getBoundingClientRect();
-  VW=Math.max(1,r.width); VH=Math.max(1,r.height); viewShift=-99;
+  const w=Math.max(1,Math.round(r.width)), h=Math.max(1,Math.round(r.height));
+  if(w===VW&&h===VH&&renderer.domElement.width>0){ if(game&&game.layout) game.layout(); return; }
+  VW=w; VH=h; viewShift=-99; NEEDS_RENDER=true;
   renderer.setSize(VW,VH,false);
   camera.aspect=VW/VH; camera.updateProjectionMatrix();
   if(game&&game.layout) game.layout();
@@ -433,7 +435,9 @@ const BURST=[];
 let scene=null, game=null, tapList=[];
 const clock=new THREE.Clock();
 let viewShift=0;
+let NEEDS_RENDER=true;
 function applyView(){
+  if(game&&game.noAutoView) return;
   let sh=0;
   if(!$('#game').classList.contains('hide')){
     const c=$('#gcontrols').getBoundingClientRect(), h=$('#game .top').getBoundingClientRect();
@@ -458,7 +462,8 @@ function frame(){
   stepTweens();
   if(game&&game.update) game.update(dt,t);
   if(scene&&scene.userData.conf) scene.userData.conf.children.forEach(m=>{m.rotation.x+=dt*m.userData.sp;m.rotation.y+=dt*m.userData.sp*.7;m.position.y=m.userData.y0+Math.sin(t*.8+m.userData.ph)*.5;});
-  if(scene) renderer.render(scene,camera);
+  if(scene&&(!game||!game.onDemand||NEEDS_RENDER)) renderer.render(scene,camera);
+  NEEDS_RENDER=false;
 }
 
 const ray=new THREE.Raycaster(), pt=new THREE.Vector2();
@@ -507,7 +512,7 @@ canvas.addEventListener('pointermove',e=>{
   let top=rt; while(top&&top.parent&&tapList.indexOf(top)<0&&top.parent.type!=='Scene') top=top.parent;
   if(hoverObj&&hoverObj!==top&&hoverObj.userData.hs){ hoverObj.scale.copy(hoverObj.userData.hs); hoverObj.userData.hs=null; }
   hoverObj=top;
-  if(top&&!top.userData.hs&&tapList.indexOf(top)>=0){ top.userData.hs=top.scale.clone(); top.scale.multiplyScalar(1.1); }
+  if(top&&!top.userData.hs&&tapList.indexOf(top)>=0&&!(game&&game.noHover)){ top.userData.hs=top.scale.clone(); top.scale.multiplyScalar(1.1); NEEDS_RENDER=true; }
 });
 canvas.addEventListener('pointerup',endDrag);
 canvas.addEventListener('pointercancel',endDrag);
@@ -3430,18 +3435,18 @@ IMPL.chess=function(){
   }
 
   /* ---------- scene ---------- */
+  /* No realtime shadow map: a weak laptop pays for the shadow pass every
+     frame, and a shadow map that re-renders is a classic source of edge
+     shimmer. A baked blob shadow per piece costs nothing and looks calm. */
   const s=new THREE.Scene();
-  s.add(new THREE.HemisphereLight(0xffffff,0xdff2ff,0.85));
-  s.add(new THREE.AmbientLight(0xffffff,0.38));
-  const keyL=new THREE.DirectionalLight(0xffffff,1.3);
-  keyL.position.set(5.5,15,8); keyL.castShadow=true;
-  keyL.shadow.mapSize.set(1024,1024);
-  const sc=keyL.shadow.camera; sc.left=-7; sc.right=7; sc.top=7; sc.bottom=-7; sc.near=1; sc.far=45;
-  keyL.shadow.bias=-0.0004; keyL.shadow.normalBias=0.03; keyL.shadow.radius=2;
+  s.add(new THREE.HemisphereLight(0xffffff,0xc9d6e2,0.95));
+  const keyL=new THREE.DirectionalLight(0xffffff,1.5);
+  keyL.position.set(4.5,13,7.5); keyL.castShadow=false;
   s.add(keyL);
-  const fillL=new THREE.DirectionalLight(0xdff2ff,0.35); fillL.position.set(-8,9,-7); s.add(fillL);
-  const COL={tileA:0xe8f5fd,tileB:0x6fbfec,frame:0xeaf7ff,frameTop:0xffffff,edge:0xc7e6f9,
-    white:0xfdfeff,blue:0x2b98d6,hint:0x5cc0f7,cap:0xffb367,sel:0x1f8ecb};
+  const fillL=new THREE.DirectionalLight(0xdbe9f7,0.55); fillL.position.set(-8,7,-6); s.add(fillL);
+  const rimL=new THREE.DirectionalLight(0xffffff,0.45); rimL.position.set(0,4,-9); s.add(rimL);
+  const COL={tileA:0xf7f7f7,tileB:0x2f3439,frame:0xe9edf1,frameTop:0xffffff,edge:0xcfd8e0,
+    wPiece:0xfafafa,bPiece:0x17191c,hint:0x2b96d9,cap:0xff7043,sel:0x0284c7};
   const mat=(c,o)=>G.mat(c,o);
   const root=new THREE.Group(); s.add(root);
 
@@ -3462,21 +3467,37 @@ IMPL.chess=function(){
     m.position.y=y; m.receiveShadow=true;
     return m;
   }
-  root.add(slab(9.5,0.62,0.28,COL.edge,-0.34,0.06));
-  root.add(slab(9.0,0.5,0.30,COL.frame,-0.33,0.05));
-  root.add(slab(8.3,0.16,0.10,COL.frameTop,-0.12,0.02));
+  root.add(slab(9.05,0.55,0.26,COL.edge,-0.32,0.05));
+  root.add(slab(8.62,0.34,0.24,COL.frame,-0.29,0.04));
+  root.add(slab(8.24,0.10,0.10,COL.frameTop,-0.12,0.02));
 
+  const tileGeo=new THREE.BoxGeometry(0.985,0.12,0.985);
   const tiles=[];
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){
     const dark=(f+r)%2===1;
-    const m=new THREE.Mesh(new THREE.BoxGeometry(0.985,0.12,0.985),mat(dark?COL.tileB:COL.tileA,{roughness:0.7}));
+    const m=new THREE.Mesh(tileGeo,mat(dark?COL.tileB:COL.tileA,{roughness:dark?0.62:0.72}));
     m.position.set(f-3.5,0.06,3.5-r);
-    m.receiveShadow=true;
     m.userData={f,r};
     root.add(m); tiles.push(m);
   }
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(26,26),new THREE.ShadowMaterial({opacity:0.16}));
-  floor.rotation.x=-Math.PI/2; floor.position.y=-0.46; floor.receiveShadow=true; root.add(floor);
+
+  /* baked soft shadow under each piece (no shadow map, no per-frame cost) */
+  const blobTex=(function(){
+    const c=document.createElement('canvas'); c.width=c.height=64;
+    const g2=c.getContext('2d');
+    const gr=g2.createRadialGradient(32,32,1,32,32,31);
+    gr.addColorStop(0,'rgba(0,0,0,0.62)'); gr.addColorStop(0.45,'rgba(0,0,0,0.34)');
+    gr.addColorStop(0.75,'rgba(0,0,0,0.12)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    g2.fillStyle=gr; g2.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);
+  })();
+  const blobMat=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false});
+  const blobGeo=new THREE.PlaneGeometry(1,1);
+  function blob(size){
+    const m=new THREE.Mesh(blobGeo,blobMat);
+    m.rotation.x=-Math.PI/2; m.scale.set(size,size,1); m.renderOrder=1;
+    return m;
+  }
 
   /* ---------- Staunton pieces ---------- */
   const P={
@@ -3518,12 +3539,13 @@ IMPL.chess=function(){
   }
   function makePiece(type,color){
     const g=new THREE.Group();
-    const body=color==='w'?COL.white:COL.blue;
-    const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),36);
-    const m=new THREE.Mesh(geo,mat(body,{roughness:0.42}));
-    m.castShadow=true; m.receiveShadow=true; g.add(m);
-    const extra=(geo2,y)=>{const mm=new THREE.Mesh(geo2,mat(body,{roughness:0.42})); mm.position.y=y; mm.castShadow=true; g.add(mm); return mm;};
-    if(type==='p') extra(new THREE.SphereGeometry(0.152,18,14),0.70);
+    const body=color==='w'?COL.wPiece:COL.bPiece;
+    const matOpt=color==='w'?{roughness:0.40,metalness:0.02}:{roughness:0.26,metalness:0.14};
+    const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),26);
+    const m=new THREE.Mesh(geo,mat(body,matOpt));
+    g.add(m);
+    const extra=(geo2,y)=>{const mm=new THREE.Mesh(geo2,mat(body,matOpt)); mm.position.y=y; g.add(mm); return mm;};
+    if(type==='p') extra(new THREE.SphereGeometry(0.152,16,12),0.70);
     if(type==='r'){
       for(let i=0;i<6;i++){
         const a=i*Math.PI/3+Math.PI/6;
@@ -3532,8 +3554,8 @@ IMPL.chess=function(){
     }
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
-      const head=new THREE.Mesh(horseHead(),mat(body,{roughness:0.42}));
-      head.castShadow=true; head.position.set(0,0.40,0); head.rotation.y=-0.55;
+      const head=new THREE.Mesh(horseHead(),mat(body,color==='w'?{roughness:0.40}:{roughness:0.26,metalness:0.14}));
+      head.position.set(0,0.40,0); head.rotation.y=-0.55;
       g.add(head);
     }
     if(type==='q'){
@@ -3578,12 +3600,15 @@ IMPL.chess=function(){
       const p=B[IX(f,r)]; if(!p)continue;
       const g=buildPiece(p.t,p.c);
       g.position.set(worldX(f),0.135,worldZ(r));
-      if(selected&&selected.f===f&&selected.r===r) g.position.y=0.30;
+      const sh=blob(p.t==='p'?0.95:1.12);
+      sh.position.set(0,-0.0095,0);
+      g.add(sh);
       g.userData={f,r};
       pieceGroup.add(g); meshMap.set(keyOf(f,r),g);
     }
     tapList=tiles.concat([pieceGroup]);
     drawHints();
+    NEEDS_RENDER=true;
   }
   function drawHints(){
     hints.forEach(m=>root.remove(m)); hints=[];
@@ -3602,6 +3627,7 @@ IMPL.chess=function(){
     sr.rotation.x=-Math.PI/2;
     sr.position.set(worldX(selected.f),0.132,worldZ(selected.r));
     root.add(sr); hints.push(sr);
+    NEEDS_RENDER=true;
   }
   function updateRights(m){
     const p=B[IX(m.f0,m.r0)];
@@ -3668,35 +3694,68 @@ IMPL.chess=function(){
     rebuild(); hud('دوس على القطعة اللي عايز تحركها');
   }
 
+  /* Fit the board to the rectangle that is really free: between the header
+     (hidden inside the site, so zero) and the controls strip, minus a small
+     margin. The distance is found by projecting the board's corner points and
+     measuring the pixel box they land in, so the board is always as large as
+     the free area allows. The centering offset is set once here, never in the
+     frame loop. */
+  const FIT={half:4.55, topY:1.02, tilt:62*Math.PI/180, fov:34};
   function layout(){
-    camera.fov=44; camera.updateProjectionMatrix();
-    /* Fit the board to the space that is actually free: the full width,
-       and the height left above the controls strip. The near edge sits
-       halfD*cos closer to the camera, so add that back to the distance. */
-    const tilt=64*Math.PI/180, ct=Math.cos(tilt), st=Math.sin(tilt);
-    const halfW=4.85, halfD=4.85, pieceAllow=0.80;
-    const H=halfD*st+pieceAllow*ct;
-    const ctrl=$('#gcontrols');
-    const used=ctrl?Math.max(0,innerHeight-ctrl.getBoundingClientRect().top):0;
-    const availH=Math.max(150,innerHeight-used-10);
-    const tanH=Math.tan(camera.fov*Math.PI/360);
-    const asp=Math.max(0.3,camera.aspect);
-    const dH=H*innerHeight/(0.94*availH*tanH);
-    const dW=halfW/(tanH*asp*0.96);
-    const d=Math.max(dH,dW)+halfD*ct*1.06;
-    camera.position.set(0,0.2+d*st,d*ct);
-    camera.lookAt(0,0.2,0);
+    const cv=canvas.getBoundingClientRect();
+    const VWi=Math.max(1,cv.width), VHi=Math.max(1,cv.height);
+    const ctrl=$('#gcontrols'), hdr=$('#game .top');
+    const hb=(hdr&&hdr.offsetParent!==null)?hdr.getBoundingClientRect().bottom:0;
+    const ctlTop=ctrl?ctrl.getBoundingClientRect().top:VHi;
+    const pad=8;
+    const freeTop=Math.max(pad,Math.round(hb)+pad);
+    const freeBot=Math.min(VHi-pad,Math.round(ctlTop)-pad);
+    const availH=Math.max(120,freeBot-freeTop);
+    const availW=Math.max(120,VWi-2*pad);
+    const st=Math.sin(FIT.tilt), ct=Math.cos(FIT.tilt);
+    camera.fov=FIT.fov;
+    camera.aspect=VWi/VHi;
+    camera.clearViewOffset();
+    const pts=[];
+    for(const x of[-FIT.half,FIT.half])for(const z of[-FIT.half,FIT.half])for(const y of[0,FIT.topY])
+      pts.push(new THREE.Vector3(x,y,z));
+    const v=new THREE.Vector3();
+    let d=18;
+    for(let it=0;it<8;it++){
+      camera.position.set(0,0.35+d*st,d*ct);
+      camera.lookAt(0,0.35,0);
+      camera.updateMatrixWorld(true);
+      camera.updateProjectionMatrix();
+      let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+      for(const p of pts){
+        v.copy(p).project(camera);
+        const sx=(v.x+1)/2*VWi, sy=(1-v.y)/2*VHi;
+        if(sx<minX)minX=sx; if(sx>maxX)maxX=sx;
+        if(sy<minY)minY=sy; if(sy>maxY)maxY=sy;
+      }
+      const k=Math.max((maxX-minX)/availW,(maxY-minY)/availH);
+      if(Math.abs(k-1)<0.01){
+        const cx=(minX+maxX)/2, cy=(minY+maxY)/2;
+        const dx=Math.round(VWi/2-cx), dy=Math.round((freeTop+freeBot)/2-cy);
+        if(dx||dy) camera.setViewOffset(VWi,VHi,-dx,-dy,VWi,VHi);
+        break;
+      }
+      d*=k;
+    }
+    camera.updateProjectionMatrix();
+    NEEDS_RENDER=true;
   }
   layout(); startGame();
 
   return {
     scene:s,
+    onDemand:true,   /* the board is a still image: draw only when it changes */
+    noAutoView:true, /* layout() owns the view offset; the frame loop must not touch it */
+    noHover:true,    /* no 1.1x hover scale, so a jittery pointer cannot shake a piece */
     start(){ layout(); },
     layout,
-    dispose(){ dead=true; },
-    update(dt,t){
-      hints.forEach(m=>{ const k=1+Math.sin(t*3+(m.userData.ph||0))*0.07; m.scale.set(k,k,k); });
-    },
+    dispose(){ dead=true; camera.clearViewOffset(); camera.updateProjectionMatrix(); },
+    update(dt,t){ if(busy) NEEDS_RENDER=true; },
     onTap(hit){
       if(busy||over||dead)return;
       let o=hit.object;
