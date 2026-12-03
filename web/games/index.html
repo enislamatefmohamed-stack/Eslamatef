@@ -3445,8 +3445,9 @@ IMPL.chess=function(){
   s.add(keyL);
   const fillL=new THREE.DirectionalLight(0xdbe9f7,0.45); fillL.position.set(-8,7,-6); s.add(fillL);
   const rimL=new THREE.DirectionalLight(0xffffff,0.55); rimL.position.set(-1,3.5,-9); s.add(rimL);
+  const frontL=new THREE.DirectionalLight(0xffffff,0.30); frontL.position.set(0,6,11); s.add(frontL);
   const COL={tileA:0xf7f7f7,tileB:0x2f3439,frame:0xe9edf1,frameTop:0xffffff,edge:0xcfd8e0,
-    wPiece:0xfafafa,bPiece:0x17191c,hint:0x2b96d9,cap:0xff7043,sel:0x0284c7};
+    wPiece:0xf7f7f7,bPiece:0x202329,hint:0x2b96d9,cap:0xff7043,sel:0x0284c7};
   const mat=(c,o)=>G.mat(c,o);
   const root=new THREE.Group(); s.add(root);
 
@@ -3533,19 +3534,19 @@ IMPL.chess=function(){
     sh.lineTo(-0.13,0.42);
     sh.quadraticCurveTo(-0.20,0.34,-0.23,0.18);
     sh.quadraticCurveTo(-0.24,0.06,-0.20,0);
-    const g=new THREE.ExtrudeGeometry(sh,{depth:0.20,bevelEnabled:true,bevelSize:0.03,bevelThickness:0.03,bevelSegments:2,curveSegments:14});
-    g.translate(0,0,-0.10);
+    const g=new THREE.ExtrudeGeometry(sh,{depth:0.30,bevelEnabled:true,bevelSize:0.035,bevelThickness:0.035,bevelSegments:2,curveSegments:14});
+    g.translate(0,0,-0.15);
     return g;
   }
   function makePiece(type,color){
     const g=new THREE.Group();
     const body=color==='w'?COL.wPiece:COL.bPiece;
-    const matOpt=color==='w'?{roughness:0.40,metalness:0.02}:{roughness:0.26,metalness:0.14};
+    const matOpt=color==='w'?{roughness:0.42,metalness:0.02}:{roughness:0.22,metalness:0.22};
     const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),26);
     const m=new THREE.Mesh(geo,mat(body,matOpt));
     g.add(m);
     const extra=(geo2,y)=>{const mm=new THREE.Mesh(geo2,mat(body,matOpt)); mm.position.y=y; g.add(mm); return mm;};
-    if(type==='p') extra(new THREE.SphereGeometry(0.152,16,12),0.70);
+    if(type==='p') extra(new THREE.SphereGeometry(0.146,16,12),0.712);
     if(type==='r'){
       for(let i=0;i<6;i++){
         const a=i*Math.PI/3+Math.PI/6;
@@ -3555,7 +3556,7 @@ IMPL.chess=function(){
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
       const head=new THREE.Mesh(horseHead(),mat(body,matOpt));
-      head.position.set(0,0.34,0); head.rotation.y=-0.85;
+      head.position.set(0,0.32,0); head.rotation.set(-0.13,-0.85,0);
       head.scale.set(1.18,1.18,1.10);
       g.add(head);
     }
