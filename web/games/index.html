@@ -3468,9 +3468,9 @@ IMPL.chess=function(){
     m.position.y=y; m.receiveShadow=true;
     return m;
   }
-  root.add(slab(9.05,0.55,0.26,COL.edge,-0.32,0.05));
-  root.add(slab(8.62,0.34,0.24,COL.frame,-0.29,0.04));
-  root.add(slab(8.24,0.10,0.10,COL.frameTop,-0.12,0.02));
+  root.add(slab(8.58,0.50,0.24,COL.edge,-0.30,0.05));
+  root.add(slab(8.36,0.28,0.22,COL.frame,-0.27,0.04));
+  root.add(slab(8.12,0.09,0.09,COL.frameTop,-0.11,0.02));
 
   const tileGeo=new THREE.BoxGeometry(0.985,0.12,0.985);
   const tiles=[];
@@ -3555,10 +3555,31 @@ IMPL.chess=function(){
     }
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
-      const head=new THREE.Mesh(horseHead(),mat(body,matOpt));
-      head.position.set(0,0.32,0); head.rotation.set(-0.13,-0.85,0);
-      head.scale.set(1.18,1.18,1.10);
-      g.add(head);
+      const h=new THREE.Group();
+      const add=(geo2,x,y,z,rx,ry,rz)=>{
+        const mm=new THREE.Mesh(geo2,mat(body,matOpt));
+        mm.position.set(x,y,z);
+        if(rx)mm.rotation.x=rx; if(ry)mm.rotation.y=ry; if(rz)mm.rotation.z=rz;
+        h.add(mm); return mm;
+      };
+      /* neck: tapered, leaning forward */
+      const neck=new THREE.CylinderGeometry(0.125,0.215,0.40,12);
+      neck.scale(1,1,0.78);
+      add(neck,0,0.19,0.015,-0.16,0,0);
+      /* skull */
+      const skull=add(new THREE.SphereGeometry(0.16,14,12),0,0.44,-0.045,-0.10,0,0);
+      skull.scale.set(0.84,0.92,1.02);
+      /* muzzle: a tapered box angled down and forward */
+      const muz=add(new THREE.BoxGeometry(0.145,0.135,0.30),0,0.375,-0.185,0.62,0,0);
+      muz.scale.set(1,1,1);
+      /* ears */
+      add(new THREE.ConeGeometry(0.043,0.135,7),-0.058,0.60,-0.02,-0.20,0,0.10);
+      add(new THREE.ConeGeometry(0.043,0.135,7), 0.058,0.60,-0.02,-0.20,0,-0.10);
+      /* mane down the back of the neck */
+      add(new THREE.BoxGeometry(0.075,0.34,0.115),0,0.37,0.105,0.30,0,0);
+      h.position.set(0,0.28,0);
+      if(color==='b') h.rotation.y=Math.PI;   /* each side faces its opponent */
+      g.add(h);
     }
     if(type==='q'){
       for(let i=0;i<9;i++){
@@ -3591,9 +3612,12 @@ IMPL.chess=function(){
   const worldX=f=>(f-3.5), worldZ=r=>(3.5-r);
 
   function hud(msg){
-    $('#gcontrols').innerHTML='<div class="ctl-col">'+
-      '<div class="pill-row"><div class="pill big" style="height:46px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span class="qwrap" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">'+msg+'</span></div></div>'+
-      '<div class="pill-row"><div class="pill">إنت '+ar(capW)+'</div><div class="pill">الكمبيوتر '+ar(capB)+'</div></div></div>';
+    /* one compact row: the board is the point, the strip is not */
+    $('#gcontrols').innerHTML='<div class="ctl-col"><div class="pill-row" style="flex-wrap:nowrap;align-items:center;gap:6px">'+
+      '<div class="pill" style="height:44px;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden"><span class="qwrap" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">'+msg+'</span></div>'+
+      '<div class="pill" style="height:44px;flex:0 0 auto;padding:0 12px">إنت '+ar(capW)+'</div>'+
+      '<div class="pill" style="height:44px;flex:0 0 auto;padding:0 12px">الكمبيوتر '+ar(capB)+'</div>'+
+      '</div></div>';
   }
 
   function rebuild(){
@@ -3705,14 +3729,14 @@ IMPL.chess=function(){
      measuring the pixel box they land in, so the board is always as large as
      the free area allows. The centering offset is set once here, never in the
      frame loop. */
-  const FIT={half:4.55, topY:1.02, tilt:62*Math.PI/180, fov:34};
+  const FIT={half:4.30, topY:1.06, tilt:55*Math.PI/180, fov:34};
   function layout(){
     const cv=canvas.getBoundingClientRect();
     const VWi=Math.max(1,cv.width), VHi=Math.max(1,cv.height);
     const ctrl=$('#gcontrols'), hdr=$('#game .top');
     const hb=(hdr&&hdr.offsetParent!==null)?hdr.getBoundingClientRect().bottom:0;
     const ctlTop=ctrl?ctrl.getBoundingClientRect().top:VHi;
-    const pad=8;
+    const pad=4;
     const freeTop=Math.max(pad,Math.round(hb)+pad);
     const freeBot=Math.min(VHi-pad,Math.round(ctlTop)-pad);
     const availH=Math.max(120,freeBot-freeTop);
