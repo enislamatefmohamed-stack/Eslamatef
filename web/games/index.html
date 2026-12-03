@@ -3447,7 +3447,7 @@ IMPL.chess=function(){
   const rimL=new THREE.DirectionalLight(0xffffff,0.55); rimL.position.set(-1,3.5,-9); s.add(rimL);
   const frontL=new THREE.DirectionalLight(0xffffff,0.30); frontL.position.set(0,6,11); s.add(frontL);
   const COL={tileA:0xf7f7f7,tileB:0x2f3439,frame:0xe9edf1,frameTop:0xffffff,edge:0xcfd8e0,
-    wPiece:0xf7f7f7,bPiece:0x202329,hint:0x2b96d9,cap:0xff7043,sel:0x0284c7};
+    wPiece:0xefeadd,bPiece:0x202329,hint:0x2b96d9,cap:0xff7043,sel:0x0284c7};
   const mat=(c,o)=>G.mat(c,o);
   const root=new THREE.Group(); s.add(root);
 
@@ -3528,32 +3528,36 @@ IMPL.chess=function(){
     add(new THREE.CylinderGeometry(0.095,0.145,0.38,20),0,0.475,0.015,-0.20);
     const skull=add(new THREE.SphereGeometry(0.115,20,14),0,0.725,-0.045,-0.14);
     skull.scale.set(0.88,0.95,1.15);
-    const muz=add(new THREE.SphereGeometry(0.085,18,12),0,0.690,-0.215,-0.30);
-    muz.scale.set(0.66,0.60,1.75);
-    add(new THREE.ConeGeometry(0.038,0.150,8),0.055,0.855,0.030,-0.26);
-    add(new THREE.ConeGeometry(0.038,0.150,8),-0.055,0.855,0.030,-0.26);
+    const muz=add(new THREE.SphereGeometry(0.085,18,12),0,0.706,-0.172,-0.08);
+    muz.scale.set(0.70,0.66,1.38);
+    add(new THREE.ConeGeometry(0.036,0.145,8),0.060,0.858,0.020,-0.22);
+    add(new THREE.ConeGeometry(0.036,0.145,8),-0.060,0.858,0.020,-0.22);
     add(new THREE.BoxGeometry(0.058,0.32,0.095),0,0.560,0.100,-0.22);
     return g;
   }
   function makePiece(type,color){
     const g=new THREE.Group();
     const body=color==='w'?COL.wPiece:COL.bPiece;
-    const matOpt=color==='w'?{roughness:0.42,metalness:0.02}:{roughness:0.22,metalness:0.22};
+    const matOpt=color==='w'?{roughness:0.34,metalness:0.05}:{roughness:0.22,metalness:0.22};
     const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),26);
     const m=new THREE.Mesh(geo,mat(body,matOpt));
     g.add(m);
     const extra=(geo2,y)=>{const mm=new THREE.Mesh(geo2,mat(body,matOpt)); mm.position.y=y; g.add(mm); return mm;};
-    if(type==='p') extra(new THREE.SphereGeometry(0.146,16,12),0.712);
+    if(type==='p') extra(new THREE.SphereGeometry(0.132,16,12),0.698);
     if(type==='r'){
-      for(let i=0;i<6;i++){
-        const a=i*Math.PI/3+Math.PI/6;
-        extra(new THREE.BoxGeometry(0.135,0.155,0.135),0.665).position.set(Math.cos(a)*0.225,0.665,Math.sin(a)*0.225);
+      extra(new THREE.CylinderGeometry(0.255,0.235,0.075,22),0.612);   /* crown disc */
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4;
+        const m2=extra(new THREE.BoxGeometry(0.115,0.165,0.115),0.712);
+        m2.position.set(Math.cos(a)*0.205,0.712,Math.sin(a)*0.205);
+        m2.rotation.y=-a;
       }
     }
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
       const head=knightHead(body,matOpt);
-      head.rotation.y=color==='w'?-0.55:Math.PI+0.55;
+      head.rotation.y=color==='w'?Math.PI-0.60:Math.PI+0.60;   /* muzzle toward the player on both sides */
+      head.scale.setScalar(1.12);
       g.add(head);
     }
     if(type==='q'){
