@@ -3519,24 +3519,21 @@ IMPL.chess=function(){
        [0.145,0.42],[0.145,0.50],[0.20,0.525],[0.212,0.57],[0.168,0.595],[0.152,0.62],
        [0.20,0.68],[0.212,0.745],[0.165,0.80],[0.12,0.855],[0.075,0.895],[0.03,0.91],[0,0.915]]
   };
-  function knightShape(){
-    const sh=new THREE.Shape();
-    sh.moveTo(-0.20,0);
-    sh.lineTo(0.17,0);
-    sh.lineTo(0.21,0.09);
-    sh.quadraticCurveTo(0.35,0.13,0.39,0.25);
-    sh.lineTo(0.41,0.32);
-    sh.quadraticCurveTo(0.37,0.39,0.29,0.375);
-    sh.lineTo(0.25,0.40);
-    sh.lineTo(0.27,0.47);
-    sh.lineTo(0.19,0.57);
-    sh.lineTo(0.21,0.71);
-    sh.lineTo(0.125,0.625);
-    sh.lineTo(0.065,0.73);
-    sh.lineTo(0.02,0.585);
-    sh.quadraticCurveTo(-0.10,0.45,-0.145,0.28);
-    sh.lineTo(-0.20,0);
-    return sh;
+  function knightHead(matBody,matOpt){
+    /* A real horse head: leaning neck, skull, a long muzzle that clearly
+       projects, two ears and a mane ridge. Built from primitives so it keeps
+       its shape at every camera angle instead of reading as a cut-out. */
+    const g=new THREE.Group(), m=mat(matBody,matOpt);
+    const add=(geo,px,py,pz,rx)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);if(rx)o.rotation.x=rx;g.add(o);return o;};
+    add(new THREE.CylinderGeometry(0.095,0.145,0.38,20),0,0.475,0.015,-0.20);
+    const skull=add(new THREE.SphereGeometry(0.115,20,14),0,0.725,-0.045,-0.14);
+    skull.scale.set(0.88,0.95,1.15);
+    const muz=add(new THREE.SphereGeometry(0.085,18,12),0,0.690,-0.215,-0.30);
+    muz.scale.set(0.66,0.60,1.75);
+    add(new THREE.ConeGeometry(0.038,0.150,8),0.055,0.855,0.030,-0.26);
+    add(new THREE.ConeGeometry(0.038,0.150,8),-0.055,0.855,0.030,-0.26);
+    add(new THREE.BoxGeometry(0.058,0.32,0.095),0,0.560,0.100,-0.22);
+    return g;
   }
   function makePiece(type,color){
     const g=new THREE.Group();
@@ -3555,13 +3552,8 @@ IMPL.chess=function(){
     }
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
-      /* knight: a Staunton horse-head silhouette given real thickness, tipped
-         back so its profile faces the camera instead of disappearing edge-on */
-      const g2=new THREE.ExtrudeGeometry(knightShape(),{depth:0.22,bevelEnabled:true,bevelSize:0.055,bevelThickness:0.055,bevelSegments:2,curveSegments:12});
-      g2.translate(0,0,-0.11);
-      const head=new THREE.Mesh(g2,mat(body,matOpt));
-      head.position.set(0,0.30,0.02);
-      head.rotation.x=-0.42;
+      const head=knightHead(body,matOpt);
+      head.rotation.y=color==='w'?-0.55:Math.PI+0.55;
       g.add(head);
     }
     if(type==='q'){
@@ -3713,7 +3705,7 @@ IMPL.chess=function(){
      measuring the pixel box they land in, so the board is always as large as
      the free area allows. The centering offset is set once here, never in the
      frame loop. */
-  const FIT={half:4.37, topY:1.06, tilt:55*Math.PI/180, fov:34};
+  const FIT={half:4.37, topY:1.06, tilt:44*Math.PI/180, fov:34};
   function layout(){
     const cv=canvas.getBoundingClientRect();
     const VWi=Math.max(1,cv.width), VHi=Math.max(1,cv.height);
