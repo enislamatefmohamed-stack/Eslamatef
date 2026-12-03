@@ -3439,12 +3439,12 @@ IMPL.chess=function(){
      frame, and a shadow map that re-renders is a classic source of edge
      shimmer. A baked blob shadow per piece costs nothing and looks calm. */
   const s=new THREE.Scene();
-  s.add(new THREE.HemisphereLight(0xffffff,0xc9d6e2,0.95));
-  const keyL=new THREE.DirectionalLight(0xffffff,1.5);
+  s.add(new THREE.HemisphereLight(0xffffff,0xbecbd8,0.80));
+  const keyL=new THREE.DirectionalLight(0xffffff,1.75);
   keyL.position.set(4.5,13,7.5); keyL.castShadow=false;
   s.add(keyL);
-  const fillL=new THREE.DirectionalLight(0xdbe9f7,0.55); fillL.position.set(-8,7,-6); s.add(fillL);
-  const rimL=new THREE.DirectionalLight(0xffffff,0.45); rimL.position.set(0,4,-9); s.add(rimL);
+  const fillL=new THREE.DirectionalLight(0xdbe9f7,0.45); fillL.position.set(-8,7,-6); s.add(fillL);
+  const rimL=new THREE.DirectionalLight(0xffffff,0.55); rimL.position.set(-1,3.5,-9); s.add(rimL);
   const COL={tileA:0xf7f7f7,tileB:0x2f3439,frame:0xe9edf1,frameTop:0xffffff,edge:0xcfd8e0,
     wPiece:0xfafafa,bPiece:0x17191c,hint:0x2b96d9,cap:0xff7043,sel:0x0284c7};
   const mat=(c,o)=>G.mat(c,o);
@@ -3549,21 +3549,22 @@ IMPL.chess=function(){
     if(type==='r'){
       for(let i=0;i<6;i++){
         const a=i*Math.PI/3+Math.PI/6;
-        extra(new THREE.BoxGeometry(0.105,0.145,0.105),0.735).position.set(Math.cos(a)*0.235,0.735,Math.sin(a)*0.235);
+        extra(new THREE.BoxGeometry(0.135,0.155,0.135),0.665).position.set(Math.cos(a)*0.225,0.665,Math.sin(a)*0.225);
       }
     }
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
-      const head=new THREE.Mesh(horseHead(),mat(body,color==='w'?{roughness:0.40}:{roughness:0.26,metalness:0.14}));
-      head.position.set(0,0.40,0); head.rotation.y=-0.55;
+      const head=new THREE.Mesh(horseHead(),mat(body,matOpt));
+      head.position.set(0,0.34,0); head.rotation.y=-0.85;
+      head.scale.set(1.18,1.18,1.10);
       g.add(head);
     }
     if(type==='q'){
-      for(let i=0;i<8;i++){
-        const a=i*Math.PI/4;
-        extra(new THREE.SphereGeometry(0.058,12,10),0.925).position.set(Math.cos(a)*0.175,0.925,Math.sin(a)*0.175);
+      for(let i=0;i<9;i++){
+        const a=i*2*Math.PI/9;
+        extra(new THREE.ConeGeometry(0.046,0.115,8),0.905).position.set(Math.cos(a)*0.168,0.905,Math.sin(a)*0.168);
       }
-      extra(new THREE.SphereGeometry(0.075,16,12),0.955);
+      extra(new THREE.SphereGeometry(0.058,14,10),0.945);
     }
     if(type==='k'){
       extra(new THREE.BoxGeometry(0.075,0.235,0.075),1.03);
@@ -3600,9 +3601,12 @@ IMPL.chess=function(){
       const p=B[IX(f,r)]; if(!p)continue;
       const g=buildPiece(p.t,p.c);
       g.position.set(worldX(f),0.135,worldZ(r));
-      const sh=blob(p.t==='p'?0.95:1.12);
-      sh.position.set(0,-0.0095,0);
+      const sh=blob(p.t==='p'?1.16:1.32);
+      sh.position.set(-0.10,-0.0096,-0.10);
       g.add(sh);
+      const contact=blob(p.t==='p'?0.62:0.76);
+      contact.position.set(0,-0.0088,0);
+      g.add(contact);
       g.userData={f,r};
       pieceGroup.add(g); meshMap.set(keyOf(f,r),g);
     }
