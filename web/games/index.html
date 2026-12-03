@@ -3511,7 +3511,7 @@ IMPL.chess=function(){
        [0.118,0.36],[0.118,0.44],[0.17,0.465],[0.178,0.505],[0.135,0.525],[0.118,0.55],
        [0.15,0.62],[0.138,0.70],[0.10,0.80],[0.065,0.87],[0.03,0.90],[0,0.905]],
     n:[[0,0],[0.315,0],[0.315,0.06],[0.265,0.06],[0.265,0.085],[0.205,0.10],[0.175,0.14],
-       [0.165,0.30],[0.185,0.35],[0.16,0.40],[0.10,0.42],[0,0.425]],
+       [0.168,0.26],[0.186,0.30],[0.176,0.33],[0.140,0.35],[0,0.35]],
     q:[[0,0],[0.32,0],[0.32,0.065],[0.275,0.065],[0.275,0.09],[0.215,0.105],[0.175,0.145],
        [0.138,0.40],[0.138,0.48],[0.195,0.505],[0.205,0.55],[0.16,0.575],[0.145,0.60],
        [0.19,0.66],[0.20,0.72],[0.155,0.775],[0.115,0.83],[0.075,0.87],[0.03,0.885],[0,0.89]],
@@ -3519,24 +3519,24 @@ IMPL.chess=function(){
        [0.145,0.42],[0.145,0.50],[0.20,0.525],[0.212,0.57],[0.168,0.595],[0.152,0.62],
        [0.20,0.68],[0.212,0.745],[0.165,0.80],[0.12,0.855],[0.075,0.895],[0.03,0.91],[0,0.915]]
   };
-  function horseHead(){
+  function knightShape(){
     const sh=new THREE.Shape();
     sh.moveTo(-0.20,0);
-    sh.lineTo(0.16,0);
-    sh.lineTo(0.17,0.16);
-    sh.quadraticCurveTo(0.30,0.24,0.33,0.36);
-    sh.quadraticCurveTo(0.34,0.45,0.25,0.46);
-    sh.quadraticCurveTo(0.17,0.44,0.15,0.38);
-    sh.lineTo(0.13,0.50);
-    sh.lineTo(0.05,0.64);
-    sh.lineTo(-0.02,0.50);
-    sh.lineTo(-0.09,0.54);
-    sh.lineTo(-0.13,0.42);
-    sh.quadraticCurveTo(-0.20,0.34,-0.23,0.18);
-    sh.quadraticCurveTo(-0.24,0.06,-0.20,0);
-    const g=new THREE.ExtrudeGeometry(sh,{depth:0.30,bevelEnabled:true,bevelSize:0.035,bevelThickness:0.035,bevelSegments:2,curveSegments:14});
-    g.translate(0,0,-0.15);
-    return g;
+    sh.lineTo(0.17,0);
+    sh.lineTo(0.21,0.09);
+    sh.quadraticCurveTo(0.35,0.13,0.39,0.25);
+    sh.lineTo(0.41,0.32);
+    sh.quadraticCurveTo(0.37,0.39,0.29,0.375);
+    sh.lineTo(0.25,0.40);
+    sh.lineTo(0.27,0.47);
+    sh.lineTo(0.19,0.57);
+    sh.lineTo(0.21,0.71);
+    sh.lineTo(0.125,0.625);
+    sh.lineTo(0.065,0.73);
+    sh.lineTo(0.02,0.585);
+    sh.quadraticCurveTo(-0.10,0.45,-0.145,0.28);
+    sh.lineTo(-0.20,0);
+    return sh;
   }
   function makePiece(type,color){
     const g=new THREE.Group();
@@ -3555,31 +3555,14 @@ IMPL.chess=function(){
     }
     if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
     if(type==='n'){
-      const h=new THREE.Group();
-      const add=(geo2,x,y,z,rx,ry,rz)=>{
-        const mm=new THREE.Mesh(geo2,mat(body,matOpt));
-        mm.position.set(x,y,z);
-        if(rx)mm.rotation.x=rx; if(ry)mm.rotation.y=ry; if(rz)mm.rotation.z=rz;
-        h.add(mm); return mm;
-      };
-      /* neck: tapered, leaning forward */
-      const neck=new THREE.CylinderGeometry(0.125,0.215,0.40,12);
-      neck.scale(1,1,0.78);
-      add(neck,0,0.19,0.015,-0.16,0,0);
-      /* skull */
-      const skull=add(new THREE.SphereGeometry(0.16,14,12),0,0.44,-0.045,-0.10,0,0);
-      skull.scale.set(0.84,0.92,1.02);
-      /* muzzle: a tapered box angled down and forward */
-      const muz=add(new THREE.BoxGeometry(0.145,0.135,0.30),0,0.375,-0.185,0.62,0,0);
-      muz.scale.set(1,1,1);
-      /* ears */
-      add(new THREE.ConeGeometry(0.043,0.135,7),-0.058,0.60,-0.02,-0.20,0,0.10);
-      add(new THREE.ConeGeometry(0.043,0.135,7), 0.058,0.60,-0.02,-0.20,0,-0.10);
-      /* mane down the back of the neck */
-      add(new THREE.BoxGeometry(0.075,0.34,0.115),0,0.37,0.105,0.30,0,0);
-      h.position.set(0,0.28,0);
-      if(color==='b') h.rotation.y=Math.PI;   /* each side faces its opponent */
-      g.add(h);
+      /* knight: a Staunton horse-head silhouette given real thickness, tipped
+         back so its profile faces the camera instead of disappearing edge-on */
+      const g2=new THREE.ExtrudeGeometry(knightShape(),{depth:0.22,bevelEnabled:true,bevelSize:0.055,bevelThickness:0.055,bevelSegments:2,curveSegments:12});
+      g2.translate(0,0,-0.11);
+      const head=new THREE.Mesh(g2,mat(body,matOpt));
+      head.position.set(0,0.30,0.02);
+      head.rotation.x=-0.42;
+      g.add(head);
     }
     if(type==='q'){
       for(let i=0;i<9;i++){
@@ -3618,6 +3601,7 @@ IMPL.chess=function(){
       '<div class="pill" style="height:44px;flex:0 0 auto;padding:0 12px">إنت '+ar(capW)+'</div>'+
       '<div class="pill" style="height:44px;flex:0 0 auto;padding:0 12px">الكمبيوتر '+ar(capB)+'</div>'+
       '</div></div>';
+    layout();   /* the strip's height just changed: refit the board once */
   }
 
   function rebuild(){
@@ -3729,14 +3713,14 @@ IMPL.chess=function(){
      measuring the pixel box they land in, so the board is always as large as
      the free area allows. The centering offset is set once here, never in the
      frame loop. */
-  const FIT={half:4.30, topY:1.06, tilt:55*Math.PI/180, fov:34};
+  const FIT={half:4.37, topY:1.06, tilt:55*Math.PI/180, fov:34};
   function layout(){
     const cv=canvas.getBoundingClientRect();
     const VWi=Math.max(1,cv.width), VHi=Math.max(1,cv.height);
     const ctrl=$('#gcontrols'), hdr=$('#game .top');
     const hb=(hdr&&hdr.offsetParent!==null)?hdr.getBoundingClientRect().bottom:0;
     const ctlTop=ctrl?ctrl.getBoundingClientRect().top:VHi;
-    const pad=4;
+    const pad=6;
     const freeTop=Math.max(pad,Math.round(hb)+pad);
     const freeBot=Math.min(VHi-pad,Math.round(ctlTop)-pad);
     const availH=Math.max(120,freeBot-freeTop);
