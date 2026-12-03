@@ -3502,74 +3502,92 @@ IMPL.chess=function(){
 
   /* ---------- Staunton pieces ---------- */
   const P={
-    p:[[0,0],[0.30,0],[0.30,0.055],[0.255,0.055],[0.255,0.075],[0.20,0.09],[0.145,0.115],
-       [0.12,0.16],[0.108,0.32],[0.108,0.40],[0.165,0.425],[0.172,0.465],[0.125,0.485],
-       [0.108,0.505],[0.112,0.545],[0.148,0.585],[0.145,0.625],[0.095,0.65],[0.045,0.665],[0,0.67]],
-    r:[[0,0],[0.315,0],[0.315,0.06],[0.275,0.06],[0.275,0.085],[0.215,0.10],[0.19,0.135],
-       [0.175,0.42],[0.19,0.50],[0.235,0.535],[0.24,0.575],[0.30,0.60],[0.30,0.665],[0.245,0.665],[0.245,0.63],[0,0.63]],
-    b:[[0,0],[0.305,0],[0.305,0.06],[0.26,0.06],[0.26,0.085],[0.20,0.10],[0.155,0.14],
-       [0.118,0.36],[0.118,0.44],[0.17,0.465],[0.178,0.505],[0.135,0.525],[0.118,0.55],
-       [0.15,0.62],[0.138,0.70],[0.10,0.80],[0.065,0.87],[0.03,0.90],[0,0.905]],
-    n:[[0,0],[0.315,0],[0.315,0.06],[0.265,0.06],[0.265,0.085],[0.205,0.10],[0.175,0.14],
-       [0.168,0.26],[0.186,0.30],[0.176,0.33],[0.140,0.35],[0,0.35]],
-    q:[[0,0],[0.32,0],[0.32,0.065],[0.275,0.065],[0.275,0.09],[0.215,0.105],[0.175,0.145],
-       [0.138,0.40],[0.138,0.48],[0.195,0.505],[0.205,0.55],[0.16,0.575],[0.145,0.60],
-       [0.19,0.66],[0.20,0.72],[0.155,0.775],[0.115,0.83],[0.075,0.87],[0.03,0.885],[0,0.89]],
-    k:[[0,0],[0.32,0],[0.32,0.065],[0.275,0.065],[0.275,0.09],[0.215,0.105],[0.178,0.145],
-       [0.145,0.42],[0.145,0.50],[0.20,0.525],[0.212,0.57],[0.168,0.595],[0.152,0.62],
-       [0.20,0.68],[0.212,0.745],[0.165,0.80],[0.12,0.855],[0.075,0.895],[0.03,0.91],[0,0.915]]
+    /* Staunton profiles: two-step round base, turned stem, collar, then the
+       head of each piece. Heights follow the reference set:
+       pawn 1.0 / rook 1.35 / knight 1.45 / bishop 1.6 / queen 1.8 / king 1.9 */
+    p:[[0,0],[0.235,0],[0.235,0.035],[0.205,0.055],[0.175,0.075],[0.128,0.100],
+       [0.108,0.160],[0.098,0.360],[0.112,0.400],[0.148,0.425],[0.152,0.455],
+       [0.115,0.475],[0.100,0.495],[0.104,0.520],[0,0.525]],
+    r:[[0,0],[0.265,0],[0.265,0.040],[0.235,0.060],[0.200,0.085],[0.175,0.120],
+       [0.165,0.500],[0.185,0.545],[0.225,0.575],[0.225,0.605],[0.195,0.620],
+       [0.205,0.635],[0.205,0.720],[0,0.720]],
+    b:[[0,0],[0.270,0],[0.270,0.040],[0.240,0.060],[0.200,0.085],[0.165,0.130],
+       [0.135,0.450],[0.135,0.600],[0.175,0.625],[0.185,0.655],[0.145,0.675],
+       [0.128,0.700],[0,0.700]],
+    n:[[0,0],[0.265,0],[0.265,0.040],[0.235,0.060],[0.200,0.085],[0.175,0.120],
+       [0.168,0.200],[0.185,0.235],[0.175,0.265],[0.140,0.285],[0,0.285]],
+    q:[[0,0],[0.275,0],[0.275,0.045],[0.245,0.065],[0.205,0.090],[0.170,0.135],
+       [0.135,0.500],[0.135,0.620],[0.175,0.645],[0.190,0.675],[0.150,0.695],
+       [0.135,0.720],[0.185,0.750],[0.200,0.800],[0,0.800]],
+    k:[[0,0],[0.280,0],[0.280,0.045],[0.250,0.065],[0.210,0.090],[0.175,0.135],
+       [0.140,0.550],[0.140,0.700],[0.180,0.725],[0.195,0.755],[0.155,0.775],
+       [0.140,0.800],[0.195,0.830],[0.215,0.880],[0.215,0.930],[0,0.930]]
   };
-  function knightHead(matBody,matOpt){
-    /* A real horse head: leaning neck, skull, a long muzzle that clearly
-       projects, two ears and a mane ridge. Built from primitives so it keeps
-       its shape at every camera angle instead of reading as a cut-out. */
+  const H={p:0.69,r:0.92,n:0.99,b:1.09,q:1.22,k:1.29};
+
+  function knightHead(matBody,matOpt,topY){
+    /* Horse head in profile: arched neck, skull, projecting muzzle with a
+       jaw, two ears and a mane ridge down the back of the neck. */
     const g=new THREE.Group(), m=mat(matBody,matOpt);
     const add=(geo,px,py,pz,rx)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);if(rx)o.rotation.x=rx;g.add(o);return o;};
-    add(new THREE.CylinderGeometry(0.095,0.145,0.38,20),0,0.475,0.015,-0.20);
-    const skull=add(new THREE.SphereGeometry(0.115,20,14),0,0.725,-0.045,-0.14);
-    skull.scale.set(0.88,0.95,1.15);
-    const muz=add(new THREE.SphereGeometry(0.085,18,12),0,0.706,-0.172,-0.08);
-    muz.scale.set(0.70,0.66,1.38);
-    add(new THREE.ConeGeometry(0.036,0.145,8),0.060,0.858,0.020,-0.22);
-    add(new THREE.ConeGeometry(0.036,0.145,8),-0.060,0.858,0.020,-0.22);
-    add(new THREE.BoxGeometry(0.058,0.32,0.095),0,0.560,0.100,-0.22);
+    add(new THREE.CylinderGeometry(0.100,0.175,0.30,20),0,0.15,0.010,-0.24);
+    add(new THREE.CylinderGeometry(0.115,0.155,0.22,20),0,0.33,0.020,-0.30);
+    const skull=add(new THREE.SphereGeometry(0.135,20,14),0,0.485,-0.055,-0.16);
+    skull.scale.set(0.84,1.00,1.20);
+    const muz=add(new THREE.SphereGeometry(0.092,18,12),0,0.470,-0.210,-0.06);
+    muz.scale.set(0.72,0.70,1.45);
+    const jaw=add(new THREE.SphereGeometry(0.070,14,10),0,0.418,-0.185,0.10);
+    jaw.scale.set(0.80,0.62,1.30);
+    add(new THREE.ConeGeometry(0.040,0.155,8),0.070,0.640,0.010,-0.24);
+    add(new THREE.ConeGeometry(0.040,0.155,8),-0.070,0.640,0.010,-0.24);
+    add(new THREE.BoxGeometry(0.070,0.34,0.110),0,0.400,0.120,-0.26);
+    g.scale.setScalar(topY/0.70);
     return g;
   }
+
   function makePiece(type,color){
     const g=new THREE.Group();
     const body=color==='w'?COL.wPiece:COL.bPiece;
     const matOpt=color==='w'?{roughness:0.34,metalness:0.05}:{roughness:0.22,metalness:0.22};
-    const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),26);
-    const m=new THREE.Mesh(geo,mat(body,matOpt));
-    g.add(m);
+    const geo=new THREE.LatheGeometry(P[type].map(p=>new THREE.Vector2(p[0],p[1])),28);
+    g.add(new THREE.Mesh(geo,mat(body,matOpt)));
     const extra=(geo2,y)=>{const mm=new THREE.Mesh(geo2,mat(body,matOpt)); mm.position.y=y; g.add(mm); return mm;};
-    if(type==='p') extra(new THREE.SphereGeometry(0.132,16,12),0.698);
+    if(type==='p') extra(new THREE.SphereGeometry(0.122,18,14),0.600);
     if(type==='r'){
-      extra(new THREE.CylinderGeometry(0.255,0.235,0.075,22),0.612);   /* crown disc */
       for(let i=0;i<8;i++){
         const a=i*Math.PI/4;
-        const m2=extra(new THREE.BoxGeometry(0.115,0.165,0.115),0.712);
-        m2.position.set(Math.cos(a)*0.205,0.712,Math.sin(a)*0.205);
+        const m2=extra(new THREE.BoxGeometry(0.100,0.190,0.100),0.810);
+        m2.position.set(Math.cos(a)*0.190,0.810,Math.sin(a)*0.190);
         m2.rotation.y=-a;
       }
     }
-    if(type==='b') extra(new THREE.SphereGeometry(0.05,12,10),0.925);
+    if(type==='b'){
+      const mitre=extra(new THREE.SphereGeometry(0.150,20,16),0.860);
+      mitre.scale.set(0.94,1.20,0.94);
+      extra(new THREE.SphereGeometry(0.038,12,10),1.055);
+      const slotMat=new THREE.MeshStandardMaterial({color:new THREE.Color(body).multiplyScalar(0.66),roughness:0.6,metalness:0.05});
+      const slot=new THREE.Mesh(new THREE.BoxGeometry(0.030,0.235,0.075),slotMat);
+      slot.position.set(0,0.900,0.118); slot.rotation.x=-0.30; slot.rotation.z=0.22;
+      g.add(slot);
+    }
     if(type==='n'){
-      const head=knightHead(body,matOpt);
-      head.rotation.y=color==='w'?Math.PI-0.60:Math.PI+0.60;   /* muzzle toward the player on both sides */
-      head.scale.setScalar(1.12);
+      const head=knightHead(body,matOpt,H.n-0.285);
+      head.position.y=0.285;
+      head.rotation.y=color==='w'?Math.PI-0.55:Math.PI+0.55;
       g.add(head);
     }
     if(type==='q'){
-      for(let i=0;i<9;i++){
-        const a=i*2*Math.PI/9;
-        extra(new THREE.ConeGeometry(0.046,0.115,8),0.905).position.set(Math.cos(a)*0.168,0.905,Math.sin(a)*0.168);
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4;
+        const c=extra(new THREE.ConeGeometry(0.050,0.250,10),0.925);
+        c.position.set(Math.cos(a)*0.158,0.925,Math.sin(a)*0.158);
       }
-      extra(new THREE.SphereGeometry(0.058,14,10),0.945);
+      extra(new THREE.SphereGeometry(0.078,16,12),1.030);
     }
     if(type==='k'){
-      extra(new THREE.BoxGeometry(0.075,0.235,0.075),1.03);
-      extra(new THREE.BoxGeometry(0.195,0.075,0.075),1.075);
+      extra(new THREE.CylinderGeometry(0.145,0.165,0.075,20),0.965);
+      extra(new THREE.BoxGeometry(0.072,0.330,0.072),1.145);
+      extra(new THREE.BoxGeometry(0.200,0.072,0.072),1.215);
     }
     return g;
   }
