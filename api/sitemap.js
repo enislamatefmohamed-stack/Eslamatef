@@ -5,6 +5,9 @@
 const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai';
 const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U';
 
+// Courses no longer offered on the platform: keep them out of the sitemap.
+const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
+
 function escapeXml(unsafe) {
   return (unsafe || '')
     .toString()
@@ -60,6 +63,7 @@ module.exports = async function handler(req, res) {
     for (const doc of coursesDocs) {
       const courseId = doc.name ? doc.name.split('/').pop() : null;
       if (!courseId) continue;
+      if (HIDDEN_COURSES.has(courseId)) continue;
 
       const fields = doc.fields || {};
       const isPublished = fields.isPublished ? fields.isPublished.booleanValue !== false : true;
