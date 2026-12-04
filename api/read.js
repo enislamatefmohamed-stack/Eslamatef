@@ -159,7 +159,7 @@ module.exports = async function handler(req, res) {
       const C = courses.filter(live).sort((x, y) => String(x.number).localeCompare(String(y.number)));
       const cardC = (c) => `<a class="card" href="/read/course/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
       const cardA = (x) => `<a class="card" href="/read/article/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
-      const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون وروبلوكس والذكاء الاصطناعي، مع م. إسلام عاطف.',
+      const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون والذكاء الاصطناعي، مع م. إسلام عاطف.',
         '<a class="btn cy" href="/">ابدأ التعلّم في المنصة</a><a class="btn ol" href="#courses">استكشف الكورسات</a>');
       const body = `<main class="wrap">
 <h2 class="sec" id="courses">الكورسات</h2><div class="grid">${C.map(cardC).join('')}</div>
