@@ -955,7 +955,7 @@ class _HomePageState extends State<HomePage> {
                   onPressed: () => Navigator.of(context).pushNamed('/courses'),
                   icon: const Icon(Icons.school_rounded, size: 16),
                   label: Text(
-                    "استكشف جميع الكورسات الـ 8 المعتمدة ←",
+                    "استكشف جميع الكورسات الـ 5 المعتمدة ←",
                     style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 13),
                   ),
                   style: OutlinedButton.styleFrom(
