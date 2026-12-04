@@ -392,7 +392,7 @@ class _HomePageState extends State<HomePage> {
                           hoverBgColor: const Color(0xFF00E5FF).withOpacity(0.12),
                           textColor: Colors.white,
                           borderColor: const Color(0xFF00E5FF).withOpacity(0.5),
-                          label: "استكشف الكورسات الـ 8 ←",
+                          label: "استكشف الكورسات الـ 5 ←",
                           isPrimary: false,
                           isMobile: isMobile,
                         ),
@@ -413,7 +413,7 @@ class _HomePageState extends State<HomePage> {
   // =========================================================================
   Widget _buildTrustBar(bool isMobile, double screenWidth, bool isDark) {
     final metrics = [
-      {"icon": Icons.school_rounded, "number": "8", "label": "كورسات تخصصية متدرجة من الصفر"},
+      {"icon": Icons.school_rounded, "number": "5", "label": "كورسات تخصصية متدرجة من الصفر"},
       {"icon": Icons.videocam_rounded, "number": "+500", "label": "ساعة تدريب تفاعلية عبر Zoom"},
       {"icon": Icons.smart_toy_rounded, "number": "+30", "label": "مشروع ولعبة برمجية عملية"},
       {"icon": Icons.verified_user_rounded, "number": "100%", "label": "متابعة وتقارير دورية مستمرة لولي الأمر"},
