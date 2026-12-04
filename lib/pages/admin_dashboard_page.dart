@@ -79,7 +79,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     {
       "id": "07_cybersecurity",
       "number": "07",
-      "title": "كورس الأمان السيبراني والدفاع الرقمي",
+      "title": "كورس الهاكر الأخلاقي",
       "category": "أمان وحماية الأنظمة",
       "image": "assets/images/courses/course_07.png",
       "badge": "قريباً ⏳",
