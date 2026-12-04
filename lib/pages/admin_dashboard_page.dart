@@ -50,15 +50,6 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       "badgeColor": const Color(0xFF8B5CF6),
     },
     {
-      "id": "03_scratch",
-      "number": "03",
-      "title": "كورس سكراتش وصناعة الألعاب",
-      "category": "برمجة مرئية بالبلوكات",
-      "image": "assets/images/courses/course_03.png",
-      "badge": "قريباً ⏳",
-      "badgeColor": const Color(0xFF10B981),
-    },
-    {
       "id": "04_python",
       "number": "04",
       "title": "كورس لغة بايثون للأطفال واليافعين",
@@ -93,15 +84,6 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       "image": "assets/images/courses/course_07.png",
       "badge": "قريباً ⏳",
       "badgeColor": const Color(0xFFEF4444),
-    },
-    {
-      "id": "08_roblox_lua",
-      "number": "08",
-      "title": "كورس برمجة ألعاب روبلوكس بلغة Lua",
-      "category": "صناعة ألعاب 3D",
-      "image": "assets/images/courses/course_08.png",
-      "badge": "قريباً ⏳",
-      "badgeColor": const Color(0xFFEC4899),
     },
   ];
 
