@@ -51,6 +51,10 @@ async function list(col) {
 const live = (x) => x.isPublished !== false && x.status !== 'مسودة' &&
   !(x.scheduledPublishDate && new Date(x.scheduledPublishDate) > new Date());
 
+// Courses no longer offered on the platform: their Firestore records stay, but they are
+// hidden from the crawlable pages so the site only lists the courses that are actually running.
+const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
+
 // Pull title + body text out of a stored full HTML document.
 function parseDoc(html) {
   html = html || '';
@@ -156,7 +160,7 @@ module.exports = async function handler(req, res) {
     if (!kind) {
       const [arts, courses] = await Promise.all([list('articles'), list('courses')]);
       const A = arts.filter(live).sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)));
-      const C = courses.filter(live).sort((x, y) => String(x.number).localeCompare(String(y.number)));
+      const C = courses.filter(live).filter((c) => !HIDDEN_COURSES.has(c._id)).sort((x, y) => String(x.number).localeCompare(String(y.number)));
       const cardC = (c) => `<a class="card" href="/read/course/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
       const cardA = (x) => `<a class="card" href="/read/article/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
       const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون والذكاء الاصطناعي، مع م. إسلام عاطف.',
@@ -187,7 +191,7 @@ module.exports = async function handler(req, res) {
     }
     if ((kind === 'course' && a) || (kind === 'lesson' && a && b)) {
       const courses = await list('courses');
-      const c = courses.find((y) => y._id === a && live(y));
+      const c = courses.find((y) => y._id === a && live(y) && !HIDDEN_COURSES.has(y._id));
       if (!c) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
       const lessons = (c.lessons || []).filter((l) => l && l.id && live(l));
       const lessonLinks = lessons.map((l) => `<li><a href="/read/lesson/${encodeURIComponent(a)}/${encodeURIComponent(l.id)}">${esc(l.title)}</a></li>`).join('');
