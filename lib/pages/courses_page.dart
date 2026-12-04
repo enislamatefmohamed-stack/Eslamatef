@@ -485,7 +485,7 @@ class _CoursesPageState extends State<CoursesPage> {
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: Text(
-                      "المسارات البرمجية المعتمدة (8 كورسات تخصصية متدرجة)",
+                      "المسارات البرمجية المعتمدة (5 كورسات تخصصية متدرجة)",
                       style: GoogleFonts.cairo(fontSize: 12.5, fontWeight: FontWeight.bold, color: const Color(0xFF00E5FF)),
                     ),
                   ),
