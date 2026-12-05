@@ -135,7 +135,7 @@ const CSS = `
 .emp{max-width:600px;margin:40px auto;text-align:center;color:var(--mut);padding:0 14px}
 .ar.wide{max-width:1000px}
 .art{overflow-wrap:anywhere;border-radius:20px;overflow:hidden}.art img{max-width:100%;height:auto}
-.art pre,.prose pre{max-width:100%}.art table{max-width:100%;display:block;overflow:auto;border-collapse:collapse}.art th,.art td{min-width:120px;overflow-wrap:normal;word-break:normal;vertical-align:top}.art .table-responsive{overflow-x:auto;max-width:100%}
+.art pre,.prose pre{max-width:100%}.art table{max-width:100%;display:block;overflow:auto;border-collapse:collapse;table-layout:auto}.art th,.art td{min-width:150px!important;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important;vertical-align:top}.art .table-responsive{overflow-x:auto;max-width:100%}
 .art .article-header,.art .article-header h1,.art .article-header h2{color:#fff}
 .art .article-header p,.art .article-header div,.art .article-header span,.art .article-header li,.art .article-header small{color:#e2e8f0}
 .ar{max-width:900px;margin:0 auto;padding:18px 14px 0}
