@@ -10,29 +10,44 @@ const SECRET = process.env.ADMIN_COOKIE_SECRET || 'ea-' + KEY.slice(-12);
 const WEEK = 60 * 60 * 24 * 7;
 
 const sign = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
-function setCookie(res, uid, email) {
+function setCookie(res, uid, email, token) {
   const ts = Math.floor(Date.now() / 1000);
   const body = `${uid}.${Buffer.from(email || '').toString('base64url')}.${ts}`;
   const v = `${body}.${sign(body)}`;
-  res.setHeader('Set-Cookie', `${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${WEEK}`);
+  res.setHeader('Set-Cookie', [
+    `${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${WEEK}`,
+    `admt=${token || ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3000`,
+  ]);
 }
-function clearCookie(res) { res.setHeader('Set-Cookie', `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`); }
+function clearCookie(res) {
+  res.setHeader('Set-Cookie', [
+    `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+    `admt=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+  ]);
+}
+function cookie(req, name) {
+  const raw = (req.headers.cookie || '').split(';').map((x) => x.trim()).find((x) => x.startsWith(name + '='));
+  return raw ? raw.slice(name.length + 1) : '';
+}
 function session(req) {
-  const raw = (req.headers.cookie || '').split(';').map((x) => x.trim()).find((x) => x.startsWith(COOKIE + '='));
-  if (!raw) return null;
-  const v = raw.slice(COOKIE.length + 1);
+  const v = cookie(req, COOKIE);
+  if (!v) return null;
   const i = v.lastIndexOf('.');
   const body = v.slice(0, i), sig = v.slice(i + 1);
   if (!body || sign(body) !== sig) return null;
   const [uid, em, ts] = body.split('.');
   if (Math.floor(Date.now() / 1000) - Number(ts) > WEEK) return null;
-  return { uid, email: Buffer.from(em, 'base64url').toString() };
+  return { uid, email: Buffer.from(em, 'base64url').toString(), token: cookie(req, 'admt') };
 }
 
 // The account must be a signed-in Google user whose Firestore role is admin / مدير.
 const ADMIN_ROLES = ['admin', 'مدير'];
-async function roleOf(uid) {
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}?key=${KEY}`);
+// His own Google accounts, used when the Firestore `users` doc cannot be read (the live rules deny it).
+const DEFAULT_ALLOW = ['en.islam.atef.mohamed@gmail.com', 'islam.atef.sec@gmail.com'];
+async function roleOf(uid, token) {
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}?key=${KEY}`;
+  let r = await fetch(url, token ? { headers: { Authorization: 'Bearer ' + token } } : {});
+  if (!r.ok && token) r = await fetch(url);
   if (!r.ok) return null;
   const j = await r.json();
   const f = (j.fields && j.fields.role && j.fields.role.stringValue) || '';
@@ -105,13 +120,34 @@ const fmt = (v) => {
   return d.toISOString().slice(0, 10);
 };
 
+// Reads with the signed-in user's own token first: the live rules deny anonymous reads on `users`.
+async function listAs(col, fields, token) {
+  const mask = (fields || []).map((f) => `&mask.fieldPaths=${encodeURIComponent(f)}`).join('');
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${col}?pageSize=300&key=${KEY}${mask}`;
+  const r = await fetch(url, token ? { headers: { Authorization: 'Bearer ' + token } } : {});
+  if (!r.ok) throw new Error(col + ' ' + r.status);
+  const j = await r.json();
+  return (j.documents || []).map((d) => {
+    const o = {};
+    for (const k in (d.fields || {})) {
+      const f = d.fields[k];
+      o[k] = f.stringValue !== undefined ? f.stringValue : f.booleanValue !== undefined ? f.booleanValue
+        : f.integerValue !== undefined ? Number(f.integerValue) : f.arrayValue ? (f.arrayValue.values || []).length
+        : f.timestampValue || f.doubleValue;
+    }
+    o._id = d.name.split('/').pop();
+    return o;
+  });
+}
+
 async function dashboard(host, who) {
-  const [articles, courses, users, notifs] = await Promise.all([
+  const [articles, courses, usersOrNull, notifs] = await Promise.all([
     list('articles', ['title', 'status', 'category', 'isPublished', 'updatedAt', 'createdAt']).catch(() => []),
     list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons']).catch(() => []),
-    list('users', ['name', 'fullName', 'role', 'email', 'createdAt']).catch(() => []),
+    listAs('users', ['name', 'fullName', 'role', 'email', 'createdAt'], who.token).catch(() => null),
     list('notifications', ['title', 'createdAt']).catch(() => []),
   ]);
+  const users = usersOrNull || [];
   const pub = articles.filter((a) => a.isPublished !== false && a.status !== 'مسودة');
   const drafts = articles.length - pub.length;
   const lessonCount = courses.reduce((n, c) => n + (Array.isArray(c.lessons) ? c.lessons.length : 0), 0);
@@ -140,7 +176,9 @@ async function dashboard(host, who) {
   <div class="stats">${stat(articles.length, 'مقال')}${stat(pub.length, 'منشور')}${stat(drafts, 'مسودة')}${stat(courses.length, 'كورس')}${stat(lessonCount, 'محاضرة')}${stat(users.length, 'عضو')}${stat(notifs.length, 'إشعار')}</div>
   <div class="ac"><h2>المقالات</h2><table class="tb"><thead><tr><th>العنوان</th><th>التصنيف</th><th>الحالة</th><th>آخر تحديث</th></tr></thead><tbody>${artRows}</tbody></table></div>
   <div class="ac"><h2>الكورسات</h2><table class="tb"><thead><tr><th>الكورس</th><th>محاضرات</th><th>الحالة</th></tr></thead><tbody>${courseRows}</tbody></table></div>
-  <div class="ac"><h2>الأعضاء (أول 20)</h2><table class="tb"><thead><tr><th>الاسم</th><th>الدور</th><th>التسجيل</th></tr></thead><tbody>${memberRows}</tbody></table></div>
+  <div class="ac"><h2>الأعضاء${usersOrNull ? ' (أول 20)' : ''}</h2>${usersOrNull
+    ? `<table class="tb"><thead><tr><th>الاسم</th><th>الدور</th><th>التسجيل</th></tr></thead><tbody>${memberRows}</tbody></table>`
+    : `<p style="color:var(--mut);font-size:13px;margin:0">قائمة الأعضاء محتاجة صلاحية إدارة في Firestore (القواعد الحالية بترفض القراءة). باقي الأقسام شغالة عادي.</p>`}</div>
   <div class="ac" style="color:var(--mut);font-size:13px">هذه النسخة للعرض فقط. الإضافة والتعديل لسه في لوحة Flutter.</div>
   </div><style>${CSS2}</style>`;
   return page({ host, path: '/admin', title: 'لوحة التحكم', description: 'لوحة تحكم الموقع', body, current: '', noFab: true });
@@ -173,12 +211,14 @@ module.exports = async function handler(req, res) {
     } catch (e) { j = {}; }
     const u = j && j.users && j.users[0];
     if (!u) { res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'جلسة غير صالحة' })); }
-    const role = await roleOf(u.localId).catch(() => null);
-    if (!ADMIN_ROLES.includes(String(role || '').trim())) {
+    const role = await roleOf(u.localId, idToken).catch(() => null);
+    const allow = DEFAULT_ALLOW.concat((process.env.ADMIN_EMAILS || '').split(',')).map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const byEmail = u.email && allow.includes(String(u.email).toLowerCase());
+    if (!byEmail && !ADMIN_ROLES.includes(String(role || '').trim())) {
       res.statusCode = 403;
-      return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش حساب إدارة' }));
+      return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش حساب إدارة: ' + (u.email || '') }));
     }
-    setCookie(res, u.localId, u.email || '');
+    setCookie(res, u.localId, u.email || '', idToken);
     return res.end(JSON.stringify({ ok: true }));
   }
 
