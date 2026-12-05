@@ -30,7 +30,7 @@ const CSS = `
 .pl .tb h1{flex:1;margin:0;font-size:19px;font-weight:900;min-width:150px}.pl .tb a{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px}
 .pl iframe{display:block;width:100%;border:1px solid var(--bd);border-radius:18px;background:#fff}
 .pl iframe.lf{height:600px}
-.pl iframe.gf{height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:520px}
+.pl iframe.gf{height:460px;height:min(460px,calc(100dvh - 160px));min-height:380px}
 @media(min-width:900px){.ph h1{font-size:32px}}
 `;
 
