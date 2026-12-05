@@ -305,7 +305,7 @@ async function lessonsBody(host) {
     <p class="lead" style="margin:0">يمكنك إضافة الدروس والفيديوهات من لوحة التحكم.</p>
   </div></div>`;
 
-  return `<div class="wrap" style="min-height:calc(100dvh - 260px)">
+  return `<style>${CSS}</style><div class="wrap" style="min-height:calc(100dvh - 260px)">
   <div class="sect" style="margin-top:18px"><div class="crd" style="text-align:center;padding:26px 18px">
     <span class="pill2">مكتبة المناهج والشروحات التفاعلية</span>
     <h1 class="h1" style="margin:16px 0 0;line-height:1.5">مناهج دراسية وفيديوهات تعليمية مع شرح تفصيلي واختبار لكل درس</h1>
