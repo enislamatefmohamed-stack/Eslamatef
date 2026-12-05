@@ -15,7 +15,7 @@ function walk(dir, rel, pick) {
 // Article cover images (first image of each article) and every course/hero/logo image.
 walk(path.join(out, 'images/articles'), 'images/articles', (n) => /^1\.(png|jpe?g)$/i.test(n));
 walk(path.join(out, 'assets/assets/images/courses'), 'assets/images/courses', (n) => /\.(png|jpe?g)$/i.test(n));
-for (const f of ['hero_classroom.jpg', 'logo.jpeg']) {
+for (const f of ['hero_classroom.jpg', 'logo.jpeg', 'islam.png']) {
   const p = path.join(out, 'assets/assets/images', f);
   if (fs.existsSync(p)) jobs.push([p, 'assets/images/' + f]);
 }
@@ -23,7 +23,7 @@ for (const f of ['hero_classroom.jpg', 'logo.jpeg']) {
   let n = 0, saved = 0;
   for (const [src, rel] of jobs) {
     const dst = path.join(out, 't', rel.replace(/\.(png|jpe?g)$/i, '.webp'));
-    const w = /hero_/.test(rel) ? 1000 : /logo/.test(rel) ? 96 : 640;
+    const w = /hero_/.test(rel) ? 1000 : /logo/.test(rel) ? 96 : /islam/.test(rel) ? 280 : 640;
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     try {
       await sharp(src).resize({ width: w, withoutEnlargement: true }).webp({ quality: 72 }).toFile(dst);
