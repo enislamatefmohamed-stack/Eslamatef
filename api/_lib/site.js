@@ -64,7 +64,7 @@ html[data-theme=dark]{--bg:#0B0F19;--card:#111827;--bd:#1F293D;--ink:#F9FAFB;--m
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 body.nofab{padding-bottom:0}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
@@ -269,7 +269,7 @@ var out=[];(j.documents||[]).forEach(function(x){var f=x.fields||{},g=function(k
 out.sort(function(a,b){return b.c.localeCompare(a.c)});
 var el=$('nl');if(!out.length){el.innerHTML='<p style="color:var(--mut);text-align:center;margin:18px 0">لا توجد إشعارات جديدة حالياً</p>';return}
 el.innerHTML='';out.forEach(function(n){var b=d.createElement('div');b.className='nt';var t=d.createElement('b');t.textContent=n.t;var p=d.createElement('div');p.textContent=n.b.replace(/<[^>]+>/g,' ');var s=d.createElement('small');s.style.color='var(--mut)';s.textContent='من: '+n.s;b.appendChild(t);b.appendChild(p);b.appendChild(s);el.appendChild(b)})}).catch(function(){$('nl').textContent='تعذر تحميل الإشعارات'})};
-var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(){fb.classList.add('off');clearTimeout(ft);ft=setTimeout(function(){fb.classList.remove('off')},420)},{passive:true})}
+var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(){fb.classList.add('off');clearTimeout(ft);ft=setTimeout(function(){if(!fb.dataset.ft)fb.classList.remove('off')},420)},{passive:true});var fo=d.querySelector('.foot');if(fo&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fb.dataset.ft=es[0].isIntersecting?'1':'';fb.classList.toggle('off',es[0].isIntersecting)},{rootMargin:'0px 0px -10% 0px'}).observe(fo)}}
 })();`;
 
 const CACHE = 'public, max-age=0, must-revalidate, s-maxage=600, stale-while-revalidate=60';
