@@ -168,7 +168,7 @@ function f(){var s=(q.value||'').trim().toLowerCase(),n=0;cs2.forEach(function(c
 q.oninput=f;cs.forEach(function(b){b.onclick=function(){cat=b.getAttribute('data-c');cs.forEach(function(x){x.classList.toggle('on',x===b)});f()}})})();`;
 
 const SHARE_JS = `(function(){var b=document.getElementById('shb');if(!b)return;b.onclick=function(){var u=location.origin+'/blog?id='+b.getAttribute('data-id');
-if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='تم نسخ الرابط ✓'});else prompt('انسخ الرابط',u)}})();`;
+if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='تم نسخ الرابط '});else prompt('انسخ الرابط',u)}})();`;
 
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
@@ -188,7 +188,7 @@ module.exports = async function handler(req, res) {
       const chips = [`<button type="button" class="ch on" data-c="الكل">الكل<b>${A.length}</b></button>`]
         .concat([...groups].map(([k, g]) => `<button type="button" class="ch" data-c="${esc(k)}">${esc(g.label)}<b>${g.n}</b></button>`)).join('');
       const body = `<style>${CSS}</style>
-<section class="bh"><div class="bx"><span class="tag">📚 المقالات والتدوينات البرمجية</span><h1>مدونة التقنية والبرمجة والذكاء الاصطناعي</h1><p>شروحات مقالية متخصصة، أدلة إرشادية ممتعة، وأحدث أسرار علوم الحاسب والذكاء الاصطناعي مع م. إسلام عاطف.</p>
+<section class="bh"><div class="bx"><span class="tag"> المقالات والتدوينات البرمجية</span><h1>مدونة التقنية والبرمجة والذكاء الاصطناعي</h1><p>شروحات مقالية متخصصة، أدلة إرشادية ممتعة، وأحدث أسرار علوم الحاسب والذكاء الاصطناعي مع م. إسلام عاطف.</p>
 <input class="sr" id="q" type="search" placeholder="ابحث في المقالات والمواضيع..." aria-label="بحث"></div></section>
 <div class="cats">${chips}</div>
 <div class="ag">${A.map((a, i) => card(a, i < 2)).join('')}</div>
@@ -216,7 +216,7 @@ module.exports = async function handler(req, res) {
     // A full stored page brings its own title block (like the app, which skips its own card for these).
     const head = full ? '' : `<header class="ah"><span class="ct">${esc(x.category || 'عام')}</span><h1>${esc(x.title || 'مقال')}</h1>${x.createdAt ? `<div class="dt">${esc(arDate(x.createdAt))}</div>` : ''}</header>`;
     const art = full ? `<article class="art"><style>${d.css}</style>${d.body}</article>` : `<article class="prose">${d.body}</article>`;
-    const body = `<style>${CSS}</style><main class="ar${full ? ' wide' : ''}"><div class="top2"><a class="bk2" href="/blog">→ كل المقالات</a><button type="button" class="shb" id="shb" data-id="${esc(x._id)}">🔗 مشاركة المقال</button></div>
+    const body = `<style>${CSS}</style><main class="ar${full ? ' wide' : ''}"><div class="top2"><a class="bk2" href="/blog">→ كل المقالات</a><button type="button" class="shb" id="shb" data-id="${esc(x._id)}"> مشاركة المقال</button></div>
 ${head}${art}</main>${rel}`;
     return send(res, 200, page({
       host, path: `/blog?id=${encodeURIComponent(x._id)}`, current: '/blog', body, extraJs: SHARE_JS, image,
