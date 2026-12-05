@@ -47,6 +47,14 @@
       "dest": "/api/courses.js?course=$1&lesson=$2"
     },
     {
+      "src": "^/admin/?$",
+      "dest": "/api/admin.js"
+    },
+    {
+      "src": "^/admin/(login|logout)/?$",
+      "dest": "/api/admin.js"
+    },
+    {
       "src": "^/about/?$",
       "dest": "/api/pages.js?page=about"
     },
