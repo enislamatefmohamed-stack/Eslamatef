@@ -64,6 +64,22 @@ function parseDoc(html) {
   body = body.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<iframe[\s\S]*?<\/iframe>/gi, '').replace(/\son\w+="[^"]*"/gi, '')
     .replace(/javascript:/gi, '');
+  // Mobile scroll performance: every article image in this pipeline is a 1672x941 PNG of about
+  // 2 MB, and the stored article HTML gives them no dimensions and no lazy loading. That meant
+  // ~9 MB of images fetched and decoded before the reader scrolled a single pixel, plus a layout
+  // jump for every image as it decoded. Reserve the real aspect ratio and defer the ones below
+  // the fold. CSS keeps height:auto, so a future image with a different ratio still renders
+  // correctly; only the pre-load reservation would be approximate.
+  let n = 0;
+  body = body.replace(/<img\b([^>]*)>/gi, (m, a) => {
+    let attrs = a;
+    const first = n++ === 0;
+    if (!/\bwidth=/i.test(attrs) || !/\bheight=/i.test(attrs)) attrs += ' width="1672" height="941"';
+    if (!/\bloading=/i.test(attrs)) attrs += first ? ' loading="eager"' : ' loading="lazy"';
+    if (!/\bdecoding=/i.test(attrs)) attrs += ' decoding="async"';
+    if (first && !/\bfetchpriority=/i.test(attrs)) attrs += ' fetchpriority="high"';
+    return `<img${attrs}>`;
+  });
   const text = body.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   return { title: t ? t.replace(/\s+/g, ' ').trim() : '', body, text };
 }
@@ -193,7 +209,7 @@ const relatedBlock = (items) => {
     const im = y.imageUrl || y.image;
     const dt = arDate(y.createdAt);
     return `<a class="card rel-card" href="/read/article/${encodeURIComponent(y._id)}">` +
-      (im ? `<img loading="lazy" decoding="async" src="${esc(assetUrl(im))}" alt="${esc(y.title)}">` : '') +
+      (im ? `<img loading="lazy" decoding="async" width="1672" height="941" src="${esc(assetUrl(im))}" alt="${esc(y.title)}">` : '') +
       `<div class="b"><h3>${esc(y.title)}</h3>${dt ? `<p class="dt">${esc(dt)}</p>` : ''}</div></a>`;
   }).join('');
   return `<h2 class="sec">مقالات ذات صلة</h2><div class="grid rel">${cards}</div>`;
@@ -216,7 +232,7 @@ module.exports = async function handler(req, res) {
       const A = arts.filter(live).sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)));
       const C = courses.filter(live).filter((c) => !HIDDEN_COURSES.has(c._id)).sort((x, y) => String(x.number).localeCompare(String(y.number)));
       const cardC = (c) => `<a class="card" href="/read/course/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
-      const cardA = (x) => `<a class="card" href="/read/article/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
+      const cardA = (x) => `<a class="card" href="/read/article/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" decoding="async" width="1672" height="941" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
       const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون والذكاء الاصطناعي، مع م. إسلام عاطف.',
         '<a class="btn cy" href="/">ابدأ التعلّم في المنصة</a><a class="btn ol" href="#courses">استكشف الكورسات</a>');
       const body = `<main class="wrap">
