@@ -47,6 +47,18 @@
       "dest": "/api/courses.js?course=$1&lesson=$2"
     },
     {
+      "src": "^/about/?$",
+      "dest": "/api/pages.js?page=about"
+    },
+    {
+      "src": "^/contact/?$",
+      "dest": "/api/pages.js?page=contact"
+    },
+    {
+      "src": "^/privacy/?$",
+      "dest": "/api/pages.js?page=privacy"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },
