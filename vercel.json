@@ -27,6 +27,14 @@
       "dest": "/api/sitemap.js"
     },
     {
+      "src": "^/(?:blog|articles)/?$",
+      "dest": "/api/blog.js"
+    },
+    {
+      "src": "^/(?:blog|articles)/([^/.]+)/?$",
+      "dest": "/api/blog.js?id=$1"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },
