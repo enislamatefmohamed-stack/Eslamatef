@@ -28,9 +28,14 @@ const CSS = `
 .emp{max-width:600px;margin:40px auto;text-align:center;color:var(--mut);padding:0 14px}
 .pl{max-width:1100px;margin:0 auto;padding:16px 14px 0}.pl .tb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .pl .tb h1{flex:1;margin:0;font-size:19px;font-weight:900;min-width:150px}.pl .tb a{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px}
-.pl iframe{display:block;width:100%;height:calc(100vh - 170px);min-height:480px;border:1px solid var(--bd);border-radius:18px;background:#fff}
+.pl iframe{display:block;width:100%;border:1px solid var(--bd);border-radius:18px;background:#fff}
+.pl iframe.lf{height:600px}
+.pl iframe.gf{height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:520px}
 @media(min-width:900px){.ph h1{font-size:32px}}
 `;
+
+const FIT_JS = `(function(){var f=document.getElementById('tf');if(!f)return;function r(){try{var d=f.contentDocument;if(d&&d.documentElement)f.style.height=Math.max(420,d.documentElement.scrollHeight)+'px'}catch(e){}}
+f.onload=function(){r();try{new ResizeObserver(r).observe(f.contentDocument.body)}catch(e){}setInterval(r,1500)}})();`;
 
 const FILTER_JS = `(function(){var d=document,q=d.getElementById('q'),cs=d.querySelectorAll('.ch'),it=d.querySelectorAll('[data-c]'),em=d.getElementById('emp'),cat='all';
 function f(){var s=(q&&q.value||'').trim().toLowerCase(),n=0;it.forEach(function(c){if(c.classList.contains('ch'))return;var ok=(cat==='all'||c.getAttribute('data-c')===cat)&&(!s||c.getAttribute('data-t').indexOf(s)>-1);c.hidden=!ok;if(ok)n++});em.hidden=n>0}
@@ -52,8 +57,8 @@ module.exports = async function handler(req, res) {
       if (id) {
         const t = TOOLS.find((x) => x.id === id || x.file.replace(/\.html$/, '') === id);
         if (!t) return notFound(res, host, '/tools');
-        const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(t.title)}</h1><a href="/tools/${esc(t.file)}" target="_blank" rel="noopener">فتح في نافذة كاملة ↗</a><a href="/tools">→ كل الأدوات</a></div><iframe src="/tools/${esc(t.file)}" title="${esc(t.title)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads allow-modals" allow="microphone; clipboard-write"></iframe></main>`;
-        return send(res, 200, page({ host, path: `/tools?tool=${encodeURIComponent(t.id)}`, current: '/tools', body, title: `${t.title} | الأدوات الذكية | منصة إسلام عاطف`, description: t.desc.slice(0, 155) }), CACHE);
+        const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(t.title)}</h1><a href="/tools/${esc(t.file)}" target="_blank" rel="noopener">فتح في نافذة كاملة ↗</a><a href="/tools">→ كل الأدوات</a></div><iframe id="tf" class="lf" src="/tools/${esc(t.file)}" title="${esc(t.title)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads allow-modals" allow="microphone; clipboard-write"></iframe></main>`;
+        return send(res, 200, page({ host, path: `/tools?tool=${encodeURIComponent(t.id)}`, current: '/tools', body, title: `${t.title} | الأدوات الذكية | منصة إسلام عاطف`, description: t.desc.slice(0, 155), extraJs: FIT_JS, noFab: true }), CACHE);
       }
       const cats = [...new Set(TOOLS.map((t) => t.cat))];
       const body = `<style>${CSS}</style><section class="ph"><div class="bx"><span class="tag">خصوصية تامة · معالجة 100% داخل جهازك دون رفع أي بيانات</span><h1>الأدوات الذكية والبرمجية</h1><p>مجموعة أدوات مجانية متكاملة لملفات الـ PDF، الميديا، الأكواد البرمجية، وتحسين الإنتاجية</p><input class="sr" id="q" type="search" placeholder="ابحث في الأدوات (مثال: PDF, صور, QR, بايثون)..." aria-label="بحث"></div></section>
@@ -67,8 +72,8 @@ module.exports = async function handler(req, res) {
     if (id) {
       const g = GAMES.find((x) => x.id === id);
       if (!g) return notFound(res, host, '/games');
-      const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(g.name)}</h1><a href="${esc(gameUrl(g).replace('&embed=1', ''))}" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a><a href="/games">→ كل الألعاب</a></div><iframe src="${esc(gameUrl(g))}" title="${esc(g.name)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="fullscreen"></iframe></main>`;
-      return send(res, 200, page({ host, path: `/games?game=${encodeURIComponent(g.id)}`, current: '/games', body, title: `${g.name} | مكتبة الألعاب | منصة إسلام عاطف`, description: (g.sub || g.name).slice(0, 155) }), CACHE);
+      const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(g.name)}</h1><a href="${esc(gameUrl(g).replace('&embed=1', ''))}" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a><a href="/games">→ كل الألعاب</a></div><iframe class="gf" src="${esc(gameUrl(g))}" title="${esc(g.name)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="fullscreen"></iframe></main>`;
+      return send(res, 200, page({ host, path: `/games?game=${encodeURIComponent(g.id)}`, current: '/games', body, title: `${g.name} | مكتبة الألعاب | منصة إسلام عاطف`, description: (g.sub || g.name).slice(0, 155), noFab: true }), CACHE);
     }
     const catOf = (c) => CATS.find((x) => x.id === c) || CATS[1];
     const body = `<style>${CSS}</style><section class="ph"><div class="bx"><span class="tag">ألعاب ذكاء 3D · من عمر 5 حتى 12 سنة وما فوق</span><h1>مكتبة الألعاب التفاعلية ثلاثية الأبعاد</h1><p>كل الألعاب في نفس الصفحة — دوس على أي لعبة وتلعبها في الحال، مجاناً وبدون تحميل</p></div></section>
