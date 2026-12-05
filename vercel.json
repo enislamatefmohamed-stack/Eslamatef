@@ -35,6 +35,18 @@
       "dest": "/api/blog.js?id=$1"
     },
     {
+      "src": "^/courses/?$",
+      "dest": "/api/courses.js"
+    },
+    {
+      "src": "^/courses/([^/.]+)/?$",
+      "dest": "/api/courses.js?course=$1"
+    },
+    {
+      "src": "^/courses/([^/.]+)/([^/.]+)/?$",
+      "dest": "/api/courses.js?course=$1&lesson=$2"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },
