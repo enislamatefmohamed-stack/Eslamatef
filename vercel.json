@@ -55,6 +55,10 @@
       "dest": "/api/admin.js"
     },
     {
+      "src": "^/(?:lessons|curricula)/?$",
+      "dest": "/api/pages.js"
+    },
+    {
       "src": "^/about/?$",
       "dest": "/api/pages.js?page=about"
     },
