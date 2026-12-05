@@ -84,7 +84,7 @@ const CSS = `
 .cc .st{position:absolute;top:12px;inset-inline-start:12px;border-radius:8px;padding:5px 10px;font-weight:800;font-size:11px;color:#fff}
 .cc .tx{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.cc h3{margin:0;font-size:16.5px;font-weight:900;line-height:1.4}
 .cc .ca{font-size:12.5px;font-weight:800}.cc .ds{color:var(--mut);font-size:13px;line-height:1.7}
-.cc .bt{margin-top:auto;display:block;text-align:center;border-radius:12px;padding:11px;font-weight:800;font-size:14px;background:var(--p);color:#fff}
+.cc .bt{margin-top:auto;align-self:flex-start;display:inline-block;text-align:center;padding-inline:22px!important;border-radius:12px;padding:11px;font-weight:800;font-size:14px;background:var(--p);color:#fff}
 .cc .soon{margin-top:8px;align-self:flex-start;background:var(--hov);border:1px solid var(--bd);color:var(--mut);border-radius:8px;padding:6px 12px;font-weight:800;font-size:12px}
 .cd1{max-width:1000px;margin:0 auto;padding:18px 14px 0}.cr{font-size:13px;color:var(--mut);margin-bottom:12px}.cr a{color:var(--p);font-weight:700}
 .hd1{background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden;margin-bottom:16px}
@@ -105,11 +105,15 @@ const CSS = `
 .prose h2,.prose h3{margin:1.5em 0 .5em;line-height:1.5}.prose img{max-width:100%;height:auto;border-radius:12px;display:block;margin:12px auto}
 .prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow:auto;direction:ltr;text-align:left}
 .prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px}
+.lf{display:block;width:100%;border:1px solid var(--bd);border-radius:20px;background:#fff}
 .pn2{display:flex;gap:10px;justify-content:space-between;margin:16px 0}.pn2 a{flex:1;text-align:center;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:11px;font-weight:800;font-size:13.5px}
 .note{margin:14px 0;border:1px dashed var(--bd);border-radius:12px;padding:12px 14px;color:var(--mut2);font-size:13px;line-height:1.7}.note a{color:var(--p);font-weight:800}
 @media(min-width:900px){.ch1 h1{font-size:32px}.hd1 h1{font-size:30px}.prose{padding:30px 34px}}
 `;
 const VID_JS = `(function(){var b=document.getElementById('pv');if(!b)return;b.onclick=function(){var v=b.parentNode,i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-v')+'?autoplay=1&rel=0';i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.title='video';v.innerHTML='';v.appendChild(i)}})();`;
+
+const FRAME_JS = `(function(){var f=document.getElementById('lf');if(!f)return;function r(){try{var d=f.contentDocument;if(d&&d.documentElement)f.style.height=Math.max(300,d.documentElement.scrollHeight)+'px'}catch(e){}}
+f.onload=function(){r();try{new ResizeObserver(r).observe(f.contentDocument.body)}catch(e){}setInterval(r,1500)}})();`;
 
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
@@ -139,7 +143,7 @@ module.exports = async function handler(req, res) {
     if (!lid) {
       const tot = lessons.length;
       const mods = modules(lessons).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((l) => `<li><a href="${lessonHref(cid, l.id)}"><span class="no">${esc(l.number != null ? l.number : '•')}</span><span class="t">${esc(l.title)}</span>${dur(l) ? `<span class="d">${esc(dur(l))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('');
-      const body = `<style>${CSS}</style><main class="cd1">${crumbs} / ${esc(title)}</div><header class="hd1"><div class="im">${imgTag((off && off.image) || c.image, title, 1000, 437, true)}</div><div class="in"><span class="ct">${esc((off && off.category) || c.category || '')}</span><h1>${esc(title)}</h1><p>${esc((off && off.desc) || c.desc || '')}</p><div class="meta"><span>🎬 ${tot} ${tot <= 10 ? 'محاضرات' : 'محاضرة'}</span>${totalDur(lessons) ? `<span>⏱ ${esc(totalDur(lessons))}</span>` : ''}<span>مجاني</span></div>${lessons[0] ? `<a class="go1" href="${lessonHref(cid, lessons[0].id)}">ابدأ مشاهدة الدورة الآن 🎬</a>` : ''}</div></header>
+      const body = `<style>${CSS}</style><main class="cd1">${crumbs} / ${esc(title)}</div><header class="hd1"><div class="im">${imgTag((off && off.image) || c.image, title, 1000, 437, true)}</div><div class="in"><span class="ct">${esc((off && off.category) || c.category || '')}</span><h1>${esc(title)}</h1><p>${esc((off && off.desc) || c.desc || '')}</p><div class="meta"><span>🎬 ${tot} ${tot <= 10 ? 'محاضرات' : 'محاضرة'}</span>${totalDur(lessons) ? `<span>⏱ ${esc(totalDur(lessons))}</span>` : ''}<span>مجاني</span></div>${lessons[0] ? `<a class="go1" href="${lessonHref(cid, lessons[0].id)}">ابدأ مشاهدة الدورة الآن 🎬</a> <a class="go1" style="background:transparent;border:1.5px solid var(--p);color:var(--p);box-shadow:none" href="/profile">سجّل بالدورة</a>` : ''}</div></header>
 <h2 style="font-size:20px;font-weight:900;margin:20px 0 12px">محتوى الدورة</h2>${mods || '<div class="note">لا توجد محاضرات منشورة حالياً في هذا الكورس. سيتم إضافة المحاضرات قريباً 🚀</div>'}</main>`;
       return send(res, 200, page({ host, path: courseHref(cid), current: '/courses', body, title: `${title} | منصة إسلام عاطف`,
         description: String((off && off.desc) || c.desc || '').slice(0, 155),
@@ -149,18 +153,26 @@ module.exports = async function handler(req, res) {
     const idx = lessons.findIndex((l) => l.id === lid);
     if (idx < 0) return notFound();
     const l = lessons[idx];
-    const vid = ytId(l);
-    const d = parseDoc(l.content || l.htmlCode);
+    const raw = String(l.htmlCode || l.content || '');
+    if (q.raw || u.searchParams.get('raw')) {
+      // The lesson's own stored page (tabs, quiz, scripts), served as-is for the iframe below.
+      res.statusCode = 200; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', CACHE);
+      return res.end(raw);
+    }
+    const isDoc = /<html|<!DOCTYPE|<body/i.test(raw);
+    const vid = /youtube\.com\/embed|youtu\.be/i.test(raw) ? '' : ytId(l);
+    const d = isDoc ? { body: '', text: '' } : parseDoc(raw);
+    const frame = isDoc ? `<iframe id="lf" class="lf" src="${lessonHref(cid, lid)}&amp;raw=1" title="${esc(l.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" style="height:700px"></iframe>` : '';
     const prev = lessons[idx - 1], next = lessons[idx + 1];
     const body = `<style>${CSS}</style><main class="cd1">${crumbs} / <a href="${courseHref(cid)}">${esc(title)}</a></div>
 <h1 style="font-size:23px;font-weight:900;line-height:1.45;margin:0 0 14px">${esc(l.title)}</h1>
 ${vid ? `<div class="vid"><img src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault.jpg" alt="${esc(l.title)}" width="480" height="360" loading="eager" decoding="async"><button type="button" id="pv" data-v="${esc(vid)}" aria-label="تشغيل الفيديو"><i></i></button></div>` : ''}
-${d.text ? `<article class="prose">${d.body}</article>` : ''}
+${frame}${d.text ? `<article class="prose">${d.body}</article>` : ''}
 <div class="pn2">${prev ? `<a href="${lessonHref(cid, prev.id)}">→ السابق</a>` : '<span style="flex:1"></span>'}${next ? `<a href="${lessonHref(cid, next.id)}">التالي ←</a>` : '<span style="flex:1"></span>'}</div>
 <div class="note">للتسجيل في الدورة وحفظ تقدمك: <a href="/profile">سجّل الدخول من هنا</a>. الاختبارات القصيرة للمحاضرات: <a href="/quiz">افتح الاختبارات</a>.</div>
 ${modules(lessons).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((x) => `<li><a href="${lessonHref(cid, x.id)}"${x.id === lid ? ' style="color:var(--p)"' : ''}><span class="no">${esc(x.number != null ? x.number : '•')}</span><span class="t">${esc(x.title)}</span>${dur(x) ? `<span class="d">${esc(dur(x))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}</main>`;
-    return send(res, 200, page({ host, path: lessonHref(cid, lid), current: '/courses', body, extraJs: VID_JS, title: `${l.title} | ${title}`,
-      description: String(d.text || title).slice(0, 155),
+    return send(res, 200, page({ host, path: lessonHref(cid, lid), current: '/courses', body, extraJs: VID_JS + FRAME_JS, title: `${l.title} | ${title}`,
+      description: String(d.text || l.title + ' | ' + title).slice(0, 155),
       ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, inLanguage: 'ar', isPartOf: { '@type': 'Course', name: title } } }), CACHE);
   } catch (e) {
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
