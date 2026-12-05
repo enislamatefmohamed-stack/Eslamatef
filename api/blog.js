@@ -136,6 +136,8 @@ const CSS = `
 .ar.wide{max-width:1000px}
 .art{overflow-wrap:anywhere;border-radius:20px;overflow:hidden}.art img{max-width:100%;height:auto}
 .art pre,.prose pre{max-width:100%}.art table{max-width:100%}
+.art .article-header,.art .article-header h1,.art .article-header h2{color:#fff}
+.art .article-header p,.art .article-header div,.art .article-header span,.art .article-header li,.art .article-header small{color:#e2e8f0}
 .ar{max-width:900px;margin:0 auto;padding:18px 14px 0}
 .ar .top2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .ar .bk2{color:var(--p);font-weight:800;font-size:14px}
