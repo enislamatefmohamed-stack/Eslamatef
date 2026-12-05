@@ -155,7 +155,7 @@ function aboutBody(host) {
 <div class="gr two">${steps.map(([s, t, d]) => `<div class="stp"><i>${s}</i><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
 
 <div class="cta"><b>جاهز تبدأ رحلة البرمجة والذكاء الاصطناعي؟</b><p>تصفح الكورسات المتاحة أو تواصل مع م. إسلام عاطف وفريق الأكاديمية مباشرة.</p>
-<div class="btns"><a class="btn2 cy" href="/courses">تصفح الكورسات 🚀</a><a class="btn2 wa" href="https://wa.me/201100665674" target="_blank" rel="noopener">محادثة واتساب 💬</a></div></div>
+<div class="btns"><a class="btn2 cy" href="/courses">تصفح الكورسات </a><a class="btn2 wa" href="https://wa.me/201100665674" target="_blank" rel="noopener">محادثة واتساب </a></div></div>
 </main>`;
 }
 
@@ -182,14 +182,14 @@ if(!j||!j.ok)throw new Error('fail');
 var t=document.getElementById('ftxt');if(t)t.textContent=name;
 var w=document.getElementById('fwa');if(w)w.href='https://wa.me/201100665674?text='+encodeURIComponent('مرحباً أستاذ إسلام، أنا '+name+'، أرسلت استفساراً بخصوص ('+type+'):\\n'+msg);
 f.hidden=true;ok.hidden=false;
-}).catch(function(){er.textContent='تعذر إرسال الرسالة الآن. جرّب مرة أخرى أو تواصل معنا على واتساب.';er.hidden=false;b.disabled=false;b.textContent='إرسال الرسالة الآن 🚀'})};
+}).catch(function(){er.textContent='تعذر إرسال الرسالة الآن. جرّب مرة أخرى أو تواصل معنا على واتساب.';er.hidden=false;b.disabled=false;b.textContent='إرسال الرسالة الآن '})};
 })();`;
 
 function contactBody(host) {
   const chans = [
-    ['#25D366', 'chat', 'محادثة واتساب سريعة ومباشرة', 'الرد المباشر مع م. إسلام عاطف وفريق الأكاديمية للاستفسارات العاجلة.', 'https://wa.me/201100665674', 'تواصل عبر واتساب الآن 💬'],
-    ['#0088CC', 'send', 'قناة ومجتمع الأكاديمية على تيليجرام', 'انضم لمتابعة جديد الكورسات، الشروحات المجانية، وروابط المحاضرات.', 'https://t.me/EslamAtefOfficial', 'الانضمام لقناة تيليجرام 📢'],
-    ['#0284C7', 'mail', 'البريد الإلكتروني الرسمي', 'للمراسلات الرسمية والشراكات: islamatef01016834012@gmail.com', 'mailto:islamatef01016834012@gmail.com', 'إرسال بريد إلكتروني ✉️'],
+    ['#25D366', 'chat', 'محادثة واتساب سريعة ومباشرة', 'الرد المباشر مع م. إسلام عاطف وفريق الأكاديمية للاستفسارات العاجلة.', 'https://wa.me/201100665674', 'تواصل عبر واتساب الآن '],
+    ['#0088CC', 'send', 'قناة ومجتمع الأكاديمية على تيليجرام', 'انضم لمتابعة جديد الكورسات، الشروحات المجانية، وروابط المحاضرات.', 'https://t.me/EslamAtefOfficial', 'الانضمام لقناة تيليجرام '],
+    ['#0284C7', 'mail', 'البريد الإلكتروني الرسمي', 'للمراسلات الرسمية والشراكات: islamatef01016834012@gmail.com', 'mailto:islamatef01016834012@gmail.com', 'إرسال بريد إلكتروني '],
   ];
   return `<style>${CSS}</style>
 <main class="wrap">
@@ -213,9 +213,9 @@ ${chans.map(([c, i, t, d, h, b]) => `<div class="ch"><div class="ic" style="back
 <div class="fld"><label class="lbl" for="ct">نوع الاستفسار أو الدورة</label><select class="sel" id="ct" name="type">${TYPES.map((t) => `<option>${esc(t)}</option>`).join('')}</select></div>
 <div class="fld"><label class="lbl" for="cm">نص الرسالة أو الاستفسار بالتفصيل</label><textarea class="ta" id="cm" name="message" placeholder="اكتب رسالتك أو أسئلتك هنا..."></textarea></div>
 <p class="er" id="fe" hidden></p>
-<button class="snd" id="cs" type="submit">إرسال الرسالة الآن 🚀</button>
+<button class="snd" id="cs" type="submit">إرسال الرسالة الآن </button>
 </form>
-<div class="ok" id="fo" hidden><b>تم استلام رسالتك بنجاح! 🚀</b><p>شكراً لتواصلك معنا يا <span id="ftxt"></span>. تم تسجيل رسالتك بنجاح، وسيتواصل معك م. إسلام عاطف أو فريق العمل في أقرب وقت عبر واتساب.</p><a class="btn2 wa" id="fwa" href="https://wa.me/201100665674" target="_blank" rel="noopener">المتابعة على واتساب فوراً</a></div>
+<div class="ok" id="fo" hidden><b>تم استلام رسالتك بنجاح! </b><p>شكراً لتواصلك معنا يا <span id="ftxt"></span>. تم تسجيل رسالتك بنجاح، وسيتواصل معك م. إسلام عاطف أو فريق العمل في أقرب وقت عبر واتساب.</p><a class="btn2 wa" id="fwa" href="https://wa.me/201100665674" target="_blank" rel="noopener">المتابعة على واتساب فوراً</a></div>
 </div>
 </div>
 </main>`;
