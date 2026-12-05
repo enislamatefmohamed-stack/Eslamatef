@@ -39,14 +39,14 @@ module.exports = async function handler(req, res) {
     return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
   });
   const aItems = A.slice(0, 12).map((a) => ({
-    href: `/read/article/${encodeURIComponent(a._id)}`, title: a.title || 'مقال تعليمي جديد',
+    href: `/blog?id=${encodeURIComponent(a._id)}`, title: a.title || 'مقال تعليمي جديد',
     sub: a.category || 'مدونة علوم الحاسب والذكاء الاصطناعي', label: 'مقال تفاعلي 📝', color: '#10B981',
     icon: ICON.article.replace(/width="22" height="22"/, 'width="16" height="16"'), cta: 'قراءة المقال',
     image: a.imageUrl || a.image || a.thumbnail || a.cover || 'assets/images/courses/course_01.png',
   }));
 
   const cItems = COURSES.map((c) => ({
-    href: `/read/course/${c.id}`, title: c.title, sub: c.category, label: c.badge, color: courseColor(c.id),
+    href: `/courses?course=${encodeURIComponent(c.id)}`, title: c.title, sub: c.category, label: c.badge, color: courseColor(c.id),
     icon: ICON.hat, cta: 'تصفح الكورس', image: c.image,
   }));
   for (const c of courses.filter(live)) {
@@ -56,7 +56,7 @@ module.exports = async function handler(req, res) {
     for (const l of (c.lessons || []).filter((x) => x && x.id && live(x)).slice(0, 2)) {
       if (!l.title) continue;
       cItems.push({
-        href: `/read/lesson/${encodeURIComponent(c._id)}/${encodeURIComponent(l.id)}`, title: l.title,
+        href: `/courses?course=${encodeURIComponent(c._id)}&lesson=${encodeURIComponent(l.id)}`, title: l.title,
         sub: `ضمن ${ctitle}`, label: 'محاضرة تطبيقية 🎬', color: '#FF7A00', icon: ICON.play, cta: 'شاهد المحاضرة',
         image: l.imageUrl || l.image || (off && off.image) || c.imageUrl || c.image || 'assets/images/courses/course_01.png',
       });
