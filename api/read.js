@@ -215,10 +215,11 @@ const relatedBlock = (items) => {
   return `<h2 class="sec">مقالات ذات صلة</h2><div class="grid rel">${cards}</div>`;
 };
 
+const CACHE = 'public, max-age=0, must-revalidate, s-maxage=600, stale-while-revalidate=60';
 function send(res, code, html, cache) {
   res.statusCode = code;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', cache || 'public, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', cache || CACHE);
   res.end(html);
 }
 
@@ -258,7 +259,7 @@ ${relatedBlock(related)}</main>`;
       const image = imgUrl(x.imageUrl || x.image, host);
       return send(res, 200, page({ host, path: `/read/article/${encodeURIComponent(a)}`, title: `${title} | منصة إسلام عاطف`,
         description: desc(x.summary || d.text), body, image, hero, ogType: 'article',
-        ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } } }), 'public, s-maxage=600, stale-while-revalidate=86400');
+        ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } } }), CACHE);
     }
     if ((kind === 'course' && a) || (kind === 'lesson' && a && b)) {
       const courses = await list('courses');
