@@ -114,7 +114,7 @@ function card(x, eager) {
   const c = coverOf(x);
   const src = c ? esc(thumb(c)) : '', orig = c ? esc(original(c)) : '';
   const img = c ? `<img src="${src}" alt="${esc(x.title)}" width="640" height="360" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='${orig}'}">` : '';
-  return `<a class="cd" href="${hrefOf(x)}" data-c="${esc(catKey(x.category || 'عام'))}" data-t="${esc(String(x.title || '').toLowerCase())}"><div class="im${c ? '' : ' no'}">${img}<span class="bd" style="border-color:#0284C7cc">${esc(x.category || 'عام')}</span></div><div class="tx"><h3>${esc(x.title || 'مقال')}</h3>${x.summary ? `<div class="st">${esc(String(x.summary).slice(0, 120))}</div>` : ''}<div class="go" style="color:#0891b2">${esc(arDate(x.createdAt))}${x.createdAt ? ' · ' : ''}اقرأ المقال ←</div></div></a>`;
+  return `<a class="cd" href="${hrefOf(x)}" data-c="${esc(catKey(x.category || 'عام'))}" data-t="${esc(String(x.title || '').toLowerCase())}"><div class="im${c ? '' : ' no'}">${img}<span class="bd" style="border-color:#0284C7cc">${esc(x.category || 'عام')}</span></div><div class="tx"><h3>${esc(x.title || 'مقال')}</h3>${x.createdAt || x.summary ? `<div class="st">${esc(arDate(x.createdAt))}${x.createdAt && x.summary ? ' · ' : ''}${esc(String(x.summary || '').slice(0, 110))}</div>` : ''}<div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a>`;
 }
 
 const LIST_JS = `(function(){var d=document,q=d.getElementById('q'),cs=d.querySelectorAll('.ch'),cs2=d.querySelectorAll('.ag .cd'),em=d.getElementById('emp'),cat='الكل';
