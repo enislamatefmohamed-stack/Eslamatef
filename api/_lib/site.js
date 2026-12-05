@@ -64,7 +64,8 @@ html[data-theme=dark]{--bg:#0B0F19;--card:#111827;--bd:#1F293D;--ink:#F9FAFB;--m
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body.nofab{padding-bottom:0}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 svg{display:block}
@@ -171,7 +172,8 @@ html[data-theme=dark] .tag{color:var(--cy)}
 .fq[open] summary:after{content:"\\2212";color:var(--cy)}
 .fq div{padding:0 20px 20px;color:var(--mut2);font-size:13.5px;line-height:1.75}
 @media(min-width:900px){.fq summary{font-size:16px}.fq div{font-size:14.5px}}
-.fab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:15;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45)}
+.fab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:15;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:opacity .22s ease,transform .22s ease}
+.fab.off{opacity:0;transform:translateY(16px) scale(.85);pointer-events:none}
 .foot{margin-top:40px;background:var(--card);border-top:1px solid var(--bd);padding:36px 20px 26px}
 .foot .in{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
 .foot .lk{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
@@ -267,11 +269,12 @@ var out=[];(j.documents||[]).forEach(function(x){var f=x.fields||{},g=function(k
 out.sort(function(a,b){return b.c.localeCompare(a.c)});
 var el=$('nl');if(!out.length){el.innerHTML='<p style="color:var(--mut);text-align:center;margin:18px 0">لا توجد إشعارات جديدة حالياً</p>';return}
 el.innerHTML='';out.forEach(function(n){var b=d.createElement('div');b.className='nt';var t=d.createElement('b');t.textContent=n.t;var p=d.createElement('div');p.textContent=n.b.replace(/<[^>]+>/g,' ');var s=d.createElement('small');s.style.color='var(--mut)';s.textContent='من: '+n.s;b.appendChild(t);b.appendChild(p);b.appendChild(s);el.appendChild(b)})}).catch(function(){$('nl').textContent='تعذر تحميل الإشعارات'})};
+var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(){fb.classList.add('off');clearTimeout(ft);ft=setTimeout(function(){fb.classList.remove('off')},420)},{passive:true})}
 })();`;
 
 const CACHE = 'public, max-age=0, must-revalidate, s-maxage=600, stale-while-revalidate=60';
 
-function page({ host, path, title, description, body, current, ld, image, preload, extraJs }) {
+function page({ host, path, title, description, body, current, ld, image, preload, extraJs, noFab }) {
   const url = `https://${host}${path}`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -292,11 +295,11 @@ function page({ host, path, title, description, body, current, ld, image, preloa
 ${preload || ''}
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
-<style>${CSS}</style></head><body>
+<style>${CSS}</style></head><body${noFab ? ' class="nofab"' : ''}>
 ${header(current)}
 ${body}
 ${footer()}
-${fab()}
+${noFab ? '' : fab()}
 <script>${JS}${extraJs || ''}</script>
 </body></html>`;
 }
