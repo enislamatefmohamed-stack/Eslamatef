@@ -9,7 +9,7 @@
   "dependencies": {
     "firebase-admin": "^12.0.0"
   },
-  "devDependencies": {
+  "optionalDependencies": {
     "sharp": "^0.34.0"
   }
 }
