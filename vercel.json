@@ -67,12 +67,12 @@
       "dest": "/presentation/index.html"
     },
     {
-      "src": "/games",
-      "dest": "/index.html"
+      "src": "^/games/?$",
+      "dest": "/api/play.js?kind=games"
     },
     {
-      "src": "/tools",
-      "dest": "/index.html"
+      "src": "^/tools/?$",
+      "dest": "/api/play.js?kind=tools"
     },
     {
       "src": "/games/(.*)",
