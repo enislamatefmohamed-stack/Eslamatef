@@ -114,6 +114,12 @@ h2.sec{font-size:1.5rem;margin:34px 0 14px;display:flex;align-items:center;gap:1
 .cta{background:linear-gradient(135deg,#0284C7,#818CF8);color:#fff;border-radius:20px;padding:28px 20px;text-align:center;margin:36px 0}
 .cta .btn{background:#fff;color:var(--p)!important}
 footer{background:var(--dk);color:#cbd5e1;padding:26px 16px;text-align:center;font-size:.9rem;margin-top:30px}footer a{color:var(--pl);margin:0 10px}
+.rel{grid-template-columns:repeat(3,1fr)}
+.rel-card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 4px}
+.rel-card img{aspect-ratio:16/9}
+.rel-card .dt{margin:0;color:var(--mut);font-size:.8rem}
+@media(max-width:900px){.rel{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.rel{grid-template-columns:1fr}}
 @media(max-width:640px){.top .in{gap:8px}.nav{order:3;flex:0 0 100%;justify-content:flex-start;overflow:auto;flex-wrap:nowrap}.nav a{white-space:nowrap}.hero{padding:44px 14px 52px}}
 `;
 
@@ -144,6 +150,54 @@ ${body}
 }
 const heroBlock = (h1, p, acts, sm) => `<section class="hero${sm ? ' sm' : ''}"><span class="pill">أكاديمية Eslam Atef | Code &amp; AI</span><h1>${h1}</h1>${p ? `<p>${p}</p>` : ''}<div class="acts">${acts || ''}</div></section>`;
 const assetUrl = (p) => !p ? '' : /^https?:/.test(p) ? p : '/' + (String(p).startsWith('assets/') ? 'assets/' : '') + String(p).replace(/^\/+/, '');
+
+// --- related articles (built from Firestore data at render time) ---
+// Category names in the articles collection are not consistent: old documents carry typos
+// and different hamza / yaa / taa-marbuta spellings, so normalise before comparing.
+const normCat = (v) => String(v == null ? '' : v)
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+  .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+  .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+  .replace(/\s+/g, ' ').trim().toLowerCase();
+// Misspellings that exist in old documents, mapped onto the correct category.
+const CAT_ALIAS = { 'الامن السبراني': 'الامن السيبراني', 'الامن الالكتروني': 'الامن السيبراني' };
+const catKey = (v) => { const n = normCat(v); return CAT_ALIAS[n] || n; };
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const arDate = (v) => {
+  const d = new Date(v);
+  if (!v || isNaN(d.getTime())) return '';
+  return `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+};
+const newestFirst = (x, y) => String(y.createdAt || '').localeCompare(String(x.createdAt || ''));
+// Same category first, max 6. If fewer than 3, top up from the newest published articles in
+// other categories. Never the current article, never a duplicate.
+function relatedArticles(arts, current) {
+  const key = catKey(current.category);
+  if (!key) return [];
+  const pool = arts.filter((y) => y._id !== current._id && live(y));
+  const same = key ? pool.filter((y) => catKey(y.category) === key).sort(newestFirst) : [];
+  const out = same.slice(0, 6);
+  if (out.length < 3) {
+    const seen = new Set(out.map((y) => y._id));
+    for (const y of pool.slice().sort(newestFirst)) {
+      if (out.length >= 3) break;
+      if (seen.has(y._id)) continue;
+      out.push(y); seen.add(y._id);
+    }
+  }
+  return out;
+}
+const relatedBlock = (items) => {
+  if (!items.length) return '';
+  const cards = items.map((y) => {
+    const im = y.imageUrl || y.image;
+    const dt = arDate(y.createdAt);
+    return `<a class="card rel-card" href="/read/article/${encodeURIComponent(y._id)}">` +
+      (im ? `<img loading="lazy" decoding="async" src="${esc(assetUrl(im))}" alt="${esc(y.title)}">` : '') +
+      `<div class="b"><h3>${esc(y.title)}</h3>${dt ? `<p class="dt">${esc(dt)}</p>` : ''}</div></a>`;
+  }).join('');
+  return `<h2 class="sec">مقالات ذات صلة</h2><div class="grid rel">${cards}</div>`;
+};
 
 function send(res, code, html, cache) {
   res.statusCode = code;
@@ -180,14 +234,15 @@ module.exports = async function handler(req, res) {
       if (!x) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
       const d = parseDoc(x.content || x.htmlCode);
       const title = x.title || d.title;
-      const others = arts.filter((y) => y._id !== a && live(y)).slice(0, 8);
+      let related = [];
+      try { related = relatedArticles(arts, x); } catch (e) { related = []; }
       const hero = heroBlock(esc(title), `${esc(x.category || '')} ${esc(String(x.createdAt || '').slice(0, 10))}`, `<a class="btn cy" href="/#/blog/${encodeURIComponent(a)}">اقرأه في المنصة التفاعلية</a>`, true);
       const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read#articles">المقالات</a></div><article class="panel prose">${d.body.replace(/<h1[\s\S]*?<\/h1>/i, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
-<h2 class="sec">مقالات أخرى</h2><div class="grid">${others.map((y) => `<a class="card" href="/read/article/${encodeURIComponent(y._id)}"><div class="b"><span class="tag">${esc(y.category || 'مقال')}</span><h3>${esc(y.title)}</h3></div></a>`).join('')}</div></main>`;
+${relatedBlock(related)}</main>`;
       const image = imgUrl(x.imageUrl || x.image, host);
       return send(res, 200, page({ host, path: `/read/article/${encodeURIComponent(a)}`, title: `${title} | منصة إسلام عاطف`,
         description: desc(x.summary || d.text), body, image, hero, ogType: 'article',
-        ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } } }));
+        ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } } }), 'public, s-maxage=600, stale-while-revalidate=86400');
     }
     if ((kind === 'course' && a) || (kind === 'lesson' && a && b)) {
       const courses = await list('courses');
