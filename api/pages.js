@@ -2,7 +2,7 @@
 // Same content as the Flutter pages, rendered as plain HTML. The contact form posts here
 // (POST /contact) and the message is written to the Firestore `contacts` collection,
 // exactly like the app does.
-const { esc, page, send, CACHE, PROJECT, KEY, thumb, original } = require('./_lib/site');
+const { esc, page, send, CACHE, PROJECT, KEY, thumb, original, list } = require('./_lib/site');
 
 const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 
@@ -287,11 +287,41 @@ async function readBody(req) {
   try { return JSON.parse(raw || '{}'); } catch (e) { return {}; }
 }
 
+// /lessons and /curricula: the same page in the app (LessonsPage). The `lessons`
+// collection is empty today, so this is the hero plus the same empty state.
+const PLAY = '<svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm16 3.5v11L17 15V9l3-2.5z"/></svg>';
+async function lessonsBody(host) {
+  let lessons = [];
+  try { lessons = await list('lessons', ['title', 'courseId', 'courseTitle', 'number', 'youtubeUrl']); } catch (e) { lessons = []; }
+  const live = lessons.filter((l) => l && l.title);
+  const cards = live.length ? `<div class="sect"><div class="gr">${live.map((l) => `
+    <a class="crd" href="/courses${l.courseId ? '/' + esc(l.courseId) : ''}">
+      <b>${esc(l.title)}</b>
+      <span>${esc(l.courseTitle || '')}</span>
+    </a>`).join('')}</div></div>` : `
+  <div class="sect"><div class="crd" style="text-align:center;padding:34px 18px">
+    <div style="color:var(--mut);display:grid;place-items:center">${PLAY}</div>
+    <h2 class="h2" style="margin:14px 0 6px">لا توجد دروس أو فيديوهات مضافة بعد</h2>
+    <p class="lead" style="margin:0">يمكنك إضافة الدروس والفيديوهات من لوحة التحكم.</p>
+  </div></div>`;
+
+  return `<div class="wrap" style="min-height:calc(100dvh - 260px)">
+  <div class="sect" style="margin-top:18px"><div class="crd" style="text-align:center;padding:26px 18px">
+    <span class="pill2">مكتبة المناهج والشروحات التفاعلية</span>
+    <h1 class="h1" style="margin:16px 0 0;line-height:1.5">مناهج دراسية وفيديوهات تعليمية مع شرح تفصيلي واختبار لكل درس</h1>
+  </div></div>
+  ${cards}
+  </div>`;
+}
+
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   const u = new URL(req.url || '/', 'https://' + host);
   const key = String((req.query && req.query.page) || u.searchParams.get('page') || '').toLowerCase();
-  const name = PAGES[key] ? key : (u.pathname === '/contact' || u.pathname === '/contact/' ? 'contact' : '');
+  const pth = u.pathname.replace(/\/+$/, '');
+  const name = PAGES[key] ? key
+    : (pth === '/contact' ? 'contact'
+    : (pth === '/lessons' ? 'lessons' : (pth === '/curricula' ? 'curricula' : '')));
 
   if (req.method === 'POST') {
     if (name !== 'contact') { res.statusCode = 405; return res.end('method'); }
@@ -303,6 +333,12 @@ module.exports = async function handler(req, res) {
     if (!nm || !ph || !mg) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'missing' })); }
     try { await saveMessage(p); return res.end(JSON.stringify({ ok: true })); }
     catch (e) { res.statusCode = 502; return res.end(JSON.stringify({ ok: false, error: 'save' })); }
+  }
+
+  if (name === 'lessons' || name === 'curricula') {
+    const body = await lessonsBody(host);
+    return send(res, 200, page({ host, path: '/' + name, current: '', title: 'المناهج والدروس | Eslam Atef',
+      description: 'مكتبة المناهج والشروحات التفاعلية: مناهج دراسية وفيديوهات تعليمية مع شرح تفصيلي واختبار لكل درس.', body }), CACHE);
   }
 
   if (!PAGES[name]) {
