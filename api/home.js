@@ -6,7 +6,7 @@ const HOME_LD = require('./_lib/home-ld.json');
 
 // The platform's official courses (same list the app shows). Hidden/removed courses stay out.
 const COURSES = [
-  { id: '01_cs_fundamentals', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', badge: 'متاح الآن بالكامل 🔥', image: 'assets/images/courses/course_01.png' },
+  { id: '01_cs_fundamentals', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', badge: 'متاح الآن بالكامل ', image: 'assets/images/courses/course_01.png' },
   { id: '02_algorithms', title: 'كورس الخوارزميات والتفكير المنطقي', category: 'تفكير حسابي ومنطقي', badge: 'قريباً ⏳', image: 'assets/images/courses/course_02.png' },
   { id: '04_python', title: 'كورس لغة بايثون للأطفال واليافعين', category: 'لغات العصر البرمجية', badge: 'قريباً ⏳', image: 'assets/images/courses/course_04.png' },
   { id: '05_ai_tools', title: 'الذكاء الاصطناعي والأدوات والوكلاء', category: 'تقنيات المستقبل', badge: 'قريباً ⏳', image: 'assets/images/courses/course_05.png' },
@@ -24,7 +24,7 @@ function cardHtml(it, eager) {
   return `<a class="cd" href="${esc(it.href)}"><div class="im"><img src="${esc(src)}" alt="${esc(it.title)}" width="310" height="145" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='${esc(orig)}'}"><span class="bd" style="border-color:${it.color}cc">${esc(it.label)}</span><span class="ic" style="background:${it.color}">${it.icon}</span></div><div class="tx"><h3>${esc(it.title)}</h3><div class="st">${esc(it.sub)}</div><div class="go" style="color:${it.color}">${esc(it.cta)} ←</div></div></a>`;
 }
 const sectionHead = (tag, title, sub) => `<div class="tag">${tag}</div><h2>${esc(title)}</h2><p class="sb">${esc(sub)}</p>`;
-const stars = (n) => '★'.repeat(n);
+const stars = (n) => ''.repeat(n);
 
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
   });
   const aItems = A.slice(0, 12).map((a) => ({
     href: `/blog?id=${encodeURIComponent(a._id)}`, title: a.title || 'مقال تعليمي جديد',
-    sub: a.category || 'مدونة علوم الحاسب والذكاء الاصطناعي', label: 'مقال تفاعلي 📝', color: '#10B981',
+    sub: a.category || 'مدونة علوم الحاسب والذكاء الاصطناعي', label: 'مقال تفاعلي ', color: '#10B981',
     icon: ICON.article.replace(/width="22" height="22"/, 'width="16" height="16"'), cta: 'قراءة المقال',
     image: a.imageUrl || a.image || a.thumbnail || a.cover || 'assets/images/courses/course_01.png',
   }));
@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
       if (!l.title) continue;
       cItems.push({
         href: `/courses?course=${encodeURIComponent(c._id)}&lesson=${encodeURIComponent(l.id)}`, title: l.title,
-        sub: `ضمن ${ctitle}`, label: 'محاضرة تطبيقية 🎬', color: '#FF7A00', icon: ICON.play, cta: 'شاهد المحاضرة',
+        sub: `ضمن ${ctitle}`, label: 'محاضرة تطبيقية ', color: '#FF7A00', icon: ICON.play, cta: 'شاهد المحاضرة',
         image: l.imageUrl || l.image || (off && off.image) || c.imageUrl || c.image || 'assets/images/courses/course_01.png',
       });
     }
@@ -76,14 +76,14 @@ module.exports = async function handler(req, res) {
 <div class="m">${ICON.video}<b>+500</b><span>ساعة تدريب تفاعلية عبر Zoom</span></div>
 <div class="m">${ICON.bot}<b>+30</b><span>مشروع ولعبة برمجية عملية</span></div>
 <div class="m">${ICON.shield}<b>100%</b><span>متابعة وتقارير دورية مستمرة لولي الأمر</span></div></div></section>
-<section class="sec" id="articles">${sectionHead('📚 مدونة ومقالات المستقبل', 'أحدث المقالات التقنية والمعرفية التفاعلية', 'مقالات تفاعلية مشوقة مصممة خصيصاً لتبسيط علوم الحاسب والذكاء الاصطناعي للأطفال واليافعين.')}
+<section class="sec" id="articles">${sectionHead(' مدونة ومقالات المستقبل', 'أحدث المقالات التقنية والمعرفية التفاعلية', 'مقالات تفاعلية مشوقة مصممة خصيصاً لتبسيط علوم الحاسب والذكاء الاصطناعي للأطفال واليافعين.')}
 <div class="bar"><a class="all g" href="/blog">${ICON.book}<span>تصفح كل المقالات (${A.length || 53}+ مقال) ←</span></a><div class="arr"><button type="button" data-d="1" aria-label="التالي">›</button><button type="button" data-d="-1" aria-label="السابق">‹</button></div></div>
 <div class="sl" data-sl>${aItems.map((it, i) => cardHtml(it, i === 0)).join('')}</div></section>
-<section class="sec" id="reviews">${sectionHead('⭐ تجارب حقيقية وقصص نجاح', 'آراء الطلاب وأولياء الأمور في الأكاديمية', 'شهادات حية من طلابنا في مختلف الكورسات وكيف أحدث التعلم التطبيقي فارقاً حقيقياً في شغفهم ومستواهم البرمجي.')}
+<section class="sec" id="reviews">${sectionHead(' تجارب حقيقية وقصص نجاح', 'آراء الطلاب وأولياء الأمور في الأكاديمية', 'شهادات حية من طلابنا في مختلف الكورسات وكيف أحدث التعلم التطبيقي فارقاً حقيقياً في شغفهم ومستواهم البرمجي.')}
 <div class="rv">${REVIEWS.map(reviewCard).join('')}</div>
-<div class="cnt"><span style="color:#F59E0B">★</span><span>+101 طالب وولي أمر شاركوا تجربتهم الإيجابية معنا</span></div>
-<button class="more" type="button" id="more">😍 شوف تجارب أكثر (+101 تجربة)</button></section>
-<section class="sec" id="courses">${sectionHead('🎓 الكورسات والمسارات المعتمدة', 'مسارات البرمجة والذكاء الاصطناعي للأجيال الصاعدة', 'منهج احترافي متكامل يبدأ من أساسيات علوم الحاسب حتى هندسة الذكاء الاصطناعي وصناعة الألعاب.')}
+<div class="cnt"><span style="color:#F59E0B"></span><span>+101 طالب وولي أمر شاركوا تجربتهم الإيجابية معنا</span></div>
+<button class="more" type="button" id="more"> شوف تجارب أكثر (+101 تجربة)</button></section>
+<section class="sec" id="courses">${sectionHead(' الكورسات والمسارات المعتمدة', 'مسارات البرمجة والذكاء الاصطناعي للأجيال الصاعدة', 'منهج احترافي متكامل يبدأ من أساسيات علوم الحاسب حتى هندسة الذكاء الاصطناعي وصناعة الألعاب.')}
 <div class="bar"><a class="all c" href="/courses">${ICON.hat}<span>استكشف كل الكورسات ←</span></a><div class="arr"><button type="button" data-d="1" aria-label="التالي">›</button><button type="button" data-d="-1" aria-label="السابق">‹</button></div></div>
 <div class="sl" data-sl>${cItems.map((it) => cardHtml(it, false)).join('')}</div></section>
 <section class="sec faq">${sectionHead('إجابات شفافة', 'الأسئلة الشائعة التي تدور في ذهن أولياء الأمور', 'كل ما تحتاج معرفته عن طريقة تدريسنا ومتابعتنا الدقيقة لكل طالب في الأكاديمية.')}
@@ -92,7 +92,7 @@ module.exports = async function handler(req, res) {
 
   const js = `(function(){var d=document;
 d.querySelectorAll('.arr button').forEach(function(b){b.onclick=function(){var s=b.closest('section').querySelector('[data-sl]');s.scrollBy({left:-(+b.dataset.d)*300,behavior:'smooth'})}});
-var more=d.getElementById('more'),open=false;more.onclick=function(){open=!open;d.querySelectorAll('[data-x]').forEach(function(e){e.hidden=!open});more.textContent=open?'عرض أقل':'😍 شوف تجارب أكثر (+101 تجربة)'};
+var more=d.getElementById('more'),open=false;more.onclick=function(){open=!open;d.querySelectorAll('[data-x]').forEach(function(e){e.hidden=!open});more.textContent=open?'عرض أقل':' شوف تجارب أكثر (+101 تجربة)'};
 d.querySelectorAll('.rc').forEach(function(c){var p=c.querySelector('p'),b=c.querySelector('.rm');if(p.scrollHeight>p.clientHeight+2||c.hidden){b.hidden=false}b.onclick=function(){var o=p.classList.toggle('open');b.textContent=o?'عرض أقل':'اقرأ المزيد'}});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){d.querySelectorAll('[data-sl]').forEach(function(s){var pos=0,pause=false,vis=false;
 new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(s);
