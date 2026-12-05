@@ -103,7 +103,7 @@ const CSS = `
 .prose h2,.prose h3{margin:1.5em 0 .5em;line-height:1.5}.prose h2{border-right:4px solid var(--p);padding-right:12px}
 .prose img{max-width:100%;height:auto;border-radius:12px;display:block;margin:12px auto}
 .prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow:auto;direction:ltr;text-align:left}
-.prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px}
+.prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px;min-width:120px;overflow-wrap:normal;word-break:normal;vertical-align:top}.prose th{background:var(--hov)}
 .prose blockquote{margin:1em 0;padding:8px 16px;background:var(--hov);border-right:4px solid var(--pl);border-radius:8px}
 .prose a{color:var(--p);text-decoration:underline}
 .rel2{max-width:1200px;margin:34px auto 0;padding:0 14px}.rel2 h2{font-size:22px;font-weight:900;margin:0 0 12px}
