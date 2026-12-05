@@ -103,7 +103,8 @@ const CSS = `
 .vid button i:after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-inline-start:-4px}
 .prose{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 20px;font-size:16px;line-height:1.95;overflow-wrap:anywhere}
 .prose h2,.prose h3{margin:1.5em 0 .5em;line-height:1.5}.prose img{max-width:100%;height:auto;border-radius:12px;display:block;margin:12px auto}
-.prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow:auto;direction:ltr;text-align:left}
+.prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow-x:auto;max-width:100%;direction:ltr;text-align:left;scrollbar-width:thin;scrollbar-color:#38BDF8 #1e293b;box-shadow:inset -14px 0 12px -12px rgba(56,189,248,.45)}
+.prose pre::-webkit-scrollbar{height:9px}.prose pre::-webkit-scrollbar-thumb{background:#38BDF8;border-radius:9px}.prose pre::-webkit-scrollbar-track{background:#1e293b;border-radius:9px}
 .prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px}
 .lf{display:block;width:100%;border:1px solid var(--bd);border-radius:20px;background:#fff}
 .pn2{display:flex;gap:10px;justify-content:space-between;margin:16px 0}.pn2 a{flex:1;text-align:center;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:11px;font-weight:800;font-size:13.5px}
