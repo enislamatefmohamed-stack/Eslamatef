@@ -221,7 +221,7 @@ module.exports = async function handler(req, res) {
     const body = `<style>${CSS}</style><main class="ar${full ? ' wide' : ''}"><div class="top2"><a class="bk2" href="/blog">→ كل المقالات</a><button type="button" class="shb" id="shb" data-id="${esc(x._id)}"> مشاركة المقال</button></div>
 ${head}${art}</main>${rel}`;
     return send(res, 200, page({
-      host, path: `/blog?id=${encodeURIComponent(x._id)}`, current: '/blog', body, extraJs: SHARE_JS, image,
+      host, path: `/blog/${encodeURIComponent(x._id)}`, current: '/blog', body, extraJs: SHARE_JS, image,
       title: `${x.title || 'مقال'} | منصة إسلام عاطف`,
       description: String(x.summary || d.text).slice(0, 155),
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: x.title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } },
