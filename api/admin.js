@@ -82,10 +82,12 @@ const CSS2 = `
 .who button{border:1px solid var(--bd);background:transparent;color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;font-size:12.5px}
 `;
 
+// page() puts everything passed as extraJs inside one <script> tag, so the SDK files load from
+// the body and only the inline code goes to extraJs.
+const SDK = `<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>`;
+
 const FIREBASE = `
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
 var cfg={apiKey:${JSON.stringify(KEY)},authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')},projectId:${JSON.stringify(PROJECT)}};
 firebase.initializeApp(cfg);
 function go(){
@@ -97,10 +99,10 @@ function go(){
   }).catch(function(e){document.getElementById('err').textContent='تعذر الدخول: '+(e&&e.code?e.code:'')});
 }
 document.addEventListener('click',function(e){if(e.target.closest('#g'))go()});
-</script>`;
+`;
 
 function signInPage(host, error) {
-  const body = `<div class="sg"><div class="bx">
+  const body = `${SDK}<div class="sg"><div class="bx">
   <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" style="margin:0 auto;color:#0284C7"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1zm-3 0h-4V7a2 2 0 0 1 4 0v2z"/></svg>
   <h1>لوحة التحكم</h1>
   <p>سجّل الدخول بحساب جوجل الخاص بالإدارة.</p>
