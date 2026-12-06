@@ -1,30 +1,24 @@
 #!/bin/bash
 set -e
 
-echo "=== Vercel Build Script for Flutter Web ==="
+echo "=== Building the static site (no Flutter) ==="
 
-# Check if flutter is already in PATH
-if command -v flutter &> /dev/null; then
-  echo "Flutter is already installed on the system."
-else
-  echo "Cloning Flutter SDK (stable channel)..."
-  git clone https://github.com/flutter/flutter.git --depth 1 -b stable _flutter
-  export PATH="$PATH:$(pwd)/_flutter/bin"
-fi
+rm -rf build/web
+mkdir -p build/web
 
-echo "Configuring Flutter..."
-flutter config --no-analytics
+# The pages, images, games and tools are plain files under web/.
+cp -r web/. build/web/
 
-echo "Building Flutter Web release..."
-flutter build web --release
+# The pages ask for /assets/assets/images/... (course, article and brand images), so the
+# repo's assets folder is copied to where those URLs point.
+mkdir -p build/web/assets
+cp -r assets build/web/assets/
 
-echo "Copying presentation files into web output..."
-cp -r presentation build/web/presentation || true
-
-echo "Making small image thumbnails..."
+# Small WebP copies of the big card images. scripts/thumbs.js writes build/web/t/...
 node scripts/thumbs.js build/web || true
 
-echo "Replacing the Flutter service worker with a self-removing one..."
+# Visitors who still have the old Flutter service worker installed get this file on their
+# next update check: it clears the old caches and unregisters itself.
 cp scripts/kill-sw.js build/web/flutter_service_worker.js
 
-echo "=== Flutter Web Build Completed Successfully! ==="
+echo "=== Static site build complete ==="
