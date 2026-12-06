@@ -28,12 +28,32 @@ try { SNAP = require('../../server/data/snapshot.json'); } catch (e) { SNAP = nu
 const pick = (d, fields) => { if (!fields || !fields.length) return d; const o = { _id: d._id, _updated: d._updated }; for (const f of fields) if (f in d) o[f] = d[f]; return o; };
 
 // Reads a collection. `fields` limits what Firestore sends back (article bodies are ~100 KB each).
+// New articles: when the snapshot is more than an hour old, the first request on an instance
+// re-reads articles and courses once (about 35 reads) and keeps them in memory for the next hour.
+// If Firestore is unavailable it keeps the snapshot it has, and tries again an hour later.
+let lastTry = 0;
+async function refreshSnap() {
+  if (!SNAP || Date.now() - lastTry < 3600e3 || Date.now() - Date.parse(SNAP.generatedAt || 0) < 3600e3) return;
+  lastTry = Date.now();
+  try {
+    const next = { ...SNAP };
+    for (const c of ['articles', 'courses']) {
+      const rows = await Promise.race([listLive(c, null, true), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000))]);
+      if (!rows || !rows.length) throw new Error('empty');
+      next[c] = rows;
+    }
+    next.generatedAt = new Date().toISOString();
+    SNAP = next;
+  } catch (e) { /* keep the snapshot */ }
+}
 async function list(col, fields, opt) {
+  await refreshSnap();
   if (SNAP && Array.isArray(SNAP[col]) && !(opt && opt.live)) return SNAP[col].map((d) => pick(d, fields));
   return listLive(col, fields);
 }
 // One document by id: snapshot first, one live read only when the id is not in it yet.
 async function getDoc(col, id) {
+  await refreshSnap();
   if (SNAP && Array.isArray(SNAP[col])) { const d = SNAP[col].find((x) => x._id === id); if (d) return d; }
   try {
     const r = await fetch(`${BASE}/${col}/${encodeURIComponent(id)}?key=${KEY}`);
@@ -41,13 +61,13 @@ async function getDoc(col, id) {
     const j = await r.json(); const o = obj(j.fields || {}); o._id = id; return o;
   } catch (e) { return null; }
 }
-async function listLive(col, fields) {
+async function listLive(col, fields, strict) {
   const out = []; let token = '';
   const mask = (fields || []).map((f) => `&mask.fieldPaths=${encodeURIComponent(f)}`).join('');
   for (let i = 0; i < 20; i++) {
     const url = `${BASE}/${col}?pageSize=300&key=${KEY}${mask}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`;
     const r = await fetch(url);
-    if (!r.ok) break;
+    if (!r.ok) { if (strict) throw new Error('firestore ' + r.status); break; }
     const j = await r.json();
     for (const d of j.documents || []) out.push({ ...obj(d.fields || {}), _id: d.name.split('/').pop(), _updated: d.updateTime });
     token = j.nextPageToken; if (!token) break;
