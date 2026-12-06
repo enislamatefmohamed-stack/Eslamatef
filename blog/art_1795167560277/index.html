@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta name="robots" content="noindex, nofollow"><script>(function(){var s=location.search;if(!s||s.length<2)return;var p=new URLSearchParams(s),m=location.pathname.match(/^(.*?)\/(blog|articles|courses)\/?$/);if(!m)return;var b=m[1],k=m[2];if(k==="courses"){var c=p.get("course");if(!c)return;var l=p.get("lesson");location.replace(b+"/courses/"+encodeURIComponent(c)+(l?"/"+encodeURIComponent(l):"")+(p.get("raw")?"?raw=1":""));}else{var a=p.get("id");if(!a)return;location.replace(b+"/blog/"+encodeURIComponent(a));}})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل المشكلات خطوة بخطوة | منصة إسلام عاطف</title>
+<meta name="description" content="🌟 موسوعة علوم الحاسوب والذكاء الاصطناعي • الدليل المرجعي الشامل كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل أعقد المشكلات خطوة بخطوة دليل تحليلي وتط">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta name="google-site-verification" content="googleaddb405a7a55dda6">
+<meta name="theme-color" content="#0284C7">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Eslam Atef | Code & AI"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل المشكلات خطوة بخطوة | منصة إسلام عاطف"><meta property="og:description" content="🌟 موسوعة علوم الحاسوب والذكاء الاصطناعي • الدليل المرجعي الشامل كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل أعقد المشكلات خطوة بخطوة دليل تحليلي وتط"><meta property="og:url" content="https://eslamatef-sepia.vercel.app/blog?id=art_1795167560277">
+<meta property="og:image" content="https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/Eslamatef/favicon.png"><link rel="manifest" href="/Eslamatef/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل المشكلات خطوة بخطوة","inLanguage":"ar","datePublished":"2026-11-20T11:39:20.277","image":"https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/1.png","author":{"@type":"Person","name":"Eslam Atef"}}</script>
+<style>
+:root{--p:#0284C7;--pl:#38BDF8;--cy:#00E5FF;--bg:#F8FAFC;--card:#fff;--bd:#E2E8F0;--ink:#0F172A;--mut:#64748B;--mut2:#475569;--dk:#070B14;--hov:#EFF6FF}
+html[data-theme=dark]{--bg:#0B0F19;--card:#111827;--bd:#1F293D;--ink:#F9FAFB;--mut:#94A3B8;--mut2:#94A3B8;--hov:#162032}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.nofab{padding-bottom:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+svg{display:block}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);height:72px}
+.top .in{height:100%;max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 10px}
+.ib,.sub{flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+.brand>span{min-width:0;overflow:hidden}
+.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
+.brand b{display:block;text-overflow:ellipsis;overflow:hidden;font-size:17px;font-weight:800;line-height:1.2;font-family:system-ui,sans-serif;white-space:nowrap}
+.brand small{display:block;white-space:nowrap;font-size:11px;font-weight:700;color:var(--cy);font-family:system-ui,sans-serif}
+.dnav{display:none;gap:4px;margin-inline-start:18px}
+.dnav a{padding:8px 16px;border-radius:10px;font-weight:700;font-size:15px;color:var(--mut2)}
+.dnav a:hover,.dnav a.on{background:var(--hov);color:var(--p)}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;position:relative}
+.ib:hover{background:var(--hov)}
+.sub{background:var(--p);color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.dot{position:absolute;top:8px;inset-inline-start:8px;width:9px;height:9px;border-radius:50%;background:#EF4444;display:none}
+.soc{display:none;gap:8px}
+.soc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.menu{display:grid}
+@media(max-width:480px){.top .in{gap:2px;padding:0 6px}.brand{gap:7px}.brand img{width:34px;height:34px}.brand b{font-size:14px;overflow:visible}.brand small{font-size:10px}.sub{padding:7px 9px;font-size:12px;gap:5px}.sub svg{width:15px;height:15px}.ib{width:32px;height:32px}.ib svg{width:20px;height:20px}}
+@media(max-width:350px){.sub span{display:none}.sub{padding:9px}.brand b{font-size:13px}}
+@media(min-width:900px){.dnav{display:flex}.menu{display:none}.soc{display:flex}.top .in{padding:0 28px}}
+.dr{position:fixed;inset:0;z-index:50;display:none}
+.dr.open{display:block}
+.dr .bk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.dr .pn{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(300px,82vw);background:var(--card);padding:14px 0;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.dr .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 14px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+.dr .hd img{width:40px;height:40px;border-radius:10px}
+.dr a.it{display:flex;gap:14px;align-items:center;padding:12px 20px;font-weight:600;font-size:14px;color:var(--mut2)}
+.dr a.it.on{color:var(--p);font-weight:800}
+.dr a.it svg{color:#9CA3AF}.dr a.it.on svg{color:var(--p)}
+.dr .ft{padding:14px 20px;color:var(--mut);font-size:12px;border-top:1px solid var(--bd);margin-top:8px}
+.hero{position:relative;color:#fff;text-align:center;padding:64px 16px 72px;background:var(--dk)}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,11,20,.92),rgba(15,23,42,.80) 50%,rgba(7,11,20,.96))}
+.hero>.c{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);padding:8px 18px;border-radius:99px;font-weight:700;font-size:12px}
+.hero h1{font-size:28px;font-weight:900;line-height:1.35;margin:22px 0 16px}
+.hero h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 18px rgba(0,229,255,.45)}
+.hero p{max-width:760px;margin:0 auto 30px;color:#cbd5e1;font-size:14px;line-height:1.75}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:14px;padding:14px 30px;font-weight:800;font-size:16px;border:1.5px solid var(--cy);transition:.15s}
+.btn.cy{background:var(--cy);color:#070B14;box-shadow:0 0 22px rgba(0,229,255,.35)}.btn.cy:hover{background:var(--pl)}
+.btn.ol{background:transparent;color:#fff;border-color:rgba(0,229,255,.5)}.btn.ol:hover{background:rgba(0,229,255,.12)}
+@media(min-width:900px){.hero{padding:96px 16px 104px}.hero h1{font-size:48px}.hero p{font-size:17.5px}.pill{font-size:13.5px}}
+.trust{max-width:1000px;margin:24px auto 0;padding:0 14px}
+.trust .bx{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px 16px;display:grid;grid-template-columns:1fr;gap:20px;box-shadow:0 8px 28px rgba(15,23,42,.06)}
+.m{text-align:center}.m svg{margin:0 auto;color:var(--cy)}
+.m b{display:block;font-size:26px;font-weight:900;line-height:1.3;margin-top:6px}
+.m span{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+@media(min-width:900px){.trust{margin-top:40px}.trust .bx{grid-template-columns:repeat(4,1fr);padding:28px 20px}}
+.sec{max-width:1220px;margin:40px auto 0;padding:0 14px;text-align:center}
+@media(min-width:900px){.sec{margin-top:70px;padding:0 32px}}
+.tag{display:inline-block;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:#0891b2;border-radius:30px;padding:6px 14px;font-size:12.5px;font-weight:800}
+html[data-theme=dark] .tag{color:var(--cy)}
+.sec h2{font-size:22px;font-weight:900;margin:14px 0 8px;line-height:1.5}
+.sec .sb{max-width:720px;margin:0 auto;color:var(--mut);font-size:13.5px;line-height:1.7}
+@media(min-width:900px){.sec h2{font-size:32px}.sec .sb{font-size:15.5px}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;flex-wrap:wrap}
+.all{display:inline-flex;gap:8px;align-items:center;border:1px solid;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;background:transparent}
+.all.g{color:#10B981;border-color:rgba(16,185,129,.5)}.all.c{color:#0891b2;border-color:rgba(0,229,255,.5)}
+.arr{display:flex;gap:6px}
+.arr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.sl{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 14px;direction:rtl;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;text-align:right}
+.sl::-webkit-scrollbar{display:none}
+.cd{flex:none;width:280px;scroll-snap-align:start;border-radius:18px;background:var(--card);border:1.2px solid var(--bd);overflow:hidden;display:flex;flex-direction:column;height:310px;box-shadow:0 6px 14px rgba(15,23,42,.06);transition:.15s}
+.cd:hover{transform:translateY(-3px)}
+@media(min-width:900px){.cd{width:310px}}
+.cd .im{position:relative;height:145px;background:#E0F2FE;flex:none}
+.cd .im img{width:100%;height:100%;object-fit:cover}
+.cd .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 60%)}
+.cd .bd{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:rgba(0,0,0,.75);color:#fff;border:1px solid;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
+.cd .ic{position:absolute;bottom:-14px;inset-inline-end:12px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.cd .tx{padding:14px;display:flex;flex-direction:column;flex:1;min-height:0}
+.cd h3{margin:0;font-size:14px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cd .st{margin-top:4px;font-size:11.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.cd .go{margin-top:auto;font-size:12px;font-weight:800}
+.rv{display:grid;grid-template-columns:1fr;gap:20px;margin-top:30px;text-align:right}
+@media(min-width:650px){.rv{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.rv{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;display:flex;flex-direction:column;transition:.15s}
+.rc:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(0,229,255,.18)}
+.rc .tp{display:flex;justify-content:space-between;align-items:center}
+.stars{color:#F59E0B;letter-spacing:2px;font-size:18px}
+.rc .q{color:var(--cy);font-size:34px;line-height:1;font-weight:900}
+.rc p{margin:12px 0 6px;font-size:14px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rc p.open{-webkit-line-clamp:unset;display:block}
+.rm{align-self:flex-start;border:0;background:none;color:var(--p);font-weight:800;font-size:12px;padding:0 0 10px}
+.rc .who{margin-top:auto;border-top:1px solid var(--bd);padding-top:14px;display:flex;gap:12px;align-items:center}
+.rc .av{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center}
+.rc .who b{display:block;font-size:14px;font-weight:800;line-height:1.3}
+.rc .who div span{display:block;font-size:12px;color:var(--mut)}
+.cnt{margin-top:28px;font-weight:700;color:var(--mut2);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center}
+.more{margin-top:16px;background:var(--cy);color:#070B14;border:0;border-radius:14px;padding:13px 28px;font-weight:800;font-size:15px;box-shadow:0 0 22px rgba(0,229,255,.35)}
+.faq{max-width:900px}
+.fq{margin:0 0 14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;text-align:right;overflow:hidden}
+.fq[open]{border:1.8px solid var(--cy)}
+.fq summary{list-style:none;cursor:pointer;padding:14px 20px;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";font-size:22px;color:var(--mut);flex:none}
+.fq[open] summary:after{content:"\2212";color:var(--cy)}
+.fq div{padding:0 20px 20px;color:var(--mut2);font-size:13.5px;line-height:1.75}
+@media(min-width:900px){.fq summary{font-size:16px}.fq div{font-size:14.5px}}
+.fab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:15;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:opacity .22s ease,transform .22s ease}
+.fab.off{opacity:0;transform:translateY(16px) scale(.85);pointer-events:none}
+.foot{margin-top:40px;background:var(--card);border-top:1px solid var(--bd);padding:36px 20px 26px}
+.foot .in{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.foot .lk{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.foot .lk a{font-weight:700;font-size:14px;color:var(--mut2)}.foot .lk a:hover{color:var(--p)}
+.foot .cp{font-size:12.5px;color:var(--mut)}
+.foot .soc{display:flex}
+@media(min-width:900px){.foot{margin-top:60px}.foot .in{flex-direction:row;justify-content:space-between;flex-wrap:wrap}}
+.np{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.np.open{display:grid}
+.np .bx{background:var(--card);border-radius:20px;padding:22px;width:min(520px,100%);max-height:80vh;overflow:auto}
+.np h4{margin:0 0 12px;font-size:16px;font-weight:800}
+.np .nt{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+.np .nt b{display:block;font-size:14px}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="brand" href="/Eslamatef/"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="Eslam Atef Code &amp; AI" width="40" height="40"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="dnav" aria-label="القائمة"><a href="/Eslamatef/courses">الكورسات</a><a href="/Eslamatef/blog" class="on">المقالات</a><a href="/Eslamatef/games">الألعاب</a><a href="/Eslamatef/tools">الأدوات</a></nav>
+<span class="sp"></span>
+<div class="soc"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div>
+<button class="ib" id="nbtn" aria-label="الإشعارات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot" id="ndot"></i></button>
+<button class="ib" id="tbtn" aria-label="تبديل الوضع الليلي"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<a class="sub" href="/Eslamatef/profile" id="sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+<button class="ib menu" id="mbtn" aria-label="القائمة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="dr" id="dr"><div class="bk" id="dbk"></div><aside class="pn"><div class="hd"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="" width="40" height="40"><span><b style="font-family:system-ui;font-weight:800;display:block">Eslam Atef</b><small style="color:var(--cy);font-weight:700;font-size:11px">Code &amp; AI</small></span></div>
+<a class="it" href="/Eslamatef/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></a><a class="it" href="/Eslamatef/courses"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.900V17h2V9L12 3zM5 13.200v4L12 21l7-3.800v-4L12 17l-7-3.800z"/></svg><span>الكورسات</span></a><a class="it on" href="/Eslamatef/blog"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>المقالات</span></a><a class="it" href="/Eslamatef/games"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg><span>الألعاب</span></a><a class="it" href="/Eslamatef/tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.700 19 13.600 9.900a5.500 5.500 0 0 0-7.400-6.700l3.500 3.500-2.800 2.800L3.400 6a5.500 5.500 0 0 0 6.700 7.400l9.100 9.100 3.500-3.500z"/></svg><span>الأدوات</span></a><a class="it" href="/Eslamatef/about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg><span>من نحن</span></a><a class="it" href="/Eslamatef/privacy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.500 3.800 10.700 9 12 5.200-1.300 9-6.500 9-12V5l-9-4z"/></svg><span>سياسة الاستخدام</span></a><a class="it" href="/Eslamatef/contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-6v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9z"/></svg><span>تواصل معنا</span></a>
+<div style="padding:10px 20px"><div class="soc" style="display:flex"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div></div>
+<div class="ft">جميع الحقوق محفوظة © 2027 Eslam Atef | Code &amp; AI</div></aside></div>
+<div class="np" id="np"><div class="bx"><h4>مركز الإشعارات والتنبيهات</h4><div id="nl"></div></div></div>
+<style>
+.bh{max-width:1200px;margin:22px auto 0;padding:0 14px}
+.bh .bx{border:1px solid var(--bd);border-radius:24px;padding:24px 20px;background:var(--card);text-align:center;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.bh h1{margin:12px 0 8px;font-size:24px;font-weight:900;line-height:1.4}.bh p{margin:0 auto;max-width:720px;color:var(--mut);font-size:14px;line-height:1.75}
+.sr{margin:18px auto 0;max-width:560px;display:block;width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 16px;font:inherit;font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 14px 4px;max-width:1200px;margin:0 auto;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.ch{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--mut2);border-radius:99px;padding:7px 16px;font-weight:700;font-size:13px}
+.ch b{margin-inline-start:6px;background:var(--hov);border-radius:99px;padding:0 8px;font-size:11.5px}
+.ch.on{background:var(--p);border-color:var(--p);color:#fff}.ch.on b{background:rgba(255,255,255,.25)}
+.ag{max-width:1200px;margin:10px auto 0;padding:10px 14px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:620px){.ag{grid-template-columns:repeat(2,1fr)}}@media(min-width:960px){.ag{grid-template-columns:repeat(3,1fr)}}
+.ag .cd{width:auto;height:auto;min-height:300px}
+.ag .cd .tx{padding:14px 14px 16px}.ag .cd h3{-webkit-line-clamp:2;font-size:15px}.ag .cd .go{padding-top:10px}
+.ag .cd .im{height:auto;aspect-ratio:16/9}.ag .cd .im.no{background:linear-gradient(135deg,#0284C7,#818CF8)}
+.emp{max-width:600px;margin:40px auto;text-align:center;color:var(--mut);padding:0 14px}
+.ar.wide{max-width:1000px}
+.art{overflow-wrap:anywhere;border-radius:20px;overflow:hidden}.art img{max-width:100%;height:auto}
+.art pre,.prose pre{max-width:100%}.art table{max-width:100%;display:block;overflow:auto;border-collapse:collapse;table-layout:auto}.art th,.art td{min-width:150px!important;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important;vertical-align:top}.art .table-responsive{overflow-x:auto;max-width:100%}
+.art .article-header,.art .article-header h1,.art .article-header h2{color:#fff}
+.art .article-header p,.art .article-header div,.art .article-header span,.art .article-header li,.art .article-header small{color:#e2e8f0}
+.ar{max-width:900px;margin:0 auto;padding:18px 14px 0}
+.ar .top2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ar .bk2{color:var(--p);font-weight:800;font-size:14px}
+.shb{border:1px solid #10B981;color:#10B981;background:transparent;border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px}
+.ah{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.ah .ct{display:inline-block;background:rgba(2,132,199,.12);color:var(--p);border-radius:8px;padding:4px 12px;font-weight:800;font-size:13px}
+.ah h1{margin:12px 0 6px;font-size:24px;font-weight:900;line-height:1.4}.ah .dt{color:var(--mut);font-size:13px}
+.prose{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 20px;font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.prose h2,.prose h3{margin:1.5em 0 .5em;line-height:1.5}.prose h2{border-right:4px solid var(--p);padding-right:12px}
+.prose img{max-width:100%;height:auto;border-radius:12px;display:block;margin:12px auto}
+.prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left;scrollbar-width:thin;scrollbar-color:#38BDF8 #1e293b}
+.art pre,.prose pre{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#38BDF8 #1e293b;box-shadow:inset -14px 0 12px -12px rgba(56,189,248,.45)}
+.art pre::-webkit-scrollbar,.prose pre::-webkit-scrollbar{height:9px}.art pre::-webkit-scrollbar-thumb,.prose pre::-webkit-scrollbar-thumb{background:#38BDF8;border-radius:9px}.art pre::-webkit-scrollbar-track,.prose pre::-webkit-scrollbar-track{background:#1e293b;border-radius:9px}
+.prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px;min-width:120px;overflow-wrap:normal;word-break:normal;vertical-align:top}.prose th{background:var(--hov)}
+.prose blockquote{margin:1em 0;padding:8px 16px;background:var(--hov);border-right:4px solid var(--pl);border-radius:8px}
+.prose a{color:var(--p);text-decoration:underline}
+.rel2{max-width:1200px;margin:34px auto 0;padding:0 14px}.rel2 h2{font-size:22px;font-weight:900;margin:0 0 12px}
+@media(min-width:900px){.bh h1{font-size:34px}.ah h1{font-size:30px}.prose{padding:30px 34px}}
+</style><main class="ar wide"><div class="top2"><a class="bk2" href="/Eslamatef/blog">→ كل المقالات</a><button type="button" class="shb" id="shb" data-id="art_1795167560277"> مشاركة المقال</button></div>
+<article class="art"><style>.art{
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-light: #e0e7ff;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --secondary: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --surface: #ffffff;
+      --border-color: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -8px rgba(99, 102, 241, 0.18);
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --code-bg: #0f172a;
+    }.art *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    }.art{
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.9;
+      padding: 32px 16px;
+      font-size: 17px;
+      overflow-x: hidden;
+    }.art .container{
+      max-width: 960px;
+      margin: 0 auto;
+    }.art .article-header{
+      background: linear-gradient(135deg, #090d16 0%, #1e1b4b 45%, #4338ca 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 50px 40px;
+      margin-bottom: 35px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }.art .article-header::before{
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }.art .badge-series{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 7px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e0e7ff;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }.art .article-header h1{
+      font-size: clamp(26px, 3.8vw, 42px);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }.art .article-header .subtitle{
+      font-size: 19px;
+      color: #cbd5e1;
+      max-width: 820px;
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }.art .author-card{
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: fit-content;
+    }.art .author-avatar{
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }.art .author-info h4{
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }.art .author-info p{
+      font-size: 12.5px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }.art .toc-container{
+      background: #ffffff;
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      margin-bottom: 35px;
+      box-shadow: var(--shadow-sm);
+    }.art .toc-title{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border-color);
+    }.art .toc-title .toc-icon{
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      font-size: 18px;
+    }.art .toc-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      list-style: none;
+    }.art .toc-item a{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 15px;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+    }.art .toc-item a:hover{
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #c7d2fe;
+      transform: translateX(-4px);
+    }.art .toc-number{
+      background: #e2e8f0;
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }.art .toc-item a:hover .toc-number{
+      background: var(--primary);
+      color: #ffffff;
+    }.art .content-section{
+      background: var(--surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      margin-bottom: 35px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }.art .section-header{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 16px;
+    }.art .section-header .section-icon{
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-light), #c7d2fe);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }.art .section-header h2{
+      font-size: clamp(21px, 2.5vw, 26px);
+      font-weight: 800;
+      color: var(--secondary);
+      line-height: 1.4;
+    }.art .content-section p{
+      font-size: 17px;
+      color: #334155;
+      margin-bottom: 20px;
+      text-align: justify;
+      line-height: 1.9;
+    }.art .content-section p strong{
+      color: var(--secondary);
+      font-weight: 800;
+    }.art .content-section h3{
+      font-size: 20px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 30px 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }.art .content-section h3::before{
+      content: '';
+      width: 5px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+      display: inline-block;
+    }.art .article-img-wrapper{
+      margin: 32px 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1.5px solid var(--border-color);
+      background: #000;
+      box-shadow: var(--shadow-md);
+    }.art .article-img-wrapper img{
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }.art .article-img-wrapper:hover img{
+      transform: scale(1.015);
+    }.art .img-caption{
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 14.5px;
+      padding: 12px 20px;
+      text-align: center;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      line-height: 1.6;
+    }.art .callout{
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      margin: 24px 0;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      line-height: 1.8;
+    }.art .callout-info{
+      background: #eff6ff;
+      border-right: 5px solid #3b82f6;
+      color: #1e3a8a;
+    }.art .callout-warning{
+      background: #fffbeb;
+      border-right: 5px solid #f59e0b;
+      color: #78350f;
+    }.art .callout-success{
+      background: #f0fdf4;
+      border-right: 5px solid #10b981;
+      color: #064e3b;
+    }.art .callout-icon{
+      font-size: 26px;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }.art .callout-content h4{
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }.art .callout-content p{
+      margin-bottom: 0;
+      font-size: 15.5px;
+      color: inherit;
+    }.art .feature-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 28px 0;
+    }.art .feature-card{
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+    }.art .feature-card:hover{
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }.art .feature-card .card-badge{
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }.art .feature-card h4{
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }.art .feature-card p{
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.7;
+    }.art .table-responsive{
+      overflow-x: auto;
+      margin: 26px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }.art .comparison-table{
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 15.5px;
+      background: #ffffff;
+    }.art .comparison-table th{
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 16px 20px;
+      font-weight: 800;
+      border-bottom: 3px solid var(--primary);
+    }.art .comparison-table td{
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-main);
+    }.art .comparison-table tr:hover{
+      background: #f8fafc;
+    }.art .complexity-badge{
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      direction: ltr;
+    }.art .complexity-best{ background: #d1fae5; color: #065f46; }.art .complexity-good{ background: #dbeafe; color: #1e40af; }.art .complexity-fair{ background: #fef3c7; color: #92400e; }.art .complexity-poor{ background: #fee2e2; color: #991b1b; }.art .code-container{
+      background: var(--code-bg);
+      border-radius: var(--radius-md);
+      margin: 26px 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #334155;
+    }.art .code-header{
+      background: #1e293b;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-family: 'Fira Code', monospace;
+      border-bottom: 1px solid #334155;
+    }.art .code-header span{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }.art .code-header .lang-tag{
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+    }.art pre code{
+      display: block;
+      padding: 20px;
+      color: #e2e8f0;
+      font-family: 'Fira Code', monospace;
+      font-size: 14.5px;
+      line-height: 1.7;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }.art .code-keyword{ color: #f472b6; font-weight: 600; }.art .code-func{ color: #60a5fa; }.art .code-string{ color: #34d399; }.art .code-comment{ color: #94a3b8; font-style: italic; }.art .code-number{ color: #fbbf24; }.art .interactive-box{
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 2px dashed #a5b4fc;
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      margin: 35px 0;
+    }.art .interactive-box h3{
+      color: var(--primary-dark);
+      font-size: 22px;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }.art .quiz-options{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }.art .quiz-btn{
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      text-align: right;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }.art .quiz-btn:hover{
+      border-color: var(--primary);
+      background: #f8fafc;
+      transform: translateX(-4px);
+    }.art .faq-item{
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      background: #ffffff;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }.art .faq-question{
+      padding: 20px 24px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      background: #ffffff;
+    }.art .faq-question:hover{
+      color: var(--primary);
+      background: #f8fafc;
+    }.art .faq-arrow{
+      transition: transform 0.3s ease;
+      font-size: 16px;
+      color: var(--primary);
+    }.art .faq-answer{
+      padding: 0 24px 22px 24px;
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 16px;
+    }.art .references-list{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }.art .reference-item{
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.25s ease;
+    }.art .reference-item:hover{
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateX(-4px);
+    }.art .reference-text{
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }.art .reference-title{
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--secondary);
+    }.art .reference-desc{
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }.art .reference-link{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }.art .reference-link:hover{
+      background: var(--primary);
+      color: #ffffff;
+    }.art .cta-card{
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 45px 36px;
+      text-align: center;
+      margin-top: 45px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }.art .cta-card h3{
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 900;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }.art .cta-card p{
+      font-size: 17px;
+      color: #c7d2fe;
+      max-width: 650px;
+      margin: 0 auto 26px auto;
+      line-height: 1.7;
+    }.art .cta-btn-group{
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }.art .btn-cta-primary{
+      background: var(--accent);
+      color: #0f172a;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 16.5px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    }.art .btn-cta-primary:hover{
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.5);
+    }.art .btn-cta-secondary{
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+    }.art .btn-cta-secondary:hover{
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }@media (max-width: 768px){.art{ padding: 16px 10px; }.art .article-header{ padding: 32px 20px; }.art .content-section{ padding: 26px 18px; }.art .toc-container{ padding: 20px 16px; }.art .reference-item{ flex-direction: column; align-items: flex-start; }.art .reference-link{ width: 100%; justify-content: center; }}</style>
+
+  <div class="container">
+
+    <!-- Article Header -->
+    <header class="article-header">
+      <div class="badge-series">🌟 موسوعة علوم الحاسوب والذكاء الاصطناعي • الدليل المرجعي الشامل</div>
+      <h1>كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل أعقد المشكلات خطوة بخطوة</h1>
+      <p class="subtitle">
+        دليل تحليلي وتطبيقي يفكك الشفرة العبقرية وراء القرارات البرمجية: من فجر الحضارة في بيت الحكمة ببغداد إلى خوارزميات سيليكون فالي، ومحركات الذكاء الاصطناعي التي تدير العالم الحديث!
+      </p>
+
+      <div class="author-card">
+        <div class="author-info">
+          <h4>إعداد: م. إسلام عاطف</h4>
+          <p>مهندس برمجيات ومدرب ذكاء اصطناعي وتكنولوجيا للأطفال والناشئين</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Image 1 -->
+    <div class="article-img-wrapper">
+      <img src="https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/1.png" alt="رجل يقف أمام لوح أبيض مرسوم عليه مخطط سير مع ملاحظات ملونة" width="1672" height="941" loading="eager" decoding="async" fetchpriority="high">
+      <div class="img-caption">
+        <span>🧠 الخوارزمية هي الخريطة المنطقية التي تحول فوضى البيانات إلى حلول دقيقة وقرارات فائقة السرعة</span>
+      </div>
+    </div>
+
+    <!-- Introduction Section -->
+    <section class="content-section" id="intro">
+      <div class="section-header">
+        <div class="section-icon">🚀</div>
+        <h2>المقدمة: اللغز الأكبر.. كيف يتخذ جهاز لا يملك مشاعر قرارات أذكى من البشر أحياناً؟</h2>
+      </div>
+
+      <p>
+        تخيل لو أنك دخلت مكتبة عملاقة تحتوي على <strong>100 مليون كتاب</strong>، وطُلب منك العثور على كتاب معين في أقل من ثانية واحدة! كإنسان، حتى لو كنت أسرع قارئ على وجه الأرض، فإن المهمة ستبدو مستحيلة فيزيائياً وعقلياً. ولكن عندما تفتح هاتفك الذكي وتكتب كلمة واحدة في محرك بحث مثل <em>Google</em>، تظهر لك النتيجة المطلوبة من بين <strong>مليارات الصفحات في أقل من 0.2 ثانية</strong>!
+      </p>
+
+      <p>
+        ما هو السر وراء هذه الخارقة؟ هل الكمبيوتر "يفكر" فعلاً كما يفكر الإنسان؟ الحقيقة الصادمة أن الحواسيب في جوهرها أجهزة صامتة تعتمد على دوائر إلكترونية بسيطة تفهم لغة واحدة فقط: الصفر والواحد (0 و 1). السر لا يكمن في سحر الآلة نفسها، بل في <strong>المنهج الفكري العبقري</strong> الذي يحركها، وهو ما نطلق عليه في عالم التكنولوجيا: <strong>الخوارزمية (Algorithm)</strong>.
+      </p>
+
+      <p>
+        الخوارزميات هي العمود الفقري غير المرئي لكل ما نلمسه في حياتنا الرقمية المعاصرة: من تحديد أقصر طريق في تطبيقات الخرائط مثل <em>Google Maps</em>، إلى ترتيب مقاطع الفيديو التي تظهر لك على <em>YouTube</em> و <em>TikTok</em>، وصولاً إلى قيادة المركبات ذاتية القيادة والتنبؤ بالطقس وتشخيص الأمراض المستعصية. في هذا الدليل التخصصي الشامل، سنأخذكم في رحلة علمية وتربوية عميقة لنكتشف معاً كيف تفكر الخوارزميات، وكيف نبني عقلية التفكير الحسابي خطوة بخطوة.
+      </p>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content">
+          <h4>حقيقة علمية ملهمة</h4>
+          <p>الخوارزمية ليست كوداً برمجياً مرتبطاً بلغة معينة، بل هي الفلسفة المنطقية التي تسبق كتابة أي كود؛ فإذا كان المنطق سليماً، يمكنك كتابتها بأي لغة برمجة في العالم، من بايثون وسكراتش إلى C++ وجافا سكريبت!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of Contents (Directly After Introduction) -->
+    <nav class="toc-container" id="toc" aria-label="فهرس المحتويات الشامل">
+      <div class="toc-title">
+        <span class="toc-icon">📑</span>
+        <span>فهرس المحتويات الشامل والدليل التفاعلي</span>
+      </div>
+      <ul class="toc-grid">
+        <li class="toc-item">
+          <a href="#history">
+            <span class="toc-number">1</span>
+            <span>أصل الحكاية: عبقرية الخوارزمي في بغداد</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#knuth-rules">
+            <span class="toc-number">2</span>
+            <span>الشروط الـ 5 للخوارزمية حسب تصنيف دونالد كنوث</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#computational-thinking">
+            <span class="toc-number">3</span>
+            <span>الركائز الـ 4 للتفكير الحسابي (Computational Thinking)</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#flowcharts-pseudocode">
+            <span class="toc-number">4</span>
+            <span>لغات التعبير: مخططات التدفق والكود الزائف</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#search-algorithms">
+            <span class="toc-number">5</span>
+            <span>خوارزميات البحث: مقارنة البحث الخطي والثنائي</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#sorting-algorithms">
+            <span class="toc-number">6</span>
+            <span>خوارزميات الفرز والترتيب: كيف يرتب الكمبيوتر الفوضى؟</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#pathfinding-algorithms">
+            <span class="toc-number">7</span>
+            <span>خوارزميات المسارات: ديكسترا وسر خرائط GPS</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#big-o-notation">
+            <span class="toc-number">8</span>
+            <span>مقياس الكفاءة الحسابية: دليل Big-O Notation المبسط</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#ai-vs-classical">
+            <span class="toc-number">9</span>
+            <span>التحول الأعظم: الخوارزميات التقليدية vs الذكاء الاصطناعي</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#recommendation-ethics">
+            <span class="toc-number">10</span>
+            <span>خوارزميات التوصية في السوشيال ميديا والمسؤولية الأخلاقية</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#code-lab">
+            <span class="toc-number">11</span>
+            <span>المعمل البرمجي العملي: بايثون وتحديات ذهنية تفاعلية</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#faq">
+            <span class="toc-number">12</span>
+            <span>الأسئلة الشائعة والأكثر بحثاً في Google حول الخوارزميات</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#references">
+            <span class="toc-number">13</span>
+            <span>المكتبة المرجعية والمصادر العلمية الموثوقة</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Section 1: History & Al-Khwarizmi -->
+    <section class="content-section" id="history">
+      <div class="section-header">
+        <div class="section-icon">📜</div>
+        <h2>1. أصل الحكاية: كيف ألهم العالم العربي الخوارزمي الحضارة الرقمية قبل 1200 عام؟</h2>
+      </div>
+
+      <p>
+        يعتقد الكثيرون خطأً أن مفهوم الخوارزميات وليد الثورة الصناعية أو اختراع أجهزة الكمبيوتر في منتصف القرن العشرين. ولكن الحقيقة التاريخية الموثقة تأخذنا في رحلة إلى القرن التاسع الميلادي، تحديداً في عام 825 ميلادية، داخل أروقة <strong>بيت الحكمة في بغداد</strong>، عاصمة العلم والحضارة آنذاك.
+      </p>
+
+      <p>
+        هناك عاش العالم الموسوعي المسلم <strong>أبو عبد الله محمد بن موسى الخوارزمي</strong> (المتوفى نحو 850م). لم يكن الخوارزمي مجرد عالم رياضيات عادي، بل كان عبقرياً أسس علمين غيرا مجرى التاريخ البشري بالكامل: الأول هو <em>علم الجبر</em> (من كتابه الشهير: "الكتاب المختصر في حساب الجبر والمقابلة")، والثاني هو <em>نظام الترقيم الهندي العربي والقيمة المكانية والصفر</em> (من خلال كتابه: "الجمع والتفريق بحساب الهند").
+      </p>
+
+      <p>
+        الأهم من ذلك، أن الخوارزمي قدم منهجاً منطقياً صارماً لحل أي مسألة رياضية: <strong>تحديد المشكلة بدقة، ثم اتباع سلسلة من الخطوات الإجرائية المتتابعة التي تؤدي حتماً إلى النتيجة الصحيحة</strong> دون الاعتماد على الحدس أو الصدفة.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-badge">التحول اللغوي</span>
+          <h4>من الخوارزمي إلى Algorithm</h4>
+          <p>عندما تُرجمت مؤلفات الخوارزمي إلى اللاتينية في أوروبا خلال القرن الثاني عشر، كُتب اسمه باللاتينية <em>Algoritmi</em>. ومع مرور القرون، أصبحت هذه الكلمة اللاتينية هي المصطلح العلمي المعتمد في كافة لغات العالم لوصف أي إجراء حسابي تسلسلي!</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-badge">الأثر العالمي</span>
+          <h4>تأسيس التفكير المنطقي</h4>
+          <p>اعتبر مؤرخو العلوم أن منهج الخوارزمي في التجريد الرياضي هو الجد الشرعي لعلوم الحوسبة؛ فلولا كتاباته لما وُجدت أسس البرمجة التي بنى عليها آلان تورينج وجون فون نيومان أجهزة الكمبيوتر الأولى.</p>
+        </div>
+      </div>
+
+      <p>
+        للمزيد من التوثيق التاريخي المستقل، يمكن مراجعة التوثيق الشامل لسيرة وإنجازات العالم الخوارزمي في 
+        <a href="https://www.britannica.com/biography/al-Khwarizmi" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">موسوعة بريتانيكا العالمية (Encyclopædia Britannica)</a>، 
+        وكذلك الدراسة الأكاديمية الصادرة عن 
+        <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">أرشيف جامعة سانت أندروز لتاريخ الرياضيات</a>.
+      </p>
+    </section>
+
+    <!-- Section 2: Donald Knuth's 5 Principles -->
+    <section class="content-section" id="knuth-rules">
+      <div class="section-header">
+        <div class="section-icon">📐</div>
+        <h2>2. التشريح الهندسي: الشروط الـ 5 الذهبية لتصنيف الخوارزمية حسب دونالد كنوث</h2>
+      </div>
+
+      <p>
+        في عام 1968، قام عالم الحاسوب الأسطوري في جامعة ستانفورد، البروفيسور <strong>دونالد كنوث (Donald Knuth)</strong>، بنشر موسوعته الخالدة <em>"The Art of Computer Programming"</em>، والتي تُعد بمثابة الدستور المرجعي لعلوم الخوارزميات. وضع كنوث 5 معايير هندسية صارمة يجب أن تتوفر في أي مجموعة خطوات لكي يحق لنا تسميتها علمياً "خوارزمية":
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-badge">الشرط الأول</span>
+          <h4>1. الإنهاء والمحدودية (Finiteness)</h4>
+          <p>يجب أن تتوقف الخوارزمية دائماً بعد عدد محدد وقابل للحساب من الخطوات. إذا دخلت الخوارزمية في حلقة لا نهائية (Infinite Loop) دون أن تنتهي أبداً، فإنها تفشل في أداء مهمتها وتتحول إلى خطأ برمجي كارثي.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الشرط الثاني</span>
+          <h4>2. الدقة والوضوح التام (Definiteness)</h4>
+          <p>كل خطوة في الخوارزمية يجب أن تكون محددة بشكل قاطع لا يقبل اللبس أو التأويل. لا مكان للكلمات المطاطية؛ فالكمبيوتر يحتاج إلى تعليمات حاسمة مثل "أضف 5" وليس "أضف كمية مناسبة".</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الشرط الثالث</span>
+          <h4>3. المدخلات (Input)</h4>
+          <p>يجب أن تمتلك الخوارزمية صفراً أو أكثر من المدخلات المحددة جيداً من مصادر خارجية معلنة (مثل: نصوص، أرقام، إحداثيات GPS، أو صور ملتقطة بالكاميرا).</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الشرط الرابع</span>
+          <h4>4. المخرجات (Output)</h4>
+          <p>يجب أن تنتج الخوارزمية مخرجاً واحداً على الأقل يرتبط منطقياً بالمدخلات، ويمثل الحل المطلوب للمشكلة (مثل: قائمة مرتبة، مسار على الخريطة، أو نتيجة عملية حسابية).</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الشرط الخامس</span>
+          <h4>5. الفعالية والجدوى (Effectiveness)</h4>
+          <p>يجب أن تكون كل عملية بسيطة وأساسية بالدرجة التي تُمكّن الإنسان نظرياً من تنفيذها بدقة متناهية باستخدام الورقة والقلم في فترة زمنية معقولة.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">🍳</div>
+        <div class="callout-content">
+          <h4>تشبيه وصفة الطهي: هل كل وصفة طعام خوارزمية صالحة؟</h4>
+          <p>إذا كتبت في وصفة كعكة: "اخبز الكعكة حتى تصبح لذيذة!"، فهذه <strong>ليست خوارزمية</strong> لأن كلمة "لذيذة" غامضة وتخالف شرط الدقة (Definiteness). بينما إذا كتبت: "اخبز الكعكة في فرن بدرجة حرارة 180 مئوية لمدة 25 دقيقة"، فهذه <strong>خوارزمية حقيقية</strong> تلتزم بمعايير الدقة والإنهاء!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image 2 -->
+    <div class="article-img-wrapper">
+      <img src="https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/2.png" alt="امرأة على مكتب بحاسوب محمول يعرض مخططاً ودفتر ملاحظات" width="1672" height="941" loading="lazy" decoding="async">
+      <div class="img-caption">
+        <span>🧩 التفكير الحسابي هو المهارة التي تحول المشكلات المعقدة والضخمة إلى أجزاء صغيرة يمكن حلها بذكاء</span>
+      </div>
+    </div>
+
+    <!-- Section 3: Computational Thinking -->
+    <section class="content-section" id="computational-thinking">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <h2>3. ركائز التفكير الحسابي الأربع (Computational Thinking): كيف يفكر عقل المبرمج؟</h2>
+      </div>
+
+      <p>
+        في عام 2006، نشرت البروفيسورة <strong>جانيت وينج (Jeannette Wing)</strong>، أستاذة علوم الحاسوب (وقتها في جامعة كارنيجي ميلون، والمديرة السابقة لقسم الحوسبة والمعلومات في مؤسسة العلوم الوطنية الأمريكية NSF)، ورقة بحثية بارزة غيرت نظرة العالم للتعليم. أكدت وينج أن <strong>"التفكير الحسابي ليس مجرد مهارة للمبرمجين، بل هو مهارة أساسية يجب أن يتعلمها كل طفل وشاب، تماماً كالقراءة والكتابة والحساب"</strong>.
+      </p>
+
+      <p>
+        يقوم التفكير الحسابي على 4 ركائز متكاملة تمثل معاً "المصنع العقلي" لتصميم أي خوارزمية ناجحة:
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-badge">الركيزة 1</span>
+          <h4>التفكيك (Decomposition)</h4>
+          <p><strong>تفتيت المشكلة الكبيرة إلى أجزاء أصغر:</strong> بدلاً من التفكير في "كيف أصنع لعبة فيديو ثلاثية الأبعاد؟"، يفككها العقل إلى: حركة اللاعب، تصادم الجدران، نظام جمع النقاط، والمؤثرات الصوتية. حل الأجزاء الصغيرة يحل المشكلة الضخمة تلقائياً.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الركيزة 2</span>
+          <h4>التعرف على الأنماط (Pattern Recognition)</h4>
+          <p><strong>البحث عن التشابهات والتكرارات:</strong> اكتشاف أن جزءاً من المشكلة يشبه مشكلة أخرى تم حلها سابقاً. على سبيل المثال: التحقق من صحة البريد الإلكتروني يشبه التحقق من صحة رقم الهاتف في ضرورة وجود هيكل محدد مسبقاً.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الركيزة 3</span>
+          <h4>التجريد (Abstraction)</h4>
+          <p><strong>عزل التفاصيل غير المهمة والتركيز على الجوهر:</strong> خريطة مترو الأنفاق مثال عبقري على التجريد؛ فهي لا توضح شكل الشوارع فوق الأرض أو ألوان المباني، بل تركز فقط على المحطات وترتيبها؛ لأن هذا هو التفصيل الوحيد الذي يحتاجه الراكب!</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الركيزة 4</span>
+          <h4>تصميم الخوارزمية (Algorithm Design)</h4>
+          <p><strong>بناء الخطوات التفصيلية القابلة للتنفيذ:</strong> تحويل خلاصة التفكيك والأنماط والتجريد إلى وصفة عمل محكمة ومنطقية خطوة بخطوة يستطيع أي كمبيوتر أو شخص تنفيذها للوصول للهدف المنشود.</p>
+        </div>
+      </div>
+
+      <p>
+        يمكن الاطلاع على المناهج والمصادر التربوية للتفكير الحسابي عبر 
+        <a href="https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">دليل BBC Bitesize لتعليم التفكير الحسابي</a>، 
+        وكذلك أوراق عمل 
+        <a href="https://k12cs.org/computational-thinking/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">الإطار الوطني الأمريكي لتعليم علوم الحاسوب K-12</a>.
+      </p>
+    </section>
+
+    <!-- Section 4: Flowcharts and Pseudocode -->
+    <section class="content-section" id="flowcharts-pseudocode">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <h2>4. لغات التعبير البصري والمنطقي: مخططات التدفق (Flowcharts) والكود الزائف (Pseudocode)</h2>
+      </div>
+
+      <p>
+        قبل أن يكتب أي مهندس برمجيات سطراً واحداً في بيئة التطوير، يقوم أولاً بالتعبير عن الخوارزمية باستخدام أداتين عالميتين موحدتين:
+      </p>
+
+      <h3>أولاً: مخططات التدفق البصرية (Flowcharts)</h3>
+      <p>
+        هي رسومات بيانية تستخدم رموزاً هندسية قياسية دولية (وفق معايير ISO و ANSI) لتمثيل تسلسل الخطوات واتخاذ القرارات:
+      </p>
+
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>الشكل الهندسي</th>
+              <th>الاسم العلمي</th>
+              <th>الوظيفة والمعنى البرمجي</th>
+              <th>مثال تطبيقي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الشكل البيضاوي</strong> (Oval / Pill)</td>
+              <td>البداية / النهاية (Terminator)</td>
+              <td>يحدد نقطة انطلاق الخوارزمية ونقطة توقفها النهائية</td>
+              <td>[ابدأ] أو [توقف]</td>
+            </tr>
+            <tr>
+              <td><strong>متوازي الأضلاع</strong> (Parallelogram)</td>
+              <td>المدخلات والمخرجات (I/O)</td>
+              <td>استقبال بيانات من المستخدم أو طباعة وإظهار نتيجة</td>
+              <td>اقرأ درجة الطالب (Score)</td>
+            </tr>
+            <tr>
+              <td><strong>المستطيل</strong> (Rectangle)</td>
+              <td>العمليات والمعالجة (Process)</td>
+              <td>إجراء العمليات الحسابية أو تعديل قيم المتغيرات</td>
+              <td>المجموع = المجموع + 1</td>
+            </tr>
+            <tr>
+              <td><strong>المعين</strong> (Diamond)</td>
+              <td>القرار والشرط المنطقي (Decision)</td>
+              <td>طرح سؤال منطقي يتفرع عنه مساران: نعم (True) أو لا (False)</td>
+              <td>هل درجة الطالب ≥ 50؟</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>ثانياً: الكود الزائف (Pseudocode)</h3>
+      <p>
+        هو لغة هجينة ذكية تجمع بين دقة القواعد البرمجية وبساطة اللغة البشرية الطبيعية (سواء العربية أو الإنجليزية). لا يهتم الكود الزائف بوضع الفواصل المنقوطة أو القواعد النحوية للغة معينة، بل يركز فقط على صحة التسلسل المنطقي:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>📝 نموذج الكود الزائف: خوارزمية تحديد نجاح الطالب</span>
+          <span class="lang-tag">PSEUDOCODE</span>
+        </div>
+        <pre><code><span class="code-comment">// بداية الخوارزمية</span>
+<span class="code-keyword">ALGORITHM</span> CheckStudentPass
+  <span class="code-keyword">INPUT</span> score
+  <span class="code-keyword">IF</span> score >= 50 <span class="code-keyword">THEN</span>
+    <span class="code-keyword">PRINT</span> <span class="code-string">"تهانينا، لقد اجتزت الاختبار بنجاح!"</span>
+  <span class="code-keyword">ELSE</span>
+    <span class="code-keyword">PRINT</span> <span class="code-string">"حظاً أوفر، يمكنك إعادة المحاولة والتفوق!"</span>
+  <span class="code-keyword">ENDIF</span>
+<span class="code-keyword">END</span> CheckStudentPass</code></pre>
+      </div>
+    </section>
+
+    <!-- Section 5: Search Algorithms (CS50 Telephone Experiment) -->
+    <section class="content-section" id="search-algorithms">
+      <div class="section-header">
+        <div class="section-icon">🔍</div>
+        <h2>5. عائلات الخوارزميات الكبرى (1): البحث الخطي مقابل البحث الثنائي وتجربة هارفارد</h2>
+      </div>
+
+      <p>
+        البحث هو المهمة الحسابية الأكثر تكراراً في تاريخ الحوسبة. لنفترض أننا نبحث عن اسم معين في دليل هاتف قديم يحتوي على <strong>مليون صفحة</strong> ومرتب أبجدياً. كيف تحل الخوارزميات هذه المعضلة؟
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-badge">الطريقة البدائية</span>
+          <h4>البحث الخطي (Linear Search)</h4>
+          <p>
+            تفتح الصفحة الأولى، فإذا لم تجد الاسم، تنتقل للصفحة الثانية، ثم الثالثة... وهكذا بالترتيب حتى تصل للصفحة الأخيرة.
+            <br><br>
+            <strong>في أسوأ الحالات (Worst-case):</strong> ستحتاج إلى تقليب <strong>1,000,000 صفحة</strong>! إذا كانت كل صفحة تستغرق ثانية، فستحتاج إلى أكثر من 11 يوماً متواصلاً دون نوم للعثور على الاسم!
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">العبقرية الخوارزمية</span>
+          <h4>البحث الثنائي (Binary Search)</h4>
+          <p>
+            تفتح الدليل مباشرة من <strong>المنتصف بالضبط (الصفحة 500,000)</strong>. تقارن الحرف: هل الاسم الذي تبحث عنه يقع في النصف الأول أم الثاني؟
+            <br><br>
+            إذا كان في النصف الأول، <strong>تتخلص فوراً من النصف الثاني بالكامل (500,000 صفحة تُهمل في خطوة واحدة!)</strong>، ثم تكرر العملية على النصف المتبقي بتقسيمه إلى نصفين، وهكذا دواليك.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-success">
+        <div class="callout-icon">🎓</div>
+        <div class="callout-content">
+          <h4>تجربة هارفارد الشهيرة في كورس CS50</h4>
+          <p>
+            يقوم البروفيسور <strong>ديفيد مالان (David J. Malan)</strong> في كورس علوم الحاسوب الشهير بجامعة هارفارد 
+            <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener noreferrer" style="color: #065f46; font-weight: 800; text-decoration: underline;">CS50x</a> 
+            بإحضار دليل هواتف حقيقي على المسرح، ويقوم بتمزيقه حرفياً من المنتصف وإلقاء نصفه على الأرض في كل خطوة! ويوضح لطلابه أن البحث عن اسم بين مليون صفحة بالبحث الثنائي لا يحتاج سوى إلى <strong>20 خطوة كحد أقصى</strong> ($\log_2(1,000,000) \approx 20$)!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image 3 -->
+    <div class="article-img-wrapper">
+      <img src="https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/3.png" alt="صورة قريبة لشاشة تعرض أعمدة بيانات ملوّنة ويد على لوحة المفاتيح" width="1672" height="941" loading="lazy" decoding="async">
+      <div class="img-caption">
+        <span>📶 خوارزميات الفرز تنظم الفوضى: بدون ترتيب البيانات يصبح البحث فائق السرعة مستحيلاً</span>
+      </div>
+    </div>
+
+    <!-- Section 6: Sorting Algorithms -->
+    <section class="content-section" id="sorting-algorithms">
+      <div class="section-header">
+        <div class="section-icon">🔄</div>
+        <h2>6. عائلات الخوارزميات الكبرى (2): خوارزميات الفرز والترتيب (Sorting Algorithms)</h2>
+      </div>
+
+      <p>
+        البحث الثنائي فائق السرعة له شرط أساسي حاسم: <strong>يجب أن تكون البيانات مرتبة مسبقاً!</strong> من هنا ولدت أهمية خوارزميات الفرز والترتيب، وهي من أكثر مواضيع أبحاث علوم الحاسوب إثارة على مدار العقود الماضية.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-badge">الفرز البسيط</span>
+          <h4>1. الفرز الفقاعي (Bubble Sort)</h4>
+          <p>
+            يقوم بمقارنة كل عنصرين متجاورين، وإذا كان الأول أكبر من الثاني، يُبدل أماكنهما (Swap). تتكرر العملية فتصعد الأرقام الكبرى نحو نهاية القائمة تماماً كما تصعد فقاعات الهواء على سطح الماء.
+            <br>
+            <strong>العيوب:</strong> بسيط جداً في الفهم والبرمجة، ولكنه بطيء للغاية مع القوائم الضخمة.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">فرّق تسُد</span>
+          <h4>2. فرز الدمج (Merge Sort)</h4>
+          <p>
+            يعتمد على استراتيجية <em>Divide and Conquer</em> (فرّق تسُد). يقوم بتقسيم القائمة الكبيرة باستمرار إلى نصفين متساويين حتى تصبح كل قائمة فرعية تحتوي على عنصر واحد فقط، ثم يقوم بدمج هذه القوائم الصغيرة تدريجياً وبطريقة مرتبة بدقة.
+            <br>
+            <strong>المميزات:</strong> سريع ومستقر جداً في كافة الحالات.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">الأكثر شعبية</span>
+          <h4>3. الفرز السريع (Quick Sort)</h4>
+          <p>
+            يختار عنصراً عشوائياً يُسمى "المحور" (Pivot)، ثم يعيد ترتيب باقي العناصر بحيث تصبح كافة الأرقام الأصغر منه على يساره، وكافة الأرقام الأكبر منه على يمينه، ويكرر العملية بازدواجية.
+            <br>
+            <strong>المميزات:</strong> يُستخدم في معظم الأنظمة التشغيلية ولغات البرمجة العالمية لكفاءته الاستثنائية في استخدام الذاكرة.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        لمشاهدة محاكاة تفاعلية مرئية رائعة لكيفية عمل كل خوارزمية فرز، يُنصح بشدة بزيارة 
+        <a href="https://visualgo.net/en/sorting" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">موقع VisuAlgo التعليمي التابع لجامعة سنغافورة الوطنية</a>.
+      </p>
+    </section>
+
+    <!-- Section 7: Pathfinding & Dijkstra -->
+    <section class="content-section" id="pathfinding-algorithms">
+      <div class="section-header">
+        <div class="section-icon">🗺️</div>
+        <h2>7. عائلات الخوارزميات الكبرى (3): خوارزميات الرسوم البيانية والمسارات (Dijkstra و A*)</h2>
+      </div>
+
+      <p>
+        عندما تطلب سيارة عبر تطبيقات التوصيل مثل <em>Uber</em> أو تحدد وجهتك عبر <em>Google Maps</em>، كيف يكتشف الهاتف أسرع طريق يتفادى الزحام ويصل في أقل وقت ممكن وسط شبكة شوارع تضم ملايين التقاطعات؟
+      </p>
+
+      <p>
+        السر يعود إلى العالم الهولندي العبقري <strong>إيدجر ديكسترا (Edsger Dijkstra)</strong> الذي ابتكر في عام 1956 خوارزمية <strong>Dijkstra's Shortest Path Algorithm</strong>. تعامل الخوارزمية خريطة المدينة كـ "رسم بياني" (Graph) يتكون من نقاط (تقاطعات الشوارع) وخطوط واصلة بينها تحمل أوزاناً (تمثل طول الشارع أو سرعة المرور فيه).
+      </p>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">📍</div>
+        <div class="callout-content">
+          <h4>من خوارزمية ديكسترا إلى خوارزمية A* (A-Star) في ألعاب الفيديو</h4>
+          <p>بينما تستكشف خوارزمية ديكسترا كافة الاتجاهات بالتساوي، طور علماء الذكاء الاصطناعي في معهد ستانفورد للأبحاث خوارزمية <strong>A* Search Algorithm</strong>، والتي تضيف عاملاً ذكياً يُسمى "الدالة الحدسية" (Heuristic) يوجه البحث دائماً نحو الهدف مباشرة، وهي الخوارزمية ذاتها التي تستخدمها وحوش ألعاب الفيديو والشخصيات الافتراضية لملاحقة اللاعب عبر المتاهات دون أن تصطدم بالجدران!</p>
+        </div>
+      </div>
+
+      <p>
+        للاطلاع على الشرح الرياضي الكامل لخوارزمية ديكسترا والمسارات، يمكنكم الرجوع للمقرر المفتوح 
+        <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-13-dijkstra/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">محاضرات معهد ماساتشوستس للتكنولوجيا MIT 6.006 (Introduction to Algorithms)</a>.
+      </p>
+    </section>
+
+    <!-- Section 8: Big-O Notation -->
+    <section class="content-section" id="big-o-notation">
+      <div class="section-header">
+        <div class="section-icon">⏱️</div>
+        <h2>8. ميزان الكفاءة والسرعة: دليل Big-O Notation المبسط للناشئين والمبرمجين</h2>
+      </div>
+
+      <p>
+        لماذا لا نقيس سرعة الخوارزمية بالثواني أو الميلي ثانية؟ لأن ذلك مقياس مضلل تماماً! إذا قمت بتشغيل نفس الخوارزمية على حاسوب خارق (Supercomputer)، فستعمل في أجزاء من الثانية، بينما على هاتف ذكي قديم قد تستغرق 5 دقائق كاملة.
+      </p>
+
+      <p>
+        لذلك ابتكر علماء الحاسوب مقياساً رياضياً مجرداً وموحداً يُدعى <strong>رمز Big-O (Big-O Notation)</strong>. يقيس Big-O <strong>كيف ينمو وقت التنفيذ أو استهلاك الذاكرة كلما زاد حجم البيانات المدخلة ($N$)</strong>:
+      </p>
+
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>الرمز الرياضي</th>
+              <th>الاسم العلمي</th>
+              <th>الكفاءة والسرعة</th>
+              <th>تفسير المفهوم ومثال عملي</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="complexity-badge complexity-best">O(1)</span></td>
+              <td>الوقت الثابت (Constant Time)</td>
+              <td>⚡ خارق السرعة (الأفضل)</td>
+              <td>يستغرق نفس الزمن دائماً مهما كان حجم البيانات (مثال: فتح العنصر الأول في مصفوفة تضم 10 عناصر أو 10 مليارات عنصر).</td>
+            </tr>
+            <tr>
+              <td><span class="complexity-badge complexity-good">O(log N)</span></td>
+              <td>الوقت اللوغاريتمي (Logarithmic)</td>
+              <td>🚀 فائق السرعة</td>
+              <td>يتضاعف حجم البيانات بينما يزيد الوقت بمقدار خطوة واحدة فقط! (مثال: خوارزمية البحث الثنائي Binary Search).</td>
+            </tr>
+            <tr>
+              <td><span class="complexity-badge complexity-fair">O(N)</span></td>
+              <td>الوقت الخطي (Linear Time)</td>
+              <td>👍 سرعة عادلة ومتوازنة</td>
+              <td>يزيد زمن التنفيذ بنفس نسبة زيادة البيانات تماماً (مثال: البحث الخطي، فحص كل عنصر في القائمة واحداً تلو الآخر).</td>
+            </tr>
+            <tr>
+              <td><span class="complexity-badge complexity-fair">O(N log N)</span></td>
+              <td>الخطي اللوغاريتمي</td>
+              <td>✅ ممتاز للبيانات الكبيرة</td>
+              <td>أسرع زمن ممكن رياضياً لترتيب قائمة عامة من البيانات (مثال: Merge Sort و Quick Sort).</td>
+            </tr>
+            <tr>
+              <td><span class="complexity-badge complexity-poor">O(N²)</span></td>
+              <td>الوقت التربيعي (Quadratic Time)</td>
+              <td>🐢 بطيء جداً وغير عملي</td>
+              <td>إذا تضاعف عدد البيانات، يتضاعف الوقت 4 مرات! (مثال: الحلقات المتداخلة Nested Loops، وخوارزمية Bubble Sort).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        للاطلاع على المرجع العالمي الشامل لمقارنة تعقيدات كافة الخوارزميات وهياكل البيانات، زوروا المرجع المفتوح 
+        <a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">Big-O Algorithm Complexity Cheat Sheet</a>.
+      </p>
+    </section>
+
+    <!-- Image 4 -->
+    <div class="article-img-wrapper">
+      <img src="https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/4.png" alt="رجل أمام شاشتين إحداهما تعرض شجرة قرار والأخرى مخطط شبكة عصبية" width="1672" height="941" loading="lazy" decoding="async">
+      <div class="img-caption">
+        <span>🤖 الذكاء الاصطناعي هو تطور ثوري في فلسفة الخوارزميات: الكمبيوتر يتعلم القواعد ذاتياً من البيانات!</span>
+      </div>
+    </div>
+
+    <!-- Section 9: AI vs Classical Algorithms -->
+    <section class="content-section" id="ai-vs-classical">
+      <div class="section-header">
+        <div class="section-icon">⚡</div>
+        <h2>9. التحول الأعظم: الخوارزميات التقليدية المحددة مقابل خوارزميات الذكاء الاصطناعي</h2>
+      </div>
+
+      <p>
+        طوال أكثر من نصف قرن، كانت البرمجة تعتمد على نموذج <strong>الخوارزميات المحددة (Deterministic Algorithms)</strong>. في هذا النموذج، كان المبرمج البشري يقوم بدور "المعلم الصارم": يكتب كل قاعدة برمجية بدقة متناهية بصيغة (If / Then)، وإذا نسي المبرمج كتابة سيناريو معين، يتعطل البرنامج فوراً.
+      </p>
+
+      <p>
+        لكن مع مطلع الألفية الجديدة وظهور البيانات الضخمة (Big Data) والقوة الحوسبية الهائلة، ظهرت ثورة <strong>خوارزميات تعلم الآلة (Machine Learning) والتعلم العميق (Deep Learning)</strong>، والتي عكست المعادلة بالكامل:
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-badge">البرمجة التقليدية</span>
+          <h4>النموذج الكلاسيكي (Classical)</h4>
+          <p>
+            <strong>المعادلة:</strong> مدخلات (Data) + قواعد واضحة (Rules) ⬅️ ينتج عنها <strong>إجابات (Answers)</strong>.
+            <br><br>
+            المبرمج يحدد بدقة: "إذا كانت أبعاد الوجه كذا وكذا، فاعتبره قطة". إذا رأى الكمبيوتر صورة قطة بأبعاد جديدة لم يكتبها المبرمج، فلن يتعرف عليها أبداً!
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="card-badge">ثورة الذكاء الاصطناعي</span>
+          <h4>نموذج تعلم الآلة (Machine Learning)</h4>
+          <p>
+            <strong>المعادلة:</strong> مدخلات (Data) + إجابات سابقة (Answers) ⬅️ ينتج عنها <strong>استنتاج القواعد (Rules)</strong>!
+            <br><br>
+            نعرض على الكمبيوتر 100,000 صورة لقطط دون أن نخبره بالقواعد، وتقوم الخوارزمية (الشبكة العصبية) باكتشاف الأنماط المشتركة بنفسها، حتى تصبح قادرة على التعرف على أي قطة جديدة بدقة تفوق البشر!
+          </p>
+        </div>
+      </div>
+
+      <p>
+        يمكن التعمق في هذا الانتقال الفلسفي والحسابي عبر الأوراق البحثية المنشورة في 
+        <a href="https://ai.google/research/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">مركز أبحاث Google AI</a> 
+        ومؤلفات 
+        <a href="https://www.nature.com/articles/nature14539" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">مؤسسي التعلم العميق في مجلة Nature العلمية</a>.
+      </p>
+    </section>
+
+    <!-- Section 10: Recommendation Algorithms & Ethics -->
+    <section class="content-section" id="recommendation-ethics">
+      <div class="section-header">
+        <div class="section-icon">📱</div>
+        <h2>10. الخوارزميات في حياتنا اليومية: كواليس أنظمة التوصية والمسؤولية الأخلاقية</h2>
+      </div>
+
+      <p>
+        هل سألت نفسك يوماً: لماذا تقترح منصات مثل <em>YouTube</em> أو <em>Netflix</em> أو <em>Spotify</em> محتوى يبدو وكأنه صُمم خصيصاً لمزاجك الحالي؟
+      </p>
+
+      <p>
+        الأمر ليس صدفة ولا قراءة للأفكار، بل هو عمل <strong>خوارزميات التوصية (Recommendation Engines)</strong>، وأشهرها خوارزمية <em>التصفية التعاونية (Collaborative Filtering)</em>. تدرس الخوارزمية سلوكك بدقة متناهية: كم ثانية قضيتها تشاهد هذا الفيديو؟ متى قمت بالنقر على الإعجاب؟ وما هي الفيديوهات التي يشاهدها الأشخاص الذين يشاركونك نفس الاهتمامات حول العالم؟
+      </p>
+
+      <div class="callout callout-warning">
+        <div class="callout-icon">⚖️</div>
+        <div class="callout-content">
+          <h4>المعضلة الأخلاقية: التحيز الخوارزمي وغرف الصدى (Echo Chambers)</h4>
+          <p>
+            على الرغم من فوائد الخوارزميات العظيمة، فإنها تفرض تحديات أخلاقية خطيرة حذر منها خبراء منظمة 
+            <a href="https://standards.ieee.org/industry-connections/ec/autonomous-systems/" target="_blank" rel="noopener noreferrer" style="color: #78350f; font-weight: 800; text-decoration: underline;">معهد مهندسي الكهرباء والإلكترونيات (IEEE)</a>؛ 
+            حيث تميل خوارزميات السوشيال ميديا إلى حبس المستخدم داخل "فقاعة تصفية" (Filter Bubble) تعرض له فقط ما يوافق آراءه السابقة لزيادة بقائه على المنصة، فضلاً عن خطر "التحيز الخوارزمي" (Algorithmic Bias) عندما تتعلم الخوارزمية من بيانات بشرية سابقة تحتوي على تمييز أو أحكام مسبقة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Code Lab & Interactive Challenges -->
+    <section class="content-section" id="code-lab">
+      <div class="section-header">
+        <div class="section-icon">💻</div>
+        <h2>11. المعمل التطبيقي: كود بايثون حقيقي للبحث الثنائي وتحديات التفكير للأبطال</h2>
+      </div>
+
+      <p>
+        الآن، دعونا ننتقل من التنظير الفكري إلى التطبيق العملي. فيما يلي تطبيق كامل ونظيف لخوارزمية <strong>البحث الثنائي (Binary Search)</strong> مكتوباً بلغة <strong>Python</strong> مع توثيق عربي شامل لكل سطر:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>🐍 تطبيق البحث الثنائي في بايثون</span>
+          <span class="lang-tag">PYTHON 3</span>
+        </div>
+        <pre><code><span class="code-comment"># دالة البحث الثنائي فائق السرعة O(log N)</span>
+<span class="code-keyword">def</span> <span class="code-func">binary_search</span>(sorted_list, target):
+    left = <span class="code-number">0</span>
+    right = len(sorted_list) - <span class="code-number">1</span>
+
+    <span class="code-keyword">while</span> left &lt;= right:
+        <span class="code-comment"># حساب نقطة المنتصف</span>
+        mid = (left + right) // <span class="code-number">2</span>
+        guess = sorted_list[mid]
+
+        <span class="code-comment"># هل وجدنا العنصر المستهدف؟</span>
+        <span class="code-keyword">if</span> guess == target:
+            <span class="code-keyword">return</span> f<span class="code-string">"تم العثور على الرقم {target} في الخانة رقم: {mid}"</span>
+        
+        <span class="code-comment"># إذا كان التخمين أكبر من المطلوب، نحذف النصف الأيمن بالكامل</span>
+        <span class="code-keyword">elif</span> guess &gt; target:
+            right = mid - <span class="code-number">1</span>
+        
+        <span class="code-comment"># إذا كان التخمين أصغر من المطلوب، نحذف النصف الأيسر بالكامل</span>
+        <span class="code-keyword">else</span>:
+            left = mid + <span class="code-number">1</span>
+
+    <span class="code-keyword">return</span> <span class="code-string">"عذراً، الرقم غير موجود في القائمة!"</span>
+
+<span class="code-comment"># تجربة عملية على قائمة أرقام مرتبة</span>
+numbers = [<span class="code-number">2</span>, <span class="code-number">5</span>, <span class="code-number">8</span>, <span class="code-number">12</span>, <span class="code-number">16</span>, <span class="code-number">23</span>, <span class="code-number">38</span>, <span class="code-number">56</span>, <span class="code-number">72</span>, <span class="code-number">91</span>]
+result = binary_search(numbers, <span class="code-number">23</span>)
+<span class="code-func">print</span>(result)  <span class="code-comment"># النتيجة: تم العثور على الرقم 23 في الخانة رقم: 5</span></code></pre>
+      </div>
+
+      <!-- Interactive Quiz -->
+      <div class="interactive-box">
+        <h3>🎯 تحدي المبرمج الذكي: اختبر فهمك لخوارزمية البحث الثنائي!</h3>
+        <p>
+          إذا كان لدينا قائمة مرتبة تحتوي على <strong>128 رقماً</strong>، ما هو <strong>أقصى عدد من المحاولات</strong> التي تحتاجها خوارزمية البحث الثنائي لتحديد موقع أي رقم أو التأكد من عدم وجوده إطلاقاً؟
+        </p>
+
+        <div class="quiz-options">
+          <button class="quiz-btn">❌ الخيار أ: 128 محاولة</button>
+          <button class="quiz-btn">✅ الخيار ب: 7 محاولات فقط</button>
+          <button class="quiz-btn">❌ الخيار ج: 64 محاولة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: FAQ (Rich Snippets / Google Schema) -->
+    <section class="content-section" id="faq">
+      <div class="section-header">
+        <div class="section-icon">❓</div>
+        <h2>12. بنك الأسئلة الشائعة والأكثر بحثاً في Google حول الخوارزميات (FAQ)</h2>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>ما هي الخوارزمية ببساطة شديدة للأطفال والمبتدئين؟</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          الخوارزمية هي وصفة خطة عمل منظمة ومرتبة خطوة بخطوة للوصول إلى هدف معين. تماماً مثل وصفة صنع البيتزا أو تعليمات تركيب لعبة الليجو؛ إذا اتبعت الخطوات بنفس الترتيب، ستحصل دائماً على نفس النتيجة المبهرة!
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>ما الفرق الجوهري بين الخوارزمية والبرنامج (الكود)؟</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          الخوارزمية هي الفكرة الهندسية المجردة في عقلك (تصلح لكل زمان ومكان ويمكن شرحها بالعربية أو الإنجليزية أو بالرسم)، بينما البرنامج أو الكود هو كتابة تلك الفكرة بلغة برمجية محددة مثل Python أو C++ لتصبح قابلة للتنفيذ على معالج الحاسوب.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>هل يجب أن أكون عبقرياً في الرياضيات لكي أتعلم الخوارزميات؟</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          إطلاقاً! جوهر الخوارزميات يعتمد على "التفكير المنطقي السليم" والقدرة على ترتيب الأفكار وحل المشكلات الحياتية، وليس على حفظ المعادلات الرياضية المعقدة. ومع الممارسة البرمجية الممتعة، يكتسب الدارس المهارات الرياضية تلقائياً دون أي شعور بالصعوبة.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>لماذا يُعتبر فرز البيانات (Sorting) من أهم مجالات علوم الحاسوب؟</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          لأن معظم عمليات الحوسبة في العالم تعتمد على سرعة البحث، والبحث فائق السرعة (مثل خوارزمية البحث الثنائي) يستحيل تطبيقه إلا إذا كانت البيانات مرتبة ومنظمة مسبقاً، لذا فإن تنظيم البيانات هو نصف حل أي مشكلة برمجية.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>كيف تساعد دراسة الخوارزميات أطفالي في بناء مستقبلهم؟</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          دراسة الخوارزميات تبني مهارة "التفكير الحسابي"، وهي مهارة تمنح الطفل عقلية استراتيجية لتحليل أي مشكلة في الحياة الدراسية أو الشخصية، وتجعله صانعاً للتكنولوجيا وقائداً للمستقبل بدلاً من أن يكون مجرد مستهلك سلبي للشاشات الذكية.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 13: Trusted Authoritative Academic References -->
+    <section class="content-section" id="references">
+      <div class="section-header">
+        <div class="section-icon">📚</div>
+        <h2>13. المكتبة المرجعية والمصادر العلمية والأكاديمية الموثوقة</h2>
+      </div>
+
+      <p>
+        حرصاً منا على توفير أعلى درجات الدقة العلمية والمعايير الأكاديمية العالمية، تم الاستناد في بناء هذا الدليل إلى أعرق المؤسسات الجامعية والدوريات العلمية الدولية المتخصصة. نضع بين أيديكم روابط الوصول المباشر لهذه المراجع المرموقة:
+      </p>
+
+      <div class="references-list">
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">🏛️ جامعة ستانفورد — موسوعة الفلسفة والعلوم (Stanford Encyclopedia)</span>
+            <span class="reference-desc">دراسة مرجعية متعمقة حول الأسس المنطقية والفلسفية لعلوم الحاسوب والخوارزميات.</span>
+          </div>
+          <a href="https://plato.stanford.edu/entries/computer-science/" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">🎓 معهد ماساتشوستس للتكنولوجيا — مقرر الخوارزميات (MIT OpenCourseWare 6.006)</span>
+            <span class="reference-desc">المحاضرات والمراجع المفتوحة لأقوى منهج جامعي عالمي في تحليل وتصميم الخوارزميات.</span>
+          </div>
+          <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">🎓 جامعة هارفارد — منهج علوم الحاسوب التأسيسي (CS50x)</span>
+            <span class="reference-desc">الدورة التعليمية الرائدة عالمياً لتبسيط مفاهيم الخوارزميات، والبحث الثنائي، وهياكل البيانات.</span>
+          </div>
+          <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">📖 البروفيسور دونالد كنوث — فن برمجة الحاسوب (Donald Knuth - Stanford)</span>
+            <span class="reference-desc">الموقع الرسمي لأشهر عمل موسوعي علمي في تاريخ الحوسبة (The Art of Computer Programming).</span>
+          </div>
+          <a href="https://www-cs-faculty.stanford.edu/~knuth/taocp.html" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">🌐 رابطة مكائن الحوسبة العالمية (Association for Computing Machinery - ACM)</span>
+            <span class="reference-desc">أكبر منظمة علمية وتعليمية لعلوم الحوسبة في العالم، ومصدر المعايير القياسية للخوارزميات.</span>
+          </div>
+          <a href="https://www.acm.org/" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">⚡ معهد مهندسي الكهرباء والإلكترونيات (IEEE Computer Society)</span>
+            <span class="reference-desc">المبادئ التوجيهية العالمية لأخلاقيات الخوارزميات والأنظمة الذكية والمستقلة.</span>
+          </div>
+          <a href="https://www.computer.org/" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">📘 أكاديمية خان — قسم علوم الحاسوب والخوارزميات (Khan Academy)</span>
+            <span class="reference-desc">دروس تفاعلية مبسطة تشرح خوارزميات البحث والترتيب بمستويات تناسب الناشئين والطلاب.</span>
+          </div>
+          <a href="https://www.khanacademy.org/computing/computer-science/algorithms" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+
+        <div class="reference-item">
+          <div class="reference-text">
+            <span class="reference-title">🐍 التوثيق الرسمي لمؤسسة بايثون البرمجية (Python Official Documentation)</span>
+            <span class="reference-desc">المعايير المعتمدة لكتابة وتطبيق الخوارزميات وهياكل البيانات في لغة Python القياسية.</span>
+          </div>
+          <a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer" class="reference-link">زيارة المصدر ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conclusion & Strategic CTA -->
+    <footer class="cta-card">
+      <h3>الخاتمة: كن صانعاً لخوارزميات المستقبل ولا تكن مجرد مستخدم لها!</h3>
+      <p>
+        إن فهم الخوارزميات ليس مجرد خطوة نحو احتراف البرمجة، بل هو أسلوب حياة يعلمك كيف تواجه معضلات العالم الواقعي بثبات، وتفككها بذكاء، وتبني لها حلولاً لا تعرف المستحيل. ابدأ اليوم مع أطفالك أو في رحلتك الذاتية، ودع عقلية التفكير الخوارزمي تقودك نحو آفاق الريادة والابتكار.
+      </p>
+      <div class="cta-btn-group">
+        <a href="#intro" class="btn-cta-primary">🚀 ابدأ قراءة الدليل من جديد</a>
+        <a href="https://eslamatef-sepia.vercel.app" class="btn-cta-secondary">🌐 استكشف كورسات م. إسلام عاطف التفاعلية</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive JavaScript for FAQ Accordion -->
+  
+
+</article></main><section class="rel2"><h2>مقالات ذات صلة</h2><div class="ag" style="padding:0"><a class="cd" href="/Eslamatef/blog/art_1795878927199" data-c="تكنولوجيا" data-t="خدع الهندسة الاجتماعية وصيد الحسابات (phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/16/1.webp" alt="خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/16/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري</h3><div class="st">28 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1795167858314" data-c="تكنولوجيا" data-t="الشبكات العصبية الاصطناعية: كيف يتعلم الكمبيوتر الرؤية والتمييز كعين الإنسان؟"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2027/02/12/1.webp" alt="الشبكات العصبية الاصطناعية: كيف يتعلم الكمبيوتر الرؤية والتمييز كعين الإنسان؟" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2027/02/12/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>الشبكات العصبية الاصطناعية: كيف يتعلم الكمبيوتر الرؤية والتمييز كعين الإنسان؟</h3><div class="st">20 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415650439" data-c="تكنولوجيا" data-t="ماذا ينتظرنا في 2027؟ أهم 5 تقنيات ثورية ستغير شكل التعليم وحياتنا في العام الجديد"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/25/1.webp" alt="ماذا ينتظرنا في 2027؟ أهم 5 تقنيات ثورية ستغير شكل التعليم وحياتنا في العام الجديد" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/25/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>ماذا ينتظرنا في 2027؟ أهم 5 تقنيات ثورية ستغير شكل التعليم وحياتنا في العام الجديد</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415622188" data-c="تكنولوجيا" data-t="عصر الآلات المفكرة: كيف قفز الذكاء الاصطناعي من أفلام الخيال إلى واقعنا اليومي؟"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/18/1.webp" alt="عصر الآلات المفكرة: كيف قفز الذكاء الاصطناعي من أفلام الخيال إلى واقعنا اليومي؟" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/18/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>عصر الآلات المفكرة: كيف قفز الذكاء الاصطناعي من أفلام الخيال إلى واقعنا اليومي؟</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415592127" data-c="تكنولوجيا" data-t="عندما اتصل العالم بأسره: قصة ولادة الإنترنت وثورة الهواتف الذكية"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/11/1.webp" alt="عندما اتصل العالم بأسره: قصة ولادة الإنترنت وثورة الهواتف الذكية" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/11/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>عندما اتصل العالم بأسره: قصة ولادة الإنترنت وثورة الهواتف الذكية</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415489164" data-c="تكنولوجيا" data-t="من كمبيوتر بحجم غرفة إلى شريحة في جيبك: كيف بدأت ثورة الحواسيب؟"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/04/1.webp" alt="من كمبيوتر بحجم غرفة إلى شريحة في جيبك: كيف بدأت ثورة الحواسيب؟" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/04/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>من كمبيوتر بحجم غرفة إلى شريحة في جيبك: كيف بدأت ثورة الحواسيب؟</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a></div></section>
+<footer class="foot"><div class="in">
+<a class="brand" href="/Eslamatef/"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="" width="40" height="40" loading="lazy"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="lk" aria-label="روابط التذييل"><a href="/Eslamatef/courses">الكورسات</a><a href="/Eslamatef/blog">المقالات</a><a href="/Eslamatef/games">الألعاب</a><a href="/Eslamatef/tools">الأدوات</a><a href="/Eslamatef/about">من نحن</a><a href="/Eslamatef/privacy">سياسة الاستخدام</a><a href="/Eslamatef/contact">تواصل معنا</a></nav>
+<div class="soc"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div>
+<div class="cp" style="width:100%">جميع الحقوق محفوظة © 2027 Eslam Atef | Code &amp; AI</div></div></footer>
+<a class="fab" href="https://wa.me/201100665674?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20Eslam%20Atef%20%7C%20Code%20%26%20AI." target="_blank" rel="noopener" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.9c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.700 1 1-3.600-.2-.4A9.900 9.900 0 0 1 2.100 12C2.100 6.500 6.500 2.100 12 2.100c2.600 0 5.100 1 7 2.900a9.800 9.800 0 0 1 2.900 7c0 5.500-4.400 9.900-9.900 9.900zm5.400-7.400c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100-.8 1-1 1.200-.4.200-.7.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100 2.100 3.200 5.100 4.500c1.900.8 2.600.9 3.500.8.600-.1 1.800-.7 2-1.400s.3-1.300.2-1.400-.3-.2-.6-.3z"/></svg></a>
+<script>(function(){var d=document,h=d.documentElement,$=function(i){return d.getElementById(i)};
+var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paint(){$('tbtn').innerHTML=h.getAttribute('data-theme')==='dark'?SUN:MOON}
+paint();$('tbtn').onclick=function(){var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()};
+var dr=$('dr');$('mbtn').onclick=function(){dr.classList.add('open')};$('dbk').onclick=function(){dr.classList.remove('open')};
+var np=$('np');np.onclick=function(e){if(e.target===np)np.classList.remove('open')};
+var loaded=false;$('nbtn').onclick=function(){np.classList.add('open');if(loaded)return;loaded=true;
+fetch('https://firestore.googleapis.com/v1/projects/eslam-atef-code-ai/databases/(default)/documents/notifications?pageSize=100&key=AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U').then(function(r){return r.json()}).then(function(j){
+var out=[];(j.documents||[]).forEach(function(x){var f=x.fields||{},g=function(k){return f[k]&&f[k].stringValue||''};var t=(g('target')||'all').toLowerCase();if(t!=='all'&&t!=='')return;out.push({t:g('title')||'إشعار',b:g('body'),s:g('sender')||'إدارة الأكاديمية',c:g('createdAt')})});
+out.sort(function(a,b){return b.c.localeCompare(a.c)});
+var el=$('nl');if(!out.length){el.innerHTML='<p style="color:var(--mut);text-align:center;margin:18px 0">لا توجد إشعارات جديدة حالياً</p>';return}
+el.innerHTML='';out.forEach(function(n){var b=d.createElement('div');b.className='nt';var t=d.createElement('b');t.textContent=n.t;var p=d.createElement('div');p.textContent=n.b.replace(/<[^>]+>/g,' ');var s=d.createElement('small');s.style.color='var(--mut)';s.textContent='من: '+n.s;b.appendChild(t);b.appendChild(p);b.appendChild(s);el.appendChild(b)})}).catch(function(){$('nl').textContent='تعذر تحميل الإشعارات'})};
+var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(){fb.classList.add('off');clearTimeout(ft);ft=setTimeout(function(){if(!fb.dataset.ft)fb.classList.remove('off')},420)},{passive:true});var fo=d.querySelector('.foot');if(fo&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fb.dataset.ft=es[0].isIntersecting?'1':'';fb.classList.toggle('off',es[0].isIntersecting)},{rootMargin:'0px 0px -10% 0px'}).observe(fo)}}
+})();(function(){var b=document.getElementById('shb');if(!b)return;b.onclick=function(){var u=location.origin+'/blog?id='+b.getAttribute('data-id');
+if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='تم نسخ الرابط '});else prompt('انسخ الرابط',u)}})();</script>
+</body></html>

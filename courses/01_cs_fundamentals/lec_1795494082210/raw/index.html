@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script>(function(){var s=location.search;if(!s||s.length<2)return;var p=new URLSearchParams(s),m=location.pathname.match(/^(.*?)\/(blog|articles|courses)\/?$/);if(!m)return;var b=m[1],k=m[2];if(k==="courses"){var c=p.get("course");if(!c)return;var l=p.get("lesson");location.replace(b+"/courses/"+encodeURIComponent(c)+(l?"/"+encodeURIComponent(l):"")+(p.get("raw")?"?raw=1":""));}else{var a=p.get("id");if(!a)return;location.replace(b+"/blog/"+encodeURIComponent(a));}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحاضرة 05 | مختصر الدرس والاختبار التفاعلي للأبطال | م. إسلام عاطف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #8b5cf6;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --card-bg: #ffffff;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.06), 0 8px 10px -6px rgba(0,0,0,0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #eff6ff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -15px rgba(37,99,235,0.12);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header p {
+      color: #94a3b8;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Tabs Navigation */
+    .nav-tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 8px;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* Tab Content */
+    .tab-pane {
+      display: none;
+      padding: 28px;
+    }
+
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Summary Section */
+    .summary-intro {
+      background: #eff6ff;
+      border-right: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    }
+
+    .summary-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px -8px rgba(37,99,235,0.15);
+      border-color: #bfdbfe;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      background: #eff6ff;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .card-content h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .card-content p {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .pro-tip-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+      border: 1px solid #fde047;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #854d0e;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .pro-tip-box span {
+      font-size: 1.6rem;
+    }
+
+    .start-quiz-cta {
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 20px -5px rgba(37,99,235,0.4);
+      transition: all 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 25px -5px rgba(37,99,235,0.5);
+    }
+
+    /* Quiz Section */
+    .quiz-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .status-badge {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+
+    .q-number {
+      background: #dbeafe;
+      color: var(--primary);
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: right;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      transform: translateX(-4px);
+    }
+
+    .option-btn.correct {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+
+    .option-btn.incorrect {
+      background: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
+    }
+
+    .hint-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .hint-box.show-correct {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .hint-box.show-incorrect {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Quiz Result Screen */
+    .quiz-result-view {
+      text-align: center;
+      padding: 30px 10px;
+      display: none;
+    }
+
+    .result-badge-anim {
+      font-size: 4.5rem;
+      margin-bottom: 16px;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.08); }
+    }
+
+    .quiz-result-view h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 4px solid var(--primary);
+      margin: 16px 0;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      box-shadow: 0 10px 25px -5px rgba(37,99,235,0.25);
+    }
+
+    .result-desc {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #475569;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit-platform {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 10px 20px -5px rgba(16,185,129,0.35);
+    }
+
+    .btn-submit-platform:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    .btn-copy-code {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-copy-code:hover {
+      background: #e2e8f0;
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.4rem; }
+      .q-text { font-size: 1.05rem; }
+      .tab-pane { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <span class="header-badge">أكاديمية Eslam Atef | Code & AI 🚀</span>
+      <h1><span>🛡️</span> المحاضرة 05: الأمان الرقمي وحماية الخصوصية</h1>
+      <p>كورس البرمجة والذكاء الاصطناعي للأطفال • م. إسلام عاطف</p>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('summary')">
+        <span>💡</span> مختصر ومفاهيم الدرس
+      </button>
+      <button class="tab-btn" onclick="switchTab('quiz')">
+        <span>🎯</span> اختبار البطل التفاعلي
+      </button>
+    </div>
+
+    <!-- Tab 1: Summary -->
+    <div id="summaryTab" class="tab-pane active">
+      <div class="summary-intro">
+        📌 <strong>ملخص المغامرة:</strong> تعلمنا أسرار الفارس الرقمي لحماية حساباتنا وبياناتنا الشخصية من القرصنة والاحتيال أثناء تصفح الإنترنت.
+      </div>
+
+      <div class="summary-grid">
+        
+        <div class="summary-card">
+          <div class="card-icon">🔐</div>
+          <div class="card-content">
+            <h4>كلمة المرور القوية</h4>
+            <p>الدرع الحصين: يجب أن تجمع بين حروف كبيرة وصغيرة، أرقام، ورموز خاصة (@#$) ولا تقل عن 8 خانات.</p>
+          </div>
+        </div>
+        
+        <div class="summary-card">
+          <div class="card-icon">🤫</div>
+          <div class="card-content">
+            <h4>الخصوصية الرقمية</h4>
+            <p>بياناتك سرية: لا تشارك اسم مدرستك، عنوان بيتك، رقم هاتفك، أو مكان وجودك مع الغرباء أونلاين.</p>
+          </div>
+        </div>
+        
+        <div class="summary-card">
+          <div class="card-icon">🎣</div>
+          <div class="card-content">
+            <h4>التصيد الاحتيالي (Phishing)</h4>
+            <p>رسائل خادعة وروابط مزيفة تدعي فوزك بجوائز لسرقة حسابك؛ تجاهلها ولا تضغط عليها!</p>
+          </div>
+        </div>
+        
+        <div class="summary-card">
+          <div class="card-icon">🦠</div>
+          <div class="card-content">
+            <h4>برامج الحماية (Antivirus)</h4>
+            <p>حراس الكمبيوتر الذين يفحصون الملفات ويطردون الفيروسات الضارة لحماية نظامك.</p>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="pro-tip-box">
+        <span>🌟</span>
+        <div><strong>نصيحة البطل الذهبية:</strong> إذا صادفت أي رسالة أو شخص غريب يطلب معلوماتك أو صورتك، استشر والديك فوراً!</div>
+      </div>
+
+      <div class="start-quiz-cta">
+        <button class="cta-btn" onclick="switchTab('quiz')">
+          <span>🚀</span> جاهز للتحدي؟ ابدأ الاختبار التفاعلي الآن!
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Interactive Quiz -->
+    <div id="quizTab" class="tab-pane">
+      <div id="quizPlayView">
+        <div class="quiz-status-bar">
+          <div class="status-badge" id="questionCounter">السؤال 1 من 5</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="status-badge" id="scoreDisplay">النقاط: 0</div>
+        </div>
+
+        <div class="question-card" id="questionBox">
+          <div class="question-header">
+            <div class="q-number" id="qNumberDisplay">1</div>
+            <div class="q-text" id="qTextDisplay">...</div>
+          </div>
+          <div class="options-list" id="optionsContainer">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="hint-box" id="hintBox"></div>
+        </div>
+
+        <div style="text-align: left; display: none;" id="nextBtnContainer">
+          <button class="cta-btn" onclick="nextQuestion()" id="nextBtn">
+            السؤال التالي ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Screen -->
+      <div class="quiz-result-view" id="quizResultView">
+        <div class="result-badge-anim" id="resultIcon">🏆</div>
+        <h2 id="resultTitle">ألف مبروك يا بطل!</h2>
+        <div class="score-circle" id="finalScoreCircle">10/10</div>
+        <p class="result-desc" id="resultMsg">لقد أثبتّ ذكاءك وتفوّقك البرمجي في هذه المحاضرة!</p>
+        
+        <div class="action-row">
+          <button class="action-btn btn-submit-platform" onclick="submitToPlatform()">
+            <span>🎯</span> توثيق النتيجة في إنجازاتي
+          </button>
+          <button class="action-btn btn-copy-code" onclick="copyQuizCode()">
+            <span>📋</span> نسخ كود المحاضرة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Quiz Questions Data
+    const questions = [{"q": "أي من كلمات المرور التالية تُعتبر الأقوى والأكثر أماناً؟", "options": ["Spark#2026@Safe", "12345678", "ahmed2010", "password"], "answer": 0, "hint": "تحتوي على حروف كبيرة وصغيرة ورموز وأرقام."}, {"q": "رسالة خادعة تدعي ربحك مليون دولار وتطلب منك كلمة سر حسابك هي مثال على:", "options": ["التصيد الاحتيالي (Phishing)", "هدية رسمية", "تحديث ويندوز", "فحص سرعة"], "answer": 0, "hint": "يحاول اصطياد بياناتك الحساسة."}, {"q": "من البيانات الحساسة التي يجب ألا تنشرها علناً على الإنترنت أبداً:", "options": ["عنوان منزلك ورقم هاتفك", "اسم شخصيتك في اللعبة", "لونك المفضل", "برنامجك الكرتوني"], "answer": 0, "hint": "معلوماتك الشخصية الواقعية سرية."}, {"q": "من الآمن جداً استخدام كلمة مرور واحدة سهلة لكل حساباتك لكي لا تنساها.", "options": ["صح (True)", "خطأ (False)"], "answer": 1, "hint": "إذا اكتشف أحد كلمة السر سيخترق كل حساباتك معاً."}, {"q": "عند الشك في أي رابط أو موقع غريب، أطلب مساعدة ولي أمري فوراً.", "options": ["صح (True)", "خطأ (False)"], "answer": 0, "hint": "استشارة الكبار تضمن سلامتك الرقمية دائماً."}];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    // Web Audio Sound FX
+    const audioCtx = (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') 
+      ? new (window.AudioContext || window.webkitAudioContext)() 
+      : null;
+
+    function playTone(freq, duration, type = 'sine') {
+      if (!audioCtx) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.12);
+      setTimeout(() => playTone(659.25, 0.12), 100);
+      setTimeout(() => playTone(783.99, 0.25), 200);
+    }
+
+    function playErrorSound() {
+      playTone(220, 0.2, 'sawtooth');
+      setTimeout(() => playTone(180, 0.25, 'sawtooth'), 150);
+    }
+
+    // Switch Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      if (tabId === 'summary') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('summaryTab').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('quizTab').classList.add('active');
+        loadQuestion(currentIndex);
+      }
+    }
+
+    // Load Question
+    function loadQuestion(idx) {
+      answered = false;
+      document.getElementById('nextBtnContainer').style.display = 'none';
+      const hint = document.getElementById('hintBox');
+      hint.className = 'hint-box';
+      hint.style.display = 'none';
+
+      const q = questions[idx];
+      document.getElementById('questionCounter').innerText = `السؤال ${idx + 1} من ${questions.length}`;
+      document.getElementById('qNumberDisplay').innerText = idx + 1;
+      document.getElementById('qTextDisplay').innerText = q.q;
+
+      const progress = ((idx) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span>${opt}</span> <span class="badge">#${oIdx + 1}</span>`;
+        btn.onclick = () => selectOption(oIdx, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    // Select Option
+    function selectOption(selectedIdx, btnElement) {
+      if (answered) return;
+      answered = true;
+
+      const q = questions[currentIndex];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const hintBox = document.getElementById('hintBox');
+
+      if (selectedIdx === q.answer) {
+        score++;
+        playSuccessSound();
+        btnElement.classList.add('correct');
+        hintBox.className = 'hint-box show-correct';
+        hintBox.innerHTML = `<span>🎉</span> <div><strong>إجابة ممتازة وصحيحة!</strong> ${q.hint || ''}</div>`;
+      } else {
+        playErrorSound();
+        btnElement.classList.add('incorrect');
+        allBtns[q.answer].classList.add('correct');
+        hintBox.className = 'hint-box show-incorrect';
+        hintBox.innerHTML = `<span>💡</span> <div><strong>محاولة جيدة! الإجابة الصحيحة موضحة بالأخضر:</strong> ${q.hint || ''}</div>`;
+      }
+
+      document.getElementById('scoreDisplay').innerText = `النقاط: ${score}`;
+      document.getElementById('nextBtnContainer').style.display = 'block';
+
+      if (currentIndex === questions.length - 1) {
+        document.getElementById('nextBtn').innerText = 'عرض النتيجة النهائية 🏆';
+      }
+    }
+
+    // Next Question or Finish
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        loadQuestion(currentIndex);
+      } else {
+        showFinalResults();
+      }
+    }
+
+    // Show Results
+    function showFinalResults() {
+      document.getElementById('quizPlayView').style.display = 'none';
+      const resultView = document.getElementById('quizResultView');
+      resultView.style.display = 'block';
+
+      const percent = Math.round((score / questions.length) * 100);
+      document.getElementById('finalScoreCircle').innerText = `${score} / ${questions.length}`;
+
+      const title = document.getElementById('resultTitle');
+      const desc = document.getElementById('resultMsg');
+      const icon = document.getElementById('resultIcon');
+
+      if (percent >= 80) {
+        icon.innerText = '🥇';
+        title.innerText = 'أداء عبقري واستثنائي يا بطل!';
+        desc.innerText = `حصلت على نسبة ${percent}%! لقد استوعبت مفاهيم المحاضرة باحتراف تام واستحققت وسام المبرمج الذهبي.`;
+        launchConfetti();
+      } else if (percent >= 60) {
+        icon.innerText = '🥈';
+        title.innerText = 'أداء رائع جداً يا ذكي!';
+        desc.innerText = `حصلت على نسبة ${percent}%! مجهود ممتاز، ويمكنك مراجعة ملخص الدرس لترسيخ المفاهيم أكثر.`;
+      } else {
+        icon.innerText = '🥉';
+        title.innerText = 'بطل صاعد ومحاولة مشرفة!';
+        desc.innerText = `حصلت على ${score} من ${questions.length}. راجع بطاقات الدرس في التبويب الأول وستحقق الدرجة النهائية دائماً!`;
+      }
+
+      // Post message to parent if inside iframe
+      try {
+        window.parent.postMessage({
+          type: 'QUIZ_SUBMITTED',
+          quizId: 'lec_05',
+          score: score,
+          total: questions.length,
+          percentage: percent
+        }, '*');
+      } catch (e) {}
+    }
+
+    function submitToPlatform() {
+      const percent = Math.round((score / questions.length) * 100);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'QUIZ_SUBMITTED',
+          quizId: 'lec_05',
+          score: score,
+          total: questions.length,
+          percentage: percent
+        }, '*');
+        alert("تم إرسال نتيجتك لمنصة الأكاديمية بنجاح 🎯");
+      } else {
+        alert(`نتيجتك: ${score} من ${questions.length} (${percent}%). عند تشغيل هذا الكود داخل الموقع يتم حفظها تلقائياً بالفايربيز في صفحة إنجازاتي!`);
+      }
+    }
+
+    function copyQuizCode() {
+      navigator.clipboard.writeText(document.documentElement.outerHTML).then(() => {
+        alert("تم نسخ كود الـ HTML الكامل بنجاح! يمكنك لصقه مباشرة في خانة كود الاختبار بلوحة تحكم الأكاديمية 📋");
+      }).catch(() => {
+        alert("يمكنك حفظ هذا الملف واستخدامه مباشرة في المتصفح أو لوحة التحكم.");
+      });
+    }
+
+    // Confetti Animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#2563eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+
+      for (let i = 0; i < 90; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 50,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 4 + 2,
+          vx: (Math.random() - 0.5) * 3,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 8
+        });
+      }
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frames++;
+        if (frames < 200) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>

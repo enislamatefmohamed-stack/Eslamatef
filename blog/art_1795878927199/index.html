@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta name="robots" content="noindex, nofollow"><script>(function(){var s=location.search;if(!s||s.length<2)return;var p=new URLSearchParams(s),m=location.pathname.match(/^(.*?)\/(blog|articles|courses)\/?$/);if(!m)return;var b=m[1],k=m[2];if(k==="courses"){var c=p.get("course");if(!c)return;var l=p.get("lesson");location.replace(b+"/courses/"+encodeURIComponent(c)+(l?"/"+encodeURIComponent(l):"")+(p.get("raw")?"?raw=1":""));}else{var a=p.get("id");if(!a)return;location.replace(b+"/blog/"+encodeURIComponent(a));}})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري | منصة إسلام عاطف</title>
+<meta name="description" content="🎣 سيكولوجيا الأمن السيبراني ومكافحة الاحتيال خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل الب">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta name="google-site-verification" content="googleaddb405a7a55dda6">
+<meta name="theme-color" content="#0284C7">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Eslam Atef | Code & AI"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري | منصة إسلام عاطف"><meta property="og:description" content="🎣 سيكولوجيا الأمن السيبراني ومكافحة الاحتيال خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل الب"><meta property="og:url" content="https://eslamatef-sepia.vercel.app/blog?id=art_1795878927199">
+<meta property="og:image" content="https://eslamatef-sepia.vercel.app/images/articles/16/1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/Eslamatef/favicon.png"><link rel="manifest" href="/Eslamatef/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري","inLanguage":"ar","datePublished":"2026-11-28T17:15:27.199","image":"https://eslamatef-sepia.vercel.app/images/articles/16/1.png","author":{"@type":"Person","name":"Eslam Atef"}}</script>
+<style>
+:root{--p:#0284C7;--pl:#38BDF8;--cy:#00E5FF;--bg:#F8FAFC;--card:#fff;--bd:#E2E8F0;--ink:#0F172A;--mut:#64748B;--mut2:#475569;--dk:#070B14;--hov:#EFF6FF}
+html[data-theme=dark]{--bg:#0B0F19;--card:#111827;--bd:#1F293D;--ink:#F9FAFB;--mut:#94A3B8;--mut2:#94A3B8;--hov:#162032}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.nofab{padding-bottom:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+svg{display:block}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);height:72px}
+.top .in{height:100%;max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 10px}
+.ib,.sub{flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+.brand>span{min-width:0;overflow:hidden}
+.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
+.brand b{display:block;text-overflow:ellipsis;overflow:hidden;font-size:17px;font-weight:800;line-height:1.2;font-family:system-ui,sans-serif;white-space:nowrap}
+.brand small{display:block;white-space:nowrap;font-size:11px;font-weight:700;color:var(--cy);font-family:system-ui,sans-serif}
+.dnav{display:none;gap:4px;margin-inline-start:18px}
+.dnav a{padding:8px 16px;border-radius:10px;font-weight:700;font-size:15px;color:var(--mut2)}
+.dnav a:hover,.dnav a.on{background:var(--hov);color:var(--p)}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;position:relative}
+.ib:hover{background:var(--hov)}
+.sub{background:var(--p);color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.dot{position:absolute;top:8px;inset-inline-start:8px;width:9px;height:9px;border-radius:50%;background:#EF4444;display:none}
+.soc{display:none;gap:8px}
+.soc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.menu{display:grid}
+@media(max-width:480px){.top .in{gap:2px;padding:0 6px}.brand{gap:7px}.brand img{width:34px;height:34px}.brand b{font-size:14px;overflow:visible}.brand small{font-size:10px}.sub{padding:7px 9px;font-size:12px;gap:5px}.sub svg{width:15px;height:15px}.ib{width:32px;height:32px}.ib svg{width:20px;height:20px}}
+@media(max-width:350px){.sub span{display:none}.sub{padding:9px}.brand b{font-size:13px}}
+@media(min-width:900px){.dnav{display:flex}.menu{display:none}.soc{display:flex}.top .in{padding:0 28px}}
+.dr{position:fixed;inset:0;z-index:50;display:none}
+.dr.open{display:block}
+.dr .bk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.dr .pn{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(300px,82vw);background:var(--card);padding:14px 0;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.dr .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 14px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+.dr .hd img{width:40px;height:40px;border-radius:10px}
+.dr a.it{display:flex;gap:14px;align-items:center;padding:12px 20px;font-weight:600;font-size:14px;color:var(--mut2)}
+.dr a.it.on{color:var(--p);font-weight:800}
+.dr a.it svg{color:#9CA3AF}.dr a.it.on svg{color:var(--p)}
+.dr .ft{padding:14px 20px;color:var(--mut);font-size:12px;border-top:1px solid var(--bd);margin-top:8px}
+.hero{position:relative;color:#fff;text-align:center;padding:64px 16px 72px;background:var(--dk)}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,11,20,.92),rgba(15,23,42,.80) 50%,rgba(7,11,20,.96))}
+.hero>.c{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);padding:8px 18px;border-radius:99px;font-weight:700;font-size:12px}
+.hero h1{font-size:28px;font-weight:900;line-height:1.35;margin:22px 0 16px}
+.hero h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 18px rgba(0,229,255,.45)}
+.hero p{max-width:760px;margin:0 auto 30px;color:#cbd5e1;font-size:14px;line-height:1.75}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:14px;padding:14px 30px;font-weight:800;font-size:16px;border:1.5px solid var(--cy);transition:.15s}
+.btn.cy{background:var(--cy);color:#070B14;box-shadow:0 0 22px rgba(0,229,255,.35)}.btn.cy:hover{background:var(--pl)}
+.btn.ol{background:transparent;color:#fff;border-color:rgba(0,229,255,.5)}.btn.ol:hover{background:rgba(0,229,255,.12)}
+@media(min-width:900px){.hero{padding:96px 16px 104px}.hero h1{font-size:48px}.hero p{font-size:17.5px}.pill{font-size:13.5px}}
+.trust{max-width:1000px;margin:24px auto 0;padding:0 14px}
+.trust .bx{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px 16px;display:grid;grid-template-columns:1fr;gap:20px;box-shadow:0 8px 28px rgba(15,23,42,.06)}
+.m{text-align:center}.m svg{margin:0 auto;color:var(--cy)}
+.m b{display:block;font-size:26px;font-weight:900;line-height:1.3;margin-top:6px}
+.m span{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+@media(min-width:900px){.trust{margin-top:40px}.trust .bx{grid-template-columns:repeat(4,1fr);padding:28px 20px}}
+.sec{max-width:1220px;margin:40px auto 0;padding:0 14px;text-align:center}
+@media(min-width:900px){.sec{margin-top:70px;padding:0 32px}}
+.tag{display:inline-block;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:#0891b2;border-radius:30px;padding:6px 14px;font-size:12.5px;font-weight:800}
+html[data-theme=dark] .tag{color:var(--cy)}
+.sec h2{font-size:22px;font-weight:900;margin:14px 0 8px;line-height:1.5}
+.sec .sb{max-width:720px;margin:0 auto;color:var(--mut);font-size:13.5px;line-height:1.7}
+@media(min-width:900px){.sec h2{font-size:32px}.sec .sb{font-size:15.5px}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;flex-wrap:wrap}
+.all{display:inline-flex;gap:8px;align-items:center;border:1px solid;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;background:transparent}
+.all.g{color:#10B981;border-color:rgba(16,185,129,.5)}.all.c{color:#0891b2;border-color:rgba(0,229,255,.5)}
+.arr{display:flex;gap:6px}
+.arr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.sl{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 14px;direction:rtl;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;text-align:right}
+.sl::-webkit-scrollbar{display:none}
+.cd{flex:none;width:280px;scroll-snap-align:start;border-radius:18px;background:var(--card);border:1.2px solid var(--bd);overflow:hidden;display:flex;flex-direction:column;height:310px;box-shadow:0 6px 14px rgba(15,23,42,.06);transition:.15s}
+.cd:hover{transform:translateY(-3px)}
+@media(min-width:900px){.cd{width:310px}}
+.cd .im{position:relative;height:145px;background:#E0F2FE;flex:none}
+.cd .im img{width:100%;height:100%;object-fit:cover}
+.cd .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 60%)}
+.cd .bd{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:rgba(0,0,0,.75);color:#fff;border:1px solid;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
+.cd .ic{position:absolute;bottom:-14px;inset-inline-end:12px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.cd .tx{padding:14px;display:flex;flex-direction:column;flex:1;min-height:0}
+.cd h3{margin:0;font-size:14px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cd .st{margin-top:4px;font-size:11.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.cd .go{margin-top:auto;font-size:12px;font-weight:800}
+.rv{display:grid;grid-template-columns:1fr;gap:20px;margin-top:30px;text-align:right}
+@media(min-width:650px){.rv{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.rv{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;display:flex;flex-direction:column;transition:.15s}
+.rc:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(0,229,255,.18)}
+.rc .tp{display:flex;justify-content:space-between;align-items:center}
+.stars{color:#F59E0B;letter-spacing:2px;font-size:18px}
+.rc .q{color:var(--cy);font-size:34px;line-height:1;font-weight:900}
+.rc p{margin:12px 0 6px;font-size:14px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rc p.open{-webkit-line-clamp:unset;display:block}
+.rm{align-self:flex-start;border:0;background:none;color:var(--p);font-weight:800;font-size:12px;padding:0 0 10px}
+.rc .who{margin-top:auto;border-top:1px solid var(--bd);padding-top:14px;display:flex;gap:12px;align-items:center}
+.rc .av{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center}
+.rc .who b{display:block;font-size:14px;font-weight:800;line-height:1.3}
+.rc .who div span{display:block;font-size:12px;color:var(--mut)}
+.cnt{margin-top:28px;font-weight:700;color:var(--mut2);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center}
+.more{margin-top:16px;background:var(--cy);color:#070B14;border:0;border-radius:14px;padding:13px 28px;font-weight:800;font-size:15px;box-shadow:0 0 22px rgba(0,229,255,.35)}
+.faq{max-width:900px}
+.fq{margin:0 0 14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;text-align:right;overflow:hidden}
+.fq[open]{border:1.8px solid var(--cy)}
+.fq summary{list-style:none;cursor:pointer;padding:14px 20px;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";font-size:22px;color:var(--mut);flex:none}
+.fq[open] summary:after{content:"\2212";color:var(--cy)}
+.fq div{padding:0 20px 20px;color:var(--mut2);font-size:13.5px;line-height:1.75}
+@media(min-width:900px){.fq summary{font-size:16px}.fq div{font-size:14.5px}}
+.fab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:15;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:opacity .22s ease,transform .22s ease}
+.fab.off{opacity:0;transform:translateY(16px) scale(.85);pointer-events:none}
+.foot{margin-top:40px;background:var(--card);border-top:1px solid var(--bd);padding:36px 20px 26px}
+.foot .in{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.foot .lk{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.foot .lk a{font-weight:700;font-size:14px;color:var(--mut2)}.foot .lk a:hover{color:var(--p)}
+.foot .cp{font-size:12.5px;color:var(--mut)}
+.foot .soc{display:flex}
+@media(min-width:900px){.foot{margin-top:60px}.foot .in{flex-direction:row;justify-content:space-between;flex-wrap:wrap}}
+.np{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.np.open{display:grid}
+.np .bx{background:var(--card);border-radius:20px;padding:22px;width:min(520px,100%);max-height:80vh;overflow:auto}
+.np h4{margin:0 0 12px;font-size:16px;font-weight:800}
+.np .nt{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+.np .nt b{display:block;font-size:14px}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="brand" href="/Eslamatef/"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="Eslam Atef Code &amp; AI" width="40" height="40"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="dnav" aria-label="القائمة"><a href="/Eslamatef/courses">الكورسات</a><a href="/Eslamatef/blog" class="on">المقالات</a><a href="/Eslamatef/games">الألعاب</a><a href="/Eslamatef/tools">الأدوات</a></nav>
+<span class="sp"></span>
+<div class="soc"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div>
+<button class="ib" id="nbtn" aria-label="الإشعارات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot" id="ndot"></i></button>
+<button class="ib" id="tbtn" aria-label="تبديل الوضع الليلي"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<a class="sub" href="/Eslamatef/profile" id="sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+<button class="ib menu" id="mbtn" aria-label="القائمة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="dr" id="dr"><div class="bk" id="dbk"></div><aside class="pn"><div class="hd"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="" width="40" height="40"><span><b style="font-family:system-ui;font-weight:800;display:block">Eslam Atef</b><small style="color:var(--cy);font-weight:700;font-size:11px">Code &amp; AI</small></span></div>
+<a class="it" href="/Eslamatef/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></a><a class="it" href="/Eslamatef/courses"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.900V17h2V9L12 3zM5 13.200v4L12 21l7-3.800v-4L12 17l-7-3.800z"/></svg><span>الكورسات</span></a><a class="it on" href="/Eslamatef/blog"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>المقالات</span></a><a class="it" href="/Eslamatef/games"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg><span>الألعاب</span></a><a class="it" href="/Eslamatef/tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.700 19 13.600 9.900a5.500 5.500 0 0 0-7.400-6.700l3.500 3.500-2.800 2.800L3.400 6a5.500 5.500 0 0 0 6.700 7.400l9.100 9.100 3.500-3.500z"/></svg><span>الأدوات</span></a><a class="it" href="/Eslamatef/about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg><span>من نحن</span></a><a class="it" href="/Eslamatef/privacy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.500 3.800 10.700 9 12 5.200-1.300 9-6.500 9-12V5l-9-4z"/></svg><span>سياسة الاستخدام</span></a><a class="it" href="/Eslamatef/contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-6v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9z"/></svg><span>تواصل معنا</span></a>
+<div style="padding:10px 20px"><div class="soc" style="display:flex"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div></div>
+<div class="ft">جميع الحقوق محفوظة © 2027 Eslam Atef | Code &amp; AI</div></aside></div>
+<div class="np" id="np"><div class="bx"><h4>مركز الإشعارات والتنبيهات</h4><div id="nl"></div></div></div>
+<style>
+.bh{max-width:1200px;margin:22px auto 0;padding:0 14px}
+.bh .bx{border:1px solid var(--bd);border-radius:24px;padding:24px 20px;background:var(--card);text-align:center;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.bh h1{margin:12px 0 8px;font-size:24px;font-weight:900;line-height:1.4}.bh p{margin:0 auto;max-width:720px;color:var(--mut);font-size:14px;line-height:1.75}
+.sr{margin:18px auto 0;max-width:560px;display:block;width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 16px;font:inherit;font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 14px 4px;max-width:1200px;margin:0 auto;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.ch{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--mut2);border-radius:99px;padding:7px 16px;font-weight:700;font-size:13px}
+.ch b{margin-inline-start:6px;background:var(--hov);border-radius:99px;padding:0 8px;font-size:11.5px}
+.ch.on{background:var(--p);border-color:var(--p);color:#fff}.ch.on b{background:rgba(255,255,255,.25)}
+.ag{max-width:1200px;margin:10px auto 0;padding:10px 14px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:620px){.ag{grid-template-columns:repeat(2,1fr)}}@media(min-width:960px){.ag{grid-template-columns:repeat(3,1fr)}}
+.ag .cd{width:auto;height:auto;min-height:300px}
+.ag .cd .tx{padding:14px 14px 16px}.ag .cd h3{-webkit-line-clamp:2;font-size:15px}.ag .cd .go{padding-top:10px}
+.ag .cd .im{height:auto;aspect-ratio:16/9}.ag .cd .im.no{background:linear-gradient(135deg,#0284C7,#818CF8)}
+.emp{max-width:600px;margin:40px auto;text-align:center;color:var(--mut);padding:0 14px}
+.ar.wide{max-width:1000px}
+.art{overflow-wrap:anywhere;border-radius:20px;overflow:hidden}.art img{max-width:100%;height:auto}
+.art pre,.prose pre{max-width:100%}.art table{max-width:100%;display:block;overflow:auto;border-collapse:collapse;table-layout:auto}.art th,.art td{min-width:150px!important;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important;vertical-align:top}.art .table-responsive{overflow-x:auto;max-width:100%}
+.art .article-header,.art .article-header h1,.art .article-header h2{color:#fff}
+.art .article-header p,.art .article-header div,.art .article-header span,.art .article-header li,.art .article-header small{color:#e2e8f0}
+.ar{max-width:900px;margin:0 auto;padding:18px 14px 0}
+.ar .top2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ar .bk2{color:var(--p);font-weight:800;font-size:14px}
+.shb{border:1px solid #10B981;color:#10B981;background:transparent;border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px}
+.ah{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.ah .ct{display:inline-block;background:rgba(2,132,199,.12);color:var(--p);border-radius:8px;padding:4px 12px;font-weight:800;font-size:13px}
+.ah h1{margin:12px 0 6px;font-size:24px;font-weight:900;line-height:1.4}.ah .dt{color:var(--mut);font-size:13px}
+.prose{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px 20px;font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.prose h2,.prose h3{margin:1.5em 0 .5em;line-height:1.5}.prose h2{border-right:4px solid var(--p);padding-right:12px}
+.prose img{max-width:100%;height:auto;border-radius:12px;display:block;margin:12px auto}
+.prose pre{background:#0B0F19;color:#e2e8f0;padding:14px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left;scrollbar-width:thin;scrollbar-color:#38BDF8 #1e293b}
+.art pre,.prose pre{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#38BDF8 #1e293b;box-shadow:inset -14px 0 12px -12px rgba(56,189,248,.45)}
+.art pre::-webkit-scrollbar,.prose pre::-webkit-scrollbar{height:9px}.art pre::-webkit-scrollbar-thumb,.prose pre::-webkit-scrollbar-thumb{background:#38BDF8;border-radius:9px}.art pre::-webkit-scrollbar-track,.prose pre::-webkit-scrollbar-track{background:#1e293b;border-radius:9px}
+.prose table{border-collapse:collapse;width:100%;display:block;overflow:auto}.prose td,.prose th{border:1px solid var(--bd);padding:8px 10px;min-width:120px;overflow-wrap:normal;word-break:normal;vertical-align:top}.prose th{background:var(--hov)}
+.prose blockquote{margin:1em 0;padding:8px 16px;background:var(--hov);border-right:4px solid var(--pl);border-radius:8px}
+.prose a{color:var(--p);text-decoration:underline}
+.rel2{max-width:1200px;margin:34px auto 0;padding:0 14px}.rel2 h2{font-size:22px;font-weight:900;margin:0 0 12px}
+@media(min-width:900px){.bh h1{font-size:34px}.ah h1{font-size:30px}.prose{padding:30px 34px}}
+</style><main class="ar wide"><div class="top2"><a class="bk2" href="/Eslamatef/blog">→ كل المقالات</a><button type="button" class="shb" id="shb" data-id="art_1795878927199"> مشاركة المقال</button></div>
+<article class="art"><style>.art{
+      --primary: #0369a1;
+      --primary-dark: #075985;
+      --primary-light: #f0f9ff;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --purple: #8b5cf6;
+      --purple-light: #f5f3ff;
+      --teal: #0d9488;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+    }.art *{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }.art{ background: var(--bg); color: var(--text); line-height: 1.95; padding: 24px 16px; }.art .container{ max-width: 960px; margin: 0 auto; }.art .article-header{ background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #075985 100%); color: white; padding: 56px 40px; border-radius: var(--radius); margin-bottom: 32px; box-shadow: var(--shadow); position: relative; overflow: hidden; }.art .article-header::before{ content: ''; position: absolute; top: -50px; right: -50px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(2,132,199,0.35) 0%, transparent 70%); border-radius: 50%; }.art .badge{ display: inline-block; background: rgba(2, 132, 199, 0.35); border: 1px solid rgba(255, 255, 255, 0.25); color: #e0f2fe; padding: 8px 20px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; margin-bottom: 22px; }.art h1{ font-size: 2.45rem; font-weight: 900; line-height: 1.35; margin-bottom: 22px; }.art .lead{ font-size: 1.22rem; line-height: 1.85; opacity: 0.92; font-weight: 500; color: #e0f2fe; }.art .author-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 36px; display: flex; align-items: center; gap: 24px; box-shadow: var(--shadow); }.art .author-avatar{ width: 85px; height: 85px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2.2rem; font-weight: 800; flex-shrink: 0; box-shadow: 0 4px 12px rgba(2,132,199,0.25); }.art .author-info h3{ font-size: 1.25rem; font-weight: 800; color: var(--secondary); margin-bottom: 6px; }.art .author-info p{ font-size: 0.94rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 8px; }.art .author-credentials{ display: flex; flex-wrap: wrap; gap: 8px; }.art .cred-pill{ background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }.art .toc-card{ background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: var(--radius); padding: 32px; margin-bottom: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }.art .toc-header{ display: flex; align-items: center; gap: 12px; font-size: 1.35rem; font-weight: 800; color: var(--secondary); margin-bottom: 20px; border-bottom: 2px solid #cbd5e1; padding-bottom: 12px; }.art .toc-list{ list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 20px; }.art .toc-list li a{ text-decoration: none; color: #1e293b; font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; }.art .toc-list li a:hover{ color: var(--primary); transform: translateX(-4px); }.art .toc-list li a::before{ content: '←'; color: var(--primary); font-weight: 900; }.art .content{ background: var(--surface); padding: 48px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 1.12rem; }.art h2{ font-size: 1.85rem; font-weight: 800; color: var(--secondary); margin: 44px 0 20px; border-right: 5px solid var(--primary); padding-right: 18px; scroll-margin-top: 24px; }.art h3{ font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin: 30px 0 16px; }.art h4{ font-size: 1.18rem; font-weight: 700; color: var(--secondary); margin: 22px 0 12px; }.art p{ margin-bottom: 22px; color: #334155; }.art .media-card{ margin: 38px 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #f8fafc; }.art .media-card img{ width: 100%; height: auto; display: block; object-fit: cover; }.art .media-caption{ padding: 16px 20px; font-size: 0.95rem; color: var(--text-muted); font-weight: 600; text-align: center; border-top: 1px solid var(--border); background: #fff; }.art .highlight-box{ border-radius: 14px; padding: 26px; margin: 30px 0; border-right: 5px solid; }.art .info-box{ background: var(--primary-light); border-color: var(--primary); color: #075985; }.art .warning-box{ background: var(--accent-light); border-color: var(--accent); color: #92400e; }.art .danger-box{ background: var(--danger-light); border-color: var(--danger); color: #991b1b; }.art .success-box{ background: var(--success-light); border-color: var(--success); color: #065f46; }.art .box-title{ font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }.art .code-wrapper{ background: #0f172a; border-radius: 14px; padding: 24px; margin: 28px 0; color: #f8fafc; font-family: 'Consolas', 'Courier New', monospace; direction: ltr; text-align: left; overflow-x: auto; box-shadow: inset 0 2px 8px rgba(0,0,0,0.4); border: 1px solid #334155; }.art .code-header{ display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 16px; font-family: 'Cairo', sans-serif; direction: rtl; }.art .code-title{ color: #38bdf8; font-weight: 700; font-size: 0.92rem; }.art .code-badge{ background: #1e293b; color: #94a3b8; font-size: 0.78rem; padding: 2px 10px; border-radius: 6px; }.art pre{ margin: 0; font-family: 'Consolas', monospace; font-size: 0.95rem; line-height: 1.65; }.art .comparison-table{ width: 100%; border-collapse: separate; border-spacing: 0; margin: 32px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }.art .comparison-table th,.art .comparison-table td{ padding: 18px 20px; text-align: right; border-bottom: 1px solid var(--border); }.art .comparison-table th{ background: #0f172a; color: white; font-weight: 800; font-size: 1.02rem; }.art .comparison-table tr:nth-child(even){ background: #f8fafc; }.art .comparison-table tr:hover{ background: #f1f5f9; }.art .citation-list{ background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; margin: 40px 0; }.art .citation-list h3{ color: var(--secondary); margin-top: 0; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }.art .citation-list ol{ padding-right: 24px; }.art .citation-list li{ margin-bottom: 14px; font-size: 0.96rem; color: var(--text-muted); }.art .citation-list a{ color: var(--primary); text-decoration: underline; font-weight: 700; }.art .citation-list a:hover{ color: var(--primary-dark); }.art .quiz-container{ background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border: 2px solid #cbd5e1; border-radius: var(--radius); padding: 36px; margin: 44px 0; }.art .quiz-title{ font-size: 1.45rem; font-weight: 800; color: var(--secondary); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }.art .quiz-option{ background: white; border: 2px solid var(--border); border-radius: 10px; padding: 16px 20px; margin: 12px 0; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--secondary); }.art .quiz-option:hover{ border-color: var(--primary); background: var(--primary-light); transform: translateY(-2px); }.art .faq-section{ margin-top: 50px; }.art .faq-item{ background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-bottom: 16px; transition: border-color 0.2s; }.art .faq-item:hover{ border-color: var(--primary); }.art .faq-question{ font-size: 1.18rem; font-weight: 800; color: var(--secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }.art .faq-question::before{ content: '❓'; font-size: 1.1rem; }.art .faq-answer{ color: #334155; line-height: 1.8; font-size: 1.02rem; margin-bottom: 0; }.art .cta-box{ background: linear-gradient(135deg, #0369a1 0%, #075985 100%); color: white; padding: 46px; border-radius: var(--radius); text-align: center; margin-top: 50px; box-shadow: var(--shadow); }.art .cta-box h3{ color: white; font-size: 1.85rem; font-weight: 900; margin-bottom: 14px; }.art .cta-box p{ color: #e0f2fe; font-size: 1.15rem; max-width: 680px; margin: 0 auto 24px; }.art .cta-btn{ display: inline-block; background: #f59e0b; color: #0f172a; padding: 16px 38px; border-radius: 999px; font-weight: 800; font-size: 1.15rem; text-decoration: none; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4); transition: all 0.3s ease; }.art .cta-btn:hover{ background: #d97706; transform: scale(1.04); color: white; }@media (max-width: 768px){.art .content{ padding: 26px 18px; }.art h1{ font-size: 1.85rem; }.art .article-header{ padding: 36px 20px; }.art .author-card{ flex-direction: column; text-align: center; }.art .toc-list{ grid-template-columns: 1fr; }}</style>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="article-header">
+    <span class="badge">🎣 سيكولوجيا الأمن السيبراني ومكافحة الاحتيال</span>
+    <h1>خدع الهندسة الاجتماعية وصيد الحسابات (Phishing): كيف لا تقع في الفخ؟ تشريح علم الخداع الرقمي وحصانة العقل البشري</h1>
+    <p class="lead">دليل أمني وتوعوي متقدم يكشف كيف يستهدف قراصنة الإنترنت العواطف البشرية بدلاً من الشفرات البرمجية، وأسرار رسائل التصيد المتقنة، وفخاخ الذكاء الاصطناعي والديب فيك، مع خطة محكمة لبناء درع عائلي لا يخترق.</p>
+  </header>
+
+  <!-- Author Card -->
+  <aside class="author-card">
+    <div class="author-info">
+      <h3>بقلم: م. إسلام عاطف</h3>
+      <p>مهندس برمجيات ومدرب ذكاء اصطناعي وتكنولوجيا للأطفال والناشئين</p></div>
+  </aside>
+
+  <!-- Interactive Table of Contents -->
+  <nav class="toc-card">
+    <div class="toc-header">
+      <span>📑</span> محتويات الدليل المرجعي (انقر للانتقال المباشر)
+    </div>
+    <ul class="toc-list">
+      <li><a href="#intro">المقدمة: عندما يكون العقل البشري هو الهدف</a></li>
+      <li><a href="#what-is-social-engineering">ما هي الهندسة الاجتماعية؟ قرصنة النفس البشرية</a></li>
+      <li><a href="#psychological-triggers">المحركات النفسية الستة التي يستغلها المحتالون</a></li>
+      <li><a href="#phishing-anatomy">تشريح رسالة الصيد: كيف تصنع المصيدة؟</a></li>
+      <li><a href="#types-of-phishing">أنواع الصيد الرقمي: من الشباك العشوائية إلى الرماح الذكية</a></li>
+      <li><a href="#homograph-attacks">خدعة النطاقات المتطابقة (Homograph Attacks) واليونيكود</a></li>
+      <li><a href="#ai-deepfakes">التهديد القادم: الذكاء الاصطناعي واستنساخ الأصوات</a></li>
+      <li><a href="#technical-defenses">دفاعات الخوادم: بروتوكولات SPF و DKIM و DMARC</a></li>
+      <li><a href="#url-inspection-lab">مختبر التحليل: كيف تفحص أي رابط مريب قبل فتحه؟</a></li>
+      <li><a href="#hands-on-python">مختبر بايثون: بناء كاشف الروابط المشبوهة الذكي</a></li>
+      <li><a href="#family-shield">ميثاق درع العائلة: كلمة السر المشفرة وإجراءات الطوارئ</a></li>
+      <li><a href="#interactive-quiz">تحدي كشف المحتال: هل تنجو من الفخ؟</a></li>
+      <li><a href="#academic-sources">المراجع والدراسات الأكاديمية المعتمدة</a></li>
+      <li><a href="#faq">الأسئلة الأكثر شيوعاً حول صيد الحسابات</a></li>
+    </ul>
+  </nav>
+
+  <!-- Content Section -->
+  <main class="content">
+
+    <section id="intro">
+      <h2>المقدمة: عندما يكون العقل البشري هو الهدف وليس جدران الحماية</h2>
+      <p>قال أسطورة الأمن السيبراني العالمي وأشهر مخترق سابق في التاريخ، كيفين ميتنيك (Kevin Mitnick)، في كتابه الشهير <em>The Art of Deception</em> عبارته الخالدة التي غيرت مفاهيم الدفاع الرقمي: <strong>"لا يمكنك كتابة تصحيح برمجي (Patch) للغباء أو الفضول البشري!"</strong>. كان ميتنيك يدرك حقيقة صادمة: تستطيع كبرى الشركات إنفاق مليارات الدولارات على شراء أقوى جدران الحماية (Firewalls)، وأنظمة التشفير الكمي، وبرمجيات كشف التسلل المعقدة، ولكن كل هذه الترسانة التكنولوجية تنهار وتتحول إلى ركام في جزء من الثانية إذا نجح متصل مجهول في إقناع موظف الاستقبال أو طفل صغير بإعطائه كلمة المرور عبر الهاتف أو الضغط على رابط مزيف!</p>
+
+      <p>وفقاً للتقرير السنوي لتحقيقات تسريب البيانات الصادر عن <a href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank" rel="noopener">شركة Verizon (DBIR)</a> والبيانات الصادرة عن <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">وكالة الأمن السيبراني الأمريكية CISA</a>، فإن أكثر من 74% من جميع الاختراقات السيبرانية الناجحة في العالم تبدأ بوجود <strong>عنصر بشري</strong> تم خداعه. لم يعد المخترق بحاجة للبحث عن ثغرة معقدة في نظام تشغيل جهازك؛ فالأسهل والأسرع بالنسبة له هو أن يطرق بابك بلباقة ويطلب منك المفتاح، وأنت تقدمه له بابتسامة ظناً منك أنك تساعد شخصاً موثوقاً!</p>
+
+      <div class="media-card">
+        <img src="https://eslamatef-sepia.vercel.app/images/articles/16/1.png" alt="رجل أمام حاسوب محمول تعرض شاشته بريداً إلكترونياً وفيه رابط مظلل" loading="lazy" width="1672" height="941" decoding="async" fetchpriority="high">
+        <div class="media-caption">الشكل 1: سنارة الصيد الرقمية - كيف يتخفى قراصنة الحسابات خلف واجهات براقة ومكافآت خيالية لاصطياد الضحايا غير المنتبهين.</div>
+      </div>
+
+      <p>يهدف هذا الدليل المرجعي إلى تزويد أولياء الأمور، والأطفال، والمبرمجين الناشئين برادار ذهني ومعرفي فائق الحساسية. سنكشف كيف يفكر مهندسو الخداع النفسي، وما هي الأزرار العاطفية التي يضغطون عليها للسيطرة على قراراتك، وكيف تفحص الرسائل والروابط بحس تحليلي رفيع لا يقع في أي فخ رقمي مهما كانت براعة صانعيه.</p>
+    </section>
+
+    <section id="what-is-social-engineering">
+      <h2>ما هي الهندسة الاجتماعية (Social Engineering)؟ قرصنة النفس البشرية</h2>
+      <p>في العلوم التقنية، تُعرف <strong>الهندسة الاجتماعية</strong> بأنها فن التلاعب النفسي بالبشر لحملهم على الإفصاح عن معلومات سرية أو حساسة، أو القيام بأفعال تضر بأمنهم الرقمي والمالي. الفارق الجوهري بين الاختراق التقليدي والهندسة الاجتماعية يمكن تلخيصه في المبدأ التالي:</p>
+      <ul>
+        <li><strong>الاختراق التقني (Technical Exploitation):</strong> يبحث عن ثغرة في الكود (Buffer Overflow, SQL Injection, Zero-day).</li>
+        <li><strong>الهندسة الاجتماعية (Psychological Exploitation):</strong> تبحث عن ثغرة في المشاعر الإنسانية (الثقة، الخوف، الطمع، الفضول، التعاطف).</li>
+      </ul>
+
+      <p>المخترق الاجتماعي لا يهاجم جهاز الكمبيوتر بل يهاجم <strong>نظام التشغيل العقلي للضحية (Human Operating System)</strong>. وبما أن الإنسان كائن اجتماعي مجبول على التعاون وحب المساعدة وتجنب المشكلات، فإن المحتال يصمم سيناريوهات خبيثة تحول هذه الصفات الإنسانية النبيلة إلى مداخل قاتلة للاختراق.</p>
+    </section>
+
+    <section id="psychological-triggers">
+      <h2>المحركات النفسية الستة التي يستغلها محتالو الإنترنت</h2>
+      <p>استند علماء النفس السلوكي وأخصائيو الأمن السيبراني في أبحاثهم، ولا سيما أعمال عالم النفس الشهير د. روبرت سيالديني (Robert Cialdini) في كتابه المرجعي <em>Influence: Science and Practice</em>، إلى تحديد ستة محركات نفسية رئيسية يعتمد عليها قراصنة الهندسة الاجتماعية للإيقاع بضحاياهم:</p>
+
+      <h3>1. خلق حالة الذعر والاستعجال المصطنع (Urgency & Fear)</h3>
+      <p>عندما يشعر الإنسان بالخطر المباشر، يتوقف الجزء التحليلي الواعي في الدماغ (Prefrontal Cortex) ويبدأ مركز الانفعالات البدائي (Amygdala) في السيطرة. يستغل المخترقون هذا التفاعل البيولوجي بإرسال رسائل مرعبة:</p>
+      <ul>
+        <li><em>"حسابك في Roblox سيتم حذفه نهائياً خلال 15 دقيقة بسبب نشاط مريب! اضغط هنا فوراً لإثبات ملكيتك!"</em></li>
+        <li><em>"تم إيقاف بطاقتك البنكية! لتفادي الغرامة اضغط الرابط وحدث بياناتك خلال ساعة واحدة!"</em></li>
+      </ul>
+      <p>الهدف هنا هو حرمانك من وقت التفكير الهادئ ومشاورة من هم أكبر منك سناً.</p>
+
+      <h3>2. استغلال الطمع وجنون المكافآت المجانية (Greed & Free Gifts)</h3>
+      <p>يعشق الأطفال واليافعون ألعابهم المفضلة، ويبحثون دائماً عن العملات الافتراضية مثل Robux أو V-Bucks في Fortnite أو الماسات في Brawl Stars. تظهر مصائد التصيد تحت عناوين براقة مثل: <em>"مبروك! أنت الفائز رقم 10,000، ادخل اسم حسابك وكلمة مرورك لتحصل على 50,000 جوهرة مجاناً!"</em>. بمجرد إدخال البيانات، يفقد الطفل حسابه الذي أمضى سنوات في بنائه!</p>
+
+      <div class="highlight-box danger-box">
+        <div class="box-title">🚨 القاعدة الذهبية لعالم الإنترنت: إذا كان العرض يبدو رائعاً لدرجة لا تصدق، فهو فخ 100%!</div>
+        <p>لا توجد شركة ألعاب، ولا متجر، ولا جهة رسمية في العالم توزع أموالاً أو عملات ألعاب مجانية بمجرد كتابة كلمة مرورك في صفحة خارجية مجهولة. كلمة المرور لا تُطلب أبداً لمنحك هدية!</p>
+      </div>
+
+      <h3>3. انتحال صفة السلطة الموثوقة (Authority)</h3>
+      <p>البشر مدربون منذ الصغر على احترام وتلبية أوامر رموز السلطة (الشرطة، مدير المدرسة، إدارة البنك، الدعم الفني لشركة Google). يتصل بك المحتال أو يرسل لك رسالة بصفته "رئيس قسم مكافحة الجرائم الإلكترونية" أو "كبير مهندسي أمن منصة Discord"، طالباً منك فحص جهازك أو منحه رمز التحقق لمساعدتك في إيقاف هجوم وهمي على حسابك!</p>
+
+      <h3>4. الفضول والتلصص (Curiosity)</h3>
+      <p>إرسال رسائل تحتوي على ملفات أو روابط محيرة تثير رغبة الفضول القاتلة لدى المراهقين: <em>"شاهد ما نشره زملاؤك في الفصل عنك في هذا الفيديو الفاضح!"</em> أو <em>"هل هذا أنت في هذه الصورة المسربة؟"</em>. وبمجرد الضغط على الملف، يتم تنزيل برمجية تجسس (Spyware) تسجل كل ما يدور على الجهاز.</p>
+
+      <h3>5. الرغبة في المساعدة والتعاطف (Helpfulness & Sympathy)</h3>
+      <p>ينتحل المخترق شخصية صديق قديم في ورطة شديدة: <em>"مرحباً، لقد ضاع هاتفي وحسابي مقفل، وأرسلت لك جوجل رمزاً على رقمك لأسترد حسابي، هل يمكنك أن تقرأ لي الأرقام الستة؟ أرجوك ساعدني!"</em>. في الحقيقة، هذا ليس رمزه هو، بل هو رمز استرداد حسابك أنت، وبإعطائه إياه تكون قد سلمته حسابك بالكامل!</p>
+
+      <h3>6. الإثبات الاجتماعي والمجاراة (Social Proof)</h3>
+      <p><em>"انضم إلى 200 من أصدقائك في المدرسة الذين حملوا هذه اللعبة المهكرة الحصرية!"</em>. يدفعك الشعور بالرغبة في الانتماء إلى تخطي التحذيرات الأمنية وتثبيت تطبيقات من خارج المتاجر الرسمية المعتمدة.</p>
+    </section>
+
+    <section id="phishing-anatomy">
+      <h2>تشريح رسالة الصيد الاحتيالي: كيف تصنع المصيدة الرقمية؟</h2>
+      <p>كلمة <strong>Phishing</strong> هي تحريف لكلمة Fishing (الصيد بالسنارة)، حيث يستخدم المحتال "طُعماً" رقمياً مغرياً وينتظر الضحية حتى تبتلع السنارة. لفهم كيف تكتشف الرسالة المزيفة، دعنا نحلل تشريح رسالة تصيد كلاسيكية تصل إلى البريد الإلكتروني أو تطبيقات المحادثة:</p>
+
+      <div class="media-card">
+        <img src="https://eslamatef-sepia.vercel.app/images/articles/16/2.png" alt="رجل وامرأة أمام شاشتين تعرضان خريطة عالم وسجلات ويشيران إلى ورقة مطبوعة" loading="lazy" width="1672" height="941" decoding="async">
+        <div class="media-caption">الشكل 2: تشريح رسالة التصيد - العلامات السبع الفاضحة التي تكشف زيف أي رسالة أمنية مزعومة.</div>
+      </div>
+
+      <h3>العلامات الفاضحة السبع لكشف أي رسالة تصيد:</h3>
+      <ol>
+        <li><strong>عنوان المرسل غير متطابق (Mismatched Sender):</strong> يظهر الاسم الخارجي "Google Security Team"، لكن عندما تدقق في عنوان البريد الحقيقي بجواره تجده: <code>support@security-goog1e-alert-mail.net</code> وليس <code>@google.com</code>!</li>
+        <li><strong>التحية العامة المبهمة (Generic Greeting):</strong> تكتب الشركات التي لديك حسابات معها اسمك الحقيقي في الرسالة (مثلاً: "مرحباً إسلام"). بينما رسائل الصيد العشوائية تبدأ بـ: "عزيزي العميل المحترم" أو "عزيزي مستخدم الحساب".</li>
+        <li><strong>لغة ركيكة وأخطاء إملائية ونحوية:</strong> غالباً ما يستخدم المحتالون أدوات ترجمة آلية رديئة أو يتعمدون كتابة بعض الحروف بطريقة غريبة للهروب من مرشحات الرسائل المزعجة (Spam Filters).</li>
+        <li><strong>طلب بيانات حساسة مباشرة:</strong> لا توجد شركة محترمة تطلب منك إرسال كلمة مرورك، أو رمز التحقق (OTP)، أو رقم بطاقتك البنكية عبر البريد الإلكتروني أبداً.</li>
+        <li><strong>التهديد بمهلة زمنية قصيرة وغير منطقية:</strong> "أمامك 6 ساعات فقط للرد وإلا سيتم إغلاق الحساب ومقاضاتك!".</li>
+        <li><strong>روابط خبيثة ومخفية (Hidden Hyperlinks):</strong> يكتب لك في النص <code>www.netflix.com</code>، لكن عندما تمرر مؤشر الفأرة فوق الرابط (Hover) دون الضغط عليه، يظهر الرابط الفعلي في أسفل المتصفح موجهاً إلى خادم روسي أو صيني مجهول!</li>
+        <li><strong>مرفقات غير متوقعة وخطيرة:</strong> ملفات بامتدادات مشبوهة مثل <code>.zip</code> أو <code>.iso</code> أو ملفات وورد وإكسل تحتوي على أكواد ماكرو برمجية (Macros) تثبت برمجيات الفدية.</li>
+      </ol>
+    </section>
+
+    <section id="types-of-phishing">
+      <h2>أنواع الصيد الرقمي: من الشباك العشوائية إلى الرماح الذكية</h2>
+      <p>تطورت أساليب التصيد السيبراني ولم تعد تقتصر على رسالة بريد واحدة، بل تشعبت إلى عدة فئات متخصصة حسب الهدف والوسيلة المستخدمة:</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>نوع الهجوم</th>
+            <th>الوسيلة المستخدمة</th>
+            <th>الجمهور المستهدف</th>
+            <th>درجة الخطورة والتأثير</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>التصيد العشوائي (Mass Phishing)</strong></td>
+            <td>رسائل البريد الإلكتروني الجماهيرية لملايين الحسابات</td>
+            <td>الجمهور العام ومستخدمو الإنترنت العاديون</td>
+            <td>متوسطة (سهلة الاكتشاف بالتدقيق)</td>
+          </tr>
+          <tr>
+            <td><strong>صيد الرمح (Spear Phishing)</strong></td>
+            <td>رسائل مخصصة تحتوي على اسمك وهواياتك وزملائك</td>
+            <td>شخص محدد، طالب متفوق، أو موظف في شركة</td>
+            <td>عالية جداً وتتطلب حذراً شديداً</td>
+          </tr>
+          <tr>
+            <td><strong>صيد الحيتان (Whaling)</strong></td>
+            <td>سيناريوهات قانونية أو مالية بالغة التعقيد</td>
+            <td>المديرون التنفيذيون، رجال الأعمال، أولياء الأمور</td>
+            <td>كارثية وتسبب خسائر بملايين الدولارات</td>
+          </tr>
+          <tr>
+            <td><strong>صيد الرسائل النصية (Smishing)</strong></td>
+            <td>رسائل SMS قصيرة تحتوي على روابط طرود شحن مزيفة</td>
+            <td>مستخدمو الهواتف الذكية ومتسوقو المتاجر</td>
+            <td>شائعة جداً وتخدع الكثيرين بسرعة</td>
+          </tr>
+          <tr>
+            <td><strong>صيد المكالمات الصوتية (Vishing)</strong></td>
+            <td>اتصال هاتفي مباشر ينتحل صفة موظف بنك أو دعم فني</td>
+            <td>كبار السن والأطفال في المنازل</td>
+            <td>عالية بسبب ضغط التفاعل المباشر</td>
+          </tr>
+          <tr>
+            <td><strong>صيد محركات البحث (SEO Poisoning)</strong></td>
+            <td>إنشاء مواقع مزيفة تظهر في أعلى نتائج بحث جوجل كإعلانات</td>
+            <td>أي شخص يبحث عن تحميل برامج شهيرة مثل OBS أو Blender</td>
+            <td>خطيرة لأن المستخدم يظن أنها النتيجة الرسمية</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="homograph-attacks">
+      <h2>خدعة النطاقات المتطابقة (Homograph Attacks) واليونيكود</h2>
+      <p>من أذكى وأخطر الخدع التقنية التي تستخدمها عصابات الأمن السيبراني الدولية هي <strong>هجمات النطاقات المتطابقة بصرياً (IDN Homograph Attack)</strong>. كيف يمكن لمخترق أن يجعلك تضغط على رابط يبدو لك تماماً وكأنه <code>apple.com</code> بينما هو موقع روسي خبيث بالكامل؟</p>
+
+      <h3>لغز الحروف اللاتينية والكريلية (Cyrillic Alphabet)</h3>
+      <p>يدعم نظام أسماء النطاقات العالمي تقنية الأسماء الدولية (IDN) لتمكين كتابة المواقع بحروف لغات العالم المختلفة كالعربية والروسية والصينية. في الأبجدية الكريلية (الروسية)، يوجد حرف يشبه تماماً حرف 'a' الإنجليزي في شكله الخارجي (أشكال متطابقة Glyphs)، لكن شفرته الرقمية في معيار يونيكود (Unicode) مختلفة تماماً:</p>
+      <ul>
+        <li>حرف 'a' اللاتيني الإنجليزي: كوده البرمجي هو <code>U+0061</code>.</li>
+        <li>حرف 'а' الكريلي الروسي: كوده البرمجي هو <code>U+0430</code>.</li>
+      </ul>
+
+      <p>عندما يسجل المخترق نطاقاً يحتوي على الحرف الكريلي، يظهر في شريط عنوان المتصفح للعين المجردة كـ: <code>apple.com</code>! ولكن عندما يترجمه نظام DNS إلى نظام التشفير القياسي المسمى <strong>Punycode</strong>، يصبح النطاق الفعلي:</p>
+      <div style="background:#0f172a; color:#38bdf8; padding:16px; border-radius:8px; font-family:'Consolas', monospace; direction:ltr; text-align:left; margin:16px 0;">
+        Punycode: xn--pple-43d.com
+      </div>
+      <p>يقوم المخترق بنسخ تصميم موقع Apple بالكامل، ويطلب منك إدخال حساب Apple ID الخاص بك. وبما أن الرابط يبدو متطابقاً، يقع ملايين المستخدمين ضحايا لهذه الحيلة العبقرية ما لم يكن متصفحهم محدثاً ومزوداً بحماية تمنع عرض أسماء النطاقات الدولية المشبوهة بنصوصها اللاتينية الزائفة!</p>
+    </section>
+
+    <section id="ai-deepfakes">
+      <h2>التهديد القادم: الذكاء الاصطناعي التوليدي، الديب فيك، واستنساخ الأصوات</h2>
+      <p>في الماضي، كانت رسائل الصيد تعتمد على نصوص مكتوبة يمكن للطفل أو ولي الأمر كشفها ببعض التركيز. أما اليوم، وفي عصر نماذج الذكاء الاصطناعي التوليدي، دخلت الهندسة الاجتماعية مرحلة مرعبة وفائقة التعقيد تستهدف الحواس المباشرة للإنسان (الصوت والصورة الحية!).</p>
+
+      <div class="media-card">
+        <img src="https://eslamatef-sepia.vercel.app/images/articles/16/3.png" alt="رجل يتحدث في هاتفه بجانب حاسوب يعرض رسوماً بيانية" loading="lazy" width="1672" height="941" decoding="async">
+        <div class="media-caption">الشكل 3: استنساخ الصوت بالذكاء الاصطناعي - 3 ثوانٍ من تسجيل صوتي لطفلك تكفي لتقليد نبرته، والدرع الوحيد هو كلمة السر العائلية المتفق عليها مسبقاً.</div>
+      </div>
+
+      <h3>كيف تعمل خدعة استنساخ الصوت (AI Voice Cloning Scam)؟</h3>
+      <p>وفقاً لتحذيرات <a href="https://www.npr.org/2023/03/22/1165448073/voice-clones-ai-scams-ftc" target="_blank" rel="noopener">لجنة التجارة الفيدرالية الأمريكية (FTC)</a>، يستطيع المحتالون استخدام أدوات ذكاء اصطناعي متاحة للجميع عبر الإنترنت لاستنساخ صوت أي شخص بنسبة تطابق تصل إلى 99%، وذلك بالاعتماد فقط على مقطع فيديو قصير مدته 3 إلى 5 ثوانٍ منشور على تيك توك، أو يوتيوب، أو إنستغرام!</p>
+      
+      <p>ما يحدث تالياً هو سيناريو مروع:</p>
+      <ol>
+        <li>يتلقى الأب أو الأم مكالمة هاتفية، ويسمع بوضوح صوت ابنه يبكي ويصرخ بهلع: <em>"ماما، لقد تعرضت لحادث وأنا مع الشرطة، يحتاجون لتحويل 500 دولار الآن عبر فودافون كاش أو إنستاباي لإنقاذي!"</em>.</li>
+        <li>ينهار الأبوان عاطفياً تحت وطأة الصدمة ويسارعان إلى تحويل المال فوراً دون تفكير.</li>
+        <li>يتضح لاحقاً أن الابن كان جالساً في فصله بالمدرسة بسلام تام، والصوت الذي سمعاه كان نتاج نموذج ذكاء اصطناعي توليدي تم تدريبه على صوت الابن!</li>
+      </ol>
+    </section>
+
+    <section id="technical-defenses">
+      <h2>دفاعات الخوادم: بروتوكولات SPF و DKIM و DMARC التي تحمي البريد الإلكتروني</h2>
+      <p>قد يتساءل المهندس الصغير: "كيف يستطيع المخترق أصلاً إرسال بريد يدعي أنه قادم من خوادم شركتي المفضلة؟ ألا توجد حراسة على خوادم البريد؟"</p>
+
+      <p>عندما تم تصميم بروتوكول إرسال البريد البسيط (SMTP) في أوائل ثمانينيات القرن الماضي بواسطة رواد الإنترنت الأوائل، كان مجتمع الإنترنت صغيراً ومبنياً على الثقة المطلقة؛ فلم يتضمن البروتوكول أي آلية مدمجة للتأكد من هوية الراسل الحقيقية (Email Spoofing). ولمعالجة هذه الثغرة التاريخية، ابتكر خبراء الإنترنت ثلاثة بروتوكولات دفاعية تعمل كحزام أمان ثلاثي:</p>
+
+      <ol>
+        <li><strong>إطار سياسة المرسل (SPF - Sender Policy Framework):</strong> سجل نصي يضعه مالك النطاق في نظام DNS يحدد فيه بالضبط عناوين IP للخوادم المصرح لها بإرسال رسائل باسم شركته. إذا وصلت رسالة من خادم لا يظهر في القائمة، يرفضها بريدك فوراً.</li>
+        <li><strong>مفاتيح البريد المحددة بالنطاق (DKIM - DomainKeys Identified Mail):</strong> توقيع رقمي مشفر بالمفتاح الخاص يتم وضعه في ترويسة كل رسالة مرسلة. يتأكد خادم المستقبل باستخدام المفتاح العام في DNS من أن الرسالة لم يتم التلاعب بمحتواها أثناء انتقالها عبر الإنترنت.</li>
+        <li><strong>المصادقة وإعداد التقارير والمطابقة (DMARC):</strong> السياسة الإرشادية الحاسمة التي تخبر خوادم الاستقبال (مثل Gmail و Outlook) بما يجب فعله بالرسائل التي تفشل في فحص SPF أو DKIM: هل ترميها في مجلد البريد المزعج (Quarantine)، أم تحظرها وترفض استقبالها تماماً (Reject)؟</li>
+      </ol>
+
+      <p>يمكنك فحص سجلات أمان أي موقع إلكتروني عبر أدوات الأمان التابعة لـ <a href="https://dmarcian.com" target="_blank" rel="noopener">Dmarcian</a> أو مراكز أبحاث <a href="https://security.harvard.edu" target="_blank" rel="noopener">جامعة هارفارد لأمن المعلومات</a>.</p>
+    </section>
+
+    <section id="url-inspection-lab">
+      <h2>مختبر التحليل: كيف تفحص أي رابط مريب قبل فتحه بدقة الجراح؟</h2>
+      <p>قبل أن تضغط على أي رابط يُرسل إليك على واتساب، أو ديسكورد، أو البريد الإلكتروني، اتبع هذه الخطوات الجراحية الأربع لضمان سلامتك التامة:</p>
+
+      <div class="media-card">
+        <img src="https://eslamatef-sepia.vercel.app/images/articles/16/4.png" alt="يدان تمسكان هاتفاً يعرض صفحة ويب" loading="lazy" width="1672" height="941" decoding="async">
+        <div class="media-caption">الشكل 4: التشريح الجراحي لعنوان URL - تعلم قراءة اسم النطاق الحقيقي من اليمين إلى اليسار قبل أول شرطة مائلة.</div>
+      </div>
+
+      <h3>قواعد تفكيك عنوان الويب (URL Parsing):</h3>
+      <div style="background:#f1f5f9; padding:20px; border-radius:12px; font-family:'Consolas', monospace; direction:ltr; text-align:left; margin:20px 0; border:1px solid #cbd5e1;">
+        https:// <span style="color:#b91c1c; font-weight:bold;">login.roblox.com.account-verification-safe.net</span> /login?id=98234
+      </div>
+      <p>دعنا نحلل الرابط أعلاه كخبراء أمن محترفين:</p>
+      <ul>
+        <li>قد يخدعك وجود كلمة <code>login.roblox.com</code> في البداية وتظن أنه موقع روبلوكس الأصلي!</li>
+        <li><strong>القاعدة الذهبية:</strong> ابدأ القراءة من أول شرطة مائلة مفردة <code>/</code> بعد النقطتين <code>https://</code>، واتجه يساراً حتى تصل إلى النقطة التي تسبق الامتداد الأخير.</li>
+        <li>في المثال أعلاه، النطاق الفعلي الحقيقي هو: <strong>account-verification-safe.net</strong>!</li>
+        <li>أما عبارة <code>login.roblox.com</code> فهي مجرد نطاقات فرعية مزيفة (Subdomains) أنشأها المخترق للتمويه وخداع عينيك!</li>
+      </ul>
+
+      <h3>خدمات فحص الروابط المجانية المعتمدة عالمياً:</h3>
+      <ul>
+        <li><strong>Google Safe Browsing:</strong> خدمة عملاقة من جوجل تفحص مليارات الروابط يومياً وتحذرك إذا كان الرابط مسجلاً كموقع تصيد أو ناشر للفيروسات. يمكنك استخدامها عبر <a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener">Google Transparency Report</a>.</li>
+        <li><strong>VirusTotal:</strong> منصة استخبارات التهديدات العالمية التي تفحص الرابط بأكثر من 70 محرك مكافحة فيروسات في وقت واحد مجاناً عبر <a href="https://www.virustotal.com" target="_blank" rel="noopener">VirusTotal URL Scanner</a>.</li>
+        <li><strong>URLScan.io:</strong> أداة متقدمة تلتقط صورة حية لشاشة الموقع وتحلل شهاداته وملفات الجافاسكريبت فيه دون أن تضطر لفتحه من جهازك الشخصي عبر <a href="https://urlscan.io" target="_blank" rel="noopener">urlscan.io Sandbox</a>.</li>
+      </ul>
+    </section>
+
+    <section id="hands-on-python">
+      <h2>مختبر بايثون: بناء كاشف الروابط المشبوهة الذكي (Phishing URL Detector)</h2>
+      <p>سنتعلم الآن كيف نكتب برنامج بايثون ذكي يطبق قواعد الأمان الاستدلالية (Heuristic Analysis) لفحص أي رابط إلكتروني، واكتشاف مؤشرات التصيد الشائعة مثل استخدام عناوين IP، وكثرة النطاقات الفرعية، والكلمات المفتاحية المريبة، وحروف اليونيكود الخادعة.</p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span class="code-title">phishing_detector.py - فاحص الروابط المشبوهة ببايثون</span>
+          <span class="code-badge">Python 3.10+</span>
+        </div>
+        <pre><code>import re
+from urllib.parse import urlparse
+
+def analyze_suspicious_url(url: str) -> dict:
+    flags = []
+    risk_score = 0
+
+    # 1. التأكد من بروتوكول التشفير الآمن HTTPS
+    if not url.startswith("https://"):
+        flags.append("الرابط لا يستخدم بروتوكول التشفير الآمن HTTPS")
+        risk_score += 25
+
+    try:
+        parsed = urlparse(url)
+        hostname = parsed.hostname or ""
+    except Exception:
+        return {"status": "خطأ في بنية الرابط", "score": 100, "flags": ["رابط غير صالح"]}
+
+    # 2. فحص استخدام عنوان IP مباشر بدلاً من اسم نطاق رسمي
+    ip_pattern = r'^(\d{1,3}\.){3}\d{1,3}$'
+    if re.match(ip_pattern, hostname):
+        flags.append("استخدام عنوان IP رقمي مباشر بدلاً من اسم نطاق مسجل (مؤشر خطر كلاسيكي)")
+        risk_score += 40
+
+    # 3. فحص هجمات اليونيكود والنطاقات المتطابقة (Punycode / Homograph)
+    if "xn--" in hostname:
+        flags.append("اكتشاف تشفير Punycode! الرابط قد يحتوي على حروف أجنبية مزيفة لخداع العين")
+        risk_score += 50
+
+    # 4. فحص كثرة النطاقات الفرعية (Subdomain Stacking)
+    subdomains = hostname.split('.')
+    if len(subdomains) > 3:
+        flags.append(f"عدد كبير جداً من النطاقات الفرعية ({len(subdomains)-2}) للتمويه وإخفاء النطاق الحقيقي")
+        risk_score += 25
+
+    # 5. فحص وجود كلمات التصيد الشائعة داخل المسار أو النطاق
+    phishing_keywords = [
+        "login", "verify", "account", "update", "banking", "secure",
+        "free-robux", "giftcard", "password", "support", "billing", "recover"
+    ]
+    detected_words = [word for word in phishing_keywords if word in url.lower()]
+    if detected_words and not any(trusted in hostname for trusted in ["google.com", "microsoft.com", "roblox.com"]):
+        flags.append(f"يحتوي الرابط على كلمات جذب واستدراج أمنية مريبة: {', '.join(detected_words)}")
+        risk_score += 20
+
+    # 6. فحص الطول الكلي للرابط
+    if len(url) > 75:
+        flags.append("الرابط طويل بشكل مبالغ فيه (يستخدم في إخفاء المعرفات الخبيثة)")
+        risk_score += 15
+
+    # تصنيف درجة الأمان النهائي
+    risk_score = min(risk_score, 100)
+    if risk_score >= 60:
+        verdict = "شديد الخطورة واحتيال مؤكد 🔴"
+    elif risk_score >= 30:
+        verdict = "مشبوه ويتطلب الحذر والتحقق 🟡"
+    else:
+        verdict = "يبدو طبيعياً ومنخفض المخاطر 🟢"
+
+    return {
+        "url": url,
+        "hostname": hostname,
+        "risk_score": risk_score,
+        "verdict": verdict,
+        "warnings": flags
+    }
+
+# اختبار عينة من الروابط المتنوعة
+test_urls = [
+    "https://www.google.com/search?q=cybersecurity",
+    "http://192.168.1.1/admin-login",
+    "https://login.roblox.com.account-verify-free-robux.net/security",
+    "https://xn--pple-43d.com/iphone-gift"
+]
+
+print("=" * 70)
+print("نتائج فحص الروابط المشبوهة عبر خوارزمية التحليل الاستدلالي:")
+print("=" * 70)
+
+for u in test_urls:
+    report = analyze_suspicious_url(u)
+    print(f"الرابط: {report['url']}")
+    print(f"النطاق الفعلي: {report['hostname']}")
+    print(f"معدل الخطر: {report['risk_score']} / 100 -> {report['verdict']}")
+    if report['warnings']:
+        print("التحذيرات المكتشفة:")
+        for w in report['warnings']:
+            print(f"  [!] {w}")
+    print("-" * 70)
+</code></pre>
+      </div>
+
+      <p>هذا الكود يمثل النواة البرمجية المصغرة لما تقوم به إضافات المتصفح الأمنية مثل Netcraft أو برمجيات فحص الروابط السحابية لحمايتك التلقائية أثناء التصفح اليومي.</p>
+    </section>
+
+    <section id="family-shield">
+      <h2>ميثاق درع العائلة: كلمة السر المشفرة وإجراءات الطوارئ عند الاشتباه</h2>
+      <p>لمواجهة هجمات الديب فيك واستنساخ الأصوات بالذكاء الاصطناعي، ولحماية الأطفال من محاولات الاستدراج الرقمي، يجب على كل أسرة تبني بروتوكول دفاعي منزلي صارم:</p>
+
+      <h3>1. بروتوكول كلمة السر العائلية المشفرة (The Family Safe Word):</h3>
+      <p>اجتمع مع أفراد أسرتك اليوم، وحددوا كلمة سر عائلية واحدة (مثلاً: <em>"النسر الذهبي"</em> أو <em>"تفاحة المريخ 44"</em>). ضعوا هذه القواعد الصارمة:</p>
+      <ul>
+        <li>لا يتم كتابة هذه الكلمة في أي رسالة واتساب، ولا في رسائل فيسبوك، ولا في البريد الإلكتروني.</li>
+        <li>تحفظ في الذاكرة الشفوية فقط لأفراد العائلة في المنزل.</li>
+        <li>في حال تلقى أي فرد من العائلة مكالمة هاتفية طارئة تدعي أن أحد الأبناء تعرض لحادث، أو طلب شخص مجهول اصطحاب الطفل من المدرسة، أو طلب تحويل أموال عاجل؛ يكون المطلب الأول هو: <strong>"ما هي كلمة السر العائلية؟"</strong>. إذا لم يعرفها الطرف الآخر، تُغلق المكالمة فوراً ويتم الاتصال برقم الشخص الأصلي للتأكد!</li>
+      </ul>
+
+      <h3>2. خطة الطوارئ: ماذا تفعل إذا وقعت أنت أو طفلك في الفخ فعلاً؟</h3>
+      <p>إذا أدركت أنك أدخلت بياناتك في صفحة مزيفة، لا داعي للهلع ولوم النفس، فالتصرف السريع في الدقائق الأولى ينقذ 99% من الموقف:</p>
+      <ol>
+        <li><strong>افصل الجهاز عن الإنترنت فوراً:</strong> اغلق الواي فاي وبيانات الهاتف لمنع البرمجية الخبيثة من نقل البيانات إلى خادم الهاكر.</li>
+        <li><strong>غير كلمة المرور من جهاز آخر نظيف:</strong> ادخل من هاتف والدك أو كمبيوتر آخر، وغير كلمة مرور الحساب فوراً.</li>
+        <li><strong>تسجيل الخروج من كافة الجلسات النشطة:</strong> اختر خيار "Sign out of all other sessions" أو "Log out everywhere" لطرد المخترق من الحساب فوراً حتى لو كان يمتلك الكلمة القديمة.</li>
+        <li><strong>تفعيل التحقق بخطوتين عبر تطبيق موثوق:</strong> ربط الحساب بتطبيق مثل Google Authenticator أو مفتاح FIDO.</li>
+        <li><strong>إبلاغ إدارة المنصة والجهات الرسمية:</strong> أرسل بلاغاً فورياً لدعم الموقع الرسمي، وإذا كان هناك اشتباه بسرقة مالية، اتصل بخط نجدة مباحث الإنترنت والجرائم الإلكترونية في بلدك على الفور.</li>
+      </ol>
+    </section>
+
+    <section id="interactive-quiz">
+      <h2>تحدي كشف المحتال: هل تنجو من الفخ وتفوز برتبة المحقق الرقمي؟</h2>
+      <div class="quiz-container">
+        <div class="quiz-title">
+          <span>🧠</span> الموقف الأول: وصلتك رسالة على واتساب من رقم صديقك المفضل يطلب منك قراءة كود مكون من 6 أرقام وصلك الآن على هاتفك لمساعدته في استعادة حسابه. ماذا تفعل؟
+        </div>
+        <div class="quiz-option">أ) أرسل له الكود فوراً وبسرعة لمساعدته لأنه صديقي المقرب.</div>
+        <div class="quiz-option">ب) أرفض تماماً وأتصل به هاتفياً بمكالمة صوتية مباشرة للتأكد، لأن حسابه قد يكون مخترقاً وهذا الكود هو كود سرقة حسابي أنا! (الإجابة الصحيحة ✅)</div>
+        <div class="quiz-option">ج) أطلب منه إرسال بطاقة هويته أولاً على واتساب.</div>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-title">
+          <span>🧠</span> الموقف الثاني: ظهر لك إعلان في جوجل يقدم لعبة GTA أو Minecraft مجاناً بنسخة كاملة عبر رابط يبدأ بـ: <code>https://free-minecraft-download.games-host44.ru</code>. ما هو النطاق الحقيقي وما مدى أمانه؟
+        </div>
+        <div class="quiz-option">أ) النطاق الحقيقي هو minecraft.com واللعبة آمنة لأن الرابط يبدأ بـ https الأخضر.</div>
+        <div class="quiz-option">ب) النطاق الحقيقي هو games-host44.ru وهو موقع احتيالي روسي مجهول يهدف لتثبيت برمجيات خبيثة وفيروسات على جهازي! (الإجابة الصحيحة ✅)</div>
+        <div class="quiz-option">ج) الرابط آمن طالما لا يطلب كتابة رقم بطاقة الائتمان.</div>
+      </div>
+    </section>
+
+    <section id="academic-sources" class="citation-list">
+      <h3>المراجع والدراسات الأكاديمية والتقارير الدولية المعتمدة</h3>
+      <ol>
+        <li><strong>CISA (Cybersecurity and Infrastructure Security Agency):</strong> <em>Recognize and Report Phishing: The Definitive Defense Manual</em>. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">دليل CISA لمكافحة التصيد والاحتيال</a>.</li>
+        <li><strong>Office of the Comptroller of the Currency (OCC):</strong> <em>Phishing Attack Prevention</em>. <a href="https://www.occ.gov/topics/consumers-and-communities/consumer-protection/fraud-resources/phishing-attack-prevention.html" target="_blank" rel="noopener">صفحة OCC عن الوقاية من هجمات التصيد</a>.</li>
+        <li><strong>Verizon Business:</strong> <em>Data Breach Investigations Report (DBIR) - The Human Element in Cyber Attacks</em>. <a href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank" rel="noopener">تقرير تحقيقات تسريب البيانات السنوي لشركة فيريزون</a>.</li>
+        <li><strong>Anti-Phishing Working Group (APWG):</strong> <em>Global Phishing Activity Trends and Threat Assessment Reports</em>. <a href="https://apwg.org/" target="_blank" rel="noopener">مجموعة مكافحة التصيد العالمية APWG</a>.</li>
+        <li><strong>Harvard University Information Security:</strong> <em>Phishing Identification, Spear Phishing Case Studies and Mitigation Protocols</em>. <a href="https://security.harvard.edu/phishing" target="_blank" rel="noopener">مركز أبحاث أمن المعلومات بجامعة هارفارد</a>.</li>
+        <li><strong>Stanford University IT:</strong> <em>Phishing Awareness Program</em>. <a href="https://uit.stanford.edu/service/phishingawareness" target="_blank" rel="noopener">برنامج التوعية بالتصيد في جامعة ستانفورد</a>.</li>
+        <li><strong>Carnegie Mellon University (CyLab):</strong> <em>Usable Privacy and Security Laboratory (CUPS)</em>. <a href="https://cups.cs.cmu.edu/" target="_blank" rel="noopener">مختبر الخصوصية والأمان القابل للاستخدام بجامعة كارنيجي ميلون</a>.</li>
+        <li><strong>Electronic Frontier Foundation (EFF):</strong> <em>Surveillance Self-Defense: Protecting Yourself Against Phishing Attacks</em>. <a href="https://ssd.eff.org/" target="_blank" rel="noopener">دليل الدفاع عن النفس الرقمي لمؤسسة الجبهة الإلكترونية</a>.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="faq-section">
+      <h2>الأسئلة الأكثر شيوعاً حول صيد الحسابات والهندسة الاجتماعية</h2>
+      <div class="faq-item">
+        <div class="faq-question">ما هو الفرق بين الاختراق التقني والهندسة الاجتماعية؟</div>
+        <p class="faq-answer">الاختراق التقني يستهدف الثغرات البرمجية في الأجهزة وأنظمة التشغيل والخوادم (مثل ثغرات أنظمة التشغيل)، بينما الهندسة الاجتماعية تستهدف الثغرات النفسية في العقل البشري مثل الخوف، والفضول، والطمع، والرغبة الفطرية في المساعدة لدفع الضحية إلى تسليم بياناتها طوعاً دون حاجة لاختراق برمجيتها.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">هل وجود علامة القفل و HTTPS يعني بالضرورة أن الموقع آمن وليس تصيداً؟</div>
+        <p class="faq-answer">هذا واحد من أكبر المفاهيم الخاطئة شيوعاً! علامة القفل و HTTPS تعني فقط أن الاتصال بين جهازك والخادم مشفر ولا يستطيع شخص التجسس على الإنترنت في المقهى قراءته، لكنها لا تعني أبداً أن مالك الخادم شخص شريف! اليوم، كثير من مواقع التصيد الاحتيالي تستخدم شهادات HTTPS مجانية وقانونية لتضليل الضحايا وإيهامهم بالأمان.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">كيف أميز رابط التصيد الخبيث حتى لو كان يحمل شعار الموقع الرسمي؟</div>
+        <p class="faq-answer">انظر دائماً إلى اسم النطاق الأساسي (Domain Name) الذي يسبق أول شرطة مائلة (/)، وليس إلى الصور أو الشعارات التي يمكن لأي طفل نسخها بضغطة زر. المخترقون يستخدمون نطاقات مشابهة مثل paypa1.com أو google-security-check.com بدلاً من النطاقات الرسمية الأصلية.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">كيف تحمي العائلة نفسها من مكالمات الاحتيال الصوتي بالذكاء الاصطناعي (AI Voice Cloning)؟</div>
+        <p class="faq-answer">حدد كلمة سر عائلية مشفرة (Family Safe Word) لا يعرفها سوى أفراد الأسرة المقربين، وعند تلقي أي مكالمة طارئة تدعي تعرض أحد الأبناء للخطر أو تطلب تحويلاً مالياً عاجلاً، اطلب منه ذكر كلمة السر العائلية فوراً للتأكد من هويته الحقيقية قبل اتخاذ أي إجراء مالي.</p>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-box">
+      <h3>احمِ نفسك وعائلتك وكن المحقق الرقمي القادم! 🛡️</h3>
+      <p>في كود AI | Code & AI، نعلم أبناءنا كيف يفكر الخبراء وقراصنة القبعات البيضاء، ونبني لديهم الوعي التقني والأمني الذي يحميهم مدى الحياة في العالم الرقمي المتسارع. انضم إلى برامجنا التدريبية العملية الآن.</p>
+      <a href="https://eslamatef-sepia.vercel.app" target="_blank" rel="noopener" class="cta-btn">سجل في مسارات الأمن السيبراني والبرمجة 🚀</a>
+    </section>
+
+  </main>
+</div>
+
+</article></main><section class="rel2"><h2>مقالات ذات صلة</h2><div class="ag" style="padding:0"><a class="cd" href="/Eslamatef/blog/art_1795167858314" data-c="تكنولوجيا" data-t="الشبكات العصبية الاصطناعية: كيف يتعلم الكمبيوتر الرؤية والتمييز كعين الإنسان؟"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2027/02/12/1.webp" alt="الشبكات العصبية الاصطناعية: كيف يتعلم الكمبيوتر الرؤية والتمييز كعين الإنسان؟" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2027/02/12/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>الشبكات العصبية الاصطناعية: كيف يتعلم الكمبيوتر الرؤية والتمييز كعين الإنسان؟</h3><div class="st">20 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1795167560277" data-c="تكنولوجيا" data-t="كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل المشكلات خطوة بخطوة"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2027/02/05/1.webp" alt="كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل المشكلات خطوة بخطوة" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2027/02/05/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>كيف تفكر الخوارزميات؟ رحلة داخل عقل الكمبيوتر لحل المشكلات خطوة بخطوة</h3><div class="st">20 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415650439" data-c="تكنولوجيا" data-t="ماذا ينتظرنا في 2027؟ أهم 5 تقنيات ثورية ستغير شكل التعليم وحياتنا في العام الجديد"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/25/1.webp" alt="ماذا ينتظرنا في 2027؟ أهم 5 تقنيات ثورية ستغير شكل التعليم وحياتنا في العام الجديد" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/25/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>ماذا ينتظرنا في 2027؟ أهم 5 تقنيات ثورية ستغير شكل التعليم وحياتنا في العام الجديد</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415622188" data-c="تكنولوجيا" data-t="عصر الآلات المفكرة: كيف قفز الذكاء الاصطناعي من أفلام الخيال إلى واقعنا اليومي؟"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/18/1.webp" alt="عصر الآلات المفكرة: كيف قفز الذكاء الاصطناعي من أفلام الخيال إلى واقعنا اليومي؟" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/18/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>عصر الآلات المفكرة: كيف قفز الذكاء الاصطناعي من أفلام الخيال إلى واقعنا اليومي؟</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415592127" data-c="تكنولوجيا" data-t="عندما اتصل العالم بأسره: قصة ولادة الإنترنت وثورة الهواتف الذكية"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/11/1.webp" alt="عندما اتصل العالم بأسره: قصة ولادة الإنترنت وثورة الهواتف الذكية" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/11/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>عندما اتصل العالم بأسره: قصة ولادة الإنترنت وثورة الهواتف الذكية</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a><a class="cd" href="/Eslamatef/blog/art_1794415489164" data-c="تكنولوجيا" data-t="من كمبيوتر بحجم غرفة إلى شريحة في جيبك: كيف بدأت ثورة الحواسيب؟"><div class="im"><img src="https://eslamatef-sepia.vercel.app/t/images/articles/2026/12/04/1.webp" alt="من كمبيوتر بحجم غرفة إلى شريحة في جيبك: كيف بدأت ثورة الحواسيب؟" width="640" height="360" decoding="async" loading="lazy" onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/images/articles/2026/12/04/1.png'}"><span class="bd" style="border-color:#0284C7cc">تكنولوجيا</span></div><div class="tx"><h3>من كمبيوتر بحجم غرفة إلى شريحة في جيبك: كيف بدأت ثورة الحواسيب؟</h3><div class="st">11 نوفمبر 2026</div><div class="go" style="color:#0891b2">اقرأ المقال ←</div></div></a></div></section>
+<footer class="foot"><div class="in">
+<a class="brand" href="/Eslamatef/"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="" width="40" height="40" loading="lazy"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="lk" aria-label="روابط التذييل"><a href="/Eslamatef/courses">الكورسات</a><a href="/Eslamatef/blog">المقالات</a><a href="/Eslamatef/games">الألعاب</a><a href="/Eslamatef/tools">الأدوات</a><a href="/Eslamatef/about">من نحن</a><a href="/Eslamatef/privacy">سياسة الاستخدام</a><a href="/Eslamatef/contact">تواصل معنا</a></nav>
+<div class="soc"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div>
+<div class="cp" style="width:100%">جميع الحقوق محفوظة © 2027 Eslam Atef | Code &amp; AI</div></div></footer>
+<a class="fab" href="https://wa.me/201100665674?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20Eslam%20Atef%20%7C%20Code%20%26%20AI." target="_blank" rel="noopener" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.9c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.700 1 1-3.600-.2-.4A9.900 9.900 0 0 1 2.100 12C2.100 6.500 6.500 2.100 12 2.100c2.600 0 5.100 1 7 2.900a9.800 9.800 0 0 1 2.900 7c0 5.500-4.400 9.900-9.900 9.900zm5.400-7.400c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100-.8 1-1 1.200-.4.200-.7.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100 2.100 3.200 5.100 4.500c1.900.8 2.600.9 3.500.8.600-.1 1.800-.7 2-1.400s.3-1.300.2-1.400-.3-.2-.6-.3z"/></svg></a>
+<script>(function(){var d=document,h=d.documentElement,$=function(i){return d.getElementById(i)};
+var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paint(){$('tbtn').innerHTML=h.getAttribute('data-theme')==='dark'?SUN:MOON}
+paint();$('tbtn').onclick=function(){var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()};
+var dr=$('dr');$('mbtn').onclick=function(){dr.classList.add('open')};$('dbk').onclick=function(){dr.classList.remove('open')};
+var np=$('np');np.onclick=function(e){if(e.target===np)np.classList.remove('open')};
+var loaded=false;$('nbtn').onclick=function(){np.classList.add('open');if(loaded)return;loaded=true;
+fetch('https://firestore.googleapis.com/v1/projects/eslam-atef-code-ai/databases/(default)/documents/notifications?pageSize=100&key=AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U').then(function(r){return r.json()}).then(function(j){
+var out=[];(j.documents||[]).forEach(function(x){var f=x.fields||{},g=function(k){return f[k]&&f[k].stringValue||''};var t=(g('target')||'all').toLowerCase();if(t!=='all'&&t!=='')return;out.push({t:g('title')||'إشعار',b:g('body'),s:g('sender')||'إدارة الأكاديمية',c:g('createdAt')})});
+out.sort(function(a,b){return b.c.localeCompare(a.c)});
+var el=$('nl');if(!out.length){el.innerHTML='<p style="color:var(--mut);text-align:center;margin:18px 0">لا توجد إشعارات جديدة حالياً</p>';return}
+el.innerHTML='';out.forEach(function(n){var b=d.createElement('div');b.className='nt';var t=d.createElement('b');t.textContent=n.t;var p=d.createElement('div');p.textContent=n.b.replace(/<[^>]+>/g,' ');var s=d.createElement('small');s.style.color='var(--mut)';s.textContent='من: '+n.s;b.appendChild(t);b.appendChild(p);b.appendChild(s);el.appendChild(b)})}).catch(function(){$('nl').textContent='تعذر تحميل الإشعارات'})};
+var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(){fb.classList.add('off');clearTimeout(ft);ft=setTimeout(function(){if(!fb.dataset.ft)fb.classList.remove('off')},420)},{passive:true});var fo=d.querySelector('.foot');if(fo&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fb.dataset.ft=es[0].isIntersecting?'1':'';fb.classList.toggle('off',es[0].isIntersecting)},{rootMargin:'0px 0px -10% 0px'}).observe(fo)}}
+})();(function(){var b=document.getElementById('shb');if(!b)return;b.onclick=function(){var u=location.origin+'/blog?id='+b.getAttribute('data-id');
+if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='تم نسخ الرابط '});else prompt('انسخ الرابط',u)}})();</script>
+</body></html>

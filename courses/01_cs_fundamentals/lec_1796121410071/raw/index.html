@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script>(function(){var s=location.search;if(!s||s.length<2)return;var p=new URLSearchParams(s),m=location.pathname.match(/^(.*?)\/(blog|articles|courses)\/?$/);if(!m)return;var b=m[1],k=m[2];if(k==="courses"){var c=p.get("course");if(!c)return;var l=p.get("lesson");location.replace(b+"/courses/"+encodeURIComponent(c)+(l?"/"+encodeURIComponent(l):"")+(p.get("raw")?"?raw=1":""));}else{var a=p.get("id");if(!a)return;location.replace(b+"/blog/"+encodeURIComponent(a));}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل المبتدئين: يعني إيه برمجة؟ | كورس الأطفال واليافعين</title>
+  
+  <meta name="description" content="اكتشف سر البرمجة، لغة الآلة الباينري 0 و 1، والمترجم الذكي، وقصة الفراشة Bug، مع اختبار تفاعلي مدمج للمستوى الثاني.">
+  <meta name="keywords" content="يعني ايه برمجة, تعليم البرمجة للأطفال, لغة الآلة, الباينري, سكراتش للأطفال, بايثون, إسلام عاطف, STEM">
+  <meta name="author" content="م. إسلام عاطف | Eslam Atef">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #f5f3ff;
+      --primary-dark: #6d28d9;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px -5px rgba(124, 58, 237, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.8; padding: 24px 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .article-header {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 15px 35px -5px rgba(124, 58, 237, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .article-header::after {
+      content: '💻';
+      position: absolute;
+      left: 20px;
+      bottom: -10px;
+      font-size: 130px;
+      opacity: 0.15;
+    }
+    .badge-course {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .article-header h1 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 900; line-height: 1.4; margin-bottom: 12px; }
+    .article-header p { font-size: 17px; opacity: 0.95; max-width: 700px; }
+
+    
+
+    /* QUIZ SECTION STYLES */
+    .quiz-section {
+      background: #ffffff;
+      border: 2px solid #7c3aed;
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-top: 40px;
+      box-shadow: 0 15px 40px -10px rgba(124, 58, 237, 0.15);
+      position: relative;
+    }
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .quiz-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quiz-tag {
+      background: rgba(124, 58, 237, 0.1);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 50px;
+    }
+    .quiz-score-badge {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+    }
+    .quiz-progress-track {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .quiz-progress-fill {
+      background: var(--primary);
+      height: 100%;
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+    .q-category-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .quiz-question-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: right;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .opt-btn:hover:not(.disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateX(-4px);
+    }
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--success-light) !important;
+      border-color: var(--success) !important;
+      color: #065f46 !important;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .opt-btn.wrong {
+      background: var(--danger-light) !important;
+      border-color: var(--danger) !important;
+      color: #991b1b !important;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .opt-btn.disabled {
+      cursor: default;
+    }
+    .feedback-note {
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.6;
+      display: none;
+    }
+    .feedback-note.show-correct {
+      background: var(--success-light);
+      border: 1.5px solid var(--success);
+      color: #065f46;
+      display: block;
+    }
+    .feedback-note.show-wrong {
+      background: var(--danger-light);
+      border: 1.5px solid var(--danger);
+      color: #991b1b;
+      display: block;
+    }
+    .btn-next-question {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      margin-right: auto;
+      transition: background 0.2s;
+    }
+    .btn-next-question:hover { background: var(--primary-dark); }
+
+    .quiz-result-view {
+      text-align: center;
+      padding: 30px 10px;
+      display: none;
+    }
+    .result-icon { font-size: 70px; margin-bottom: 12px; }
+    .result-score-txt { font-size: 42px; font-weight: 900; color: var(--primary); margin: 8px 0; }
+    .result-cheer { font-size: 18px; color: var(--text-muted); margin-bottom: 24px; }
+    .btn-restart-quiz {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  
+    /* Media Elements */
+    .article-cover-wrapper {
+      margin-bottom: 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+    }
+    .article-cover-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px -5px rgba(2, 132, 199, 0.2);
+      border: 1.5px solid var(--border);
+      margin-bottom: 32px;
+      background: #0f172a;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="article-header">
+    <div class="badge-course">🚀 المحاضرة 06 • انطلاقة المستوى الثاني</div>
+    <h1>يعني إيه برمجة؟ وكيف يفكر الكمبيوتر كالمحترفين؟</h1>
+    <p>دليل ممتع وشامل لأبطال المستقبل: اكتشف سر البرمجة، ولماذا يشبه الكود وصفة كيكة الشوكولاتة، وكيف يتحول طفلك من لاعب مستهلك إلى صانع ألعاب ومبتكر!</p>
+  </header>
+
+  <!-- Featured Cover Image -->
+  <div class="article-cover-wrapper">
+    <img src="https://eslamatef-sepia.vercel.app/images/articles/lecture_06_cover.png" alt="غلاف المحاضرة 06 - يعني إيه برمجة" class="article-cover-img">
+  </div>
+
+
+  
+
+  <!-- Content Section 1 -->
+  <article class="content-card">
+    <h2>🤔 حقيقة صادمة: هل الكمبيوتر كائن ذكي؟</h2>
+    <p>يعتقد الكثير من الناس أن جهاز الكمبيوتر جهاز عبقري فائق الذكاء، ولكن الحقيقة الهندسية الصادمة هي أن <strong>الكمبيوتر في أصله آلة غبية جداً، لكنها فائقة السرعة!</strong></p>
+    <p>أنت كإنسان تملك مشاعر، إبداعاً، وخيالاً، وتستطيع فهم التلميحات. أما الكمبيوتر فهو مجرد دوائر إلكترونية تنفذ الأوامر الحرفية فقط! إذا لم يعطه المبرمج أمراً واضحاً ومفصلاً بالتحرك، فلن يتحرك الكمبيوتر ولو ملليمتراً واحداً!</p>
+    
+    <div class="tip-box">
+      <span>💡</span>
+      <div><strong>تعريف البرمجة:</strong> البرمجة ببساطة هي فن كتابة قائمة تعليمات مرتبة ودقيقة جداً (Algorithm) للحاسوب لينفذ مهمة محددة دون أي خطأ!</div>
+    </div>
+  </article>
+
+  <!-- Content Section 2 -->
+  <article class="content-card">
+    <h2>🍰 وصفة الكيك ومأزق روبوت ساندوتش الجبنة</h2>
+    <p>البرمجة تشبه تماماً وصفة الطهي في المطبخ: إذا كتبت الشيف الخطوات بدقة: (1) اكسر بيضتين في الوعاء، (2) أضف كوب دقيق، (3) اخلط لمدة 5 دقائق.. ستحصل على كعكة شهية!</p>
+    <p>لكن ماذا لو دخلت المطبخ وقلت لروبوت آلي: <em>"اصنع لي ساندوتش جبنة"</em>؟ الروبوت لا يفهم النوايا! قد يمسك قالب الجبنة بغلافه البلاستيكي ويرميه فوق كيس الخبز المغلق!</p>
+    <p>المبرمج البارع هو من يفكك الأمر إلى خطوات تفصيلية دقيقة: <code>افتح كيس الخبز ⬅️ أخرج شريحة واحدة ⬅️ فك غلاف الجبنة ⬅️ ضع الجبنة فوق الخبز</code>. هذا هو سحر البرمجة: الدقة المطلقة والتسلسل!</p>
+  </article>
+
+  <!-- Content Section 3 -->
+  <article class="content-card">
+    <h2>⚡ لغة الآلة الباينري (0 و 1) والمترجم الذكي</h2>
+    <p>في أعماق المعالج (CPU)، لا يفهم الكمبيوتر الكلمات العربية أو الإنجليزية! بل يحتوي على مليارات المفاتيح الكهربائية الدقيقة (الترانزستورات) التي لا تفهم سوى حالتين كهربائيتين:</p>
+
+    <div class="info-grid-2">
+      <div class="feature-box">
+        <span class="f-icon">💡</span>
+        <h4>الرقم 1 (ON)</h4>
+        <p>تيار كهربائي يمر عبر الدائرة الإلكترونية (تشغيل).</p>
+      </div>
+      <div class="feature-box">
+        <span class="f-icon">🌑</span>
+        <h4>الرقم 0 (OFF)</h4>
+        <p>انقطاع التيار الكهربائي عن الدائرة الإلكترونية (إيقاف).</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span>🗣️</span>
+      <div><strong>المترجم البرمجي (Compiler):</strong> لكي لا نضطر لكتابة ملايين الأصفار والآحاد بأنفسنا، اخترع العلماء "المترجم الذكي". نكتب نحن الكود بلغة إنجليزية سهلة (مثل Scratch أو Python)، ويقوم المترجم فوراً بتحويله إلى لغة الآلة (0 و 1) لينفذه المعالج في أجزاء من المليون من الثانية!</div>
+    </div>
+  </article>
+
+  <!-- Content Section 4 -->
+  <article class="content-card">
+    <h2>🐞 قصة الفراشة وسر كلمة Bug في عالم التكنولوجيا</h2>
+    <p>في عام 1947، كان هناك حاسوب عملاق يشغل غرفة كاملة يسمى <code>Mark II</code>. فجأة تعطل الجهاز وتوقف عن العمل! قضى المهندسون ساعات يبحثون عن السبب، حتى اكتشفوا <strong>حشرة عثة (Moth) صغيرة</strong> دخلت بين الأسلاك وتسببت في قفلة كهربائية!</p>
+    <p>قاموا بإخراج الحشرة ولصقوها في سجل العمليات وكتبوا: <em>"أول حالة حقيقية لاكتشاف حشرة برمجية Bug"</em>! ومنذ ذلك اليوم، أصبحنا نطلق على أي خطأ في الكود اسم <strong>Bug</strong>، والعملية التي نقوم فيها بفحص الكود وإصلاحه تسمى <strong>Debugging</strong> (صيد الأخطاء).</p>
+  </article>
+
+  <!-- Content Section 5 -->
+  <article class="content-card">
+    <h2>👑 التحول الأكبر: من مستهلك إلى صانع ومبتكر</h2>
+    <p>يقضي ملايين الأطفال حول العالم ساعات طويلة كل يوم في استهلاك ألعاب الهاتف، وفور انتهائها يبحثون عن غيرها.. هؤلاء هم <strong>المستهلكون</strong>.</p>
+    <p>أما أنت يا بطل المستقبل، فتعلمك للبرمجة يمنحك قوة خارقة: التحول إلى <strong>صانع ومبتكر (Creator)</strong>! أنت من سيبتكر الشخصيات، ويحدد قواعد اللعبة، ويبرمج الأزرار والتحديات التي يستمتع بها أصدقاؤك!</p>
+  </article>
+
+  <!-- Interactive Quiz Section -->
+  <section class="quiz-section">
+    <div class="quiz-header-bar">
+      <div class="quiz-badge-wrap">
+        <span class="quiz-tag">🏆 اختبار انطلاقة البرمجة والتفكير المنطقي</span>
+        <span id="quizQCounter" style="font-weight: 800; font-size: 14px; color: var(--text-muted);">السؤال 1 من 10</span>
+      </div>
+      <div class="quiz-score-badge" id="quizScoreCounter">النقاط: 0 ⭐</div>
+    </div>
+
+    <div class="quiz-progress-track">
+      <div class="quiz-progress-fill" id="quizProgressFill"></div>
+    </div>
+
+    <!-- Question View -->
+    <div id="quizQuestionBox">
+      <span class="q-category-tag" id="quizCatTag">مفهوم البرمجة 💻</span>
+      <h3 class="quiz-question-title" id="quizTitleText">السؤال يظهر هنا...</h3>
+
+      <div class="options-grid" id="quizOptionsContainer">
+        <!-- Options generated dynamically -->
+      </div>
+
+      <div class="feedback-note" id="quizFeedbackBox"></div>
+
+      <button class="btn-next-question" id="quizNextBtn" onclick="handleNextQuestion()">السؤال التالي ⬅</button>
+    </div>
+
+    <!-- Final Result Screen -->
+    <div class="quiz-result-view" id="quizResultView">
+      <div class="result-icon">🤖🎖️✨</div>
+      <h3 style="font-size: 28px; font-weight: 900; color: #6d28d9;">مبارك يا بطل البرمجة!</h3>
+      <div class="result-score-txt" id="quizFinalScoreTxt">100 / 100</div>
+      <p class="result-cheer" id="quizFinalCheer">أنت تستحق وسام المبرمج المبتدئ بجدارة وتألقت في فهم سر لغة الآلة!</p>
+      <button class="btn-restart-quiz" onclick="restartInteractiveQuiz()">إعادة الاختبار 🔄</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const quizData = [{"q": "ما هو التعريف الأبسط والأدق لمفهوم 'البرمجة'؟", "cat": "مفهوم البرمجة 💻", "options": ["تنظيف لوحة المفاتيح والشاشة من الأتربة.", "كتابة قائمة تعليمات مرتبة ودقيقة جداً للكمبيوتر ليقوم بمهمة محددة.", "لعب ماين كرافت وروبلوكس لمدة 10 ساعات متواصلة.", "توصيل الشاحن بمقبس الحائط."], "answer": 1, "tip": "البرمجة هي إعطاء تعليمات دقيقة ومرتبة كالوصفة تماماً ليطيعنا الحاسوب."}, {"q": "ما هي 'لغة الآلة' الأصلية التي يفهمها معالج الكمبيوتر في أعماقه؟", "cat": "لغة الآلة ⚡", "options": ["اللغة الإنجليزية الفصحى.", "الألوان والرسومات ثلاثية الأبعاد.", "النظام الثنائي (Binary) المكون من إشارات الكهرباء 0 و 1 فقط.", "الرموز التعبيرية (Emojis)."], "answer": 2, "tip": "المعالج لا يفهم إلا نبضات الكهرباء: 1 يعني تشغيل و 0 يعني إيقاف."}, {"q": "ما وظيفة 'المترجم البرمجي' (Compiler / Interpreter)؟", "cat": "المترجم الذكي 🗣️", "options": ["يحول الكود الإنجليزي الذي كتبه المبرمج إلى لغة الآلة 0 و 1 ليفهمها المعالج.", "يترجم المسلسلات الأجنبية إلى العربية.", "يرفع صوت مكبرات الصوت في الجهاز.", "يشحن بطارية الهاتف بدون كهرباء."], "answer": 0, "tip": "المترجم البرمجي وسيط ذكي ينقل كودنا الإنجليزي السهل إلى لغة المعالج."}, {"q": "لماذا فشل الروبوت في إعداد ساندوتش الجبنة عندما قلنا له فقط 'اعمل ساندوتش'؟", "cat": "دقة الأوامر 🥪", "options": ["لأن الروبوت كان نائماً.", "لأن الجبنة كانت منتهية الصلاحية.", "لأن الكمبيوتر والروبوت آلات لا تفهم إلا الأوامر المفصلة خطوة بخطوة بالترتيب.", "لأن الروبوت لا يحب الجبنة."], "answer": 2, "tip": "الكمبيوتر والروبوت ينفذان فقط الخطوات الدقيقة المفصلة التي يكتبها المبرمج."}, {"q": "من أين جاءت كلمة 'Bug' التي نطلقها على الأخطاء البرمجية؟", "cat": "قصص التكنولوجيا 🐞", "options": ["من اسم سيارة قديمة تشبه الخنفساء.", "من حشرة عثة حقيقية دخلت بين أسلاك كمبيوتر عام 1947 وعطلته.", "من اسم لعبة فيديو مشهورة.", "هي كلمة تعني 'ذهب' باللغة اللاتينية."], "answer": 1, "tip": "دخلت فراشة صغيرة بين أسلاك الكمبيوتر عام 1947 وسميت الأخطاء بعدها Bug."}, {"q": "ما هو الفرق الجوهري بين 'المستهلك' و'الصانع المبرمج'؟", "cat": "عقلية المبتكر 🌟", "options": ["المستهلك يلعب فقط ما صنعه غيره، بينما المبرمج يفهم السر ويبتكر ألعابه وبرامجه بنفسه.", "المستهلك يملك جهاز لابتوب والمبرمج لا يملك جهازاً.", "لا يوجد أي فرق بينهما.", "المبرمج ينام طوال اليوم."], "answer": 0, "tip": "المبرمج الصانع يفهم قواعد الكود ويخلق عالمه وألعابه بنفسه بفخر."}, {"q": "ماذا يعني مفهوم 'التفكيك' (Decomposition) في التفكير البرمجي؟", "cat": "التفكير الحسابي 🧩", "options": ["كسر الشاشة بمطرقة.", "تقسيم المشكلة الكبيرة الصعبة إلى أجزاء صغيرة يسهل حلها واحدة تلو الأخرى.", "حذف كل الصور والملفات من الجهاز.", "تكرار نفس الخطأ 100 مرة."], "answer": 1, "tip": "التفكيك هو حيلة هندسية لتبسيط المشاكل المعقدة إلى مهمات صغيرة سهلة."}, {"q": "كيف تفيد البرمجة الطفل في دراسته وحياته اليومية؟", "cat": "فوائد البرمجة 💡", "options": ["تجعله ينسى واجباته المدرسية.", "تنمي ذكاءه المنطقي، سرعة البديهة في الرياضيات، وتمنحه الصبر وحل المشكلات.", "تجعله لا يتحدث مع أسرته.", "تقلل من ساعات نومه فقط."], "answer": 1, "tip": "البرمجة تبني الصبر والذكاء المنطقي والتفكير التحليلي لحل مسائل الحياة والرياضيات."}, {"q": "ما هي ميزة لغة 'سكراتش' (Scratch) للأطفال المبتدئين؟", "cat": "لغات البرمجة 🎨", "options": ["استخدام مكعبات برمجية مرئية ملونة كقطع الليجو تمنع أخطاء الكتابة وتسهل صنع الألعاب.", "أنها لغة صعبة جداً لا يفهمها إلا علماء الفضاء.", "أنها لا تعمل إلا على أجهزة الكمبيوتر القديمة.", "أنها تمسح الألعاب بعد إغلاقها."], "answer": 0, "tip": "مكعبات سكراتش الملونة تصنع تجربة تعليمية ممتعة وسريعة خالية من الأخطاء الإملائية."}, {"q": "إذا ظهر لك خطأ (Bug) أثناء تشغيل لعبتك أو كودك، ماذا تفعل كمبرمج بطل؟", "cat": "تصحيح الأخطاء 🛠️", "options": ["أغضب وأقفل الجهاز وأستسلم.", "أبتسم وأراجع خطوات الكود بتسلسل وأصلح الخطأ (Debugging) بكل ثقة.", "ألوم أخي الصغير على الخطأ.", "أحذف البرنامج بأكمله ولا أعود إليه."], "answer": 1, "tip": "المبرمج الحقيقي لا ييأس من الأخطاء بل يعتبرها ألغازاً شيقة يبحث عن حلها بثقة."}];
+
+  let currentIdx = 0;
+  let currentScore = 0;
+  let isAnswered = false;
+
+  const qCounterEl = document.getElementById('quizQCounter');
+  const scoreCounterEl = document.getElementById('quizScoreCounter');
+  const progressFillEl = document.getElementById('quizProgressFill');
+  const catTagEl = document.getElementById('quizCatTag');
+  const titleTextEl = document.getElementById('quizTitleText');
+  const optionsContainerEl = document.getElementById('quizOptionsContainer');
+  const feedbackBoxEl = document.getElementById('quizFeedbackBox');
+  const nextBtnEl = document.getElementById('quizNextBtn');
+  const qBoxEl = document.getElementById('quizQuestionBox');
+  const resultViewEl = document.getElementById('quizResultView');
+  const finalScoreEl = document.getElementById('quizFinalScoreTxt');
+  const finalCheerEl = document.getElementById('quizFinalCheer');
+  const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+
+  function renderQuestion() {
+    isAnswered = false;
+    feedbackBoxEl.className = 'feedback-note';
+    feedbackBoxEl.style.display = 'none';
+    nextBtnEl.style.display = 'none';
+
+    const item = quizData[currentIdx];
+    qCounterEl.textContent = `السؤال ${currentIdx + 1} من ${quizData.length}`;
+    scoreCounterEl.textContent = `النقاط: ${currentScore} ⭐`;
+    progressFillEl.style.width = `${((currentIdx + 1) / quizData.length) * 100}%`;
+
+    catTagEl.textContent = item.cat || "التفكير البرمجي";
+    titleTextEl.textContent = item.q;
+
+    optionsContainerEl.innerHTML = '';
+    item.options.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-letter">${arabicLetters[i]}</span> <span>${optText}</span>`;
+      btn.onclick = () => selectAnswer(i);
+      optionsContainerEl.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(chosenIdx) {
+    if (isAnswered) return;
+    isAnswered = true;
+
+    const item = quizData[currentIdx];
+    const buttons = optionsContainerEl.querySelectorAll('.opt-btn');
+
+    buttons.forEach((btn, idx) => {
+      btn.classList.add('disabled');
+      if (idx === item.answer) {
+        btn.classList.add('correct');
+      } else if (idx === chosenIdx) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    if (chosenIdx === item.answer) {
+      currentScore += 10;
+      scoreCounterEl.textContent = `النقاط: ${currentScore} ⭐`;
+      feedbackBoxEl.innerHTML = `🌟 <strong>إجابة صحيحة وممتازة!</strong><br>${item.tip}`;
+      feedbackBoxEl.className = 'feedback-note show-correct';
+    } else {
+      feedbackBoxEl.innerHTML = `💡 <strong>إجابة غير صحيحة، تذكر:</strong><br>${item.tip}`;
+      feedbackBoxEl.className = 'feedback-note show-wrong';
+    }
+
+    feedbackBoxEl.style.display = 'block';
+    nextBtnEl.style.display = 'block';
+  }
+
+  function handleNextQuestion() {
+    currentIdx++;
+    if (currentIdx < quizData.length) {
+      renderQuestion();
+    } else {
+      showFinalResult();
+    }
+  }
+
+  function showFinalResult() {
+    qBoxEl.style.display = 'none';
+    resultViewEl.style.display = 'block';
+    progressFillEl.style.width = '100%';
+    finalScoreEl.textContent = `${currentScore} / ${quizData.length * 10}`;
+
+    if (currentScore >= 90) {
+      finalCheerEl.textContent = "🏆 عبقري متميز! أنت تمتلك عقلية المبرمج الصانع ومستعد تماماً لتعلم لغات البرمجة!";
+    } else if (currentScore >= 70) {
+      finalCheerEl.textContent = "⭐ أداء رائع جداً! استمر في التفكير المنطقي والتعرف على خوارزميات الحل!";
+    } else {
+      finalCheerEl.textContent = "💪 بداية طيبة يا بطل! أعد قراءة المقال وجرب الاختبار لتصل للدرجة الكاملة!";
+    }
+  }
+
+  function restartInteractiveQuiz() {
+    currentIdx = 0;
+    currentScore = 0;
+    qBoxEl.style.display = 'block';
+    resultViewEl.style.display = 'none';
+    renderQuestion();
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>
