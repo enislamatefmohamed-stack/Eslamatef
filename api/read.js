@@ -155,11 +155,12 @@ function page({ host, path, title, description, body, ld, image, hero, ogType })
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<script src="/auth.js"></script>
 <style>${CSS}</style></head><body>
 <div class="top"><div class="in">
 <a class="brand" href="/read"><img src="/assets/assets/images/logo.jpeg" alt="Eslam Atef Code &amp; AI" width="40" height="40"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
 <nav class="nav"><a href="/read#courses">الكورسات</a><a href="/read#articles">المقالات</a><a href="/read#games">الألعاب</a><a href="/read#tools">الأدوات</a></nav>
-<a class="btn" href="/">فتح المنصة</a></div></div>
+<span id="sub"></span><a class="btn" href="/" style="margin-inline-start:8px">فتح المنصة</a></div></div>
 ${hero || ''}
 ${body}
 <footer><p><a href="/">المنصة التفاعلية</a><a href="/read">كل المحتوى</a><a href="https://www.youtube.com/@EslamAtefCodeAI" rel="noopener">يوتيوب</a><a href="https://t.me/EslamAtefAI" rel="noopener">تيليجرام</a><a href="https://facebook.com/EslamAtefCodeAI" rel="noopener">فيسبوك</a></p><p>Eslam Atef | Code &amp; AI - Think. Code. Build with AI.</p></footer></body></html>`;

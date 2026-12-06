@@ -237,7 +237,7 @@ function header(current) {
 ${socials()}
 <button class="ib" id="nbtn" aria-label="الإشعارات">${ICON.bell}<i class="dot" id="ndot"></i></button>
 <button class="ib" id="tbtn" aria-label="تبديل الوضع الليلي">${ICON.moon}</button>
-<a class="sub" href="/profile" id="sub">${ICON.user}<span>الاشتراك</span></a>
+<a class="sub" href="/profile" id="sub">${ICON.user}<span>تسجيل الدخول</span></a>
 <button class="ib menu" id="mbtn" aria-label="القائمة">${ICON.menu}</button>
 </div></header>
 <div class="dr" id="dr"><div class="bk" id="dbk"></div><aside class="pn"><div class="hd"><img src="/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='/assets/assets/images/logo.jpeg'" alt="" width="40" height="40"><span><b style="font-family:system-ui;font-weight:800;display:block">Eslam Atef</b><small style="color:var(--cy);font-weight:700;font-size:11px">Code &amp; AI</small></span></div>
@@ -293,6 +293,7 @@ function page({ host, path, title, description, body, current, ld, image, preloa
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
 ${preload || ''}
+<script src="/auth.js"></script>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <style>${CSS}</style></head><body${noFab ? ' class="nofab"' : ''}>
