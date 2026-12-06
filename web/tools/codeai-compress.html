@@ -115,7 +115,7 @@ textarea.in{min-height:120px;resize:vertical}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
-function dl(blob,name){name=/^eslamatef-/.test(name)?name:"eslamatef-"+name;const u=URL.createObjectURL(blob);$("hostres").hidden=false;const d=document.createElement("div");d.style.cssText="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+function dl(blob,name){name=String(name).replace(/^\d+-/,"");name=/^eslamatef-/.test(name)?name:"eslamatef-"+name;const u=URL.createObjectURL(blob);$("hostres").hidden=false;const d=document.createElement("div");d.style.cssText="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
  if(blob.type.indexOf("image/")===0){const im=document.createElement("img");im.src=u;im.alt="";im.style.cssText="width:54px;height:54px;object-fit:cover;border-radius:10px";d.appendChild(im)}
  const a=document.createElement("a");a.href=u;a.download=name;a.className="btn";a.textContent="لو التحميل ما اشتغلش، اضغط هنا: "+name+" ("+fmt(blob.size)+")";d.appendChild(a);
  const n=document.createElement("small");n.style.cssText="flex-basis:100%;color:var(--mut)";n.textContent="لو الملف ما نزلش لوحده، اضغط اللينك اللي فوق. ولو اتمنع برضه، وقّف إضافة منع الإعلانات على الموقع ده وجرّب تاني.";d.appendChild(n);
