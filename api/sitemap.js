@@ -79,7 +79,7 @@ module.exports = async function handler(req, res) {
 
       // Add Course URL
       urlEntries.push({
-        loc: `${baseUrl}/read/course/${encodeURIComponent(courseId)}`,
+        loc: `${baseUrl}/courses/${encodeURIComponent(courseId)}`,
         lastmod: updatedTime,
         changefreq: 'weekly',
         priority: '0.90',
@@ -107,7 +107,7 @@ module.exports = async function handler(req, res) {
         if (lScheduled && new Date(lScheduled) > new Date()) continue;
 
         urlEntries.push({
-          loc: `${baseUrl}/read/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}`,
+          loc: `${baseUrl}/courses/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}`,
           lastmod: updatedTime,
           changefreq: 'weekly',
           priority: '0.85',
@@ -139,7 +139,7 @@ module.exports = async function handler(req, res) {
       const updatedTime = doc.updateTime || nowIso;
 
       urlEntries.push({
-        loc: `${baseUrl}/read/article/${encodeURIComponent(articleId)}`,
+        loc: `${baseUrl}/blog/${encodeURIComponent(articleId)}`,
         lastmod: updatedTime,
         changefreq: 'weekly',
         priority: '0.85',

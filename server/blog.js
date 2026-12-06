@@ -1,6 +1,6 @@
 // api/blog.js  -  Phase B: the articles list (/blog, /articles) and one article (/blog?id=ID, /blog/ID).
 // Server-rendered from Firestore, same data as the Flutter articles page.
-const { esc, list, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('./_lib/site');
+const { esc, list, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('../api/_lib/site');
 
 const DOC = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/articles`;
 const F = ['title', 'category', 'imageUrl', 'image', 'thumbnail', 'cover', 'displayOrder', 'order', 'createdAt', 'summary', 'isPublished', 'status', 'scheduledPublishDate'];

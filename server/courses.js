@@ -1,7 +1,7 @@
 // api/courses.js  -  Phase C: /courses (the 5 official courses), /courses?course=ID (one course),
 // /courses?course=ID&lesson=LID (one lesson). Also /courses/ID and /courses/ID/LID.
 // Server-rendered from Firestore. Login, enrolment, quizzes and progress still live in the app.
-const { esc, list, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('./_lib/site');
+const { esc, list, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('../api/_lib/site');
 
 const DOC = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/courses`;
 function val(f) {

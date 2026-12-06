@@ -1,8 +1,8 @@
 // api/home.js  -  the home page ("/") as plain server-rendered HTML. No Flutter.
-const { esc, list, live, thumb, original, page, send, ICON, waLink } = require('./_lib/site');
-const REVIEWS = require('./_lib/reviews.json');
-const FAQ = require('./_lib/faq.json');
-const HOME_LD = require('./_lib/home-ld.json');
+const { esc, list, live, thumb, original, page, send, ICON, waLink } = require('../api/_lib/site');
+const REVIEWS = require('../api/_lib/reviews.json');
+const FAQ = require('../api/_lib/faq.json');
+const HOME_LD = require('../api/_lib/home-ld.json');
 
 // The platform's official courses (same list the app shows). Hidden/removed courses stay out.
 const COURSES = [

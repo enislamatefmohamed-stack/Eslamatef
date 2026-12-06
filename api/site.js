@@ -1,0 +1,22 @@
+// api/site.js  -  one Serverless Function for every public page.
+// Vercel's Hobby plan allows 12 Serverless Functions per deployment, and the pages
+// (home, articles, courses, static pages, games/tools) are five of them. They live in
+// server/ instead, and vercel.json routes each URL here with ?p=<page>.
+const handlers = {
+  home: require('../server/home'),
+  blog: require('../server/blog'),
+  courses: require('../server/courses'),
+  pages: require('../server/pages'),
+  play: require('../server/play'),
+};
+
+module.exports = async function handler(req, res) {
+  const key = String((req.query && req.query.p) || 'home').toLowerCase();
+  const fn = handlers[key];
+  if (!fn) {
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.end('Not found');
+  }
+  return fn(req, res);
+};

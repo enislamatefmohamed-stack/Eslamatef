@@ -2,7 +2,7 @@
 // Same content as the Flutter pages, rendered as plain HTML. The contact form posts here
 // (POST /contact) and the message is written to the Firestore `contacts` collection,
 // exactly like the app does.
-const { esc, page, send, CACHE, PROJECT, KEY, thumb, original, list } = require('./_lib/site');
+const { esc, page, send, CACHE, PROJECT, KEY, thumb, original, list } = require('../api/_lib/site');
 
 const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 
@@ -319,9 +319,10 @@ module.exports = async function handler(req, res) {
   const u = new URL(req.url || '/', 'https://' + host);
   const key = String((req.query && req.query.page) || u.searchParams.get('page') || '').toLowerCase();
   const pth = u.pathname.replace(/\/+$/, '');
-  const name = PAGES[key] ? key
+  const name = (key === 'lessons' || key === 'curricula') ? key
+    : (PAGES[key] ? key
     : (pth === '/contact' ? 'contact'
-    : (pth === '/lessons' ? 'lessons' : (pth === '/curricula' ? 'curricula' : '')));
+    : (pth === '/lessons' ? 'lessons' : (pth === '/curricula' ? 'curricula' : ''))));
 
   if (req.method === 'POST') {
     if (name !== 'contact') { res.statusCode = 405; return res.end('method'); }
