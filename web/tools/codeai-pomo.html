@@ -164,5 +164,4 @@ $("clr").onclick=()=>{done=0;mins=0;log=[];const k=new Date().toDateString();lse
 for(const m of ["f","s","l"]){const b=document.createElement("button");b.type="button";b.dataset.m=m;b.textContent=M[m];b.onclick=()=>setMode(m);$("modes").appendChild(b);$("m_"+m).oninput=()=>{if(!run&&mode===m)setMode(m)}}
 setMode("f");
 
-export {};
 </script></body></html>

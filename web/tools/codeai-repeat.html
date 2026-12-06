@@ -143,5 +143,4 @@ function run(){const t=$("src").value;const ml=+$("ml").value,th=+$("th").value;
  $("adj").textContent=ad.length?"كلمات اتكررت ورا بعض: "+[...new Set(ad)].join("، "):""}
 ["src","ml","th"].forEach(i=>$(i).oninput=run);$("sw").onchange=run;run();
 
-export {};
 </script></body></html>

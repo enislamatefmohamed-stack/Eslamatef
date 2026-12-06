@@ -154,5 +154,4 @@ function calc(){const v=$("d0").value;const cl=+$("cl").value,pl=+$("pl").value;
 ["d0","cl","pl"].forEach(i=>$(i).oninput=calc);
 const t=new Date();t.setDate(t.getDate()-10);$("d0").value=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");calc();
 
-export {};
 </script></body></html>

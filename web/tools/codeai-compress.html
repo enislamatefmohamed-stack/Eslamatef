@@ -164,5 +164,4 @@ $("q").oninput=()=>{$("qv").textContent=$("q").value};
 ["change"].forEach(e=>{$("q").addEventListener(e,refresh);$("mw").addEventListener(e,refresh);$("fmt").addEventListener(e,refresh)});
 $("all").onclick=async()=>{for(const it of items){if(it.out)dl(it.out,it.file.name.replace(/\.[^.]+$/,"")+"-small."+EXT[$("fmt").value]);await new Promise(r=>setTimeout(r,350))}};
 
-export {};
 </script></body></html>

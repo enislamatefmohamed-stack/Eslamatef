@@ -170,5 +170,4 @@ async function build(){
  return new Blob([await doc.save()],{type:"application/pdf"})}
 $("go").onclick=async()=>{$("go").disabled=true;$("st").textContent="شغال…";try{const b=await build();dl(b,"images.pdf");$("st").textContent="اتنزّل ("+fmt(b.size)+")"}catch(e){$("st").textContent="حصلت مشكلة: "+e.message}$("go").disabled=false};
 
-export {};
 </script></body></html>

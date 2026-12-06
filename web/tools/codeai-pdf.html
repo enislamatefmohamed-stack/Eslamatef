@@ -170,5 +170,4 @@ async function extract(idx){const d=await PL.PDFDocument.load(S.b,{ignoreEncrypt
 $("split").onclick=async()=>{try{const idx=parse($("rg").value||("1-"+S.pages),S.pages);dl(await extract(idx),S.f.name.replace(/\.pdf$/i,"")+"-pages.pdf");$("ms").textContent="اتنزّل ("+idx.length+" صفحة)"}catch(e){$("ms").textContent=e.message}};
 $("each").onclick=async()=>{for(let i=0;i<S.pages;i++){dl(await extract([i]),S.f.name.replace(/\.pdf$/i,"")+"-p"+(i+1)+".pdf");await new Promise(r=>setTimeout(r,400))}$("ms").textContent="اتنزّل "+S.pages+" ملف"};
 
-export {};
 </script></body></html>

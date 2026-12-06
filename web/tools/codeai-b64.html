@@ -161,5 +161,4 @@ $("fcp").onclick=()=>cp($("fo").dataset.full||"",$("fcp"));$("fsv").onclick=()=>
 $("bgo").onclick=()=>{const raw=$("bi").value;const m=raw.match(/^data:([^;,]*)/);try{const r=atob(norm(raw)),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);
  const mime=m&&m[1]||"application/octet-stream";const b=new Blob([u],{type:mime});$("bs").textContent="تم: "+fmt(b.size)+" ("+mime+")";dl(b,$("bn").value||"file.bin")}catch(e){$("bs").textContent="الكود مش Base64 صالح"}};
 
-export {};
 </script></body></html>
