@@ -49,3 +49,5 @@ _flutter/
 .vercel/
 scratch/
 اللاعاب والادوات/
+node_modules/
+package-lock.json

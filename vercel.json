@@ -4,6 +4,17 @@
   "buildCommand": "bash build.sh",
   "routes": [
     {
+      "src": "^/$",
+      "dest": "/api/site.js?p=home"
+    },
+    {
+      "src": "/flutter_service_worker.js",
+      "headers": {
+        "Cache-Control": "no-cache, no-store, must-revalidate"
+      },
+      "continue": true
+    },
+    {
       "src": "/googleaddb405a7a55dda6.html",
       "dest": "/api/google-verify.js"
     },
@@ -14,6 +25,54 @@
     {
       "src": "/sitemap.xml",
       "dest": "/api/sitemap.js"
+    },
+    {
+      "src": "^/(?:blog|articles)/?$",
+      "dest": "/api/site.js?p=blog"
+    },
+    {
+      "src": "^/(?:blog|articles)/([^/.]+)/?$",
+      "dest": "/api/site.js?p=blog&id=$1"
+    },
+    {
+      "src": "^/courses/?$",
+      "dest": "/api/site.js?p=courses"
+    },
+    {
+      "src": "^/courses/([^/.]+)/?$",
+      "dest": "/api/site.js?p=courses&course=$1"
+    },
+    {
+      "src": "^/courses/([^/.]+)/([^/.]+)/?$",
+      "dest": "/api/site.js?p=courses&course=$1&lesson=$2"
+    },
+    {
+      "src": "^/admin/?$",
+      "dest": "/api/admin.js"
+    },
+    {
+      "src": "^/admin/(login|logout)/?$",
+      "dest": "/api/admin.js"
+    },
+    {
+      "src": "^/lessons/?$",
+      "dest": "/api/site.js?p=pages&page=lessons"
+    },
+    {
+      "src": "^/curricula/?$",
+      "dest": "/api/site.js?p=pages&page=curricula"
+    },
+    {
+      "src": "^/about/?$",
+      "dest": "/api/site.js?p=pages&page=about"
+    },
+    {
+      "src": "^/contact/?$",
+      "dest": "/api/site.js?p=pages&page=contact"
+    },
+    {
+      "src": "^/privacy/?$",
+      "dest": "/api/site.js?p=pages&page=privacy"
     },
     {
       "src": "/read/?(.*)",
@@ -36,12 +95,12 @@
       "dest": "/presentation/index.html"
     },
     {
-      "src": "/games",
-      "dest": "/index.html"
+      "src": "^/games/?$",
+      "dest": "/api/site.js?p=play&kind=games"
     },
     {
-      "src": "/tools",
-      "dest": "/index.html"
+      "src": "^/tools/?$",
+      "dest": "/api/site.js?p=play&kind=tools"
     },
     {
       "src": "/games/(.*)",
@@ -63,9 +122,18 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]

@@ -97,6 +97,7 @@ class EslamAtefApp extends StatelessWidget {
                 page = const RecordingStudioPage();
                 break;
               case '/admin':
+              case '/admin-flutter':
                 page = const AdminDashboardPage();
                 break;
               case '/profile':

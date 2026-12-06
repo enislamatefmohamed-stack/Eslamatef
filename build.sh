@@ -21,4 +21,10 @@ flutter build web --release
 echo "Copying presentation files into web output..."
 cp -r presentation build/web/presentation || true
 
+echo "Making small image thumbnails..."
+node scripts/thumbs.js build/web || true
+
+echo "Replacing the Flutter service worker with a self-removing one..."
+cp scripts/kill-sw.js build/web/flutter_service_worker.js
+
 echo "=== Flutter Web Build Completed Successfully! ==="
