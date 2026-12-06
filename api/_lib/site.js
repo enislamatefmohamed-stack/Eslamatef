@@ -229,7 +229,7 @@ const DRAWER = [['الرئيسية', '/', ICON.home], ['الكورسات', '/cou
   ['سياسة الاستخدام', '/privacy', ICON.policy], ['تواصل معنا', '/contact', ICON.support]];
 const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
 
-function header(current) {
+function header(current, hideAccount) {
   return `<header class="top"><div class="in">
 <a class="brand" href="/"><img src="/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='/assets/assets/images/logo.jpeg'" alt="Eslam Atef Code &amp; AI" width="40" height="40"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
 <nav class="dnav" aria-label="القائمة">${NAV.map(([t, h]) => `<a href="${h}"${current === h ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>
@@ -237,7 +237,7 @@ function header(current) {
 ${socials()}
 <button class="ib" id="nbtn" aria-label="الإشعارات">${ICON.bell}<i class="dot" id="ndot"></i></button>
 <button class="ib" id="tbtn" aria-label="تبديل الوضع الليلي">${ICON.moon}</button>
-<a class="sub" href="/profile" id="sub">${ICON.user}<span>تسجيل الدخول</span></a>
+${hideAccount ? '' : `<a class="sub" href="/profile" id="sub">${ICON.user}<span>تسجيل الدخول</span></a>`}
 <button class="ib menu" id="mbtn" aria-label="القائمة">${ICON.menu}</button>
 </div></header>
 <div class="dr" id="dr"><div class="bk" id="dbk"></div><aside class="pn"><div class="hd"><img src="/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='/assets/assets/images/logo.jpeg'" alt="" width="40" height="40"><span><b style="font-family:system-ui;font-weight:800;display:block">Eslam Atef</b><small style="color:var(--cy);font-weight:700;font-size:11px">Code &amp; AI</small></span></div>
@@ -276,6 +276,9 @@ const CACHE = 'public, max-age=0, must-revalidate, s-maxage=600, stale-while-rev
 
 function page({ host, path, title, description, body, current, ld, image, preload, extraJs, noFab }) {
   const url = `https://${host}${path}`;
+  // /admin loads the Firebase SDK itself for the staff sign-in; loading the site-wide
+  // session script there would initialise a second app and fight over the popup.
+  const admin = String(path).startsWith('/admin');
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
@@ -293,11 +296,11 @@ function page({ host, path, title, description, body, current, ld, image, preloa
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
 ${preload || ''}
-<script src="/auth.js"></script>
+${admin ? '' : '<script src="/auth.js"></script>'}
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <style>${CSS}</style></head><body${noFab ? ' class="nofab"' : ''}>
-${header(current)}
+${header(current, admin)}
 ${body}
 ${footer()}
 ${noFab ? '' : fab()}
