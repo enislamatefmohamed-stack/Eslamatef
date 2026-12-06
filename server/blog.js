@@ -111,6 +111,64 @@ function parseArticle(html) {
   return { body: d.body, text: d.text, css: scopeCss(styles, '.art') };
 }
 
+
+// Articles from the newer publisher come as a bare fragment: an <h1>, paragraphs and a plain
+// <nav class="toc">, with no <style> and no header block. The older stored pages bring their own
+// hero header, badge and "toc-card". For a page with no styles of its own we build the same hero
+// (category badge, H1, lead paragraph) and give the article the same look, scoped to .art.
+const BARE_CSS = `
+.art{--primary:#0284c7;--primary-dark:#0369a1;--secondary:#0f172a;--border:#e2e8f0;--radius:16px;--shadow:0 10px 30px -5px rgba(15,23,42,.08);font-size:1.08rem;line-height:1.95}
+.art .article-header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0369a1 100%);color:#fff;padding:56px 40px;border-radius:var(--radius);margin-bottom:32px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.art .article-header::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;background:radial-gradient(circle,rgba(2,132,199,.35) 0%,transparent 70%);border-radius:50%}
+.art .badge{display:inline-block;background:rgba(2,132,199,.35);border:1px solid rgba(255,255,255,.25);color:#7dd3fc;padding:8px 20px;border-radius:999px;font-size:.92rem;font-weight:700;margin-bottom:22px}
+.art .article-header h1{font-size:2.45rem;font-weight:900;line-height:1.35;margin:0 0 22px;color:#fff}
+.art .lead{font-size:1.22rem;line-height:1.85;opacity:.92;font-weight:500;margin:0;color:#fff}
+.art .article-body>p,.art .article-body>ul,.art .article-body>ol,.art .article-body>blockquote,.art .article-body>pre,.art .article-body>figure{max-width:100%}
+.art h2{font-size:1.85rem;font-weight:800;margin:44px 0 20px;border-right:5px solid var(--primary);padding-right:18px;scroll-margin-top:90px}
+.art h3{font-size:1.4rem;font-weight:700;color:var(--primary-dark);margin:30px 0 16px}
+.art p{margin:0 0 22px;color:#334155}
+html[data-theme=dark] .art p{color:#cbd5e1}
+.art nav.toc{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:var(--radius);padding:28px 32px;margin:0 0 40px;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.art nav.toc h2{font-size:1.35rem;font-weight:800;color:var(--secondary);margin:0 0 18px;border:0;padding:0 0 12px;border-bottom:2px solid #cbd5e1}
+.art nav.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 20px;counter-reset:t}
+.art nav.toc li{counter-increment:t}
+.art nav.toc a{text-decoration:none;color:#1e293b;font-weight:700;font-size:.96rem;display:flex;gap:8px;align-items:center}
+.art nav.toc a::before{content:'\\2190';color:var(--primary);font-weight:900}
+.art nav.toc a:hover{color:var(--primary)}
+.art figure{margin:38px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:#f8fafc}
+.art figure img{width:100%;height:auto;display:block}
+.art figcaption{padding:16px 20px;font-size:.95rem;color:#475569;font-weight:600;text-align:center;border-top:1px solid var(--border);background:#fff}
+.art pre{background:#0f172a;border-radius:14px;padding:22px;margin:28px 0;color:#f8fafc;font-family:Consolas,'Courier New',monospace;direction:ltr;text-align:left;overflow-x:auto;border:1px solid #334155;font-size:.95rem;line-height:1.65}
+.art pre code{background:none;color:inherit;padding:0}
+.art p code,.art li code,.art td code{background:#e0f2fe;color:#075985;padding:2px 7px;border-radius:6px;font-family:Consolas,monospace;font-size:.92em;direction:ltr;unicode-bidi:embed}
+.art blockquote{margin:28px 0;padding:22px 26px;background:#f0f9ff;border-right:5px solid var(--primary);border-radius:14px;color:#075985}
+.art blockquote p{margin:0;color:inherit}
+.art ul,.art ol{padding-right:26px;margin:0 0 22px}
+.art li{margin-bottom:8px}
+.art a{color:var(--primary);text-decoration:underline}
+.art nav.toc a{text-decoration:none}
+.art .faq-item{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin:0 0 14px}
+.art .faq-question{font-weight:800;font-size:1.08rem;color:var(--secondary);margin:0 0 8px}
+.art .faq-answer{color:#334155}
+.art .sources-card{background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius);padding:26px 30px;margin:40px 0}
+.art .sources-card h2{margin-top:0;font-size:1.3rem}
+.art .author-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin:36px 0 0;box-shadow:var(--shadow)}
+.art .author-info h3{font-size:1.2rem;font-weight:800;color:var(--secondary);margin:0 0 6px}
+.art .author-info p{font-size:.94rem;color:#475569;margin:0}
+@media(max-width:640px){.art .article-header{padding:36px 20px}.art .article-header h1{font-size:1.85rem}.art h2{font-size:1.5rem}.art nav.toc{padding:22px 18px}}
+`;
+function bareHeader(body, x) {
+  const hm = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const titleHtml = hm ? hm[1] : esc(x.title || 'مقال');
+  let rest = hm ? body.replace(hm[0], '') : body;
+  let lead = '';
+  const pm = rest.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  if (pm) { lead = pm[1]; rest = rest.replace(pm[0], ''); }
+  const badge = x.category ? `<span class="badge">${esc(x.category)}</span>` : '';
+  const head = `<header class="article-header">${badge}<h1>${titleHtml}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</header>`;
+  return head + rest;
+}
+
 const coverOf = (x) => {
   const v = String(x.imageUrl || x.image || x.thumbnail || x.cover || '').trim();
   if (!v || /صوره|placeholder/.test(v)) return '';
@@ -217,7 +275,10 @@ module.exports = async function handler(req, res) {
     const image = cover ? (/^https?:/.test(cover) ? cover : `https://${host}${original(cover)}`) : '';
     // A full stored page brings its own title block (like the app, which skips its own card for these).
     const head = full ? '' : `<header class="ah"><span class="ct">${esc(x.category || 'عام')}</span><h1>${esc(x.title || 'مقال')}</h1>${x.createdAt ? `<div class="dt">${esc(arDate(x.createdAt))}</div>` : ''}</header>`;
-    const art = full ? `<article class="art"><style>${d.css}</style>${d.body}</article>` : `<article class="prose">${d.body}</article>`;
+    const bare = full && !/\S/.test(d.css) && !/class="article-header"/.test(d.body);
+    const art = full
+      ? `<article class="art"><style>${bare ? BARE_CSS : d.css}</style>${bare ? bareHeader(d.body, x) : d.body}</article>`
+      : `<article class="prose">${d.body}</article>`;
     const body = `<style>${CSS}</style><main class="ar${full ? ' wide' : ''}"><div class="top2"><a class="bk2" href="/blog">→ كل المقالات</a><button type="button" class="shb" id="shb" data-id="${esc(x._id)}"> مشاركة المقال</button></div>
 ${head}${art}</main>${rel}`;
     return send(res, 200, page({
