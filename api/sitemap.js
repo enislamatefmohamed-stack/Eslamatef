@@ -18,7 +18,11 @@ function escapeXml(unsafe) {
     .replace(/'/g, '&apos;');
 }
 
+let RAW = null;
+try { RAW = require('../server/data/raw.json'); } catch (e) { RAW = null; }
+
 async function fetchFirestoreCollection(collectionName) {
+  if (RAW && Array.isArray(RAW[collectionName])) return RAW[collectionName];
   const out = [];
   let token = '';
   try {

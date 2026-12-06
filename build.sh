@@ -3,6 +3,10 @@ set -e
 
 echo "=== Building the static site (no Flutter) ==="
 
+# Copy the public Firestore content into the repo files the pages read (zero reads per page view).
+# If Firestore is unreachable the committed copy stays.
+node scripts/snapshot.js || true
+
 rm -rf build/web
 mkdir -p build/web
 

@@ -20,8 +20,28 @@ function val(f) {
 }
 function obj(fields) { const o = {}; for (const k in fields) o[k] = val(fields[k]); return o; }
 
+// Public content comes from server/data/snapshot.json (written by scripts/snapshot.js at every
+// build and on a schedule), so a page view costs zero Firestore reads. Firestore is only read live
+// for something the snapshot does not hold, or when a caller passes { live: true } (the admin).
+let SNAP = null;
+try { SNAP = require('../../server/data/snapshot.json'); } catch (e) { SNAP = null; }
+const pick = (d, fields) => { if (!fields || !fields.length) return d; const o = { _id: d._id, _updated: d._updated }; for (const f of fields) if (f in d) o[f] = d[f]; return o; };
+
 // Reads a collection. `fields` limits what Firestore sends back (article bodies are ~100 KB each).
-async function list(col, fields) {
+async function list(col, fields, opt) {
+  if (SNAP && Array.isArray(SNAP[col]) && !(opt && opt.live)) return SNAP[col].map((d) => pick(d, fields));
+  return listLive(col, fields);
+}
+// One document by id: snapshot first, one live read only when the id is not in it yet.
+async function getDoc(col, id) {
+  if (SNAP && Array.isArray(SNAP[col])) { const d = SNAP[col].find((x) => x._id === id); if (d) return d; }
+  try {
+    const r = await fetch(`${BASE}/${col}/${encodeURIComponent(id)}?key=${KEY}`);
+    if (!r.ok) return null;
+    const j = await r.json(); const o = obj(j.fields || {}); o._id = id; return o;
+  } catch (e) { return null; }
+}
+async function listLive(col, fields) {
   const out = []; let token = '';
   const mask = (fields || []).map((f) => `&mask.fieldPaths=${encodeURIComponent(f)}`).join('');
   for (let i = 0; i < 20; i++) {
@@ -264,7 +284,7 @@ paint();$('tbtn').onclick=function(){var n=h.getAttribute('data-theme')==='dark'
 var dr=$('dr');$('mbtn').onclick=function(){dr.classList.add('open')};$('dbk').onclick=function(){dr.classList.remove('open')};
 var np=$('np');np.onclick=function(e){if(e.target===np)np.classList.remove('open')};
 var loaded=false;$('nbtn').onclick=function(){np.classList.add('open');if(loaded)return;loaded=true;
-fetch('https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/notifications?pageSize=100&key=${KEY}').then(function(r){return r.json()}).then(function(j){
+fetch('/notifications.json').then(function(r){return r.json()}).then(function(j){
 var out=[];(j.documents||[]).forEach(function(x){var f=x.fields||{},g=function(k){return f[k]&&f[k].stringValue||''};var t=(g('target')||'all').toLowerCase();if(t!=='all'&&t!=='')return;out.push({t:g('title')||'إشعار',b:g('body'),s:g('sender')||'إدارة الأكاديمية',c:g('createdAt')})});
 out.sort(function(a,b){return b.c.localeCompare(a.c)});
 var el=$('nl');if(!out.length){el.innerHTML='<p style="color:var(--mut);text-align:center;margin:18px 0">لا توجد إشعارات جديدة حالياً</p>';return}
@@ -315,4 +335,4 @@ function send(res, code, html, cache) {
   res.end(html);
 }
 
-module.exports = { esc, list, live, thumb, original, page, send, ICON, CACHE, waLink, PROJECT, KEY };
+module.exports = { esc, list, getDoc, live, thumb, original, page, send, ICON, CACHE, waLink, PROJECT, KEY };

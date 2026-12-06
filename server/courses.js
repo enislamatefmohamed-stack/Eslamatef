@@ -1,7 +1,7 @@
 // api/courses.js  -  Phase C: /courses (the 5 official courses), /courses?course=ID (one course),
 // /courses?course=ID&lesson=LID (one lesson). Also /courses/ID and /courses/ID/LID.
 // Server-rendered from Firestore. Login, enrolment, quizzes and progress still live in the app.
-const { esc, list, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('../api/_lib/site');
+const { esc, list, getDoc, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('../api/_lib/site');
 
 const DOC = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/courses`;
 function val(f) {
@@ -14,12 +14,7 @@ function val(f) {
   if ('mapValue' in f) { const o = {}; const m = f.mapValue.fields || {}; for (const k in m) o[k] = val(m[k]); return o; }
   return undefined;
 }
-async function getOne(id) {
-  const r = await fetch(`${DOC}/${encodeURIComponent(id)}?key=${KEY}`);
-  if (!r.ok) return null;
-  const j = await r.json(); const o = {}; const m = j.fields || {};
-  for (const k in m) o[k] = val(m[k]); o._id = id; return o;
-}
+const getOne = (id) => getDoc('courses', id);
 
 const HIDDEN = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
 const COURSES = [

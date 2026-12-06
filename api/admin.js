@@ -144,10 +144,10 @@ async function listAs(col, fields, token) {
 
 async function dashboard(host, who) {
   const [articles, courses, usersOrNull, notifs] = await Promise.all([
-    list('articles', ['title', 'status', 'category', 'isPublished', 'updatedAt', 'createdAt']).catch(() => []),
-    list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons']).catch(() => []),
+    list('articles', ['title', 'status', 'category', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
+    list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
     listAs('users', ['name', 'fullName', 'role', 'email', 'createdAt'], who.token).catch(() => null),
-    list('notifications', ['title', 'createdAt']).catch(() => []),
+    list('notifications', ['title', 'createdAt'], { live: true }).catch(() => []),
   ]);
   const users = usersOrNull || [];
   const pub = articles.filter((a) => a.isPublished !== false && a.status !== 'مسودة');
