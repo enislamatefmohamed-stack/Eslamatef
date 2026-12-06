@@ -108,15 +108,18 @@ textarea.in{min-height:120px;resize:vertical}
 <textarea class="in" id="out" dir="auto" style="min-height:220px" readonly></textarea>
 <p class="note" id="s2"></p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="cp" type="button">انسخ النتيجة</button><button class="btn sec" id="sv" type="button">نزّل TXT</button></div></div></div>
-<div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة (اضغط على الزرار يفتح الملف في تبويب جديد وتحفظه من هناك)</div><div class="card-b" id="hostlist"></div></div><footer>كود إيه آي | أدوات مجانية</footer></div>
+<div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة</div><div class="card-b" id="hostlist"></div></div><footer>كود إيه آي | أدوات مجانية</footer></div>
 </div></div><script>
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
-function dl(blob,name){const u=URL.createObjectURL(blob);$("hostres").hidden=false;const d=document.createElement("div");d.style.cssText="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+function dl(blob,name){name=/^eslamatef-/.test(name)?name:"eslamatef-"+name;const u=URL.createObjectURL(blob);$("hostres").hidden=false;const d=document.createElement("div");d.style.cssText="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
  if(blob.type.indexOf("image/")===0){const im=document.createElement("img");im.src=u;im.alt="";im.style.cssText="width:54px;height:54px;object-fit:cover;border-radius:10px";d.appendChild(im)}
- const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="btn";a.textContent="افتح "+name+" ("+fmt(blob.size)+")";d.appendChild(a);$("hostlist").appendChild(d)}
+ const a=document.createElement("a");a.href=u;a.download=name;a.className="btn";a.textContent="لو التحميل ما اشتغلش، اضغط هنا: "+name+" ("+fmt(blob.size)+")";d.appendChild(a);
+ const n=document.createElement("small");n.style.cssText="flex-basis:100%;color:var(--mut)";n.textContent="لو الملف ما نزلش لوحده، اضغط اللينك اللي فوق. ولو اتمنع برضه، وقّف إضافة منع الإعلانات على الموقع ده وجرّب تاني.";d.appendChild(n);
+ $("hostlist").appendChild(d);
+ const t=URL.createObjectURL(blob),x=document.createElement("a");x.href=t;x.download=name;x.style.display="none";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(t),4000);setTimeout(()=>URL.revokeObjectURL(u),600000)}
 function dropzone(el,input,onFiles){
   el.onclick=()=>input.click();
   input.onchange=()=>{onFiles([...input.files]);input.value=""};

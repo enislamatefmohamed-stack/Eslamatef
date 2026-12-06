@@ -111,7 +111,7 @@ textarea.in{min-height:120px;resize:vertical}
 <p class="note" id="nt"></p></div></div>
 </div>
 <div class="card" style="margin-top:18px" id="pvc" hidden><div class="card-h"><span class="dot"></span>معاينة آخر ملف نصي</div><div class="card-b"><pre id="pv" dir="auto" style="white-space:pre-wrap;max-height:260px;overflow:auto;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px Consolas,monospace;direction:ltr;text-align:left"></pre></div></div>
-<div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة (اضغط على الزرار يفتح الملف في تبويب جديد وتحفظه من هناك)</div><div class="card-b" id="hostlist"></div></div><footer>كود إيه آي | أدوات مجانية</footer></div>
+<div class="card" id="hostres" hidden style="margin-top:18px"><div class="card-h"><span class="dot"></span>الملفات الجاهزة</div><div class="card-b" id="hostlist"></div></div><footer>كود إيه آي | أدوات مجانية</footer></div>
 </div></div><script>
 const lamejs=(function(){function lamejs(){function X(c){return new Int32Array(c)}function K(c){return new Float32Array(c)}function ca(c){if(1==c.length)return K(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(ca(c));return n}function Ia(c){if(1==c.length)return X(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(Ia(c));return n}function dc(c){if(1==c.length)return new Int16Array(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(dc(c));return n}function Ob(c){if(1==c.length)return Array(c[0]);
 var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(Ob(c));return n}function ra(c){this.ordinal=c}function G(c){this.ordinal=c}function la(c){this.ordinal=function(){return c}}function mc(){this.getLameVersion=function(){return"3.98.4"};this.getLameShortVersion=function(){return"3.98.4"};this.getLameVeryShortVersion=function(){return"LAME3.98r"};this.getPsyVersion=function(){return"0.93"};this.getLameUrl=function(){return"http://www.mp3dev.org/"};this.getLameOsBitness=function(){return"32bits"}}
@@ -434,9 +434,12 @@ const marked=(function(){var exports={},module={exports:exports};/**
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
-function dl(blob,name){const u=URL.createObjectURL(blob);$("hostres").hidden=false;const d=document.createElement("div");d.style.cssText="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+function dl(blob,name){name=/^eslamatef-/.test(name)?name:"eslamatef-"+name;const u=URL.createObjectURL(blob);$("hostres").hidden=false;const d=document.createElement("div");d.style.cssText="margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
  if(blob.type.indexOf("image/")===0){const im=document.createElement("img");im.src=u;im.alt="";im.style.cssText="width:54px;height:54px;object-fit:cover;border-radius:10px";d.appendChild(im)}
- const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="btn";a.textContent="افتح "+name+" ("+fmt(blob.size)+")";d.appendChild(a);$("hostlist").appendChild(d)}
+ const a=document.createElement("a");a.href=u;a.download=name;a.className="btn";a.textContent="لو التحميل ما اشتغلش، اضغط هنا: "+name+" ("+fmt(blob.size)+")";d.appendChild(a);
+ const n=document.createElement("small");n.style.cssText="flex-basis:100%;color:var(--mut)";n.textContent="لو الملف ما نزلش لوحده، اضغط اللينك اللي فوق. ولو اتمنع برضه، وقّف إضافة منع الإعلانات على الموقع ده وجرّب تاني.";d.appendChild(n);
+ $("hostlist").appendChild(d);
+ const t=URL.createObjectURL(blob),x=document.createElement("a");x.href=t;x.download=name;x.style.display="none";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(t),4000);setTimeout(()=>URL.revokeObjectURL(u),600000)}
 function dropzone(el,input,onFiles){
   el.onclick=()=>input.click();
   input.onchange=()=>{onFiles([...input.files]);input.value=""};
