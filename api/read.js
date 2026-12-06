@@ -224,17 +224,29 @@ function send(res, code, html, cache) {
   res.end(html);
 }
 
+// One document, one URL. The clean paths are what the sitemap lists and what the
+// canonical tags on those pages point at, so the /read/* duplicates 301 there.
+function redirect(res, to) {
+  res.statusCode = 301;
+  res.setHeader('Location', to);
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400');
+  res.end();
+}
+
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   const parts = String(req.query.p || '').split('/').filter(Boolean).map(decodeURIComponent);
   const [kind, a, b] = parts;
+  if (kind === 'article' && a) return redirect(res, `/blog/${encodeURIComponent(a)}`);
+  if (kind === 'course' && a) return redirect(res, `/courses/${encodeURIComponent(a)}`);
+  if (kind === 'lesson' && a && b) return redirect(res, `/courses/${encodeURIComponent(a)}/${encodeURIComponent(b)}`);
   try {
     if (!kind) {
       const [arts, courses] = await Promise.all([list('articles'), list('courses')]);
       const A = arts.filter(live).sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)));
       const C = courses.filter(live).filter((c) => !HIDDEN_COURSES.has(c._id)).sort((x, y) => String(x.number).localeCompare(String(y.number)));
-      const cardC = (c) => `<a class="card" href="/read/course/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
-      const cardA = (x) => `<a class="card" href="/read/article/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" decoding="async" width="1672" height="941" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
+      const cardC = (c) => `<a class="card" href="/courses/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
+      const cardA = (x) => `<a class="card" href="/blog/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" decoding="async" width="1672" height="941" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
       const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون والذكاء الاصطناعي، مع م. إسلام عاطف.',
         '<a class="btn cy" href="/">ابدأ التعلّم في المنصة</a><a class="btn ol" href="#courses">استكشف الكورسات</a>');
       const body = `<main class="wrap">
