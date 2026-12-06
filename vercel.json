@@ -111,6 +111,22 @@
       "dest": "/tools/$1"
     },
     {
+      "src": "^/profile/?$",
+      "dest": "/profile/index.html"
+    },
+    {
+      "src": "^/quiz/?$",
+      "dest": "/quiz/index.html"
+    },
+    {
+      "src": "^/challenge/?$",
+      "dest": "/challenge/index.html"
+    },
+    {
+      "src": "^/recording/?$",
+      "dest": "/recording/index.html"
+    },
+    {
       "handle": "filesystem"
     },
     {

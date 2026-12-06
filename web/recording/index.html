@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>أستوديو تسجيل الحصص والمحاضرات | Eslam Atef</title>
+<meta name="description" content="جلسات تصوير المحاضرات والعروض التقديمية التفاعلية بنسبة 16:9 مع قلم ووايت بورد واختبارات فورية.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta name="google-site-verification" content="googleaddb405a7a55dda6">
+<meta name="theme-color" content="#0284C7">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Eslam Atef | Code & AI"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="أستوديو تسجيل الحصص والمحاضرات | Eslam Atef"><meta property="og:description" content="جلسات تصوير المحاضرات والعروض التقديمية التفاعلية بنسبة 16:9 مع قلم ووايت بورد واختبارات فورية."><meta property="og:url" content="https://eslamatef-sepia.vercel.app/recording">
+<meta property="og:image" content="https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+<style>
+:root{--p:#0284C7;--pl:#38BDF8;--cy:#00E5FF;--bg:#F8FAFC;--card:#fff;--bd:#E2E8F0;--ink:#0F172A;--mut:#64748B;--mut2:#475569;--dk:#070B14;--hov:#EFF6FF}
+html[data-theme=dark]{--bg:#0B0F19;--card:#111827;--bd:#1F293D;--ink:#F9FAFB;--mut:#94A3B8;--mut2:#94A3B8;--hov:#162032}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.nofab{padding-bottom:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+svg{display:block}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);height:72px}
+.top .in{height:100%;max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 10px}
+.ib,.sub{flex:none}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+.brand>span{min-width:0;overflow:hidden}
+.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
+.brand b{display:block;text-overflow:ellipsis;overflow:hidden;font-size:17px;font-weight:800;line-height:1.2;font-family:system-ui,sans-serif;white-space:nowrap}
+.brand small{display:block;white-space:nowrap;font-size:11px;font-weight:700;color:var(--cy);font-family:system-ui,sans-serif}
+.dnav{display:none;gap:4px;margin-inline-start:18px}
+.dnav a{padding:8px 16px;border-radius:10px;font-weight:700;font-size:15px;color:var(--mut2)}
+.dnav a:hover,.dnav a.on{background:var(--hov);color:var(--p)}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;position:relative}
+.ib:hover{background:var(--hov)}
+.sub{background:var(--p);color:#fff;border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.dot{position:absolute;top:8px;inset-inline-start:8px;width:9px;height:9px;border-radius:50%;background:#EF4444;display:none}
+.soc{display:none;gap:8px}
+.soc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.menu{display:grid}
+@media(max-width:480px){.top .in{gap:2px;padding:0 6px}.brand{gap:7px}.brand img{width:34px;height:34px}.brand b{font-size:14px;overflow:visible}.brand small{font-size:10px}.sub{padding:7px 9px;font-size:12px;gap:5px}.sub svg{width:15px;height:15px}.ib{width:32px;height:32px}.ib svg{width:20px;height:20px}}
+@media(max-width:350px){.sub span{display:none}.sub{padding:9px}.brand b{font-size:13px}}
+@media(min-width:900px){.dnav{display:flex}.menu{display:none}.soc{display:flex}.top .in{padding:0 28px}}
+.dr{position:fixed;inset:0;z-index:50;display:none}
+.dr.open{display:block}
+.dr .bk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.dr .pn{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(300px,82vw);background:var(--card);padding:14px 0;overflow:auto;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.dr .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 14px;border-bottom:1px solid var(--bd);margin-bottom:6px}
+.dr .hd img{width:40px;height:40px;border-radius:10px}
+.dr a.it{display:flex;gap:14px;align-items:center;padding:12px 20px;font-weight:600;font-size:14px;color:var(--mut2)}
+.dr a.it.on{color:var(--p);font-weight:800}
+.dr a.it svg{color:#9CA3AF}.dr a.it.on svg{color:var(--p)}
+.dr .ft{padding:14px 20px;color:var(--mut);font-size:12px;border-top:1px solid var(--bd);margin-top:8px}
+.hero{position:relative;color:#fff;text-align:center;padding:64px 16px 72px;background:var(--dk)}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,11,20,.92),rgba(15,23,42,.80) 50%,rgba(7,11,20,.96))}
+.hero>.c{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);padding:8px 18px;border-radius:99px;font-weight:700;font-size:12px}
+.hero h1{font-size:28px;font-weight:900;line-height:1.35;margin:22px 0 16px}
+.hero h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 18px rgba(0,229,255,.45)}
+.hero p{max-width:760px;margin:0 auto 30px;color:#cbd5e1;font-size:14px;line-height:1.75}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:14px;padding:14px 30px;font-weight:800;font-size:16px;border:1.5px solid var(--cy);transition:.15s}
+.btn.cy{background:var(--cy);color:#070B14;box-shadow:0 0 22px rgba(0,229,255,.35)}.btn.cy:hover{background:var(--pl)}
+.btn.ol{background:transparent;color:#fff;border-color:rgba(0,229,255,.5)}.btn.ol:hover{background:rgba(0,229,255,.12)}
+@media(min-width:900px){.hero{padding:96px 16px 104px}.hero h1{font-size:48px}.hero p{font-size:17.5px}.pill{font-size:13.5px}}
+.trust{max-width:1000px;margin:24px auto 0;padding:0 14px}
+.trust .bx{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px 16px;display:grid;grid-template-columns:1fr;gap:20px;box-shadow:0 8px 28px rgba(15,23,42,.06)}
+.m{text-align:center}.m svg{margin:0 auto;color:var(--cy)}
+.m b{display:block;font-size:26px;font-weight:900;line-height:1.3;margin-top:6px}
+.m span{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+@media(min-width:900px){.trust{margin-top:40px}.trust .bx{grid-template-columns:repeat(4,1fr);padding:28px 20px}}
+.sec{max-width:1220px;margin:40px auto 0;padding:0 14px;text-align:center}
+@media(min-width:900px){.sec{margin-top:70px;padding:0 32px}}
+.tag{display:inline-block;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:#0891b2;border-radius:30px;padding:6px 14px;font-size:12.5px;font-weight:800}
+html[data-theme=dark] .tag{color:var(--cy)}
+.sec h2{font-size:22px;font-weight:900;margin:14px 0 8px;line-height:1.5}
+.sec .sb{max-width:720px;margin:0 auto;color:var(--mut);font-size:13.5px;line-height:1.7}
+@media(min-width:900px){.sec h2{font-size:32px}.sec .sb{font-size:15.5px}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px;flex-wrap:wrap}
+.all{display:inline-flex;gap:8px;align-items:center;border:1px solid;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;background:transparent}
+.all.g{color:#10B981;border-color:rgba(16,185,129,.5)}.all.c{color:#0891b2;border-color:rgba(0,229,255,.5)}
+.arr{display:flex;gap:6px}
+.arr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.sl{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 14px;direction:rtl;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;text-align:right}
+.sl::-webkit-scrollbar{display:none}
+.cd{flex:none;width:280px;scroll-snap-align:start;border-radius:18px;background:var(--card);border:1.2px solid var(--bd);overflow:hidden;display:flex;flex-direction:column;height:310px;box-shadow:0 6px 14px rgba(15,23,42,.06);transition:.15s}
+.cd:hover{transform:translateY(-3px)}
+@media(min-width:900px){.cd{width:310px}}
+.cd .im{position:relative;height:145px;background:#E0F2FE;flex:none}
+.cd .im img{width:100%;height:100%;object-fit:cover}
+.cd .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 60%)}
+.cd .bd{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:rgba(0,0,0,.75);color:#fff;border:1px solid;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800}
+.cd .ic{position:absolute;bottom:-14px;inset-inline-end:12px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.cd .tx{padding:14px;display:flex;flex-direction:column;flex:1;min-height:0}
+.cd h3{margin:0;font-size:14px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cd .st{margin-top:4px;font-size:11.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.cd .go{margin-top:auto;font-size:12px;font-weight:800}
+.rv{display:grid;grid-template-columns:1fr;gap:20px;margin-top:30px;text-align:right}
+@media(min-width:650px){.rv{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.rv{grid-template-columns:repeat(3,1fr)}}
+.rc{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;display:flex;flex-direction:column;transition:.15s}
+.rc:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(0,229,255,.18)}
+.rc .tp{display:flex;justify-content:space-between;align-items:center}
+.stars{color:#F59E0B;letter-spacing:2px;font-size:18px}
+.rc .q{color:var(--cy);font-size:34px;line-height:1;font-weight:900}
+.rc p{margin:12px 0 6px;font-size:14px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rc p.open{-webkit-line-clamp:unset;display:block}
+.rm{align-self:flex-start;border:0;background:none;color:var(--p);font-weight:800;font-size:12px;padding:0 0 10px}
+.rc .who{margin-top:auto;border-top:1px solid var(--bd);padding-top:14px;display:flex;gap:12px;align-items:center}
+.rc .av{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center}
+.rc .who b{display:block;font-size:14px;font-weight:800;line-height:1.3}
+.rc .who div span{display:block;font-size:12px;color:var(--mut)}
+.cnt{margin-top:28px;font-weight:700;color:var(--mut2);font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center}
+.more{margin-top:16px;background:var(--cy);color:#070B14;border:0;border-radius:14px;padding:13px 28px;font-weight:800;font-size:15px;box-shadow:0 0 22px rgba(0,229,255,.35)}
+.faq{max-width:900px}
+.fq{margin:0 0 14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;text-align:right;overflow:hidden}
+.fq[open]{border:1.8px solid var(--cy)}
+.fq summary{list-style:none;cursor:pointer;padding:14px 20px;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";font-size:22px;color:var(--mut);flex:none}
+.fq[open] summary:after{content:"\2212";color:var(--cy)}
+.fq div{padding:0 20px 20px;color:var(--mut2);font-size:13.5px;line-height:1.75}
+@media(min-width:900px){.fq summary{font-size:16px}.fq div{font-size:14.5px}}
+.fab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:15;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:opacity .22s ease,transform .22s ease}
+.fab.off{opacity:0;transform:translateY(16px) scale(.85);pointer-events:none}
+.foot{margin-top:40px;background:var(--card);border-top:1px solid var(--bd);padding:36px 20px 26px}
+.foot .in{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.foot .lk{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.foot .lk a{font-weight:700;font-size:14px;color:var(--mut2)}.foot .lk a:hover{color:var(--p)}
+.foot .cp{font-size:12.5px;color:var(--mut)}
+.foot .soc{display:flex}
+@media(min-width:900px){.foot{margin-top:60px}.foot .in{flex-direction:row;justify-content:space-between;flex-wrap:wrap}}
+.np{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.5);padding:16px}
+.np.open{display:grid}
+.np .bx{background:var(--card);border-radius:20px;padding:22px;width:min(520px,100%);max-height:80vh;overflow:auto}
+.np h4{margin:0 0 12px;font-size:16px;font-weight:800}
+.np .nt{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+.np .nt b{display:block;font-size:14px}
+</style></head><body class="nofab">
+<header class="top"><div class="in">
+<a class="brand" href="/"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="Eslam Atef Code &amp; AI" width="40" height="40"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="dnav" aria-label="القائمة"><a href="/courses">الكورسات</a><a href="/blog">المقالات</a><a href="/games">الألعاب</a><a href="/tools">الأدوات</a></nav>
+<span class="sp"></span>
+<div class="soc"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div>
+<button class="ib" id="nbtn" aria-label="الإشعارات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot" id="ndot"></i></button>
+<button class="ib" id="tbtn" aria-label="تبديل الوضع الليلي"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<a class="sub" href="/profile" id="sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>حسابي</span></a>
+<button class="ib menu" id="mbtn" aria-label="القائمة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="dr" id="dr"><div class="bk" id="dbk"></div><aside class="pn"><div class="hd"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="" width="40" height="40"><span><b style="font-family:system-ui;font-weight:800;display:block">Eslam Atef</b><small style="color:var(--cy);font-weight:700;font-size:11px">Code &amp; AI</small></span></div>
+<a class="it" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></a><a class="it" href="/courses"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.900V17h2V9L12 3zM5 13.200v4L12 21l7-3.800v-4L12 17l-7-3.800z"/></svg><span>الكورسات</span></a><a class="it" href="/blog"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>المقالات</span></a><a class="it" href="/games"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg><span>الألعاب</span></a><a class="it" href="/tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.700 19 13.600 9.900a5.500 5.500 0 0 0-7.400-6.700l3.500 3.500-2.800 2.800L3.400 6a5.500 5.500 0 0 0 6.700 7.400l9.100 9.100 3.500-3.500z"/></svg><span>الأدوات</span></a><a class="it" href="/about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg><span>من نحن</span></a><a class="it" href="/privacy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.500 3.800 10.700 9 12 5.200-1.300 9-6.500 9-12V5l-9-4z"/></svg><span>سياسة الاستخدام</span></a><a class="it" href="/contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-6v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9z"/></svg><span>تواصل معنا</span></a>
+<div style="padding:10px 20px"><div class="soc" style="display:flex"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div></div>
+<div class="ft">جميع الحقوق محفوظة © 2027 Eslam Atef | Code &amp; AI</div></aside></div>
+<div class="np" id="np"><div class="bx"><h4>مركز الإشعارات والتنبيهات</h4><div id="nl"></div></div></div>
+<style>
+.rcw{max-width:1200px;margin:0 auto;padding:26px 14px 0}
+.rchero{text-align:center}
+.rcbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(2,132,199,.12);border:1px solid rgba(2,132,199,.35);color:var(--p);border-radius:30px;padding:7px 16px;font-size:13px;font-weight:800}
+.rchero h1{font-size:22px;font-weight:900;line-height:1.4;margin:16px 0 10px}
+.rchero p{max-width:760px;margin:0 auto;color:var(--mut2);font-size:13.5px;line-height:1.8}
+.rctabs{display:flex;gap:6px;background:var(--bd);border-radius:16px;padding:5px;margin:24px auto 0;width:fit-content;max-width:100%;flex-wrap:wrap;justify-content:center}
+.rctab{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--mut2);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:700}
+.rctab.on{background:var(--card);color:var(--p);font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+html[data-theme=dark] .rctab.on{background:#0284C7;color:#fff}
+.rctab .rcn{background:rgba(2,132,199,.12);color:var(--p);border-radius:10px;padding:2px 7px;font-size:11px;font-weight:800}
+.rctab.on .rcn{background:rgba(2,132,199,.14)}
+.rctab.on .rcn{background:rgba(2,132,199,.14)}
+html[data-theme=dark] .rctab.on .rcn{background:rgba(255,255,255,.2);color:#fff}
+.rcbar{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-top:26px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.rcsr{display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:0 12px}
+.rcsr svg{color:var(--p);flex:none}
+.rcsr input{flex:1;border:0;background:transparent;font-family:inherit;font-size:14px;color:var(--ink);padding:13px 0;outline:0;min-width:0}
+.rcchips{display:flex;gap:8px;overflow-x:auto;margin-top:13px;padding-bottom:3px;scrollbar-width:none}
+.rcchips::-webkit-scrollbar{display:none}
+.rcchip{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--mut2);border-radius:10px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;white-space:nowrap}
+.rcchip.on{background:#0284C7;border-color:#0284C7;color:#fff;font-weight:800}
+.rccnt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 14px;flex-wrap:wrap}
+.rccnt b{font-size:13.5px;font-weight:800;color:var(--mut2)}
+.rcreset{border:0;background:transparent;color:var(--p);font-family:inherit;font-size:12.5px;font-weight:800}
+.rcgrid{display:grid;gap:14px}
+@media(min-width:760px){.rcgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.rcgrid{grid-template-columns:1fr 1fr 1fr}}
+.rcard{display:flex;flex-direction:column;background:var(--card);border:1.2px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+.rcard.custom{border:2px solid #8B5CF6;box-shadow:0 4px 16px rgba(139,92,246,.12)}
+.rchd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--bd)}
+.rcard.custom .rchd{background:rgba(139,92,246,.07);border-bottom-color:rgba(139,92,246,.2)}
+.rcno{background:#0284C7;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;flex:none}
+.rcard.custom .rcno{background:#7C3AED}
+.rclv{flex:1;min-width:0;color:var(--p);font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcmk{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);color:#7C3AED;border-radius:8px;padding:2px 7px;font-size:10px;font-weight:800;flex:none}
+.rcbd{padding:12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.rcbd h3{margin:0;font-size:14.5px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcbd p{margin:0;font-size:12px;color:var(--mut);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rctop{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.rctop span{background:var(--bg);border-radius:6px;padding:2px 7px;font-size:10px;color:var(--mut2)}
+.rcsl{display:flex;align-items:center;gap:4px;color:var(--p);font-size:11px;font-weight:700;margin-top:4px}
+.rcac{display:flex;gap:6px;padding:10px;background:var(--bg);border-top:1px solid var(--bd)}
+.rcplay{flex:3;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#0284C7;color:#fff;border:0;border-radius:8px;padding:9px 8px;font-family:inherit;font-size:11.5px;font-weight:800;min-width:0}
+.rcard.custom .rcplay{background:#7C3AED}
+.rcedit{flex:none;width:34px;height:34px;border-radius:8px;border:0;background:rgba(2,132,199,.12);color:#0284C7;display:grid;place-items:center}
+.rcard.custom .rcedit{background:rgba(139,92,246,.14);color:#7C3AED}
+.rcqz{flex:2;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:rgba(2,132,199,.08);color:#0284C7;border:1px solid rgba(2,132,199,.25);border-radius:8px;padding:9px 6px;font-family:inherit;font-size:11.5px;font-weight:800;min-width:0}
+.rcempty{padding:36px 18px;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:18px;color:var(--mut);font-weight:700}
+.rcsec{background:var(--card);border:1.5px solid var(--bd);border-radius:24px;padding:20px;margin-top:10px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.rcsec .rcsub{display:inline-block;background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.3);color:#0891B2;border-radius:10px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.rcsec h2{font-size:19px;font-weight:900;margin:16px 0 10px}
+.rcsec .rcdesc{font-size:14px;line-height:1.8;color:var(--mut2);margin:0 0 20px}
+.rcfeat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.rcfeat span{display:inline-flex;align-items:center;gap:6px;background:#131D33;border:1px solid #1E293B;border-radius:10px;padding:5px 10px;font-size:11.5px;font-weight:700;color:#CBD5E1}
+@media(min-width:760px){.rcfeat span{font-size:12.5px;padding:6px 12px}}
+.rclaunch{display:inline-flex;align-items:center;gap:9px;background:var(--cy);color:#0A0F1D;border:0;border-radius:16px;padding:16px 30px;font-family:inherit;font-size:16px;font-weight:900;box-shadow:0 10px 26px rgba(0,229,255,.3)}
+.rckb{margin-top:26px;background:#0F172A;border:1px solid #1E293B;border-radius:18px;padding:20px;color:#fff}
+.rckb h3{margin:0 0 14px;font-size:15.5px;font-weight:800}
+.rckb .rcks{display:flex;gap:18px;flex-wrap:wrap}
+.rckb .rck{display:flex;align-items:center;gap:8px;font-size:13px;color:#94A3B8}
+.rckb .rck b{background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.3);color:var(--cy);border-radius:6px;padding:3px 8px;font-size:12px;font-family:system-ui,sans-serif;white-space:nowrap}
+.rcedlg{position:fixed;inset:0;z-index:60;background:rgba(7,11,20,.6);padding:12px;overflow:auto}
+.rcedlg .rcbx{background:var(--card);border-radius:20px;padding:16px;max-width:1100px;margin:12px auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.rcedlg h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.rcedlg .rcst{font-size:12px;color:var(--mut);margin:0 0 12px}
+.rcedlg .rcta{width:100%;height:46vh;min-height:220px;background:#070B14;color:#7DD3FC;border:1px solid #1E293B;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.6;direction:ltr;text-align:left;outline:0;resize:vertical}
+.rcedlg .rcac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rcstt{font-size:12.5px;font-weight:700;margin:10px 0 0;min-height:18px;color:#059669}
+
+.ea-toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(120px + env(safe-area-inset-bottom));z-index:80;background:#0F172A;color:#fff;border-radius:12px;padding:12px 18px;font-size:13.5px;font-weight:700;max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ea-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.ea-toast.ok{background:#059669}
+.ea-fl{display:block;margin:0 0 12px}
+.ea-fl span{display:block;font-size:12px;font-weight:800;margin:0 0 5px;color:var(--mut2)}
+.ea-fl input,.ea-fl textarea,.ea-fl select{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:11px;padding:11px 13px;outline:0}
+.ea-fl input:focus,.ea-fl textarea:focus,.ea-fl select:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+.ea-fl textarea{min-height:90px;resize:vertical}
+.ea-b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--p);background:var(--p);color:#fff;border-radius:12px;padding:12px 20px;font-weight:800;font-size:14.5px;transition:.15s;text-decoration:none}
+.ea-b2:hover{filter:brightness(1.08)}
+.ea-b2.ea-gh{background:transparent;color:var(--p)}
+.ea-b2.ea-gr{background:#059669;border-color:#059669}
+.ea-b2.ea-vi{background:#7C3AED;border-color:#7C3AED}
+.ea-b2.ea-wa{background:#16A34A;border-color:#16A34A}
+.ea-b2.ea-cy{background:var(--cy);border-color:var(--cy);color:#070B14}
+.ea-b2:disabled{opacity:.55;cursor:default;filter:none}
+.ea-b2.ea-w{width:100%}
+</style>
+<main class="rcw">
+  <div class="rchero">
+    <span class="rcbadge"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 3.5V7l-4 3.5z"/></svg> استوديو التصوير والعروض التقديمية التفاعلية</span>
+    <h1>جلسات تصوير المحاضرات وشاشات التسجيل</h1>
+    <p>عروض تقديمية بنسبة 16:9 للشاشات الكاملة والتسجيل المباشر. يمكنك تشغيل أي جلسة، اختبارها، أو تعديل كود HTML الخاص بها فوراً.</p>
+  </div>
+
+  <div class="rctabs">
+    <button class="rctab on" type="button" data-tab="kids"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v12H3V3zm0 14h18v2H3v-2zm7 4h4v-2h-4v2z"/></svg> كورس الأطفال (49 جلسة تصوير) <span class="rcn">49</span></button>
+    <button class="rctab" type="button" data-tab="sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 3.5V7l-4 3.5z"/></svg> جلسات المرحلة الثانوية <span class="rcn">0</span></button>
+  </div>
+
+  <section id="tab-kids">
+    <div class="rcbar">
+      <div class="rcsr"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="q" type="search" placeholder="ابحث في جلسات كورس الأطفال (بالرقم، العنوان، الموضوع، أو المستوى)..." autocomplete="off"></div>
+      <div class="rcchips" id="chips"><button class="rcchip on" type="button" data-lv="0">الكل</button><button class="rcchip" type="button" data-lv="1">المستوى 1: عالم الكمبيوتر والإنترنت</button><button class="rcchip" type="button" data-lv="2">المستوى 2: التفكير البرمجي والخوارزميات</button><button class="rcchip" type="button" data-lv="3">المستوى 3: تطوير ألعاب 2D</button><button class="rcchip" type="button" data-lv="4">المستوى 4: لغة بايثون والمشاريع</button><button class="rcchip" type="button" data-lv="5">المستوى 5: بناء التطبيقات والمشاريع</button><button class="rcchip" type="button" data-lv="6">المستوى 6: الذكاء الاصطناعي وأدواته</button><button class="rcchip" type="button" data-lv="7">المستوى 7: مشروع التخرج والاحتفال</button></div>
+    </div>
+    <div class="rccnt"><b id="cnt">عدد الجلسات المعروضة: 49 من أصل 49</b>
+      <button class="rcreset" id="reset" type="button" hidden>إعادة ضبط الفلاتر</button></div>
+    <div class="rcgrid" id="grid"><article class="rcard" data-n="1" data-lv="1"
+  data-q="الكمبيوتر من الداخل والخارج الهاردوير والسوفتوير، المعالج cpu، الرام، ووحدات الإدخال والإخراج ونظام التشغيل. 01 المستوى 1: عالم الكمبيوتر والإنترنت hardware vs software cpu &amp; ram input / output operating system"
+  data-web="kids_sessions/lecture_01/index.html" data-quiz="kids_sessions/lecture_01/quiz.html">
+  <div class="rchd"><span class="rcno">#01</span><span class="rclv">المستوى 1: عالم الكمبيوتر والإنترنت</span>
+    </div>
+  <div class="rcbd"><h3>الكمبيوتر من الداخل والخارج</h3><p>الهاردوير والسوفتوير، المعالج CPU، الرام، ووحدات الإدخال والإخراج ونظام التشغيل.</p>
+    <div class="rctop"><span>#Hardware vs Software</span><span>#CPU &amp; RAM</span><span>#Input / Output</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="2" data-lv="1"
+  data-q="استخدام الكمبيوتر بذكاء واحتراف تنظيم الملفات والمجلدات، اختصارات الكيبورد (ctrl+c, v, z, s)، وصحة العيون 20-20-20. 02 المستوى 1: عالم الكمبيوتر والإنترنت تنظيم المجلدات اختصارات الكيبورد قاعدة 20-20-20 العناية بالجهاز"
+  data-web="kids_sessions/lecture_02/index.html" data-quiz="kids_sessions/lecture_02/quiz.html">
+  <div class="rchd"><span class="rcno">#02</span><span class="rclv">المستوى 1: عالم الكمبيوتر والإنترنت</span>
+    </div>
+  <div class="rcbd"><h3>استخدام الكمبيوتر بذكاء واحتراف</h3><p>تنظيم الملفات والمجلدات، اختصارات الكيبورد (Ctrl+C, V, Z, S)، وصحة العيون 20-20-20.</p>
+    <div class="rctop"><span>#تنظيم المجلدات</span><span>#اختصارات الكيبورد</span><span>#قاعدة 20-20-20</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="3" data-lv="1"
+  data-q="الإنترنت والمواقع الإلكترونية كيف يعمل الإنترنت، كابلات قاع المحيط، الفرق بين الويب والإنترنت، قفل https، وحيل جوجل. 03 المستوى 1: عالم الكمبيوتر والإنترنت كابلات المحيط www vs internet web browsers قفل https"
+  data-web="kids_sessions/lecture_03/index.html" data-quiz="kids_sessions/lecture_03/quiz.html">
+  <div class="rchd"><span class="rcno">#03</span><span class="rclv">المستوى 1: عالم الكمبيوتر والإنترنت</span>
+    </div>
+  <div class="rcbd"><h3>الإنترنت والمواقع الإلكترونية</h3><p>كيف يعمل الإنترنت، كابلات قاع المحيط، الفرق بين الويب والإنترنت، قفل HTTPS، وحيل جوجل.</p>
+    <div class="rctop"><span>#كابلات المحيط</span><span>#WWW vs Internet</span><span>#Web Browsers</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="4" data-lv="1"
+  data-q="الشبكات ببساطة: كيف يكلم الكمبيوتر أصحابه؟ الواي فاي وكابل الإيثرنت، الراوتر كشرطي مرور، وعنوان ip كالرقم القومي للجهاز. 04 المستوى 1: عالم الكمبيوتر والإنترنت الراوتر wi-fi كابل الإيثرنت عنوان ip سرعة mbps"
+  data-web="kids_sessions/lecture_04/index.html" data-quiz="kids_sessions/lecture_04/quiz.html">
+  <div class="rchd"><span class="rcno">#04</span><span class="rclv">المستوى 1: عالم الكمبيوتر والإنترنت</span>
+    </div>
+  <div class="rcbd"><h3>الشبكات ببساطة: كيف يكلم الكمبيوتر أصحابه؟</h3><p>الواي فاي وكابل الإيثرنت، الراوتر كشرطي مرور، وعنوان IP كالرقم القومي للجهاز.</p>
+    <div class="rctop"><span>#الراوتر</span><span>#Wi-Fi</span><span>#كابل الإيثرنت</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="5" data-lv="1"
+  data-q="الأمان الرقمي والخصوصية: كيف تصبح درعاً سيبرانياً لا يُخترق؟ كلمات المرور القوية، تجنب فخاخ التصيد الاحتيالي، وحماية بياناتك وصورك. 05 المستوى 1: عالم الكمبيوتر والإنترنت كلمات المرور التصيد الاحتيالي الخصوصية الهوية الرقمية 2fa"
+  data-web="kids_sessions/lecture_05/index.html" data-quiz="kids_sessions/lecture_05/quiz.html">
+  <div class="rchd"><span class="rcno">#05</span><span class="rclv">المستوى 1: عالم الكمبيوتر والإنترنت</span>
+    </div>
+  <div class="rcbd"><h3>الأمان الرقمي والخصوصية: كيف تصبح درعاً سيبرانياً لا يُخترق؟</h3><p>كلمات المرور القوية، تجنب فخاخ التصيد الاحتيالي، وحماية بياناتك وصورك.</p>
+    <div class="rctop"><span>#كلمات المرور</span><span>#التصيد الاحتيالي</span><span>#الخصوصية</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="6" data-lv="2"
+  data-q="يعني إيه برمجة؟ كيف تجعل الكمبيوتر يطيعك بذكاء؟ لغات الآلة، كيف يطيعنا الحاسوب، ومن هو المبرمج ومستقبل التكنولوجيا. 06 المستوى 2: التفكير البرمجي والخوارزميات لغات البرمجة تعليمات الآلة binary 0 &amp; 1 تفكير المبرمج compiler"
+  data-web="kids_sessions/lecture_06/index.html" data-quiz="kids_sessions/lecture_06/quiz.html">
+  <div class="rchd"><span class="rcno">#06</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>يعني إيه برمجة؟ كيف تجعل الكمبيوتر يطيعك بذكاء؟</h3><p>لغات الآلة، كيف يطيعنا الحاسوب، ومن هو المبرمج ومستقبل التكنولوجيا.</p>
+    <div class="rctop"><span>#لغات البرمجة</span><span>#تعليمات الآلة</span><span>#Binary 0 &amp; 1</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="7" data-lv="2"
+  data-q="أنواع البرمجة ولغاتها: رحلة في عوالم بايثون وجافاسكريبت الفرق بين البرمجة المرئية بالبلوكات والبرمجة النصية كبايثون وجافاسكريبت. 07 المستوى 2: التفكير البرمجي والخوارزميات block-based text-based python javascript"
+  data-web="kids_sessions/lecture_07/index.html" data-quiz="kids_sessions/lecture_07/quiz.html">
+  <div class="rchd"><span class="rcno">#07</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>أنواع البرمجة ولغاتها: رحلة في عوالم بايثون وجافاسكريبت</h3><p>الفرق بين البرمجة المرئية بالبلوكات والبرمجة النصية كبايثون وجافاسكريبت.</p>
+    <div class="rctop"><span>#Block-based</span><span>#Text-based</span><span>#Python</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="8" data-lv="2"
+  data-q="فكرة الخوارزمية (algorithmic thinking) التفكير المنطقي الخطوة بخطوة وكيف نكتب وصفة دقيقة يتبعها الكمبيوتر. 08 المستوى 2: التفكير البرمجي والخوارزميات الخوارزميات حل المشكلات تسلسل المهام"
+  data-web="kids_sessions/lecture_08/index.html" data-quiz="kids_sessions/lecture_08/quiz.html">
+  <div class="rchd"><span class="rcno">#08</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>فكرة الخوارزمية (Algorithmic Thinking)</h3><p>التفكير المنطقي الخطوة بخطوة وكيف نكتب وصفة دقيقة يتبعها الكمبيوتر.</p>
+    <div class="rctop"><span>#الخوارزميات</span><span>#حل المشكلات</span><span>#تسلسل المهام</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="9" data-lv="2"
+  data-q="الأوامر والتسلسل (sequencing) ترتيب الأوامر البرمجية وأثر الترتيب الصحيح في الوصول للهدف المطلوب. 09 المستوى 2: التفكير البرمجي والخوارزميات التسلسل ترتيب العمليات تتابع التعليمات"
+  data-web="kids_sessions/lecture_09/index.html" data-quiz="kids_sessions/lecture_09/quiz.html">
+  <div class="rchd"><span class="rcno">#09</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>الأوامر والتسلسل (Sequencing)</h3><p>ترتيب الأوامر البرمجية وأثر الترتيب الصحيح في الوصول للهدف المطلوب.</p>
+    <div class="rctop"><span>#التسلسل</span><span>#ترتيب العمليات</span><span>#تتابع التعليمات</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="10" data-lv="2"
+  data-q="المدخلات والمخرجات (i/o in code) كيف يستقبل برنامجك مدخلات المستخدم ويعالجها ويظهر النتائج فوراً. 10 المستوى 2: التفكير البرمجي والخوارزميات input data output results التفاعل مع المستخدم"
+  data-web="kids_sessions/lecture_10/index.html" data-quiz="kids_sessions/lecture_10/quiz.html">
+  <div class="rchd"><span class="rcno">#10</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>المدخلات والمخرجات (I/O in Code)</h3><p>كيف يستقبل برنامجك مدخلات المستخدم ويعالجها ويظهر النتائج فوراً.</p>
+    <div class="rctop"><span>#Input Data</span><span>#Output Results</span><span>#التفاعل مع المستخدم</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="11" data-lv="2"
+  data-q="الشروط واتخاذ القرار (if / else) كيف يفكر الكود ويتخذ القرارات الذكية بناءً على الشروط المختلفة. 11 المستوى 2: التفكير البرمجي والخوارزميات الجمل الشرطية if / else المنطق والقرارات"
+  data-web="kids_sessions/lecture_11/index.html" data-quiz="kids_sessions/lecture_11/quiz.html">
+  <div class="rchd"><span class="rcno">#11</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>الشروط واتخاذ القرار (If / Else)</h3><p>كيف يفكر الكود ويتخذ القرارات الذكية بناءً على الشروط المختلفة.</p>
+    <div class="rctop"><span>#الجمل الشرطية</span><span>#If / Else</span><span>#المنطق والقرارات</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="12" data-lv="2"
+  data-q="التكرار والحلقات (loops) تكرار الأوامر دون عناء وتوفير مجهود المبرمج باستخدام الحلقات التكرارية. 12 المستوى 2: التفكير البرمجي والخوارزميات حلقات التكرار loops توفير الأكواد"
+  data-web="kids_sessions/lecture_12/index.html" data-quiz="kids_sessions/lecture_12/quiz.html">
+  <div class="rchd"><span class="rcno">#12</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>التكرار والحلقات (Loops)</h3><p>تكرار الأوامر دون عناء وتوفير مجهود المبرمج باستخدام الحلقات التكرارية.</p>
+    <div class="rctop"><span>#حلقات التكرار</span><span>#Loops</span><span>#توفير الأكواد</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="13" data-lv="2"
+  data-q="صناديق المتغيرات (variables) حفظ النقاط، الأسماء، وذاكرة اللعبة داخل صناديق البيانات المتغيرة. 13 المستوى 2: التفكير البرمجي والخوارزميات المتغيرات حفظ النقاط أنواع البيانات"
+  data-web="kids_sessions/lecture_13/index.html" data-quiz="kids_sessions/lecture_13/quiz.html">
+  <div class="rchd"><span class="rcno">#13</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>صناديق المتغيرات (Variables)</h3><p>حفظ النقاط، الأسماء، وذاكرة اللعبة داخل صناديق البيانات المتغيرة.</p>
+    <div class="rctop"><span>#المتغيرات</span><span>#حفظ النقاط</span><span>#أنواع البيانات</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="14" data-lv="2"
+  data-q="تصحيح الأخطاء البرمجية (debugging) فن صيد الحشرات والأخطاء البرمجية وإصلاح الكود بمهارة المحققين. 14 المستوى 2: التفكير البرمجي والخوارزميات صيد الأخطاء debugging تتبع المشكلات"
+  data-web="kids_sessions/lecture_14/index.html" data-quiz="kids_sessions/lecture_14/quiz.html">
+  <div class="rchd"><span class="rcno">#14</span><span class="rclv">المستوى 2: التفكير البرمجي والخوارزميات</span>
+    </div>
+  <div class="rcbd"><h3>تصحيح الأخطاء البرمجية (Debugging)</h3><p>فن صيد الحشرات والأخطاء البرمجية وإصلاح الكود بمهارة المحققين.</p>
+    <div class="rctop"><span>#صيد الأخطاء</span><span>#Debugging</span><span>#تتبع المشكلات</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="15" data-lv="3"
+  data-q="من الفكرة إلى تصميم اللعبة كتابة قصة اللعبة وتحديد البطل وقواعد الفوز والخسارة. 15 المستوى 3: تطوير ألعاب 2d تصميم الألعاب game design قصة اللعبة"
+  data-web="kids_sessions/lecture_15/index.html" data-quiz="kids_sessions/lecture_15/quiz.html">
+  <div class="rchd"><span class="rcno">#15</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>من الفكرة إلى تصميم اللعبة</h3><p>كتابة قصة اللعبة وتحديد البطل وقواعد الفوز والخسارة.</p>
+    <div class="rctop"><span>#تصميم الألعاب</span><span>#Game Design</span><span>#قصة اللعبة</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="16" data-lv="3"
+  data-q="الشخصيات والخلفيات (sprites &amp; backdrops) رسم وتجهيز كائنات اللعبة والعوالم والخلفيات المتحركة. 16 المستوى 3: تطوير ألعاب 2d sprites backdrops تصميم الشخصيات"
+  data-web="kids_sessions/lecture_16/index.html" data-quiz="kids_sessions/lecture_16/quiz.html">
+  <div class="rchd"><span class="rcno">#16</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>الشخصيات والخلفيات (Sprites &amp; Backdrops)</h3><p>رسم وتجهيز كائنات اللعبة والعوالم والخلفيات المتحركة.</p>
+    <div class="rctop"><span>#Sprites</span><span>#Backdrops</span><span>#تصميم الشخصيات</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="17" data-lv="3"
+  data-q="أنظمة الحركة والتحكم (controls) التحكم في حركة الشخصيات بالأسهم، الجاذبية، والقفز الناعم. 17 المستوى 3: تطوير ألعاب 2d حركة الشخصيات الجاذبية التحكم بالأسهم"
+  data-web="kids_sessions/lecture_17/index.html" data-quiz="kids_sessions/lecture_17/quiz.html">
+  <div class="rchd"><span class="rcno">#17</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>أنظمة الحركة والتحكم (Controls)</h3><p>التحكم في حركة الشخصيات بالأسهم، الجاذبية، والقفز الناعم.</p>
+    <div class="rctop"><span>#حركة الشخصيات</span><span>#الجاذبية</span><span>#التحكم بالأسهم</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="18" data-lv="3"
+  data-q="الاصطدام والتفاعل (collision detection) ملامسة الحواجز والتقاط العملات الذهبية وهزيمة الوحوش في اللعبة. 18 المستوى 3: تطوير ألعاب 2d الاصطدام جمع الجوائز التفاعل"
+  data-web="kids_sessions/lecture_18/index.html" data-quiz="kids_sessions/lecture_18/quiz.html">
+  <div class="rchd"><span class="rcno">#18</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>الاصطدام والتفاعل (Collision Detection)</h3><p>ملامسة الحواجز والتقاط العملات الذهبية وهزيمة الوحوش في اللعبة.</p>
+    <div class="rctop"><span>#الاصطدام</span><span>#جمع الجوائز</span><span>#التفاعل</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="19" data-lv="3"
+  data-q="النقاط والمؤقت الزمني (score &amp; timer) إضافة عداد النقاط ومؤقت التحدي وشاشات الفوز والخسارة. 19 المستوى 3: تطوير ألعاب 2d عداد النقاط المؤقت الزمني شاشة الفوز"
+  data-web="kids_sessions/lecture_19/index.html" data-quiz="kids_sessions/lecture_19/quiz.html">
+  <div class="rchd"><span class="rcno">#19</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>النقاط والمؤقت الزمني (Score &amp; Timer)</h3><p>إضافة عداد النقاط ومؤقت التحدي وشاشات الفوز والخسارة.</p>
+    <div class="rctop"><span>#عداد النقاط</span><span>#المؤقت الزمني</span><span>#شاشة الفوز</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="20" data-lv="3"
+  data-q="المراحل والمؤثرات الصوتية (levels &amp; audio) تدرج صعوبة المراحل وإضافة أصوات القفز والموسيقى التشجيعية. 20 المستوى 3: تطوير ألعاب 2d المراحل المتعددة المؤثرات الصوتية sound fx"
+  data-web="kids_sessions/lecture_20/index.html" data-quiz="kids_sessions/lecture_20/quiz.html">
+  <div class="rchd"><span class="rcno">#20</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>المراحل والمؤثرات الصوتية (Levels &amp; Audio)</h3><p>تدرج صعوبة المراحل وإضافة أصوات القفز والموسيقى التشجيعية.</p>
+    <div class="rctop"><span>#المراحل المتعددة</span><span>#المؤثرات الصوتية</span><span>#Sound FX</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="21" data-lv="3"
+  data-q="اختبار اللعبة وتحسينها (playtesting) تجربة الأصدقاء للعبة وصقل السرعة وإصلاح الصعوبة الزائدة. 21 المستوى 3: تطوير ألعاب 2d تجربة اللعبة playtesting التحسينات النهائية"
+  data-web="kids_sessions/lecture_21/index.html" data-quiz="kids_sessions/lecture_21/quiz.html">
+  <div class="rchd"><span class="rcno">#21</span><span class="rclv">المستوى 3: تطوير ألعاب 2D</span>
+    </div>
+  <div class="rcbd"><h3>اختبار اللعبة وتحسينها (Playtesting)</h3><p>تجربة الأصدقاء للعبة وصقل السرعة وإصلاح الصعوبة الزائدة.</p>
+    <div class="rctop"><span>#تجربة اللعبة</span><span>#Playtesting</span><span>#التحسينات النهائية</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="22" data-lv="4"
+  data-q="مقدمة إلى عالم بايثون (hello python) تثبيت بيئة العمل وكتابة أول سطر كود نصي حقيقي بلغة بايثون. 22 المستوى 4: لغة بايثون والمشاريع python hello world بيئة العمل"
+  data-web="kids_sessions/lecture_22/index.html" data-quiz="kids_sessions/lecture_22/quiz.html">
+  <div class="rchd"><span class="rcno">#22</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>مقدمة إلى عالم بايثون (Hello Python)</h3><p>تثبيت بيئة العمل وكتابة أول سطر كود نصي حقيقي بلغة بايثون.</p>
+    <div class="rctop"><span>#Python</span><span>#Hello World</span><span>#بيئة العمل</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="23" data-lv="4"
+  data-q="المتغيرات وأنواع البيانات في بايثون التعامل مع النصوص، الأرقام الصحيحة والكسرية، والقيم المنطقية. 23 المستوى 4: لغة بايثون والمشاريع strings integers floats booleans"
+  data-web="kids_sessions/lecture_23/index.html" data-quiz="kids_sessions/lecture_23/quiz.html">
+  <div class="rchd"><span class="rcno">#23</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>المتغيرات وأنواع البيانات في بايثون</h3><p>التعامل مع النصوص، الأرقام الصحيحة والكسرية، والقيم المنطقية.</p>
+    <div class="rctop"><span>#Strings</span><span>#Integers</span><span>#Floats</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="24" data-lv="4"
+  data-q="الإدخال والإخراج في بايثون (print &amp; input) برمجة الحوار والتفاعل بين البرنامج والمستخدم عبر الكونسول. 24 المستوى 4: لغة بايثون والمشاريع print() input() التفاعل النصي"
+  data-web="kids_sessions/lecture_24/index.html" data-quiz="kids_sessions/lecture_24/quiz.html">
+  <div class="rchd"><span class="rcno">#24</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>الإدخال والإخراج في بايثون (print &amp; input)</h3><p>برمجة الحوار والتفاعل بين البرنامج والمستخدم عبر الكونسول.</p>
+    <div class="rctop"><span>#print()</span><span>#input()</span><span>#التفاعل النصي</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="25" data-lv="4"
+  data-q="الشروط والقرارات في بايثون الجمل الشرطية if, elif, else وصناعة آلة حاسبة ذكية. 25 المستوى 4: لغة بايثون والمشاريع if / elif / else المقارنات حاسبة ذكية"
+  data-web="kids_sessions/lecture_25/index.html" data-quiz="kids_sessions/lecture_25/quiz.html">
+  <div class="rchd"><span class="rcno">#25</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>الشروط والقرارات في بايثون</h3><p>الجمل الشرطية if, elif, else وصناعة آلة حاسبة ذكية.</p>
+    <div class="rctop"><span>#if / elif / else</span><span>#المقارنات</span><span>#حاسبة ذكية</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="26" data-lv="4"
+  data-q="التكرار بحلقات بايثون (for &amp; while) تكرار العمليات وصناعة عدادات الأرقام وطباعة الأشكال الهندسية. 26 المستوى 4: لغة بايثون والمشاريع for loop while loop العدادات"
+  data-web="kids_sessions/lecture_26/index.html" data-quiz="kids_sessions/lecture_26/quiz.html">
+  <div class="rchd"><span class="rcno">#26</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>التكرار بحلقات بايثون (for &amp; while)</h3><p>تكرار العمليات وصناعة عدادات الأرقام وطباعة الأشكال الهندسية.</p>
+    <div class="rctop"><span>#for loop</span><span>#while loop</span><span>#العدادات</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="27" data-lv="4"
+  data-q="القوائم والدوال في بايثون (lists &amp; functions) تجميع البيانات في مصفوفات وتنظيم الأكواد في دوال قابلة لإعادة الاستخدام. 27 المستوى 4: لغة بايثون والمشاريع lists functions def تنظيم الكود"
+  data-web="kids_sessions/lecture_27/index.html" data-quiz="kids_sessions/lecture_27/quiz.html">
+  <div class="rchd"><span class="rcno">#27</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>القوائم والدوال في بايثون (Lists &amp; Functions)</h3><p>تجميع البيانات في مصفوفات وتنظيم الأكواد في دوال قابلة لإعادة الاستخدام.</p>
+    <div class="rctop"><span>#Lists</span><span>#Functions</span><span>#def</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="28" data-lv="4"
+  data-q="مشروع متكامل بلغة بايثون صناعة لعبة مغامرات نصية تفاعلية text-based adventure game. 28 المستوى 4: لغة بايثون والمشاريع مشروع متكامل text game تحدي بايثون"
+  data-web="kids_sessions/lecture_28/index.html" data-quiz="kids_sessions/lecture_28/quiz.html">
+  <div class="rchd"><span class="rcno">#28</span><span class="rclv">المستوى 4: لغة بايثون والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>مشروع متكامل بلغة بايثون</h3><p>صناعة لعبة مغامرات نصية تفاعلية Text-based Adventure Game.</p>
+    <div class="rctop"><span>#مشروع متكامل</span><span>#Text Game</span><span>#تحدي بايثون</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="29" data-lv="5"
+  data-q="من المشكلة إلى فكرة التطبيق تحديد احتياجات الناس وحل المشكلات الحقيقية بتطبيق ذكي. 29 المستوى 5: بناء التطبيقات والمشاريع problem solving فكرة التطبيق تحليل الاحتياج"
+  data-web="kids_sessions/lecture_29/index.html" data-quiz="kids_sessions/lecture_29/quiz.html">
+  <div class="rchd"><span class="rcno">#29</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>من المشكلة إلى فكرة التطبيق</h3><p>تحديد احتياجات الناس وحل المشكلات الحقيقية بتطبيق ذكي.</p>
+    <div class="rctop"><span>#Problem Solving</span><span>#فكرة التطبيق</span><span>#تحليل الاحتياج</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="30" data-lv="5"
+  data-q="تصميم واجهة المستخدم (ui/ux design) توزيع الأزرار والشاشات واختيار الألوان المتناسقة لراحة المستخدم. 30 المستوى 5: بناء التطبيقات والمشاريع ui design ux experience تناسق الألوان"
+  data-web="kids_sessions/lecture_30/index.html" data-quiz="kids_sessions/lecture_30/quiz.html">
+  <div class="rchd"><span class="rcno">#30</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>تصميم واجهة المستخدم (UI/UX Design)</h3><p>توزيع الأزرار والشاشات واختيار الألوان المتناسقة لراحة المستخدم.</p>
+    <div class="rctop"><span>#UI Design</span><span>#UX Experience</span><span>#تناسق الألوان</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="31" data-lv="5"
+  data-q="التفاعل وبرمجة الأحداث (event-driven) برمجة ردود الأفعال عند النقر على الأزرار وإدخال البيانات. 31 المستوى 5: بناء التطبيقات والمشاريع الأحداث event handling تفاعل الواجهة"
+  data-web="kids_sessions/lecture_31/index.html" data-quiz="kids_sessions/lecture_31/quiz.html">
+  <div class="rchd"><span class="rcno">#31</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>التفاعل وبرمجة الأحداث (Event-driven)</h3><p>برمجة ردود الأفعال عند النقر على الأزرار وإدخال البيانات.</p>
+    <div class="rctop"><span>#الأحداث</span><span>#Event Handling</span><span>#تفاعل الواجهة</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="32" data-lv="5"
+  data-q="تنظيم وتقسيم مهام المشروع هندسة البرمجيات وفصل ملفات الواجهة عن ملفات منطق البيانات. 32 المستوى 5: بناء التطبيقات والمشاريع هندسة الكود architecture تقسيم المهام"
+  data-web="kids_sessions/lecture_32/index.html" data-quiz="kids_sessions/lecture_32/quiz.html">
+  <div class="rchd"><span class="rcno">#32</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>تنظيم وتقسيم مهام المشروع</h3><p>هندسة البرمجيات وفصل ملفات الواجهة عن ملفات منطق البيانات.</p>
+    <div class="rctop"><span>#هندسة الكود</span><span>#Architecture</span><span>#تقسيم المهام</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="33" data-lv="5"
+  data-q="اختبار التطبيق وصيد الأخطاء (qa) فحص جودة البرنامج وتجربة السيناريوهات المختلفة لتجنب الانهيار. 33 المستوى 5: بناء التطبيقات والمشاريع testing quality assurance ثبات التطبيق"
+  data-web="kids_sessions/lecture_33/index.html" data-quiz="kids_sessions/lecture_33/quiz.html">
+  <div class="rchd"><span class="rcno">#33</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>اختبار التطبيق وصيد الأخطاء (QA)</h3><p>فحص جودة البرنامج وتجربة السيناريوهات المختلفة لتجنب الانهيار.</p>
+    <div class="rctop"><span>#Testing</span><span>#Quality Assurance</span><span>#ثبات التطبيق</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="34" data-lv="5"
+  data-q="التحسينات والنشر التجريبي تجهيز التطبيق ليعمل على أجهزة الأصدقاء وتجربته ميدانياً. 34 المستوى 5: بناء التطبيقات والمشاريع deployment نشر التطبيق التجربة الميدانية"
+  data-web="kids_sessions/lecture_34/index.html" data-quiz="kids_sessions/lecture_34/quiz.html">
+  <div class="rchd"><span class="rcno">#34</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>التحسينات والنشر التجريبي</h3><p>تجهيز التطبيق ليعمل على أجهزة الأصدقاء وتجربته ميدانياً.</p>
+    <div class="rctop"><span>#Deployment</span><span>#نشر التطبيق</span><span>#التجربة الميدانية</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="35" data-lv="5"
+  data-q="عرض وشرح فكرة المشروع (pitching) مهارات العرض والتحدث أمام الجمهور لشرح فكرة وفائدة تطبيقك بثقة. 35 المستوى 5: بناء التطبيقات والمشاريع presentation الثقة بالنفس شرح المشروع"
+  data-web="kids_sessions/lecture_35/index.html" data-quiz="kids_sessions/lecture_35/quiz.html">
+  <div class="rchd"><span class="rcno">#35</span><span class="rclv">المستوى 5: بناء التطبيقات والمشاريع</span>
+    </div>
+  <div class="rcbd"><h3>عرض وشرح فكرة المشروع (Pitching)</h3><p>مهارات العرض والتحدث أمام الجمهور لشرح فكرة وفائدة تطبيقك بثقة.</p>
+    <div class="rctop"><span>#Presentation</span><span>#الثقة بالنفس</span><span>#شرح المشروع</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="36" data-lv="6"
+  data-q="ما هو الذكاء الاصطناعي؟ (ai concepts) كيف تفكر الآلة والفرق الجوهري بين البرمجة الكلاسيكية والذكاء الاصطناعي. 36 المستوى 6: الذكاء الاصطناعي وأدواته ai basics الذكاء الاصطناعي الآلات الذكية"
+  data-web="kids_sessions/lecture_36/index.html" data-quiz="kids_sessions/lecture_36/quiz.html">
+  <div class="rchd"><span class="rcno">#36</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>ما هو الذكاء الاصطناعي؟ (AI Concepts)</h3><p>كيف تفكر الآلة والفرق الجوهري بين البرمجة الكلاسيكية والذكاء الاصطناعي.</p>
+    <div class="rctop"><span>#AI Basics</span><span>#الذكاء الاصطناعي</span><span>#الآلات الذكية</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="37" data-lv="6"
+  data-q="كيف تتعلم الآلة وتستنتج الأنماط؟ التعلم الآلي (machine learning) وكيف تتعرف الكاميرا على الوجوه والأشياء. 37 المستوى 6: الذكاء الاصطناعي وأدواته machine learning التعرف على الصور تدريب النماذج"
+  data-web="kids_sessions/lecture_37/index.html" data-quiz="kids_sessions/lecture_37/quiz.html">
+  <div class="rchd"><span class="rcno">#37</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>كيف تتعلم الآلة وتستنتج الأنماط؟</h3><p>التعلم الآلي (Machine Learning) وكيف تتعرف الكاميرا على الوجوه والأشياء.</p>
+    <div class="rctop"><span>#Machine Learning</span><span>#التعرف على الصور</span><span>#تدريب النماذج</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="38" data-lv="6"
+  data-q="الذكاء الاصطناعي في حياتنا اليومية المساعدات الصوتية، سيارات تسلا ذاتية القيادة، وخوارزميات التوصيات. 38 المستوى 6: الذكاء الاصطناعي وأدواته السيارات الذاتية المساعد الصوتي تطبيقات ai"
+  data-web="kids_sessions/lecture_38/index.html" data-quiz="kids_sessions/lecture_38/quiz.html">
+  <div class="rchd"><span class="rcno">#38</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>الذكاء الاصطناعي في حياتنا اليومية</h3><p>المساعدات الصوتية، سيارات تسلا ذاتية القيادة، وخوارزميات التوصيات.</p>
+    <div class="rctop"><span>#السيارات الذاتية</span><span>#المساعد الصوتي</span><span>#تطبيقات AI</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="39" data-lv="6"
+  data-q="الأدوات الذكية التوليدية المساعدة الذكاء الاصطناعي التوليدي لتوليد الصور، والأصوات، والأفكار الإبداعية. 39 المستوى 6: الذكاء الاصطناعي وأدواته generative ai توليد الصور الإبداع الرقمي"
+  data-web="kids_sessions/lecture_39/index.html" data-quiz="kids_sessions/lecture_39/quiz.html">
+  <div class="rchd"><span class="rcno">#39</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>الأدوات الذكية التوليدية المساعدة</h3><p>الذكاء الاصطناعي التوليدي لتوليد الصور، والأصوات، والأفكار الإبداعية.</p>
+    <div class="rctop"><span>#Generative AI</span><span>#توليد الصور</span><span>#الإبداع الرقمي</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="40" data-lv="6"
+  data-q="فن كتابة الأوامر الاحترافية (prompts) هندسة الأوامر prompt engineering وكيف تتحدث مع نماذج ai بدقة واحتراف. 40 المستوى 6: الذكاء الاصطناعي وأدواته prompt engineering هندسة الأوامر الحوار مع ai"
+  data-web="kids_sessions/lecture_40/index.html" data-quiz="kids_sessions/lecture_40/quiz.html">
+  <div class="rchd"><span class="rcno">#40</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>فن كتابة الأوامر الاحترافية (Prompts)</h3><p>هندسة الأوامر Prompt Engineering وكيف تتحدث مع نماذج AI بدقة واحتراف.</p>
+    <div class="rctop"><span>#Prompt Engineering</span><span>#هندسة الأوامر</span><span>#الحوار مع AI</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="41" data-lv="6"
+  data-q="الذكاء الاصطناعي والبرمجة كمساعد كيف يساعدنا الذكاء الاصطناعي كمساعد مبرمج ذكي لتصحيح الأخطاء وفهم الكود. 41 المستوى 6: الذكاء الاصطناعي وأدواته ai coding buddy مساعد المبرمج تسريع العمل"
+  data-web="kids_sessions/lecture_41/index.html" data-quiz="kids_sessions/lecture_41/quiz.html">
+  <div class="rchd"><span class="rcno">#41</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>الذكاء الاصطناعي والبرمجة كمساعد</h3><p>كيف يساعدنا الذكاء الاصطناعي كمساعد مبرمج ذكي لتصحيح الأخطاء وفهم الكود.</p>
+    <div class="rctop"><span>#AI Coding Buddy</span><span>#مساعد المبرمج</span><span>#تسريع العمل</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="42" data-lv="6"
+  data-q="الأمان والمسؤولية في استخدام ai أخلاقيات الذكاء الاصطناعي، الصدق، الأمان، وتجنب التزييف وحماية البيانات. 42 المستوى 6: الذكاء الاصطناعي وأدواته ai ethics الأمان والمسؤولية حقوق الملكية"
+  data-web="kids_sessions/lecture_42/index.html" data-quiz="kids_sessions/lecture_42/quiz.html">
+  <div class="rchd"><span class="rcno">#42</span><span class="rclv">المستوى 6: الذكاء الاصطناعي وأدواته</span>
+    </div>
+  <div class="rcbd"><h3>الأمان والمسؤولية في استخدام AI</h3><p>أخلاقيات الذكاء الاصطناعي، الصدق، الأمان، وتجنب التزييف وحماية البيانات.</p>
+    <div class="rctop"><span>#AI Ethics</span><span>#الأمان والمسؤولية</span><span>#حقوق الملكية</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="43" data-lv="7"
+  data-q="اختيار واعتماد فكرة التخرج جلسة العصف الذهني واختيار فكرة مشروع تخرج حقيقي ومبتكر. 43 المستوى 7: مشروع التخرج والاحتفال فكرة التخرج العصف الذهني التخطيط"
+  data-web="kids_sessions/lecture_43/index.html" data-quiz="kids_sessions/lecture_43/quiz.html">
+  <div class="rchd"><span class="rcno">#43</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>اختيار واعتماد فكرة التخرج</h3><p>جلسة العصف الذهني واختيار فكرة مشروع تخرج حقيقي ومبتكر.</p>
+    <div class="rctop"><span>#فكرة التخرج</span><span>#العصف الذهني</span><span>#التخطيط</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="44" data-lv="7"
+  data-q="التخطيط الهندسي الشامل للمشروع رسم المخطط المعماري وخارطة طريق مراحل التنفيذ بالتفصيل. 44 المستوى 7: مشروع التخرج والاحتفال roadmap المخطط الهندسي إدارة المشروع"
+  data-web="kids_sessions/lecture_44/index.html" data-quiz="kids_sessions/lecture_44/quiz.html">
+  <div class="rchd"><span class="rcno">#44</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>التخطيط الهندسي الشامل للمشروع</h3><p>رسم المخطط المعماري وخارطة طريق مراحل التنفيذ بالتفصيل.</p>
+    <div class="rctop"><span>#Roadmap</span><span>#المخطط الهندسي</span><span>#إدارة المشروع</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="45" data-lv="7"
+  data-q="بناء النموذج الأولي وتشغيله (mvp) إنشاء أول نسخة تعمل من مشروع التخرج وتجربة وظيفتها الأساسية. 45 المستوى 7: مشروع التخرج والاحتفال mvp النموذج الأولي التشغيل الأولي"
+  data-web="kids_sessions/lecture_45/index.html" data-quiz="kids_sessions/lecture_45/quiz.html">
+  <div class="rchd"><span class="rcno">#45</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>بناء النموذج الأولي وتشغيله (MVP)</h3><p>إنشاء أول نسخة تعمل من مشروع التخرج وتجربة وظيفتها الأساسية.</p>
+    <div class="rctop"><span>#MVP</span><span>#النموذج الأولي</span><span>#التشغيل الأولي</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="46" data-lv="7"
+  data-q="التطوير البرمجي المتقدم للمشروع إضافة المميزات المتقدمة والمؤثرات وتحسين واجهة المستخدم. 46 المستوى 7: مشروع التخرج والاحتفال التطوير المتقدم المميزات الإضافية تحسين الكود"
+  data-web="kids_sessions/lecture_46/index.html" data-quiz="kids_sessions/lecture_46/quiz.html">
+  <div class="rchd"><span class="rcno">#46</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>التطوير البرمجي المتقدم للمشروع</h3><p>إضافة المميزات المتقدمة والمؤثرات وتحسين واجهة المستخدم.</p>
+    <div class="rctop"><span>#التطوير المتقدم</span><span>#المميزات الإضافية</span><span>#تحسين الكود</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="47" data-lv="7"
+  data-q="فحص الجودة وتدقيق الاستقرار التأكد من خلو المشروع النهائي من أي أخطاء وثباته عند جميع المستخدمين. 47 المستوى 7: مشروع التخرج والاحتفال quality check اختبار الثبات اللمسات الأخيرة"
+  data-web="kids_sessions/lecture_47/index.html" data-quiz="kids_sessions/lecture_47/quiz.html">
+  <div class="rchd"><span class="rcno">#47</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>فحص الجودة وتدقيق الاستقرار</h3><p>التأكد من خلو المشروع النهائي من أي أخطاء وثباته عند جميع المستخدمين.</p>
+    <div class="rctop"><span>#Quality Check</span><span>#اختبار الثبات</span><span>#اللمسات الأخيرة</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="48" data-lv="7"
+  data-q="التوثيق وإعداد العرض التقديمي تجهيز شرائح العرض النهائي وملف التوثيق لمناقشته أمام لجنة التحكيم. 48 المستوى 7: مشروع التخرج والاحتفال التوثيق presentation deck الاستعداد للعرض"
+  data-web="kids_sessions/lecture_48/index.html" data-quiz="kids_sessions/lecture_48/quiz.html">
+  <div class="rchd"><span class="rcno">#48</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>التوثيق وإعداد العرض التقديمي</h3><p>تجهيز شرائح العرض النهائي وملف التوثيق لمناقشته أمام لجنة التحكيم.</p>
+    <div class="rctop"><span>#التوثيق</span><span>#Presentation Deck</span><span>#الاستعداد للعرض</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article><article class="rcard" data-n="49" data-lv="7"
+  data-q="يوم التخرج الكبير والاحتفال 🎓🏆 استعراض المشاريع الرائعة، توزيع الشهادات والجوائز، وتتويج أبطال المستقبل! 49 المستوى 7: مشروع التخرج والاحتفال التخرج الشهادات والأوسمة الاحتفال الكبير"
+  data-web="kids_sessions/lecture_49/index.html" data-quiz="kids_sessions/lecture_49/quiz.html">
+  <div class="rchd"><span class="rcno">#49</span><span class="rclv">المستوى 7: مشروع التخرج والاحتفال</span>
+    </div>
+  <div class="rcbd"><h3>يوم التخرج الكبير والاحتفال 🎓🏆</h3><p>استعراض المشاريع الرائعة، توزيع الشهادات والجوائز، وتتويج أبطال المستقبل!</p>
+    <div class="rctop"><span>#التخرج</span><span>#الشهادات والأوسمة</span><span>#الاحتفال الكبير</span></div>
+    <div class="rcsl"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> 25 شريحة تفاعلية</div></div>
+  <div class="rcac">
+    <button class="rcplay" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> تشغيل الجلسة</button>
+    <button class="rcedit" type="button" aria-label="تعديل كود الجلسة"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></button>
+    <button class="rcqz" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> الاختبار</button>
+  </div></article></div>
+    <div class="rcempty" id="none" hidden>لا توجد جلسات تطابق معايير البحث الحالية</div>
+  </section>
+
+  <section id="tab-sec" hidden><section class="rcsec">
+    <span class="rcsub">الصف الأول الثانوي — مادة البرمجة والذكاء الاصطناعي</span>
+    <h2>المحاضرة الأولى: البيانات والمعلومات والمعرفة</h2>
+    <p class="rcdesc">عرض تفاعلي شامل مبني بالكامل على المحتوى والمصطلحات المعتمدة في المنهج المدرسي. يتضمن تعاريف البيانات والمعلومات والمعرفة، الخصائص الرسمية، المقارنات البصرية، المصادر الأولية والثانوية، واختبار تفاعلي.</p>
+    <div class="rcfeat">
+      <span><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5z"/></svg> نسبة 16:9 ملء الشاشة</span><span><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg> قلم ووايت بورد مدمج</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 3.5V7l-4 3.5z"/></svg> تحكم يدوي للمدرس</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm1.8-7.4-.9.9c-.6.6-.9 1-.9 2.1h-2v-.5c0-.8.3-1.5.9-2.1l1.2-1.2a1.8 1.8 0 1 0-3.1-1.3H8a4 4 0 1 1 6.8 2.1z"/></svg> اختبارات تفاعلية فورية</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v12H3V3zm0 14h18v2H3v-2zm7 4h4v-2h-4v2z"/></svg> دعم اختصارات لوحة المفاتيح</span>
+    </div>
+    <a class="rclaunch" href="/presentation/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> بدء العرض والتسجيل الآن</a>
+  </section></section>
+
+  <div class="rckb">
+    <h3>مفاتيح التحكم السريعة أثناء تسجيل وعرض الجلسات:</h3>
+    <div class="rcks">
+      <span class="rck"><b>Next / Space / Left</b> الشريحة أو الخطوة التالية</span>
+      <span class="rck"><b>Prev / Right</b> الخطوة أو الشريحة السابقة</span>
+      <span class="rck"><b>F / F11</b> ملء الشاشة</span>
+      <span class="rck"><b>P</b> تفعيل / تعطيل القلم التفاعلي</span>
+      <span class="rck"><b>H</b> قلم التمييز Highlighter</span>
+      <span class="rck"><b>E</b> الممحاة Eraser</span>
+      <span class="rck"><b>C</b> مسح رسم الشريحة الحالية</span>
+      <span class="rck"><b>B</b> إخفاء / إظهار شريط الأدوات</span>
+    </div>
+  </div>
+</main>
+
+<div class="rcedlg" id="edlg" hidden>
+  <div class="rcbx">
+    <h3 id="ettl">تعديل كود جلسة العرض</h3>
+    <p class="rcst" id="est">جاري تحميل كود الجلسة الحالي...</p>
+    <textarea class="rcta" id="ecode" spellcheck="false"></textarea>
+    <div class="rcac">
+      <button class="ea-b2 ea-gh" id="epaste" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 6v11.5a4.5 4.5 0 0 1-9 0V5a3 3 0 0 1 6 0v10.5a1.5 1.5 0 0 1-3 0V6H9v9.5a3 3 0 0 0 6 0V5a4.5 4.5 0 0 0-9 0v12.5a6 6 0 0 0 12 0V6h-1.5z"/></svg> لصق من الحافظة</button>
+      <button class="ea-b2 ea-gh" id="erestore" type="button">استعادة الكود الأصلي</button>
+      <button class="ea-b2 ea-vi" id="esave" type="button">حفظ في الفايربيز</button>
+      <button class="ea-b2 ea-gh" id="eclose" type="button">إغلاق</button>
+    </div>
+    <p class="rcstt" id="emsg"></p>
+  </div>
+</div>
+<footer class="foot"><div class="in">
+<a class="brand" href="/"><img src="https://eslamatef-sepia.vercel.app/t/assets/images/logo.webp" onerror="this.onerror=null;this.src='https://eslamatef-sepia.vercel.app/assets/assets/images/logo.jpeg'" alt="" width="40" height="40" loading="lazy"><span><b>Eslam Atef</b><small>Code &amp; AI</small></span></a>
+<nav class="lk" aria-label="روابط التذييل"><a href="/courses">الكورسات</a><a href="/blog">المقالات</a><a href="/games">الألعاب</a><a href="/tools">الأدوات</a><a href="/about">من نحن</a><a href="/privacy">سياسة الاستخدام</a><a href="/contact">تواصل معنا</a></nav>
+<div class="soc"><a href="https://facebook.com/EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#1877F2" aria-label="فيسبوك" title="فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.900.200-1 1-1h2V1.500h-3c-3 0-4 2-4 4V8H7v3.500h3V22h4V11.500h2.800L17.500 8H14z"/></svg></a><a href="https://www.youtube.com/@EslamAtefCodeAI" target="_blank" rel="noopener" style="background:#FF0000" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200C.5 9.100.5 12 .5 12s0 2.900.5 4.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-4.800.5-4.800s0-2.900-.5-4.800zM9.800 15.500v-7l6 3.500-6 3.500z"/></svg></a><a href="https://t.me/EslamAtefAI" target="_blank" rel="noopener" style="background:#229ED9" aria-label="تليجرام" title="تليجرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2 11l5.500 2L19 6l-9 8.500V20l3.200-3 4.300 3.200L22 3z"/></svg></a></div>
+<div class="cp" style="width:100%">جميع الحقوق محفوظة © 2027 Eslam Atef | Code &amp; AI</div></div></footer>
+
+<script>(function(){var d=document,h=d.documentElement,$=function(i){return d.getElementById(i)};
+var SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paint(){$('tbtn').innerHTML=h.getAttribute('data-theme')==='dark'?SUN:MOON}
+paint();$('tbtn').onclick=function(){var n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}paint()};
+var dr=$('dr');$('mbtn').onclick=function(){dr.classList.add('open')};$('dbk').onclick=function(){dr.classList.remove('open')};
+var np=$('np');np.onclick=function(e){if(e.target===np)np.classList.remove('open')};
+var loaded=false;$('nbtn').onclick=function(){np.classList.add('open');if(loaded)return;loaded=true;
+fetch('https://firestore.googleapis.com/v1/projects/eslam-atef-code-ai/databases/(default)/documents/notifications?pageSize=100&key=AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U').then(function(r){return r.json()}).then(function(j){
+var out=[];(j.documents||[]).forEach(function(x){var f=x.fields||{},g=function(k){return f[k]&&f[k].stringValue||''};var t=(g('target')||'all').toLowerCase();if(t!=='all'&&t!=='')return;out.push({t:g('title')||'إشعار',b:g('body'),s:g('sender')||'إدارة الأكاديمية',c:g('createdAt')})});
+out.sort(function(a,b){return b.c.localeCompare(a.c)});
+var el=$('nl');if(!out.length){el.innerHTML='<p style="color:var(--mut);text-align:center;margin:18px 0">لا توجد إشعارات جديدة حالياً</p>';return}
+el.innerHTML='';out.forEach(function(n){var b=d.createElement('div');b.className='nt';var t=d.createElement('b');t.textContent=n.t;var p=d.createElement('div');p.textContent=n.b.replace(/<[^>]+>/g,' ');var s=d.createElement('small');s.style.color='var(--mut)';s.textContent='من: '+n.s;b.appendChild(t);b.appendChild(p);b.appendChild(s);el.appendChild(b)})}).catch(function(){$('nl').textContent='تعذر تحميل الإشعارات'})};
+var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(){fb.classList.add('off');clearTimeout(ft);ft=setTimeout(function(){if(!fb.dataset.ft)fb.classList.remove('off')},420)},{passive:true});var fo=d.querySelector('.foot');if(fo&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fb.dataset.ft=es[0].isIntersecting?'1':'';fb.classList.toggle('off',es[0].isIntersecting)},{rootMargin:'0px 0px -10% 0px'}).observe(fo)}}
+})();
+window.EA=(function(){
+var KEY="AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U",PROJECT="eslam-atef-code-ai";
+var BASE='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents';
+var started=false,user,waiting=[];
+function dec(f){
+  if(!f)return undefined;
+  if('stringValue' in f)return f.stringValue;
+  if('booleanValue' in f)return f.booleanValue;
+  if('integerValue' in f)return Number(f.integerValue);
+  if('doubleValue' in f)return f.doubleValue;
+  if('timestampValue' in f)return f.timestampValue;
+  if('nullValue' in f)return null;
+  if('arrayValue' in f)return (f.arrayValue.values||[]).map(dec);
+  if('mapValue' in f)return obj(f.mapValue.fields||{});
+  return undefined;
+}
+function obj(fields){var o={};for(var k in fields)o[k]=dec(fields[k]);return o}
+function enc(v){
+  if(v===null||v===undefined)return{nullValue:null};
+  if(typeof v==='string')return{stringValue:v};
+  if(typeof v==='boolean')return{booleanValue:v};
+  if(typeof v==='number')return (v%1===0)?{integerValue:String(v)}:{doubleValue:v};
+  if(Object.prototype.toString.call(v)==='[object Array]')return{arrayValue:{values:v.map(enc)}};
+  if(typeof v==='object')return{mapValue:{fields:encObj(v)}};
+  return{stringValue:String(v)};
+}
+function encObj(o){var f={};for(var k in o)f[k]=enc(o[k]);return f}
+function fire(cb){
+  var s=document.createElement('script');
+  s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+  s.onload=function(){
+    var a=document.createElement('script');
+    a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';
+    a.onload=function(){
+      try{firebase.initializeApp({apiKey:KEY,authDomain:PROJECT+'.firebaseapp.com',projectId:PROJECT})}catch(e){}
+      firebase.auth().onAuthStateChanged(function(u){
+        user=u;var w=waiting;waiting=[];w.forEach(function(f){try{f(u)}catch(e){}});
+      });
+      cb();
+    };
+    a.onerror=function(){cb('sdk')};
+    document.head.appendChild(a);
+  };
+  s.onerror=function(){cb('sdk')};
+  document.head.appendChild(s);
+}
+function tok(){
+  try{var u=firebase.auth().currentUser;return u?u.getIdToken():Promise.resolve('')}catch(e){return Promise.resolve('')}
+}
+function req(method,path,body){
+  return tok().then(function(t){
+    var u=BASE+'/'+path.replace(/^\/+/,'');
+    u+=(u.indexOf('?')<0?'?':'&')+'key='+KEY;
+    var h={'Content-Type':'application/json'};
+    if(t)h.Authorization='Bearer '+t;
+    return fetch(u,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+      return r.text().then(function(txt){
+        var j={};try{j=JSON.parse(txt)}catch(e){}
+        if(!r.ok){var m=(j.error&&j.error.message)||('HTTP '+r.status);var e=new Error(m);e.code=r.status;throw e}
+        return j;
+      });
+    });
+  });
+}
+var toastEl;
+function toast(msg,ok){
+  if(!toastEl){toastEl=document.createElement('div');toastEl.className='ea-toast';document.body.appendChild(toastEl)}
+  toastEl.textContent=msg;
+  toastEl.className='ea-toast on'+(ok?' ok':'');
+  clearTimeout(toastEl._t);
+  toastEl._t=setTimeout(function(){toastEl.className='ea-toast'},2800);
+}
+return {
+  user:function(){return user},
+  onUser:function(cb){
+    if(user!==undefined){cb(user);return}
+    waiting.push(cb);
+    if(!started){started=true;fire(function(err){if(err&&!user){waiting=[];cb(null)}})}
+  },
+  signIn:function(){
+    return new Promise(function(res,rej){
+      try{
+        firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(res,rej);
+      }catch(e){
+        fire(function(){
+          firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(res,rej);
+        });
+      }
+    });
+  },
+  signOut:function(){try{return firebase.auth().signOut()}catch(e){return Promise.resolve()}},
+  get:function(path){return req('GET',path).then(function(j){var d=obj(j.fields||{});d._id=j.name?j.name.split('/').pop():'';return d})},
+  list:function(path){return req('GET',path+'?pageSize=300').then(function(j){return (j.documents||[]).map(function(x){var d=obj(x.fields||{});d._id=x.name.split('/').pop();return d})})},
+  merge:function(path,o){var m=Object.keys(o).map(function(k){return 'updateMask.fieldPaths='+encodeURIComponent(k)}).join('&');return req('PATCH',path+'?'+m,{fields:encObj(o)})},
+  set:function(path,o){return req('PATCH',path,{fields:encObj(o)})},
+  add:function(col,o){return req('POST',col,{fields:encObj(o)})},
+  del:function(path){return req('DELETE',path)},
+  toast:toast
+};
+})();
+(function(){
+  var CUSTOM=[];
+  function $(i){return document.getElementById(i)}
+  var cards=[].slice.call(document.querySelectorAll('#grid .rcard'));
+  var lv=0,q='';
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var okLv=(lv===0||+c.getAttribute('data-lv')===lv);
+      var okQ=!q||c.getAttribute('data-q').indexOf(q)>=0;
+      var show=okLv&&okQ;c.hidden=!show;if(show)shown++;
+    });
+    $('cnt').textContent='عدد الجلسات المعروضة: '+shown+' من أصل 49';
+    $('none').hidden=shown>0;
+    $('reset').hidden=!(q||lv);
+  }
+  $('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();apply()});
+  $('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.rcchip');if(!b)return;
+    lv=+b.getAttribute('data-lv');
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+    apply();
+  });
+  $('reset').onclick=function(){q='';lv=0;$('q').value='';[].forEach.call($('chips').children,function(x,i){x.classList.toggle('on',i===0)});apply()};
+  document.querySelector('.rctabs').addEventListener('click',function(e){
+    var b=e.target.closest('.rctab');if(!b)return;
+    var t=b.getAttribute('data-tab');
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+    $('tab-kids').hidden=t!=='kids';$('tab-sec').hidden=t!=='sec';
+  });
+  function blob(code,title){
+    var u=URL.createObjectURL(new Blob([code],{type:'text/html;charset=utf-8'}));
+    window.open(u,'_blank');
+  }
+  $('grid').addEventListener('click',function(e){
+    var card=e.target.closest('.rcard');if(!card)return;
+    var n=+card.getAttribute('data-n');
+    if(e.target.closest('.rcplay')){
+      var code=window.__CUST&&window.__CUST[n];
+      if(code&&code.trim()){blob(code);EA.toast('جاري فتح جلسة العرض #'+n,1);return}
+      var web=card.getAttribute('data-web');
+      if(!web){EA.toast('الجلسة دي لسه ملهاش ملف عرض');return}
+      fetch(web,{method:'HEAD'}).then(function(r){
+        if(r.ok){window.open(web,'_blank');EA.toast('جاري فتح جلسة العرض #'+n,1)}
+        else{EA.toast('ملف عرض الجلسة #'+n+' غير موجود على الموقع بعد — استخدم زر تعديل الكود لإضافة محتواها')}
+      }).catch(function(){EA.toast('تعذر فتح جلسة العرض #'+n)});
+      return;
+    }
+    if(e.target.closest('.rcqz')){
+      var quiz=card.getAttribute('data-quiz');
+      if(!quiz){EA.toast('الجلسة دي لسه ملهاش اختبار');return}
+      fetch(quiz,{method:'HEAD'}).then(function(r){
+        if(r.ok)window.open(quiz,'_blank');
+        else EA.toast('ملف اختبار الجلسة #'+n+' غير موجود على الموقع بعد');
+      }).catch(function(){EA.toast('تعذر فتح الاختبار')});
+      return;
+    }
+    if(e.target.closest('.rcedit'))openEditor(n,card);
+  });
+  var editing=0;
+  function openEditor(n,card){
+    editing=n;
+    var t=card.querySelector('h3').textContent;
+    $('ettl').textContent='تعديل كود جلسة العرض #'+(n<10?'0'+n:n);
+    $('est').textContent=t+' • يمكنك تعديل الكود أو لصق كود HTML جديد بالكامل وسيتم تطبيقه فوراً';
+    $('emsg').textContent='';
+    $('ecode').value='';
+    $('edlg').hidden=false;
+    var code=window.__CUST&&window.__CUST[n];
+    if(code&&code.trim()){$('ecode').value=code;$('emsg').textContent='تم تحميل الكود المخصص المحفوظ في الفايربيز';return}
+    var web=card.getAttribute('data-web');
+    if(!web){$('emsg').textContent='جاهز للصق أو كتابة كود HTML للجلسة';return}
+    $('emsg').textContent='جاري تحميل الكود الأصلي...';
+    fetch(web).then(function(r){return r.ok?r.text():''}).then(function(txt){
+      if(txt.trim()){$('ecode').value=txt;$('emsg').textContent='تم تحميل الكود الأصلي للجلسة بنجاح'}
+      else{$('emsg').textContent='جاهز للصق أو كتابة كود HTML للجلسة'}
+    }).catch(function(){$('emsg').textContent='جاهز للصق أو كتابة كود HTML للجلسة'});
+  }
+  $('eclose').onclick=function(){$('edlg').hidden=true};
+  $('edlg').addEventListener('click',function(e){if(e.target===$('edlg'))$('edlg').hidden=true});
+  $('epaste').onclick=function(){
+    if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){if(t){$('ecode').value=t;$('emsg').textContent='تم لصق الكود من الحافظة'}})}
+    else EA.toast('الصق الكود يدوياً في المساحة');
+  };
+  $('erestore').onclick=function(){
+    if(!editing)return;
+    EA.onUser(function(u){
+      if(!u){$('emsg').textContent='سجّل الدخول أولاً لاستعادة الكود الأصلي';return}
+      EA.del('kids_sessions_code/lecture_'+editing).then(function(){
+        if(window.__CUST)delete window.__CUST[editing];
+        $('emsg').textContent='تمت استعادة الكود الأصلي للجلسة بنجاح';EA.toast('تمت استعادة الكود الأصلي',1);
+      }).catch(function(e){$('emsg').textContent='تعذر: '+e.message});
+    });
+  };
+  $('esave').onclick=function(){
+    if(!editing)return;
+    var code=$('ecode').value.trim();
+    if(!code){EA.toast('يرجى إدخال أو لصق كود HTML أولاً');return}
+    EA.onUser(function(u){
+      if(!u){$('emsg').textContent='سجّل الدخول أولاً لحفظ كود الجلسة';return}
+      $('emsg').textContent='جاري الحفظ...';
+      EA.merge('kids_sessions_code/lecture_'+editing,{lectureNumber:editing,htmlCode:code,updatedAt:new Date().toISOString()})
+        .then(function(){
+          window.__CUST=window.__CUST||{};window.__CUST[editing]=code;
+          $('emsg').textContent='تم حفظ وتطبيق كود الجلسة بنجاح';EA.toast('تم حفظ كود الجلسة',1);
+        }).catch(function(e){$('emsg').textContent='تعذر الحفظ: '+e.message});
+    });
+  };
+  window.__CUST=window.__CUST||{};
+  
+})();</script>
+</body></html>
