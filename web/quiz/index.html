@@ -271,7 +271,9 @@ function enc(v){
   return{stringValue:String(v)};
 }
 function encObj(o){var f={};for(var k in o)f[k]=enc(o[k]);return f}
+function reg(cb){try{firebase.auth().onAuthStateChanged(function(u){user=u;var w=waiting;waiting=[];w.forEach(function(f){try{f(u)}catch(e){}})});}catch(e){}cb()}
 function fire(cb){
+  if(window.EA_AUTH){window.EA_AUTH.ready(function(e){if(e){cb(e);return}reg(cb)});return}
   var s=document.createElement('script');
   s.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
   s.onload=function(){
@@ -279,10 +281,7 @@ function fire(cb){
     a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';
     a.onload=function(){
       try{firebase.initializeApp({apiKey:KEY,authDomain:PROJECT+'.firebaseapp.com',projectId:PROJECT})}catch(e){}
-      firebase.auth().onAuthStateChanged(function(u){
-        user=u;var w=waiting;waiting=[];w.forEach(function(f){try{f(u)}catch(e){}});
-      });
-      cb();
+      reg(cb);
     };
     a.onerror=function(){cb('sdk')};
     document.head.appendChild(a);
@@ -324,6 +323,7 @@ return {
     if(!started){started=true;fire(function(err){if(err&&!user){waiting=[];cb(null)}})}
   },
   signIn:function(){
+    if(window.EA_AUTH&&window.EA_AUTH.signIn)return window.EA_AUTH.signIn();
     return new Promise(function(res,rej){
       try{
         firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(res,rej);
