@@ -102,6 +102,109 @@ function parseArticle(html) {
   html = html || '';
   const styles = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).map((t) => t.replace(/^<style[^>]*>|<\/style>$/gi, '')).join('\n');
   const d = parseDoc(html, true);
+// Server-rendered from Firestore, same data as the Flutter articles page.
+const { esc, list, getDoc, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('../api/_lib/site');
+
+const DOC = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/articles`;
+const F = ['title', 'category', 'imageUrl', 'image', 'thumbnail', 'cover', 'displayOrder', 'order', 'createdAt', 'summary', 'isPublished', 'status', 'scheduledPublishDate'];
+
+// ---- Firestore value decoding (single document) ----
+function val(f) {
+  if (!f) return undefined;
+  if ('stringValue' in f) return f.stringValue;
+  if ('booleanValue' in f) return f.booleanValue;
+  if ('integerValue' in f) return Number(f.integerValue);
+  if ('doubleValue' in f) return f.doubleValue;
+  if ('arrayValue' in f) return (f.arrayValue.values || []).map(val);
+  if ('mapValue' in f) { const o = {}; const m = f.mapValue.fields || {}; for (const k in m) o[k] = val(m[k]); return o; }
+  return undefined;
+}
+const getOne = (id) => getDoc('articles', id);
+
+const num = (v, d) => (typeof v === 'number' ? v : d);
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const arDate = (v) => { const d = new Date(v); return (!v || isNaN(d.getTime())) ? '' : `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const newestFirst = (x, y) => String(y.createdAt || '').localeCompare(String(x.createdAt || ''));
+
+// Category names in old documents differ in hamza / yaa / taa-marbuta spelling and have typos.
+const normCat = (v) => String(v == null ? '' : v).replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+  .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+  .replace(/\s+/g, ' ').trim().toLowerCase();
+const CAT_ALIAS = { 'الامن السبراني': 'الامن السيبراني', 'الامن الالكتروني': 'الامن السيبراني' };
+const catKey = (v) => { const n = normCat(v); return CAT_ALIAS[n] || n; };
+
+function relatedArticles(arts, current) {
+  const key = catKey(current.category);
+  if (!key) return [];
+  const pool = arts.filter((y) => y._id !== current._id && live(y));
+  const out = pool.filter((y) => catKey(y.category) === key).sort(newestFirst).slice(0, 6);
+  if (out.length < 3) {
+    const seen = new Set(out.map((y) => y._id));
+    for (const y of pool.slice().sort(newestFirst)) { if (out.length >= 3) break; if (!seen.has(y._id)) { out.push(y); seen.add(y._id); } }
+  }
+  return out;
+}
+
+// Same cleaning as /read: drop scripts, styles, iframes, inline handlers; give every image real
+// dimensions (the stored 1672x941 PNGs) and lazy loading, first one eager + high priority.
+function parseDoc(html, keepH1) {
+  html = html || '';
+  const m = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+  let body = m ? m[1] : html;
+  body = body.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<iframe[\s\S]*?<\/iframe>/gi, '').replace(/\son\w+="[^"]*"/gi, '').replace(/javascript:/gi, '');
+  let n = 0;
+  body = body.replace(/<img\b([^>]*)>/gi, (mm, a) => {
+    let attrs = a; const first = n++ === 0;
+    if (!/\bwidth=/i.test(attrs) || !/\bheight=/i.test(attrs)) attrs += ' width="1672" height="941"';
+    if (!/\bloading=/i.test(attrs)) attrs += first ? ' loading="eager"' : ' loading="lazy"';
+    if (!/\bdecoding=/i.test(attrs)) attrs += ' decoding="async"';
+    if (first && !/\bfetchpriority=/i.test(attrs)) attrs += ' fetchpriority="high"';
+    return `<img${attrs}>`;
+  });
+  if (!keepH1) body = body.replace(/<h1[\s\S]*?<\/h1>/i, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>');
+  const text = body.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  return { body, text };
+}
+
+
+// ---- Full-page articles: keep the original look, scoped to the article box ----
+// The stored article is a whole HTML page with its own <style>. Its rules are re-written so every
+// selector starts with the article container, and html / body / :root map to the container itself.
+function scopeCss(css, scope) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@import[^;]*;/gi, '');
+  let i = 0, out = '';
+  const mapSel = (sel) => sel.split(',').map((x) => {
+    x = x.trim(); if (!x) return '';
+    x = x.replace(/(^|[\s>+~(])(html|body|:root)(?![\w-])/gi, (m, pre) => pre + '\u0001');
+    if (x.indexOf('\u0001') > -1) return x.replace(/\u0001/g, scope);
+    return `${scope} ${x}`;
+  }).filter(Boolean).join(',');
+  function block() { // reads from "{" to its matching "}"; returns inner text
+    let d = 0, st = i;
+    for (; i < css.length; i++) { const c = css[i]; if (c === '{') d++; else if (c === '}') { d--; if (d === 0) { i++; return css.slice(st + 1, i - 1); } } }
+    return css.slice(st + 1);
+  }
+  function rules(text) {
+    const save = [css, i]; css = text; i = 0; let res = '';
+    while (i < css.length) {
+      const b = css.indexOf('{', i); if (b < 0) break;
+      const head = css.slice(i, b).trim(); i = b;
+      const inner = block();
+      if (/^@(media|supports)/i.test(head)) res += `${head}{${rules(inner)}}`;
+      else if (/^@(keyframes|-webkit-keyframes|font-face)/i.test(head)) res += `${head}{${inner}}`;
+      else if (head.startsWith('@')) continue;
+      else res += `${mapSel(head)}{${inner}}`;
+    }
+    css = save[0]; i = save[1]; return res;
+  }
+  out = rules(css);
+  return out;
+}
+function parseArticle(html) {
+  html = html || '';
+  const styles = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).map((t) => t.replace(/^<style[^>]*>|<\/style>$/gi, '')).join('\n');
+  const d = parseDoc(html, true);
   return { body: d.body, text: d.text, css: scopeCss(styles, '.art') };
 }
 
@@ -224,6 +327,14 @@ q.oninput=f;cs.forEach(function(b){b.onclick=function(){cat=b.getAttribute('data
 const SHARE_JS = `(function(){var b=document.getElementById('shb');if(!b)return;b.onclick=function(){var u=location.origin+'/blog?id='+b.getAttribute('data-id');
 if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='تم نسخ الرابط '});else prompt('انسخ الرابط',u)}})();`;
 
+// Stored article bodies still link to the old /read shapes, which only 301 to the current pages.
+// Rewrite them to the real targets so the article links straight to /blog and /courses.
+function fixOldLinks(s) {
+  return String(s || '')
+    .replace(/(?:https?:\/\/(?:www\.)?eslamatef-sepia\.vercel\.app)?\/read\/article\/([A-Za-z0-9_-]+)/g, '/blog/$1')
+    .replace(/(?:https?:\/\/(?:www\.)?eslamatef-sepia\.vercel\.app)?\/read\/course\/([A-Za-z0-9_-]+)/g, '/courses/$1');
+}
+
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   const u = new URL(req.url, 'http://x');
@@ -260,7 +371,7 @@ module.exports = async function handler(req, res) {
       return send(res, 404, page({ host, path: '/blog', current: '/blog', title: 'المقال غير موجود', description: '',
         body: '<div class="emp"><h2>المقال غير موجود</h2><p><a class="btn cy" href="/blog">كل المقالات</a></p></div>' }), 'no-store');
     }
-    const raw = String(x.content || x.htmlCode || '');
+    const raw = fixOldLinks(String(x.content || x.htmlCode || ''));
     const full = /<html|<!DOCTYPE|<body/i.test(raw);
     const d = full ? parseArticle(raw) : parseDoc(raw);
     let related = []; try { related = relatedArticles(arts, x); } catch (e) { related = []; }
