@@ -22,7 +22,6 @@ let RAW = null;
 try { RAW = require('../server/data/raw.json'); } catch (e) { RAW = null; }
 
 async function fetchFirestoreCollection(collectionName) {
-  if (RAW && Array.isArray(RAW[collectionName])) return RAW[collectionName];
   const out = [];
   let token = '';
   try {
@@ -41,6 +40,10 @@ async function fetchFirestoreCollection(collectionName) {
   } catch (err) {
     console.error('Error fetching ' + collectionName + ' from Firestore REST:', err.message);
   }
+  if (out.length) return out;
+  // Fall back to the build-time snapshot only when the live read returns nothing,
+  // so a freshly published article shows up in the sitemap right away.
+  if (RAW && Array.isArray(RAW[collectionName])) return RAW[collectionName];
   return out;
 }
 
