@@ -332,7 +332,7 @@ function page({ host, path, title, description, body, current, ld, image, preloa
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image || `https://${host}/assets/assets/images/logo.jpeg`)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png"><link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
 ${preload || ''}

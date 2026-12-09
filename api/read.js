@@ -151,7 +151,7 @@ function page({ host, path, title, description, body, ld, image, hero, ogType })
 <meta property="og:type" content="${ogType || 'website'}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${description}"><meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image || `https://${host}/assets/assets/images/logo.jpeg`)}">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}

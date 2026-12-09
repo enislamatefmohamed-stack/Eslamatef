@@ -1,11 +1,13 @@
 {
-    "name": "eslam_atef_code_ai",
-    "short_name": "eslam_atef_code_ai",
+    "name": "Eslam Atef | Code & AI",
+    "short_name": "Code & AI",
+    "description": "منصة إسلام عاطف لتعليم علوم الحاسب والبرمجة والذكاء الاصطناعي",
+    "lang": "ar",
+    "dir": "rtl",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#032C6A",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
