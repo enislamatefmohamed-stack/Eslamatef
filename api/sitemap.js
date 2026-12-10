@@ -58,6 +58,13 @@ module.exports = async function handler(req, res) {
   const urlEntries = [
     { loc: `${baseUrl}/`, lastmod: nowIso, changefreq: 'daily', priority: '1.0' },
     { loc: `${baseUrl}/read`, lastmod: nowIso, changefreq: 'daily', priority: '0.95' },
+    { loc: `${baseUrl}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.90' },
+    { loc: `${baseUrl}/courses`, lastmod: nowIso, changefreq: 'weekly', priority: '0.90' },
+    { loc: `${baseUrl}/tools`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
+    { loc: `${baseUrl}/games`, lastmod: nowIso, changefreq: 'monthly', priority: '0.70' },
+    { loc: `${baseUrl}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/privacy`, lastmod: nowIso, changefreq: 'yearly', priority: '0.40' },
     { loc: `${baseUrl}/games/code-ai-games.html`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
     ...['codeai-audfix','codeai-b64','codeai-compress','codeai-converter','codeai-cycle','codeai-htmled','codeai-img2pdf','codeai-pdf','codeai-pdfcomp','codeai-pdfimg','codeai-pdftext','codeai-pomo','codeai-pyexp','codeai-qr','codeai-recorder','codeai-repeat','codeai-sitemap','codeai-tclean']
       .map((t) => ({ loc: `${baseUrl}/tools/${t}.html`, lastmod: nowIso, changefreq: 'monthly', priority: '0.70' })),

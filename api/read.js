@@ -55,6 +55,15 @@ const live = (x) => x.isPublished !== false && x.status !== 'مسودة' &&
 // hidden from the crawlable pages so the site only lists the courses that are actually running.
 const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
 
+// Old course URLs whose course no longer exists must not 301 into a 404. Send each one to a
+// page that really exists: the merged AI-tools course, or the course list.
+const LEGACY_COURSE_TARGET = {
+  '03_scratch': '/courses',
+  '06_roblox': '/courses',
+  '08_roblox_lua': '/courses',
+  '06_ai_agents': '/courses/05_ai_tools',
+};
+
 // Pull title + body text out of a stored full HTML document.
 function parseDoc(html) {
   html = html || '';
@@ -238,6 +247,7 @@ module.exports = async function handler(req, res) {
   const parts = String(req.query.p || '').split('/').filter(Boolean).map(decodeURIComponent);
   const [kind, a, b] = parts;
   if (kind === 'article' && a) return redirect(res, `/blog/${encodeURIComponent(a)}`);
+  if ((kind === 'course' || kind === 'lesson') && a && LEGACY_COURSE_TARGET[a]) return redirect(res, LEGACY_COURSE_TARGET[a]);
   if (kind === 'course' && a) return redirect(res, `/courses/${encodeURIComponent(a)}`);
   if (kind === 'lesson' && a && b) return redirect(res, `/courses/${encodeURIComponent(a)}/${encodeURIComponent(b)}`);
   try {
