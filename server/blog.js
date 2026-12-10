@@ -229,7 +229,7 @@ if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textCo
 function fixOldLinks(s) {
   return String(s || '')
     .replace(/(?:https?:\/\/(?:www\.)?eslamatef-sepia\.vercel\.app)?\/read\/article\/([A-Za-z0-9_-]+)/g, '/blog/$1')
-    .replace(/(?:https?:\/\/(?:www\.)?eslamatef-sepia\.vercel\.app)?\/read\/course\/([A-Za-z0-9_-]+)/g, '/courses/$1');
+    .replace(/(?:https?:\/\/(?:www\.)?eslamatef-sepia\.vercel\.app)?\/read\/course\/[A-Za-z0-9_-]+/g, '/courses');
 }
 
 module.exports = async function handler(req, res) {
