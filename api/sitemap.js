@@ -65,6 +65,11 @@ module.exports = async function handler(req, res) {
     { loc: `${baseUrl}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
     { loc: `${baseUrl}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
     { loc: `${baseUrl}/privacy`, lastmod: nowIso, changefreq: 'yearly', priority: '0.40' },
+    { loc: `${baseUrl}/curricula`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
+    { loc: `${baseUrl}/lessons`, lastmod: nowIso, changefreq: 'weekly', priority: '0.75' },
+    { loc: `${baseUrl}/quiz`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/challenge`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/profile`, lastmod: nowIso, changefreq: 'monthly', priority: '0.50' },
     { loc: `${baseUrl}/games/code-ai-games.html`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
     ...['codeai-audfix','codeai-b64','codeai-compress','codeai-converter','codeai-cycle','codeai-htmled','codeai-img2pdf','codeai-pdf','codeai-pdfcomp','codeai-pdfimg','codeai-pdftext','codeai-pomo','codeai-pyexp','codeai-qr','codeai-recorder','codeai-repeat','codeai-sitemap','codeai-tclean']
       .map((t) => ({ loc: `${baseUrl}/tools/${t}.html`, lastmod: nowIso, changefreq: 'monthly', priority: '0.70' })),
