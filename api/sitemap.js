@@ -96,15 +96,8 @@ module.exports = async function handler(req, res) {
 
       const updatedTime = doc.updateTime || nowIso;
 
-      // Add Course URL
-      urlEntries.push({
-        loc: `${baseUrl}/courses/${encodeURIComponent(courseId)}`,
-        lastmod: updatedTime,
-        changefreq: 'weekly',
-        priority: '0.90',
-      });
-
-      // Add Each Lesson URL inside the course
+      // A course is public only once it has at least one published lesson: an empty course
+      // page is a thin page, so it stays out of the sitemap until its first lesson publishes.
       const lessonsList = fields.lessons && fields.lessons.arrayValue && fields.lessons.arrayValue.values
         ? fields.lessons.arrayValue.values
         : [];
@@ -130,6 +123,16 @@ module.exports = async function handler(req, res) {
           lastmod: updatedTime,
           changefreq: 'weekly',
           priority: '0.85',
+        });
+      }
+
+      // Course URL, only when the course has at least one published lesson
+      if (urlEntries.some((u) => u.loc.startsWith(`${baseUrl}/courses/${encodeURIComponent(courseId)}/`))) {
+        urlEntries.push({
+          loc: `${baseUrl}/courses/${encodeURIComponent(courseId)}`,
+          lastmod: updatedTime,
+          changefreq: 'weekly',
+          priority: '0.90',
         });
       }
     }

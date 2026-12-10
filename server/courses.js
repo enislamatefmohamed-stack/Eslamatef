@@ -121,9 +121,17 @@ module.exports = async function handler(req, res) {
     body: '<style>.emp{max-width:600px;margin:60px auto;text-align:center;padding:0 14px}</style><div class="emp"><h2>الصفحة غير موجودة</h2><p><a class="btn cy" href="/courses">كل الكورسات</a></p></div>' }), 'no-store');
   try {
     if (!cid) {
-      const items = COURSES.filter((c) => !HIDDEN.has(c.id));
+      // A course is listed only when it has at least one published lesson, so a course
+      // goes live by itself the moment its first lesson is published - no code change.
+      const docs = await Promise.all(COURSES.map((c) => getOne(c.id).catch(() => null)));
+      const pub = new Set();
+      COURSES.forEach((c, i) => {
+        const d = docs[i];
+        if (d && live(d) && (d.lessons || []).some((l) => l && l.id && live(l) && hasVideo(l))) pub.add(c.id);
+      });
+      const items = COURSES.filter((c) => !HIDDEN.has(c.id) && pub.has(c.id));
       const cards = items.map((c, i) => `<article class="cc"><div class="im">${imgTag(c.image, c.title, 640, 360, i === 0)}<span class="nb">${c.n}</span><span class="st" style="background:${c.open ? '#0284C7' : '#334155'}">${c.open ? 'متاح الآن بالكامل ' : 'قريباً ⏳'}</span></div><div class="tx"><div class="ca" style="color:${c.color}">${esc(c.category)}</div><h3>${esc(c.title)}</h3><p class="ds">${esc(c.desc)}</p>${c.open ? `<a class="bt" href="${courseHref(c.id)}">تصفح الكورس وابدأ المشاهدة </a>` : '<span class="soon">⏳ قريباً</span>'}</div></article>`).join('');
-      const body = `<style>${CSS}</style><section class="ch1"><div class="bx"><span class="tag">المسارات البرمجية المعتمدة (5 كورسات تخصصية متدرجة)</span><h1>كورسات أكاديمية Eslam Atef | Code &amp; AI</h1><p>منهج عملي تطبيقي متدرج ينقل طفلك من فهم أساسيات التكنولوجيا حتى احتراف لغات البرمجة والذكاء الاصطناعي وصناعة الألعاب خطوة بخطوة.</p></div></section><div class="cg">${cards}</div>`;
+      const body = `<style>${CSS}</style><section class="ch1"><div class="bx"><span class="tag">المسارات البرمجية المعتمدة (${items.length === 1 ? 'كورس تخصصي' : items.length + ' كورسات تخصصية'} متدرجة)</span><h1>كورسات أكاديمية Eslam Atef | Code &amp; AI</h1><p>منهج عملي تطبيقي متدرج ينقل طفلك من فهم أساسيات التكنولوجيا حتى احتراف لغات البرمجة والذكاء الاصطناعي وصناعة الألعاب خطوة بخطوة.</p></div></section><div class="cg">${cards}</div>`;
       return send(res, 200, page({ host, path: '/courses', current: '/courses', body,
         title: 'كورسات أكاديمية Eslam Atef | Code & AI',
         description: 'منهج عملي متدرج ينقل طفلك من أساسيات التكنولوجيا حتى احتراف البرمجة والذكاء الاصطناعي خطوة بخطوة مع م. إسلام عاطف.',
@@ -134,6 +142,7 @@ module.exports = async function handler(req, res) {
     if (!c || !live(c)) return notFound();
     const off = COURSES.find((o) => o.id === cid);
     const lessons = (c.lessons || []).filter((l) => l && l.id && live(l) && hasVideo(l));
+    if (!lessons.length) return notFound(); // not published yet: no public page until lessons exist
     const title = (off && off.title) || c.title || 'الكورس';
     const crumbs = `<div class="cr"><a href="/">الرئيسية</a> / <a href="/courses">الكورسات</a>`;
     if (!lid) {

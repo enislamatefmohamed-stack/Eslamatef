@@ -55,14 +55,10 @@ const live = (x) => x.isPublished !== false && x.status !== 'مسودة' &&
 // hidden from the crawlable pages so the site only lists the courses that are actually running.
 const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
 
-// Old course URLs whose course no longer exists must not 301 into a 404. Send each one to a
-// page that really exists: the merged AI-tools course, or the course list.
-const LEGACY_COURSE_TARGET = {
-  '03_scratch': '/courses',
-  '06_roblox': '/courses',
-  '08_roblox_lua': '/courses',
-  '06_ai_agents': '/courses/05_ai_tools',
-};
+// Old course URLs whose course is no longer public must not 301 into a 404. Their lesson URLs
+// go to the course list; every old course URL itself goes to /courses.
+const LEGACY_COURSES = new Set(['03_scratch', '06_roblox', '08_roblox_lua', '06_ai_agents',
+  '02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity']);
 
 // Pull title + body text out of a stored full HTML document.
 function parseDoc(html) {
@@ -247,14 +243,14 @@ module.exports = async function handler(req, res) {
   const parts = String(req.query.p || '').split('/').filter(Boolean).map(decodeURIComponent);
   const [kind, a, b] = parts;
   if (kind === 'article' && a) return redirect(res, `/blog/${encodeURIComponent(a)}`);
-  if ((kind === 'course' || kind === 'lesson') && a && LEGACY_COURSE_TARGET[a]) return redirect(res, LEGACY_COURSE_TARGET[a]);
-  if (kind === 'course' && a) return redirect(res, `/courses/${encodeURIComponent(a)}`);
-  if (kind === 'lesson' && a && b) return redirect(res, `/courses/${encodeURIComponent(a)}/${encodeURIComponent(b)}`);
+  if (kind === 'course' && a) return redirect(res, '/courses');
+  if (kind === 'lesson' && a && b) return redirect(res, LEGACY_COURSES.has(a) ? '/courses' : `/courses/${encodeURIComponent(a)}/${encodeURIComponent(b)}`);
   try {
     if (!kind) {
       const [arts, courses] = await Promise.all([list('articles'), list('courses')]);
       const A = arts.filter(live).sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)));
-      const C = courses.filter(live).filter((c) => !HIDDEN_COURSES.has(c._id)).sort((x, y) => String(x.number).localeCompare(String(y.number)));
+      const C = courses.filter(live).filter((c) => !HIDDEN_COURSES.has(c._id))
+        .filter((c) => (c.lessons || []).some((l) => l && l.id && live(l))).sort((x, y) => String(x.number).localeCompare(String(y.number)));
       const cardC = (c) => `<a class="card" href="/courses/${encodeURIComponent(c._id)}">${c.image ? `<img loading="lazy" src="${esc(assetUrl(c.image))}" alt="${esc(c.title)}">` : ''}<div class="b">${c.category ? `<span class="tag">${esc(c.category)}</span>` : ''}<h3>${esc(c.title)}</h3><p>${esc((c.desc || '').slice(0, 110))}</p></div></a>`;
       const cardA = (x) => `<a class="card" href="/blog/${encodeURIComponent(x._id)}">${(x.imageUrl || x.image) ? `<img loading="lazy" decoding="async" width="1672" height="941" src="${esc(assetUrl(x.imageUrl || x.image))}" alt="${esc(x.title)}">` : ''}<div class="b">${x.category ? `<span class="tag">${esc(x.category)}</span>` : ''}<h3>${esc(x.title)}</h3></div></a>`;
       const hero = heroBlock('تعلّم البرمجة والذكاء الاصطناعي <em>خطوة بخطوة</em>', 'كورسات ومقالات وألعاب وأدوات مجانية للأطفال والمبتدئين، من أساسيات الحاسب والتفكير المنطقي إلى بايثون والذكاء الاصطناعي، مع م. إسلام عاطف.',
@@ -286,7 +282,8 @@ ${relatedBlock(related)}</main>`;
     }
     if ((kind === 'course' && a) || (kind === 'lesson' && a && b)) {
       const courses = await list('courses');
-      const c = courses.find((y) => y._id === a && live(y) && !HIDDEN_COURSES.has(y._id));
+      const c = courses.find((y) => y._id === a && live(y) && !HIDDEN_COURSES.has(y._id)
+        && (y.lessons || []).some((l) => l && l.id && live(l)));
       if (!c) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
       const lessons = (c.lessons || []).filter((l) => l && l.id && live(l));
       const lessonLinks = lessons.map((l) => `<li><a href="/read/lesson/${encodeURIComponent(a)}/${encodeURIComponent(l.id)}">${esc(l.title)}</a></li>`).join('');
