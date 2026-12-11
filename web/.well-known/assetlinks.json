@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.eslamatef.codeai",
+    "sha256_cert_fingerprints": ["7FE567C6F401B73DEED9AAF1B772DFCC24DDF63B2D5BC76C88F1EDE1810F0398"]
+  }
+}]
