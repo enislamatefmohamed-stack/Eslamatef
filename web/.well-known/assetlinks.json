@@ -1,8 +1,14 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.eslamatef.codeai",
-    "sha256_cert_fingerprints": ["7FE567C6F401B73DEED9AAF1B772DFCC24DDF63B2D5BC76C88F1EDE1810F0398"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.eslamatef.codeai",
+      "sha256_cert_fingerprints": [
+        "7F:E5:67:C6:F4:01:B7:3D:EE:D9:AA:F1:B7:72:DF:CC:24:DD:F6:3B:2D:5B:C7:6C:88:F1:ED:E1:81:0F:03:98"
+      ]
+    }
   }
-}]
+]
