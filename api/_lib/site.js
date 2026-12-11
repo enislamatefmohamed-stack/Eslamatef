@@ -32,8 +32,9 @@ const pick = (d, fields) => { if (!fields || !fields.length) return d; const o =
 // re-reads articles and courses once (about 35 reads) and keeps them in memory for the next hour.
 // If Firestore is unavailable it keeps the snapshot it has, and tries again an hour later.
 let lastTry = 0;
+const SNAP_TTL = 600e3; // 10 minutes: a new article or course reaches the list pages without a deploy
 async function refreshSnap() {
-  if (!SNAP || Date.now() - lastTry < 3600e3 || Date.now() - Date.parse(SNAP.generatedAt || 0) < 3600e3) return;
+  if (!SNAP || Date.now() - lastTry < SNAP_TTL || Date.now() - Date.parse(SNAP.generatedAt || 0) < SNAP_TTL) return;
   lastTry = Date.now();
   try {
     const next = { ...SNAP };
@@ -51,15 +52,22 @@ async function list(col, fields, opt) {
   if (SNAP && Array.isArray(SNAP[col]) && !(opt && opt.live)) return SNAP[col].map((d) => pick(d, fields));
   return listLive(col, fields);
 }
-// One document by id: snapshot first, one live read only when the id is not in it yet.
-async function getDoc(col, id) {
-  await refreshSnap();
-  if (SNAP && Array.isArray(SNAP[col])) { const d = SNAP[col].find((x) => x._id === id); if (d) return d; }
+// One document by id. Default: the snapshot first, one live read only when the id is not in it yet.
+// { live: true } reads the document from Firestore and falls back to the snapshot if that fails, so
+// an edit in the database shows on the page itself without waiting for a new snapshot or a deploy.
+async function getDoc(col, id, opt) {
+  const fromSnap = async () => {
+    await refreshSnap();
+    if (!SNAP || !Array.isArray(SNAP[col])) return null;
+    return SNAP[col].find((x) => x._id === id) || null;
+  };
+  if (!(opt && opt.live)) { const d = await fromSnap(); if (d) return d; }
   try {
     const r = await fetch(`${BASE}/${col}/${encodeURIComponent(id)}?key=${KEY}`);
-    if (!r.ok) return null;
-    const j = await r.json(); const o = obj(j.fields || {}); o._id = id; return o;
-  } catch (e) { return null; }
+    if (r.ok) { const j = await r.json(); const o = obj(j.fields || {}); o._id = id; return o; }
+    if (r.status === 404) return null;
+  } catch (e) { /* Firestore unreachable: fall back to the snapshot below */ }
+  return fromSnap();
 }
 async function listLive(col, fields, strict) {
   const out = []; let token = '';
@@ -313,6 +321,8 @@ var fb=d.querySelector('.fab');if(fb){var ft;addEventListener('scroll',function(
 })();`;
 
 const CACHE = 'public, max-age=0, must-revalidate, s-maxage=600, stale-while-revalidate=60';
+// Pages that read their document live use a short edge cache so an edit reaches visitors in about a minute.
+const SHORT_CACHE = 'public, max-age=0, must-revalidate, s-maxage=60, stale-while-revalidate=240';
 
 function page({ host, path, title, description, body, current, ld, image, preload, extraJs, noFab }) {
   const url = `https://${host}${path}`;
@@ -355,4 +365,4 @@ function send(res, code, html, cache) {
   res.end(html);
 }
 
-module.exports = { esc, list, getDoc, live, thumb, original, page, send, ICON, CACHE, waLink, PROJECT, KEY };
+module.exports = { esc, list, getDoc, live, thumb, original, page, send, ICON, CACHE, SHORT_CACHE, waLink, PROJECT, KEY };

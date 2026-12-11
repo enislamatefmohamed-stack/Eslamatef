@@ -15,6 +15,7 @@ function val(f) {
   return undefined;
 }
 const getOne = (id) => getDoc('courses', id);
+const getOneLive = (id) => getDoc('courses', id, { live: true }); // the course page shows a database edit at once
 
 const HIDDEN = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
 const COURSES = [
@@ -138,7 +139,7 @@ module.exports = async function handler(req, res) {
         preload: items[0] ? `<link rel="preload" as="image" href="${esc(thumb(items[0].image))}" fetchpriority="high">` : '' }));
     }
     if (HIDDEN.has(cid)) return notFound();
-    const c = await getOne(cid);
+    const c = await getOneLive(cid);
     if (!c || !live(c)) return notFound();
     const off = COURSES.find((o) => o.id === cid);
     const lessons = (c.lessons || []).filter((l) => l && l.id && live(l) && hasVideo(l));

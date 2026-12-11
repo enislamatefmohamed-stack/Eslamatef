@@ -1,6 +1,6 @@
 // api/blog.js  -  Phase B: the articles list (/blog, /articles) and one article (/blog?id=ID, /blog/ID).
 // Server-rendered from Firestore, same data as the Flutter articles page.
-const { esc, list, getDoc, live, thumb, original, page, send, PROJECT, KEY, CACHE } = require('../api/_lib/site');
+const { esc, list, getDoc, live, thumb, original, page, send, PROJECT, KEY, CACHE, SHORT_CACHE } = require('../api/_lib/site');
 
 const DOC = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/articles`;
 const F = ['title', 'category', 'imageUrl', 'image', 'thumbnail', 'cover', 'displayOrder', 'order', 'createdAt', 'summary', 'isPublished', 'status', 'scheduledPublishDate'];
@@ -16,7 +16,7 @@ function val(f) {
   if ('mapValue' in f) { const o = {}; const m = f.mapValue.fields || {}; for (const k in m) o[k] = val(m[k]); return o; }
   return undefined;
 }
-const getOne = (id) => getDoc('articles', id);
+const getOne = (id) => getDoc('articles', id, { live: true }); // the article page shows a database edit at once
 
 const num = (v, d) => (typeof v === 'number' ? v : d);
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -288,7 +288,7 @@ ${head}${art}</main>${rel}`;
       title: `${x.title || 'مقال'} | منصة إسلام عاطف`,
       description: String(x.summary || d.text).slice(0, 155),
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: x.title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } },
-    }), CACHE);
+    }), SHORT_CACHE);
   } catch (e) {
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
