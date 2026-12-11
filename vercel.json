@@ -127,6 +127,10 @@
       "dest": "/recording/index.html"
     },
     {
+      "src": "^/app/?$",
+      "dest": "/api/site.js?p=pages&page=app"
+    },
+    {
       "handle": "filesystem"
     }
   ],
