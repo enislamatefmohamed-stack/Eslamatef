@@ -253,9 +253,54 @@ function privacyBody(host) {
 }
 
 // ---------------------------------------------------------------- handler
+
+function appBody(host) {
+  const ver = '2.0.0';
+  const apk = 'https://github.com/enislamatefmohamed-stack/Eslamatef/releases/download/v2.0.0/4-CodeAI-2.0.0.apk';
+  const feats = [
+    ['book', '#00E5FF', 'نفس الموقع بالكامل', 'كل صفحات المنصة: الكورسات والدروس والمقالات والأدوات والألعاب والاختبارات — مفيش أي فرق بين التطبيق والموقع.'],
+    ['rocket', '#10B981', 'تحديث تلقائي', 'أي جديد ينزل على الموقع يظهر في التطبيق على طول، والتطبيق نفسه بيقولك لو فيه نسخة أحدث ويحدّث نفسه من جواه.'],
+    ['star', '#F59E0B', 'مجاني بالكامل', 'بدون أي دفع أو اشتراك أو إعلانات. تحميل مجاني للجميع.'],
+    ['users', '#818CF8', 'دخول بحساب جوجل', 'تسجيل الدخول بحساب جوجل عادي، وتفضل مسجّل دخول بعد كده.'],
+  ];
+  const steps = [
+    ['01', 'نزّل ملف التطبيق', 'اضغط زرار التحميل، ملف APK هينزل على الموبايل.'],
+    ['02', 'اسمح بالتسطيب', 'لو ظهر تحذير «تطبيقات من مصادر غير معروفة» اسمح للمتصفح أو واتساب إنه يسطّب التطبيق.'],
+    ['03', 'افتح وابدأ', 'أيقونة Code & AI هتظهر على الشاشة، افتحها وهتلاقي كل حاجة زي الموقع.'],
+  ];
+  return `<style>${CSS}</style>
+<main class="wrap">
+<div class="ctr"><span class="pill2">${I.ok} تطبيق الأندرويد</span>
+<h1 class="h1">منصة Code &amp; AI على موبايلك.. تطبيق كامل</h1>
+<p class="lead">نفس الموقع بكل صفحاته ودروسه وأدواته، جوه تطبيق سريع بيفتح على طول، ومجاني بالكامل بدون أي دفع أو اشتراك.</p></div>
+
+<div class="crd sect" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center">
+<img src="/icons/Icon-192.png" alt="تطبيق Eslam Atef | Code &amp; AI" width="88" height="88" style="border-radius:22px;box-shadow:0 8px 24px rgba(2,132,199,.25)">
+<div style="flex:1;min-width:200px;text-align:start">
+<b style="display:block;font-size:18px;font-weight:900">Code &amp; AI — تطبيق الأندرويد</b>
+<span style="color:var(--mut);font-size:13px;line-height:1.9;display:block">الإصدار ${ver} · 1.9 ميجا · أندرويد 5.0 وأحدث</span>
+</div>
+<a class="btn2 cy" href="${apk}" download style="text-decoration:none">${I.rocket} تحميل التطبيق (APK)</a>
+</div>
+
+<section class="sect"><h2 class="h2">ليه تنزّل التطبيق؟</h2><p class="h2s">كل حاجة موجودة في الموقع، بس على الشاشة الرئيسية بتاعة موبايلك.</p>
+<div class="gr two">${feats.map(([i, c, t, d]) => `<div class="pil"><div class="ic" style="background:${c}1F;color:${c}">${I[i]}</div><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div></section>
+
+<section class="sect"><h2 class="h2">التسطيب في ٣ خطوات</h2><p class="h2s">دقيقة واحدة ويبقى التطبيق جاهز على موبايلك.</p>
+<div class="gr two">${steps.map(([n, t, d]) => `<div class="stp"><i>${n}</i><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
+
+<section class="sect"><h2 class="h2">تحديثات التطبيق</h2><p class="h2s">مش محتاج تنزّل ملف جديد كل مرة.</p>
+<div class="crd"><p style="margin:0;font-size:13.5px;line-height:1.9;color:var(--mut2)">التطبيق بيقرأ آخر إصدار منشور من المنصة أول ما يفتح. لو فيه نسخة أحدث، بيظهر لك زرار «تحديث الآن» وينزّل الملف ويسطّبه من جوه التطبيق. أول مرة بس هتحتاج تسمح للتطبيق إنه يسطّب تطبيقات من الإعدادات، وبعدها التحديثات بتمشي لوحدها.</p></div></section>
+
+<div class="cta"><b>التطبيق مجاني بالكامل</b><p>بدون اشتراك ولا إعلانات. نزّله وابدأ من أي مكان.</p>
+<a class="btn2 cy" href="${apk}" download style="text-decoration:none">${I.rocket} تحميل التطبيق (APK)</a></div>
+</main>`;
+}
+
 const PAGES = {
   about: { title: 'من نحن — رسالتنا ورؤيتنا | منصة إسلام عاطف', desc: 'أكاديمية إسلام عاطف | Code & AI: نبني عقول الغد البرمجية ونصنع رواد الذكاء الاصطناعي. رسالتنا، ركائزنا، ورحلة الطالب معنا خطوة بخطوة.', body: aboutBody },
   contact: { title: 'تواصل معنا — قنوات الدعم الفني المباشر | منصة إسلام عاطف', desc: 'تواصل مع م. إسلام عاطف وفريق أكاديمية Eslam Atef | Code & AI عبر واتساب أو تيليجرام أو البريد الإلكتروني، أو أرسل استفسارك مباشرة من النموذج.', body: contactBody },
+  app: { title: 'تطبيق الأندرويد — منصة Code & AI على موبايلك', desc: 'نزّل تطبيق Eslam Atef | Code & AI للأندرويد: نفس الموقع بكل صفحاته ودروسه وأدواته، مجاني بالكامل، وبيحدّث نفسه تلقائيًا.', body: appBody },
   privacy: { title: 'سياسة الاستخدام والخصوصية | منصة إسلام عاطف', desc: 'سياسة الاستخدام والخصوصية لأكاديمية Eslam Atef | Code & AI: حماية خصوصية الأطفال، أمان الحسابات، حقوق الملكية الفكرية، والتخزين المحلي.', body: privacyBody },
 };
 
