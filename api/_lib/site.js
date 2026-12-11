@@ -256,6 +256,7 @@ const ICON = {
   info: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg>',
   policy: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.500 3.800 10.700 9 12 5.200-1.300 9-6.500 9-12V5l-9-4z"/></svg>',
   support: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-6v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9z"/></svg>',
+  app: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm-5 21a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 18H7V4h10v14z"/></svg>',
   play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.500v-9l7 4.500-7 4.500z"/></svg>',
   book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.8L9 9V4z"/></svg>',
   hat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.900V17h2V9L12 3zM5 13.200v4L12 21l7-3.800v-4L12 17l-7-3.800z"/></svg>',
@@ -271,11 +272,11 @@ const SOCIAL = [
 ];
 const socials = () => `<div class="soc">${SOCIAL.map(([u, c, i, t]) => `<a href="${u}" target="_blank" rel="noopener" style="background:${c}" aria-label="${t}" title="${t}">${i}</a>`).join('')}</div>`;
 
-const NAV = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools']];
+const NAV = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app']];
 const DRAWER = [['الرئيسية', '/', ICON.home], ['الكورسات', '/courses', ICON.school], ['المقالات', '/blog', ICON.article],
-  ['الألعاب', '/games', ICON.game], ['الأدوات', '/tools', ICON.tool], ['من نحن', '/about', ICON.info],
+  ['الألعاب', '/games', ICON.game], ['الأدوات', '/tools', ICON.tool], ['التطبيق', '/app', ICON.app], ['من نحن', '/about', ICON.info],
   ['سياسة الاستخدام', '/privacy', ICON.policy], ['تواصل معنا', '/contact', ICON.support]];
-const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
+const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
 
 function header(current, hideAccount) {
   return `<header class="top"><div class="in">
