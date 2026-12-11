@@ -71,6 +71,19 @@ module.exports = async function handler(req, res) {
 <h1>كل اللي طفلك محتاجه في التكنولوجيا،<br><em>في اشتراك واحد.</em></h1>
 <p>من أساسيات علوم الحاسب والتفكير المنطقي، إلى بايثون وهندسة وكلاء الذكاء الاصطناعي. منهج تطبيقي ومتابعة فردية حية خطوة بخطوة من الصفر حتى الاحتراف مع م. إسلام عاطف.</p>
 <div class="acts"><a class="btn cy" href="${waLink('السلام عليكم م. إسلام، أريد الاشتراك في كورسات الأكاديمية ومعرفة باقات الاشتراك المتاحة.')}" target="_blank" rel="noopener">اشترك وابدأ التعلّم</a><a class="btn ol" href="/courses">استكشف الكورسات الـ 5 ←</a></div></div></section>
+<section class="apppromo" aria-label="تطبيق Code &amp; AI"><style>
+.apppromo{max-width:1180px;margin:22px auto 0;padding:0 14px}
+.ap-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-decoration:none;background:linear-gradient(135deg,#032C6A,#0284C7);border-radius:18px;padding:16px;color:#fff;box-shadow:0 12px 28px rgba(2,132,199,.28)}
+.ap-card .ap-ic{width:66px;height:66px;border-radius:16px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.28);background:#fff}
+.ap-card .ap-tx{flex:1;min-width:170px}
+.ap-card .ap-tx b{display:block;font-size:16px;font-weight:900;line-height:1.5}
+.ap-card .ap-tx span{display:block;font-size:12.5px;line-height:1.8;opacity:.92;margin-top:2px}
+.ap-card .ap-cta{flex:none;background:#00E5FF;color:#032C6A;font-weight:900;font-size:13.5px;padding:12px 18px;border-radius:12px;white-space:nowrap}
+@media(max-width:560px){.ap-card{gap:12px}.ap-card .ap-ic{width:56px;height:56px;border-radius:14px}.ap-card .ap-cta{flex:1 1 100%;text-align:center;margin-top:2px}}
+</style>
+<a class="ap-card" href="/app"><img class="ap-ic" src="/icons/Icon-192.png" alt="تطبيق Code &amp; AI" width="66" height="66" loading="lazy">
+<span class="ap-tx"><b>تطبيق Code &amp; AI على موبايلك</b><span>نفس الموقع بالكامل — كورسات ومقالات وأدوات وألعاب — مجاني، وبيحدّث نفسه تلقائيًا.</span></span>
+<span class="ap-cta">تحميل التطبيق</span></a></section>
 <section class="trust"><div class="bx">
 <div class="m">${ICON.school}<b>5</b><span>كورسات تخصصية متدرجة من الصفر</span></div>
 <div class="m">${ICON.video}<b>+500</b><span>ساعة تدريب تفاعلية عبر Zoom</span></div>
