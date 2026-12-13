@@ -18,6 +18,20 @@ cp -r web/. build/web/
 mkdir -p build/web/assets
 cp -r assets build/web/assets/
 
+# The exam players and their question banks live in the academy Drive folder. Copy them into the
+# deployment so /exams/files/<name> is a plain static file; the ids are in server/data/exams.json.
+mkdir -p build/web/exams/files
+node -e '
+const rows = require("./server/data/exams.json").exams;
+for (const e of rows) {
+  if (e.drive && e.drive.html) console.log(e.drive.html + " " + e.file + ".html");
+  if (e.drive && e.drive.json) console.log(e.drive.json + " " + e.file + ".json");
+}' | while read -r id name; do
+  curl -sSL --max-time 90 "https://drive.usercontent.google.com/download?id=$id&export=download" \
+    -o "build/web/exams/files/$name" || rm -f "build/web/exams/files/$name"
+done
+echo "exams copied: $(ls build/web/exams/files | wc -l)"
+
 # Small WebP copies of the big card images. scripts/thumbs.js writes build/web/t/...
 node scripts/thumbs.js build/web || true
 

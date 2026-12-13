@@ -235,6 +235,9 @@ html[data-theme=dark] .tag{color:var(--cy)}
 .np h4{margin:0 0 12px;font-size:16px;font-weight:800}
 .np .nt{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
 .np .nt b{display:block;font-size:14px}
+/* The exams link joins the desktop nav only where there is room for a sixth item. */
+.dnav a[href="/exams"]{display:none}
+@media(min-width:1180px){.dnav a[href="/exams"]{display:block}}
 `;
 
 const ICON = {
@@ -253,6 +256,7 @@ const ICON = {
   article: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
   game: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2v2zm4.500 2a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3-3a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg>',
   tool: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.700 19 13.600 9.900a5.500 5.500 0 0 0-7.400-6.700l3.500 3.500-2.800 2.800L3.400 6a5.500 5.500 0 0 0 6.700 7.400l9.100 9.100 3.500-3.500z"/></svg>',
+  quiz: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2h6v3H9zM8 11l2 2 4-4M8 17h8"/></svg>',
   info: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01" stroke-linecap="round"/></svg>',
   policy: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.500 3.800 10.700 9 12 5.200-1.300 9-6.500 9-12V5l-9-4z"/></svg>',
   support: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4v1h-6v2h6a3 3 0 0 0 3-3V10a9 9 0 0 0-9-9z"/></svg>',
@@ -272,11 +276,12 @@ const SOCIAL = [
 ];
 const socials = () => `<div class="soc">${SOCIAL.map(([u, c, i, t]) => `<a href="${u}" target="_blank" rel="noopener" style="background:${c}" aria-label="${t}" title="${t}">${i}</a>`).join('')}</div>`;
 
-const NAV = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app']];
+const NAV = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الاختبارات', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app']];
 const DRAWER = [['الرئيسية', '/', ICON.home], ['الكورسات', '/courses', ICON.school], ['المقالات', '/blog', ICON.article],
+  ['الاختبارات', '/exams', ICON.quiz],
   ['الألعاب', '/games', ICON.game], ['الأدوات', '/tools', ICON.tool], ['التطبيق', '/app', ICON.app], ['من نحن', '/about', ICON.info],
   ['سياسة الاستخدام', '/privacy', ICON.policy], ['تواصل معنا', '/contact', ICON.support]];
-const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
+const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الاختبارات', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
 
 function header(current, hideAccount) {
   return `<header class="top"><div class="in">

@@ -75,6 +75,22 @@
       "dest": "/api/site.js?p=pages&page=privacy"
     },
     {
+      "src": "^/exams/files/(.*)$",
+      "dest": "/exams/files/$1"
+    },
+    {
+      "src": "^/exams/?$",
+      "dest": "/api/site.js?p=exams"
+    },
+    {
+      "src": "^/exams/([^/]+)/?$",
+      "dest": "/api/site.js?p=exams&grade=$1"
+    },
+    {
+      "src": "^/exams/([^/]+)/([^/]+)/?$",
+      "dest": "/api/site.js?p=exams&grade=$1&subject=$2"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },
