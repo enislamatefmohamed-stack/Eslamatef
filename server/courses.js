@@ -20,11 +20,9 @@ const getOneLive = (id) => getDoc('courses', id, { live: true }); // the course 
 const HIDDEN = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
 const COURSES = [
   { id: '01_cs_fundamentals', n: '01', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', open: true, color: '#00E5FF', image: 'assets/images/courses/course_01.png', desc: 'المدخل الشامل لفهم ما بداخل الكمبيوتر، كيفية عمل الإنترنت والشبكات، الأمان الرقمي، ومدخل الخوارزميات والتفكير البرمجي.' },
-  { id: '02_algorithms', n: '02', title: 'كورس الخوارزميات والتفكير المنطقي', category: 'تفكير حسابي ومنطقي', color: '#8B5CF6', image: 'assets/images/courses/course_02.png', desc: 'تطوير العقلية المنطقية والتفكير الحسابي، تفكيك المسائل المعقدة، وخوارزميات البحث والترتيب.' },
-  { id: '04_python', n: '03', title: 'كورس لغة بايثون للأطفال واليافعين', category: 'لغات العصر البرمجية', color: '#10B981', image: 'assets/images/courses/course_04.png', desc: 'الانتقال لكتابة الكود النصي الحقيقي، المتغيرات، الشروط، الحلقات، وبناء برامج وألعاب تفاعلية.' },
-  { id: '05_ai_tools', n: '04', title: 'الذكاء الاصطناعي والأدوات والوكلاء', category: 'تقنيات المستقبل', color: '#0D9488', image: 'assets/images/courses/course_05.png', desc: 'استخدام أدوات الذكاء الاصطناعي وكتابة الأوامر بشكل احترافي، وبناء وكلاء أذكياء.' },
-  { id: '07_cybersecurity', n: '05', title: 'كورس الهاكر الأخلاقي', category: 'أمان وحماية الأنظمة', color: '#EF4444', image: 'assets/images/courses/course_07.png', desc: 'مدخل الاختبار الأخلاقي للأنظمة: كيف يفكر الهاكر الأخلاقي، وكيف تُكتشف الثغرات وتُحمى البيانات داخل إطار قانوني وأخلاقي.' },
 ];
+// Courses that are not published on YouTube yet: no page on the site, and an old link goes back to /courses.
+const RETIRED = new Set(['02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity', '03_scratch', '08_roblox_lua', '06_ai_agents', '06_roblox']);
 
 function parseDoc(html) {
   html = html || '';
@@ -118,6 +116,7 @@ module.exports = async function handler(req, res) {
   const q = req.query || {};
   const cid = q.course || q.courseId || q.c || q.id || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id') || '';
   const lid = q.lesson || q.lessonId || q.l || u.searchParams.get('lesson') || u.searchParams.get('lessonId') || u.searchParams.get('l') || '';
+  if (cid && RETIRED.has(cid)) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
   const notFound = () => send(res, 404, page({ host, path: '/courses', current: '/courses', title: 'غير موجود', description: '',
     body: '<style>.emp{max-width:600px;margin:60px auto;text-align:center;padding:0 14px}</style><div class="emp"><h2>الصفحة غير موجودة</h2><p><a class="btn cy" href="/courses">كل الكورسات</a></p></div>' }), 'no-store');
   try {
