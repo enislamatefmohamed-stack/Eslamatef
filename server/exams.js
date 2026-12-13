@@ -67,7 +67,7 @@ const GRADES_WITH_EXAMS = GRADES.filter((g) => examsOf(g.slug).length);
 function examCard(e) {
   return `<div class="crd">
 <b style="font-size:16px;font-weight:900">${esc(label(e))}</b>
-<span style="display:block;color:var(--mut);font-size:12.5px;margin:6px 0 14px">${e.questions} سؤال · ${e.minutes} دقيقة · الترم ${e.term === 1 ? 'الأول' : 'الثاني'}</span>
+<span style="display:block;color:var(--mut);font-size:12.5px;margin:6px 0 14px">${e.perAttempt} سؤال في المحاولة · بنك ${e.questions} سؤال · ${e.minutes} دقيقة</span>
 <div class="btns"><a class="btn2 cy" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a><a class="btn2 ol" href="${examPath(e)}">المقال وطريقة الحل</a></div>
 </div>`;
 }
@@ -75,7 +75,7 @@ function examCard(e) {
 function indexBody() {
   const gradeCards = GRADES_WITH_EXAMS.map((g) => {
     const list = examsOf(g.slug);
-    const sub = list.map((e) => `${SUBJECTS[e.subject].name} (${e.questions})`).join(' · ');
+    const sub = list.map((e) => `${SUBJECTS[e.subject].name} (${e.perAttempt} سؤال)`).join(' · ');
     return `<a class="xg" href="/exams/${g.slug}"><b>${esc(g.name)}</b><span>${esc(sub)}</span></a>`;
   }).join('');
   return `<style>${CSS}</style><div class="wrap">
@@ -119,7 +119,7 @@ function articleBody(e) {
   const chapters = e.chapters.length
     ? `<div class="sect">
 <h2 class="h2">اللي بيغطيه الاختبار</h2>
-<p class="h2s">${e.chapters.length} ${e.subject === 'english' ? 'وحدات' : 'دروس/فصول'} من ${esc(e.book)}، وعدد الأسئلة من كل واحدة:</p>
+<p class="h2s">${e.chapters.length} ${e.subject === 'english' ? 'وحدات' : 'دروس/فصول'} من ${esc(e.book)}، وعدد أسئلة البنك من كل واحدة:</p>
 <div class="gr two">${e.chapters.map(([n, c]) => `<div class="xl"><span>${esc(n)}</span><i>${c} سؤال</i></div>`).join('')}</div>
 </div>`
     : '';
@@ -131,9 +131,9 @@ function articleBody(e) {
 <h1 class="h1">${esc(a.title)}</h1>
 <p class="lead" style="margin:0">${esc(a.lead)}</p>
 <div class="stats">
-<div><b>${e.questions}</b><span>سؤال اختيار من متعدد</span></div>
+<div><b>${e.perAttempt}</b><span>سؤال في كل محاولة</span></div>
+<div><b>${e.questions}</b><span>سؤال في البنك</span></div>
 <div><b>${e.minutes}</b><span>دقيقة للمدة</span></div>
-<div><b>${e.chapters.length || '—'}</b><span>${e.subject === 'english' ? 'وحدات' : 'دروس/فصول'} في الاختبار</span></div>
 <div><b>تلقائي</b><span>تصحيح وكشف حلول</span></div>
 </div>
 </div>
@@ -147,7 +147,7 @@ ${chapters}
 <h2 class="h2">نصايح قبل ما تبدأ</h2>
 <div class="crd"><ul class="tips">${tips}</ul></div>
 </div>
-<div class="cta"><b>جاهز تبدأ؟</b><p>${e.questions} سؤال في ${e.minutes} دقيقة، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.</p>
+<div class="cta"><b>جاهز تبدأ؟</b><p>${e.perAttempt} سؤال في ${e.minutes} دقيقة من بنك ${e.questions} سؤال، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.</p>
 <a class="btn2 cy" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ اختبار ${esc(SUBJECTS[e.subject].name)}</a></div>
 </div>`;
 }
