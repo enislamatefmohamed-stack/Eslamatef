@@ -3,6 +3,7 @@ const { esc, list, live, thumb, original, page, send, ICON, waLink } = require('
 const REVIEWS = require('../api/_lib/reviews.json');
 const FAQ = require('../api/_lib/faq.json');
 const HOME_LD = require('../api/_lib/home-ld.json');
+const EX = require('./exams');
 
 // The platform's official courses (same list the app shows). Hidden/removed courses stay out.
 const COURSES = [
@@ -61,6 +62,27 @@ module.exports = async function handler(req, res) {
 
   const reviewCard = (r, i) => `<div class="rc"${i >= 6 ? ' data-x hidden' : ''}><div class="tp"><span class="stars">${stars(r.stars)}</span><span class="q">”</span></div><p>${esc(r.text)}</p><button class="rm" type="button" hidden>اقرأ المزيد</button><div class="who"><span class="av" style="background:${r.color}">${esc(r.initial)}</span><div><b>${esc(r.name)}</b><span>${esc(r.badge)}</span></div></div></div>`;
 
+  // The exams block reads the same list the exams section renders, so it never drifts from it.
+  const exTop = EX.EXAMS.slice(0, 3).map((e) => `<div class="hmx-c">
+<b>${esc(EX.label(e))}</b>
+<span class="hmx-m">${e.questions} سؤال · ${e.minutes} دقيقة · ${e.chapters.length} فصول من كتاب الوزارة</span>
+<div class="hmx-b"><a class="cy2" href="${EX.playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a><a class="ol2" href="${EX.examPath(e)}">المقال وطريقة الحل</a><a class="ol2" href="/exams">كل الاختبارات ←</a></div>
+</div>`).join('');
+  const examsBlock = EX.EXAMS.length ? `<section class="sec" id="exams"><style>
+#exams .hmx{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+#exams .hmx-c{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;text-align:right;display:flex;flex-direction:column;gap:10px}
+#exams .hmx-c b{font-size:16px;font-weight:900}
+#exams .hmx-m{font-size:12.5px;color:var(--mut);font-weight:700}
+#exams .hmx-b{display:flex;flex-wrap:wrap;gap:10px}
+#exams .hmx-b a{border-radius:12px;padding:11px 18px;font-weight:800;font-size:13.5px}
+#exams .hmx-b .cy2{background:var(--cy);color:#070B14}
+#exams .hmx-b .ol2{border:1.6px solid var(--bd);color:var(--ink)}
+@media(min-width:900px){#exams .hmx{display:grid;grid-template-columns:repeat(${Math.min(EX.EXAMS.length, 3)},1fr)}}
+</style>
+${sectionHead('اختبارات إلكترونية', 'اختبر نفسك على منهج الترم الأول', 'اختبارات على منهج كتاب الوزارة، مقسومة صفوف ومواد: مؤقت، خريطة أسئلة، تصحيح تلقائي، وكشف حلول بتوضيح ومصدر لكل سؤال.')}
+<div class="hmx">${exTop}</div></section>
+` : '';
+
   const body = `<main>
 <section class="hero"><picture><source type="image/webp" srcset="/t/assets/images/hero_classroom.webp"><img class="bg" src="/assets/assets/images/hero_classroom.jpg" alt="" width="1000" height="563" fetchpriority="high"></picture>
 <div class="c"><span class="pill">${ICON.verified}<span>أكاديمية Eslam Atef | Code &amp; AI للأجيال القادمة</span></span>
@@ -104,6 +126,7 @@ module.exports = async function handler(req, res) {
 <div class="m">${ICON.video}<b>+500</b><span>ساعة تدريب تفاعلية عبر Zoom</span></div>
 <div class="m">${ICON.bot}<b>+30</b><span>مشروع ولعبة برمجية عملية</span></div>
 <div class="m">${ICON.shield}<b>100%</b><span>متابعة وتقارير دورية مستمرة لولي الأمر</span></div></div></section>
+${examsBlock}
 <section class="sec" id="articles">${sectionHead(' مدونة ومقالات المستقبل', 'أحدث المقالات التقنية والمعرفية التفاعلية', 'مقالات تفاعلية مشوقة مصممة خصيصاً لتبسيط علوم الحاسب والذكاء الاصطناعي للأطفال واليافعين.')}
 <div class="bar"><a class="all g" href="/blog">${ICON.book}<span>تصفح كل المقالات (${A.length || 53}+ مقال) ←</span></a><div class="arr"><button type="button" data-d="1" aria-label="التالي">›</button><button type="button" data-d="-1" aria-label="السابق">‹</button></div></div>
 <div class="sl" data-sl>${aItems.map((it, i) => cardHtml(it, i === 0)).join('')}</div></section>
