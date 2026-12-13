@@ -1,7 +1,9 @@
 // server/exams.js — the «اختبارات» section: grades → subjects → one exam page with its article.
-// The exam player is a plain file under web/exams/files/ (copied from the academy folder), so this
-// page needs no Firestore: the list below is the only data it renders.
+// The exam players are plain files under web/exams/files/ (copied from the academy folder), and the
+// list of exams plus their articles lives in server/data/exams.json (built from those same files),
+// so this page needs no Firestore and one place owns the data.
 const { esc, page, send, CACHE } = require('../api/_lib/site');
+const DATA = require('./data/exams.json');
 
 const CSS = `
 .wrap{max-width:1000px;margin:0 auto;padding:24px 14px 0}
@@ -47,64 +49,9 @@ ul.tips{margin:0;padding-inline-start:18px;color:var(--mut2);font-size:13.5px;li
 @media(min-width:900px){.h1{font-size:31px}.wrap{padding-top:34px}}
 `;
 
-const GRADES = [
-  { slug: 'p3', name: 'تالتة ابتدائي' },
-  { slug: 'p4', name: 'رابعة ابتدائي' },
-  { slug: 'p5', name: 'خامسة ابتدائي' },
-  { slug: 'p6', name: 'سادسة ابتدائي' },
-  { slug: 'prep1', name: 'أولى إعدادي' },
-  { slug: 'prep2', name: 'تانية إعدادي' },
-  { slug: 'prep3', name: 'تالتة إعدادي' },
-];
-
-const SUBJECTS = {
-  arabic: { name: 'عربي' },
-  english: { name: 'إنجليزي' },
-  science: { name: 'علوم' },
-  math: { name: 'رياضيات' },
-  social: { name: 'دراسات' },
-};
-
-// Every published exam. `file` is the pair under web/exams/files/ (<file>.html reads <file>.json).
-const EXAMS = [
-  {
-    grade: 'p5',
-    subject: 'science',
-    term: 1,
-    file: 'science-p5-term1',
-    questions: 100,
-    minutes: 100,
-    book: 'كتاب الوزارة — العلوم، الصف الخامس الابتدائي، الترم الأول',
-    chapters: [
-      ['الفصل الأول: العظام والعضلات', 12],
-      ['الفصل الثاني: التغيرات في الفصول', 11],
-      ['الفصل الثالث: شروط الإنبات', 12],
-      ['الفصل الرابع: شروط النمو', 10],
-      ['الفصل الخامس: من الزهرة إلى الثمرة', 11],
-      ['الفصل السادس: نمو الإنسان والتكاثر', 11],
-      ['الفصل السابع: نمو الحيوانات وتكاثرها', 11],
-      ['الفصل الثامن: تغيرات الطقس', 11],
-      ['الفصل التاسع: دورة الماء', 11],
-    ],
-    article: {
-      title: 'إزاي تحل اختبار العلوم لخامسة ابتدائي في 100 دقيقة',
-      lead: 'الاختبار 100 سؤال اختيار من متعدد على منهج الترم الأول كله، من كتاب الوزارة، مقسوم على 9 فصول. المدة 100 دقيقة، يعني دقيقة واحدة للسؤال في المتوسط. الأسئلة بتتصحح لوحدها، وبعد التسليم بتشوف إجابة كل سؤال مع توضيح ومصدر في الكتاب.',
-      steps: [
-        ['افتح الاختبار', 'الزرار تحت بيفتح ورقة الاختبار في صفحة لوحدها، والمؤقت بيبدأ من أول ما تبدأ.'],
-        ['بص على خريطة الأسئلة', 'الخريطة بتوريك كل الـ100 سؤال وحالتهم، عشان تعرف إيه اللي فاضل وتوزّع وقتك.'],
-        ['امشي بالترتيب', 'تنقّل بـ«التالي» و«السابق»، ولو سؤال وقّفك سيب عليه علامة وارجع له في الآخر.'],
-        ['سلّم قبل الوقت', '«إنهاء وتسليم الورقة» بيحسب نتيجتك على طول: صح، غلط، واللي مش مجاوب.'],
-        ['راجع كشف الحلول', 'لكل سؤال الإجابة الصح وتوضيح بالعربي ومصدره في كتاب الوزارة بالفصل والصفحة.'],
-      ],
-      tips: [
-        'دقيقة للسؤال في المتوسط: 100 سؤال على 100 دقيقة، فمتقعدش أكتر من دقيقة في سؤال واحد.',
-        'الفصول التسعة كلها داخلة بالتساوي تقريباً، فمفيش فصل تقدر تسيبه.',
-        'استخدم كشف الحلول كمذاكرة، مش كدرجات بس: التوضيح والمصدر بيقولك ترجع لأي صفحة في الكتاب.',
-        'تقدر تعيد الاختبار من الأول في أي وقت من زرار «إعادة الامتحان».',
-      ],
-    },
-  },
-];
+const GRADES = DATA.grades;
+const SUBJECTS = DATA.subjects;
+const EXAMS = DATA.exams;
 
 const findGrade = (slug) => GRADES.find((g) => g.slug === slug) || null;
 const examsOf = (slug) => EXAMS.filter((e) => e.grade === slug);
@@ -112,6 +59,10 @@ const examAt = (grade, subject) => EXAMS.find((e) => e.grade === grade && e.subj
 const examPath = (e) => `/exams/${e.grade}/${e.subject}`;
 const playUrl = (e) => `/exams/files/${e.file}.html?bank=${e.file}.json`;
 const label = (e) => `${SUBJECTS[e.subject].name} — ${findGrade(e.grade).name}`;
+const gradeName = (slug) => (findGrade(slug) || {}).name || slug;
+
+// Only grades that actually hold an exam are listed; an empty slot is never shown.
+const GRADES_WITH_EXAMS = GRADES.filter((g) => examsOf(g.slug).length);
 
 function examCard(e) {
   return `<div class="crd">
@@ -122,11 +73,9 @@ function examCard(e) {
 }
 
 function indexBody() {
-  const gradeCards = GRADES.map((g) => {
+  const gradeCards = GRADES_WITH_EXAMS.map((g) => {
     const list = examsOf(g.slug);
-    const sub = list.length
-      ? list.map((e) => `${SUBJECTS[e.subject].name} (${e.questions} سؤال)`).join(' · ')
-      : 'لسه مفيش اختبارات مضافة للصف ده';
+    const sub = list.map((e) => `${SUBJECTS[e.subject].name} (${e.questions})`).join(' · ');
     return `<a class="xg" href="/exams/${g.slug}"><b>${esc(g.name)}</b><span>${esc(sub)}</span></a>`;
   }).join('');
   return `<style>${CSS}</style><div class="wrap">
@@ -137,7 +86,7 @@ function indexBody() {
 </div>
 <div class="sect">
 <h2 class="h2">اختار الصف</h2>
-<p class="h2s">كل صف جواه مواده، وكل مادة جواها اختبارها ومقاله.</p>
+<p class="h2s">${GRADES_WITH_EXAMS.length} صفوف، و${EXAMS.length} اختبار جاهز.</p>
 <div class="gr two">${gradeCards}</div>
 </div>
 <div class="sect">
@@ -145,15 +94,12 @@ function indexBody() {
 <p class="h2s">${EXAMS.length} اختبار متاح دلوقتي في القسم.</p>
 <div class="gr two">${EXAMS.map(examCard).join('')}</div>
 </div>
-<div class="cta"><b>الأسئلة من كتاب الوزارة</b><p>كل سؤال مكتوب معاه مصدره في الكتاب (الفصل والصفحة)، والتوضيح بالعربي عشان ترجع للمعلومة بسرعة.</p></div>
+<div class="cta"><b>الأسئلة من كتاب الوزارة</b><p>كل سؤال مكتوب معاه مصدره في الكتاب، والتوضيح بالعربي عشان ترجع للمعلومة بسرعة.</p></div>
 </div>`;
 }
 
 function gradeBody(g) {
   const list = examsOf(g.slug);
-  const body = list.length
-    ? `<div class="gr two">${list.map(examCard).join('')}</div>`
-    : `<div class="crd" style="text-align:center;padding:34px 18px"><b style="display:block;font-size:16px;font-weight:900">لسه مفيش اختبارات مضافة للصف ده</b><p class="lead" style="margin:8px 0 0">الاختبارات المتاحة دلوقتي موجودة في <a href="/exams" style="color:var(--p);font-weight:800">قسم الاختبارات</a>.</p></div>`;
   return `<style>${CSS}</style><div class="wrap">
 <div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">الاختبارات</a><span>›</span><span>${esc(g.name)}</span></div>
 <div class="sect" style="margin-top:18px">
@@ -161,7 +107,7 @@ function gradeBody(g) {
 <h1 class="h1">اختبارات ${esc(g.name)}</h1>
 <p class="lead" style="margin:0">اختار المادة اللي عايز تختبرها، ولكل اختبار مقاله اللي بيشرح اللي بيغطيه وإزاي تحله.</p>
 </div>
-<div class="sect">${body}</div>
+<div class="sect"><div class="gr two">${list.map(examCard).join('')}</div></div>
 <div class="sect"><a class="btn2 ol" href="/exams">كل الصفوف والاختبارات</a></div>
 </div>`;
 }
@@ -170,7 +116,13 @@ function articleBody(e) {
   const g = findGrade(e.grade);
   const a = e.article;
   const steps = a.steps.map(([t, d], i) => `<div class="stp"><i>${i + 1}</i><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
-  const chapters = e.chapters.map(([n, c]) => `<div class="xl"><span>${esc(n)}</span><i>${c} سؤال</i></div>`).join('');
+  const chapters = e.chapters.length
+    ? `<div class="sect">
+<h2 class="h2">اللي بيغطيه الاختبار</h2>
+<p class="h2s">${e.chapters.length} ${e.subject === 'english' ? 'وحدات' : 'دروس/فصول'} من ${esc(e.book)}، وعدد الأسئلة من كل واحدة:</p>
+<div class="gr two">${e.chapters.map(([n, c]) => `<div class="xl"><span>${esc(n)}</span><i>${c} سؤال</i></div>`).join('')}</div>
+</div>`
+    : '';
   const tips = a.tips.map((t) => `<li>${esc(t)}</li>`).join('');
   return `<style>${CSS}</style><div class="wrap">
 <div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">الاختبارات</a><span>›</span><a href="/exams/${g.slug}">${esc(g.name)}</a><span>›</span><span>${esc(SUBJECTS[e.subject].name)}</span></div>
@@ -181,7 +133,7 @@ function articleBody(e) {
 <div class="stats">
 <div><b>${e.questions}</b><span>سؤال اختيار من متعدد</span></div>
 <div><b>${e.minutes}</b><span>دقيقة للمدة</span></div>
-<div><b>${e.chapters.length}</b><span>فصول داخلة في الاختبار</span></div>
+<div><b>${e.chapters.length || '—'}</b><span>${e.subject === 'english' ? 'وحدات' : 'دروس/فصول'} في الاختبار</span></div>
 <div><b>تلقائي</b><span>تصحيح وكشف حلول</span></div>
 </div>
 </div>
@@ -190,11 +142,7 @@ function articleBody(e) {
 <p class="h2s">خمس خطوات من أول ما تفتح الورقة لحد ما تراجع إجاباتك.</p>
 <div class="gr two">${steps}</div>
 </div>
-<div class="sect">
-<h2 class="h2">اللي بيغطيه الاختبار</h2>
-<p class="h2s">${e.chapters.length} فصول من ${esc(e.book)}، وعدد الأسئلة من كل فصل:</p>
-<div class="gr two">${chapters}</div>
-</div>
+${chapters}
 <div class="sect">
 <h2 class="h2">نصايح قبل ما تبدأ</h2>
 <div class="crd"><ul class="tips">${tips}</ul></div>
@@ -226,7 +174,7 @@ module.exports = async function handler(req, res) {
     return send(res, 200, page({
       host, path: `/exams/${g.slug}`, current: '/exams',
       title: `اختبارات ${g.name} — الترم الأول | Eslam Atef`,
-      description: `اختبارات إلكترونية على منهج الترم الأول لـ${g.name}: اختار المادة، ابدأ الاختبار بمؤقته، وشوف الحلول والتوضيح والمصدر لكل سؤال.`,
+      description: `اختبارات إلكترونية على منهج الترم الأول ل${g.name}: اختار المادة، ابدأ الاختبار بمؤقته، وشوف الحلول والتوضيح والمصدر لكل سؤال.`,
       body: gradeBody(g),
     }), CACHE);
   }
@@ -247,7 +195,7 @@ module.exports = async function handler(req, res) {
   }), CACHE);
 };
 
-// The home page builds its exams block from the same list, so there is one source for it.
+// The home page builds its exams block from the same data, so there is one source for it.
 module.exports.EXAMS = EXAMS;
 module.exports.GRADES = GRADES;
 module.exports.SUBJECTS = SUBJECTS;
