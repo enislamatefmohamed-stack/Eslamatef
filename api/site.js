@@ -7,6 +7,7 @@ const handlers = {
   blog: require('../server/blog'),
   courses: require('../server/courses'),
   pages: require('../server/pages'),
+  exams: require('../server/exams'),
   play: require('../server/play'),
 };
 
