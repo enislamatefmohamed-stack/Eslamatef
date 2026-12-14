@@ -36,14 +36,14 @@ module.exports = async function handler(req, res) {
     return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
   });
   const aItems = A.slice(0, 12).map((a) => ({
-    href: `/blog?id=${encodeURIComponent(a._id)}`, title: a.title || 'مقال تعليمي جديد',
+    href: `/blog/${encodeURIComponent(a._id)}`, title: a.title || 'مقال تعليمي جديد',
     sub: a.category || 'مدونة علوم الحاسب والذكاء الاصطناعي', label: 'مقال تفاعلي ', color: '#10B981',
     icon: ICON.article.replace(/width="22" height="22"/, 'width="16" height="16"'), cta: 'قراءة المقال',
     image: a.imageUrl || a.image || a.thumbnail || a.cover || 'assets/images/courses/course_01.png',
   }));
 
   const cItems = COURSES.map((c) => ({
-    href: `/courses?course=${encodeURIComponent(c.id)}`, title: c.title, sub: c.category, label: c.badge, color: courseColor(c.id),
+    href: `/courses/${encodeURIComponent(c.id)}`, title: c.title, sub: c.category, label: c.badge, color: courseColor(c.id),
     icon: ICON.hat, cta: 'تصفح الكورس', image: c.image,
   }));
   for (const c of courses.filter(live)) {
@@ -53,7 +53,7 @@ module.exports = async function handler(req, res) {
     for (const l of (c.lessons || []).filter((x) => x && x.id && live(x)).slice(0, 2)) {
       if (!l.title) continue;
       cItems.push({
-        href: `/courses?course=${encodeURIComponent(c._id)}&lesson=${encodeURIComponent(l.id)}`, title: l.title,
+        href: `/courses/${encodeURIComponent(c._id)}/${encodeURIComponent(l.id)}`, title: l.title,
         sub: `ضمن ${ctitle}`, label: 'محاضرة تطبيقية ', color: '#FF7A00', icon: ICON.play, cta: 'شاهد المحاضرة',
         image: l.imageUrl || l.image || (off && off.image) || c.imageUrl || c.image || 'assets/images/courses/course_01.png',
       });
@@ -66,7 +66,7 @@ module.exports = async function handler(req, res) {
   const exTop = EX.EXAMS.slice(0, 3).map((e) => `<div class="hmx-c">
 <b>${esc(EX.label(e))}</b>
 <span class="hmx-m">${e.questions} سؤال · ${e.minutes} دقيقة · ${e.chapters.length} فصول من كتاب الوزارة</span>
-<div class="hmx-b"><a class="cy2" href="${EX.playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a><a class="ol2" href="${EX.examPath(e)}">المقال وطريقة الحل</a><a class="ol2" href="/exams">كل الاختبارات ←</a></div>
+<div class="hmx-b"><a class="cy2" href="/exams">كل الاختبارات ←</a></div>
 </div>`).join('');
   const examsBlock = EX.EXAMS.length ? `<section class="sec" id="exams"><style>
 #exams .hmx{display:flex;flex-direction:column;gap:12px;margin-top:8px}

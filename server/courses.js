@@ -63,8 +63,8 @@ const imgTag = (p, alt, w, h, eager) => {
   if (!p) return '';
   return `<img src="${esc(thumb(p))}" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} onerror="if(this.src.indexOf('/t/')>-1){this.onerror=null;this.src='${esc(original(p))}'}">`;
 };
-const lessonHref = (cid, lid) => `/courses?course=${encodeURIComponent(cid)}&lesson=${encodeURIComponent(lid)}`;
-const courseHref = (cid) => `/courses?course=${encodeURIComponent(cid)}`;
+const lessonHref = (cid, lid) => `/courses/${encodeURIComponent(cid)}/${encodeURIComponent(lid)}`;
+const courseHref = (cid) => `/courses/${encodeURIComponent(cid)}`;
 
 const CSS = `
 .ch1{max-width:1200px;margin:22px auto 0;padding:0 14px}
@@ -117,6 +117,14 @@ module.exports = async function handler(req, res) {
   const cid = q.course || q.courseId || q.c || q.id || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id') || '';
   const lid = q.lesson || q.lessonId || q.l || u.searchParams.get('lesson') || u.searchParams.get('lessonId') || u.searchParams.get('l') || '';
   if (cid && RETIRED.has(cid)) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
+  // One URL per course/lesson: the legacy query form is a permanent alias of the path form.
+  const fromQuery = !!((q.course || q.courseId || q.c || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id')));
+  if (cid && fromQuery && !q.clean && !(q.raw || u.searchParams.get('raw'))) {
+    res.statusCode = 301;
+    res.setHeader('Location', lid ? `/courses/${encodeURIComponent(cid)}/${encodeURIComponent(lid)}` : `/courses/${encodeURIComponent(cid)}`);
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    return res.end();
+  }
   const notFound = () => send(res, 404, page({ host, path: '/courses', current: '/courses', title: 'غير موجود', description: '',
     body: '<style>.emp{max-width:600px;margin:60px auto;text-align:center;padding:0 14px}</style><div class="emp"><h2>الصفحة غير موجودة</h2><p><a class="btn cy" href="/courses">كل الكورسات</a></p></div>' }), 'no-store');
   try {
@@ -167,7 +175,7 @@ module.exports = async function handler(req, res) {
     const isDoc = /<html|<!DOCTYPE|<body/i.test(raw);
     const vid = /youtube\.com\/embed|youtu\.be/i.test(raw) ? '' : ytId(l);
     const d = isDoc ? { body: '', text: '' } : parseDoc(raw);
-    const frame = isDoc ? `<iframe id="lf" class="lf" src="${lessonHref(cid, lid)}&amp;raw=1" title="${esc(l.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" style="height:700px"></iframe>` : '';
+    const frame = isDoc ? `<iframe id="lf" class="lf" src="${lessonHref(cid, lid)}?raw=1" title="${esc(l.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" style="height:700px"></iframe>` : '';
     const prev = lessons[idx - 1], next = lessons[idx + 1];
     const body = `<style>${CSS}</style><main class="cd1">${crumbs} / <a href="${courseHref(cid)}">${esc(title)}</a></div>
 <h1 style="font-size:23px;font-weight:900;line-height:1.45;margin:0 0 14px">${esc(l.title)}</h1>

@@ -32,7 +32,7 @@
     },
     {
       "src": "^/(?:blog|articles)/([^/.]+)/?$",
-      "dest": "/api/site.js?p=blog&id=$1"
+      "dest": "/api/site.js?p=blog&id=$1&clean=1"
     },
     {
       "src": "^/courses/?$",
@@ -40,11 +40,11 @@
     },
     {
       "src": "^/courses/([^/.]+)/?$",
-      "dest": "/api/site.js?p=courses&course=$1"
+      "dest": "/api/site.js?p=courses&course=$1&clean=1"
     },
     {
       "src": "^/courses/([^/.]+)/([^/.]+)/?$",
-      "dest": "/api/site.js?p=courses&course=$1&lesson=$2"
+      "dest": "/api/site.js?p=courses&course=$1&lesson=$2&clean=1"
     },
     {
       "src": "^/admin/?$",

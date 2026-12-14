@@ -53,24 +53,30 @@ module.exports = async function handler(req, res) {
   const baseUrl = `${protocol}://${host}`;
 
   const nowIso = new Date().toISOString();
+  // Real last-modified dates. Google ignores a lastmod that changes on every fetch, so the
+  // static pages carry the date their content last changed (bump when the page itself is edited),
+  // and listing pages take the newest item date from the live data below.
+  const PAGES_UPDATED = '2026-12-14';
+  const TOOLS_UPDATED = '2026-12-14';
+  const GAMES_UPDATED = '2026-12-14';
 
   // 1. Core Platform Pages
   const urlEntries = [
-    { loc: `${baseUrl}/`, lastmod: nowIso, changefreq: 'daily', priority: '1.0' },
-    { loc: `${baseUrl}/read`, lastmod: nowIso, changefreq: 'daily', priority: '0.95' },
-    { loc: `${baseUrl}/blog`, lastmod: nowIso, changefreq: 'daily', priority: '0.90' },
-    { loc: `${baseUrl}/courses`, lastmod: nowIso, changefreq: 'weekly', priority: '0.90' },
-    { loc: `${baseUrl}/tools`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
-    { loc: `${baseUrl}/games`, lastmod: nowIso, changefreq: 'monthly', priority: '0.70' },
-    { loc: `${baseUrl}/about`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
-    { loc: `${baseUrl}/contact`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
-    { loc: `${baseUrl}/privacy`, lastmod: nowIso, changefreq: 'yearly', priority: '0.40' },
-    { loc: `${baseUrl}/curricula`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
-    { loc: `${baseUrl}/lessons`, lastmod: nowIso, changefreq: 'weekly', priority: '0.75' },
-    { loc: `${baseUrl}/quiz`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
-    { loc: `${baseUrl}/challenge`, lastmod: nowIso, changefreq: 'monthly', priority: '0.60' },
-    { loc: `${baseUrl}/profile`, lastmod: nowIso, changefreq: 'monthly', priority: '0.50' },
-    { loc: `${baseUrl}/games/code-ai-games.html`, lastmod: nowIso, changefreq: 'weekly', priority: '0.80' },
+    { loc: `${baseUrl}/`, lastmod: PAGES_UPDATED, changefreq: 'daily', priority: '1.0' },
+    { loc: `${baseUrl}/read`, lastmod: PAGES_UPDATED, changefreq: 'daily', priority: '0.95' },
+    { loc: `${baseUrl}/blog`, lastmod: PAGES_UPDATED, changefreq: 'daily', priority: '0.90' },
+    { loc: `${baseUrl}/courses`, lastmod: PAGES_UPDATED, changefreq: 'weekly', priority: '0.90' },
+    { loc: `${baseUrl}/tools`, lastmod: PAGES_UPDATED, changefreq: 'weekly', priority: '0.80' },
+    { loc: `${baseUrl}/games`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.70' },
+    { loc: `${baseUrl}/about`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/contact`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/privacy`, lastmod: PAGES_UPDATED, changefreq: 'yearly', priority: '0.40' },
+    { loc: `${baseUrl}/curricula`, lastmod: PAGES_UPDATED, changefreq: 'weekly', priority: '0.80' },
+    { loc: `${baseUrl}/lessons`, lastmod: PAGES_UPDATED, changefreq: 'weekly', priority: '0.75' },
+    { loc: `${baseUrl}/quiz`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/challenge`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.60' },
+    { loc: `${baseUrl}/profile`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.50' },
+    { loc: `${baseUrl}/games/code-ai-games.html`, lastmod: GAMES_UPDATED, changefreq: 'weekly', priority: '0.80' },
     ...['codeai-audfix','codeai-b64','codeai-compress','codeai-converter','codeai-cycle','codeai-htmled','codeai-img2pdf','codeai-pdf','codeai-pdfcomp','codeai-pdfimg','codeai-pdftext','codeai-pomo','codeai-pyexp','codeai-qr','codeai-recorder','codeai-repeat','codeai-sitemap','codeai-tclean']
       .map((t) => ({ loc: `${baseUrl}/tools/${t}.html`, lastmod: nowIso, changefreq: 'monthly', priority: '0.70' })),
   ];

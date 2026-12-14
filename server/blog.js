@@ -168,7 +168,7 @@ const coverOf = (x) => {
   if (!v || /صوره|placeholder/.test(v)) return '';
   return v;
 };
-const hrefOf = (x) => `/blog?id=${encodeURIComponent(x._id)}`;
+const hrefOf = (x) => `/blog/${encodeURIComponent(x._id)}`;
 
 const CSS = `
 .bh{max-width:1200px;margin:22px auto 0;padding:0 14px}
@@ -221,7 +221,7 @@ const LIST_JS = `(function(){var d=document,q=d.getElementById('q'),cs=d.querySe
 function f(){var s=(q.value||'').trim().toLowerCase(),n=0;cs2.forEach(function(c){var ok=(cat==='الكل'||c.getAttribute('data-c')===cat)&&(!s||c.getAttribute('data-t').indexOf(s)>-1);c.hidden=!ok;if(ok)n++});em.hidden=n>0}
 q.oninput=f;cs.forEach(function(b){b.onclick=function(){cat=b.getAttribute('data-c');cs.forEach(function(x){x.classList.toggle('on',x===b)});f()}})})();`;
 
-const SHARE_JS = `(function(){var b=document.getElementById('shb');if(!b)return;b.onclick=function(){var u=location.origin+'/blog?id='+b.getAttribute('data-id');
+const SHARE_JS = `(function(){var b=document.getElementById('shb');if(!b)return;b.onclick=function(){var u=location.origin+'/blog/'+b.getAttribute('data-id');
 if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='تم نسخ الرابط '});else prompt('انسخ الرابط',u)}})();`;
 
 // Stored article bodies still link to the old /read shapes, which only 301 to the current pages.
@@ -235,7 +235,16 @@ function fixOldLinks(s) {
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   const u = new URL(req.url, 'http://x');
+  const q = req.query || {};
   const id = (req.query && (req.query.id || req.query.article || req.query.articleId)) || u.searchParams.get('id') || u.searchParams.get('article') || '';
+  // One URL per article: the legacy query form /blog?id=X is a permanent alias of /blog/X.
+  const idFromQuery = !!((req.query && (req.query.id || req.query.article || req.query.articleId)) || u.searchParams.get('id') || u.searchParams.get('article'));
+  if (id && idFromQuery && !q.clean) {
+    res.statusCode = 301;
+    res.setHeader('Location', `/blog/${encodeURIComponent(id)}`);
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    return res.end();
+  }
   try {
     if (!id) {
       const arts = await list('articles', F);
