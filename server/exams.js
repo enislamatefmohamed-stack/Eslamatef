@@ -1,20 +1,58 @@
-// server/exams.js — the «اختبارات» section: grades → subjects → one exam page with its article.
-// The exam players are plain files under web/exams/files/ (copied from the academy folder), and the
-// list of exams plus their articles lives in server/data/exams.json (built from those same files),
-// so this page needs no Firestore and one place owns the data.
+// server/exams.js — the «اختبارات» section, three levels and nothing skipped:
+//   /exams                    → the grades only
+//   /exams/<grade>            → the subjects of that grade
+//   /exams/<grade>/<subject>  → the article, with «ابدأ الاختبار» at its end
+// The players are plain files under web/exams/files/ (copied from the academy folder), and the list
+// of exams plus their articles lives in server/data/exams.json, so this page needs no Firestore.
 const { esc, page, send, CACHE } = require('../api/_lib/site');
 const DATA = require('./data/exams.json');
 
 const CSS = `
-.wrap{max-width:1000px;margin:0 auto;padding:24px 14px 0}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 14px 0}
 .pill2{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.10);color:#0284C7;padding:7px 16px;border-radius:99px;font-weight:800;font-size:12.5px}
 html[data-theme=dark] .pill2{color:#00E5FF}
 .pill2.g{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12);color:#059669}
 html[data-theme=dark] .pill2.g{color:#34D399}
 .ctr{text-align:center}
-.h1{font-size:23px;font-weight:900;line-height:1.4;margin:16px 0 10px}
-.lead{max-width:740px;margin:0 auto;color:var(--mut2);font-size:14px;line-height:1.85}
-.sect{margin-top:32px}
+.h1{font-size:24px;font-weight:900;line-height:1.45;margin:14px 0 10px}
+.lead{max-width:660px;margin:0 auto;color:var(--mut);font-size:13.5px;line-height:1.9}
+/* the four real numbers of the section */
+.hstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px auto 0;max-width:520px}
+.hstats div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 6px;text-align:center}
+.hstats b{display:block;font-size:19px;font-weight:900;line-height:1.25}
+.hstats span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--mut)}
+@media(min-width:760px){.hstats{grid-template-columns:repeat(4,1fr);max-width:none}.hstats b{font-size:22px}}
+/* level 1: the grades */
+.gcards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+@media(min-width:640px){.gcards{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.gcards{grid-template-columns:1fr 1fr 1fr}}
+.gc{display:flex;align-items:center;gap:12px;background:var(--card);border:1.2px solid var(--bd);border-radius:18px;padding:16px 14px;box-shadow:0 6px 14px rgba(15,23,42,.05);transition:.15s}
+.gc:hover{border-color:var(--cy);transform:translateY(-2px)}
+.gcn{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--hov);color:var(--p);font-weight:900;font-size:17px;font-family:system-ui,sans-serif}
+.gct{flex:1;min-width:0}
+.gct b{display:block;font-size:16px;font-weight:900;line-height:1.3}
+.gct i{display:block;font-style:normal;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.gca{flex:none;font-size:12.5px;font-weight:800;color:var(--p);white-space:nowrap}
+/* level 2: the subjects of one grade */
+.scs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+@media(min-width:700px){.scs{grid-template-columns:1fr 1fr}}
+.sc{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:var(--card);border:1.2px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 6px 14px rgba(15,23,42,.05);transition:.15s}
+.sc:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--c)}
+.sc:hover{border-color:var(--c)}
+.scm{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--c);font-weight:900;font-size:14px;line-height:1}
+.sct{flex:1;min-width:0}
+.sct b{display:block;font-size:16px;font-weight:900;line-height:1.3}
+.sct i{display:block;font-style:normal;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.sca{flex:none;font-size:12.5px;font-weight:800;color:var(--p);white-space:nowrap}
+/* closing note */
+.cta{background:linear-gradient(135deg,#0F2D6B,#0F172A);border:1px solid rgba(0,229,255,.4);border-radius:20px;padding:22px;color:#fff;margin-top:30px}
+html[data-theme=light] .cta{background:linear-gradient(135deg,#E0F2FE,#fff);color:var(--ink)}
+.cta b{display:block;font-size:17px;font-weight:900;line-height:1.5}
+.cta p{margin:6px 0 0;font-size:13px;line-height:1.8;opacity:.85}
+/* shared bits: breadcrumbs, article page, buttons */
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut)}
+.crumb a{color:var(--p)}
+.sect{margin-top:28px}
 .h2{font-size:19px;font-weight:900;margin:0 0 4px}
 .h2s{color:var(--mut);font-size:13px;margin:0 0 16px}
 .crd{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px}
@@ -24,34 +62,37 @@ html[data-theme=dark] .pill2.g{color:#34D399}
 .stp i{font-style:normal;font-family:system-ui,sans-serif;font-weight:900;color:var(--p);font-size:20px}
 .stp b{font-size:14.5px;font-weight:800;margin-top:6px}
 .stp span{font-size:12.5px;color:var(--mut);line-height:1.6}
-.cta{background:linear-gradient(135deg,#0F2D6B,#0F172A);border:1px solid rgba(0,229,255,.4);border-radius:20px;padding:22px;color:#fff;margin-top:32px}
-html[data-theme=light] .cta{background:linear-gradient(135deg,#E0F2FE,#fff);color:var(--ink)}
-.cta b{display:block;font-size:18px;font-weight:900;line-height:1.5}
-.cta p{margin:6px 0 16px;font-size:13px;line-height:1.7;opacity:.85}
 .btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:800;font-size:14px;border:0}
 .btn2.cy{background:var(--cy);color:#070B14}
 .btn2.ol{background:transparent;border:1.6px solid var(--bd);color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
+.start{display:block;width:100%;text-align:center;background:var(--cy);color:#070B14;border-radius:14px;padding:16px 20px;font-weight:900;font-size:16px;box-shadow:0 0 22px rgba(0,229,255,.35);margin-top:14px}
+.start:hover{background:var(--pl)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px;background:var(--bg);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-top:18px}
 .stats div{text-align:center}
 .stats b{display:block;font-size:19px;font-weight:900}
 .stats span{font-size:12px;color:var(--mut)}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr);padding:22px}}
-.xg{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
-.xg b{font-size:15px;font-weight:800}
-.xg span{font-size:12.5px;color:var(--mut);line-height:1.7}
-.xg:hover{border-color:var(--cy)}
 .xl{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700}
 .xl i{font-style:normal;font-size:12px;font-weight:800;color:var(--p);flex:none}
-.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut)}
-.crumb a{color:var(--p)}
 ul.tips{margin:0;padding-inline-start:18px;color:var(--mut2);font-size:13.5px;line-height:1.9}
-@media(min-width:900px){.h1{font-size:31px}.wrap{padding-top:34px}}
+@media(min-width:900px){.h1{font-size:32px}.wrap{padding-top:30px}}
 `;
 
 const GRADES = DATA.grades;
 const SUBJECTS = DATA.subjects;
 const EXAMS = DATA.exams;
+
+// A subject's own colour and two-letter monogram, so a card is recognisable without a photo.
+const SUB_STYLE = {
+  english: ['إج', '#0284C7', 'rgba(2,132,199,.12)'],
+  arabic: ['عر', '#7C3AED', 'rgba(124,58,237,.12)'],
+  science: ['عل', '#0D9488', 'rgba(13,148,136,.12)'],
+  math: ['ري', '#D97706', 'rgba(217,119,6,.14)'],
+  social: ['در', '#4F46E5', 'rgba(79,70,229,.12)'],
+};
+const subStyle = (s) => SUB_STYLE[s] || ['•', 'var(--p)', 'var(--hov)'];
+const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 
 const findGrade = (slug) => GRADES.find((g) => g.slug === slug) || null;
 const examsOf = (slug) => EXAMS.filter((e) => e.grade === slug);
@@ -60,41 +101,40 @@ const examPath = (e) => `/exams/${e.grade}/${e.subject}`;
 const playUrl = (e) => `/exams/files/${e.file}.html?bank=${e.file}.json`;
 const label = (e) => `${SUBJECTS[e.subject].name} — ${findGrade(e.grade).name}`;
 const gradeName = (slug) => (findGrade(slug) || {}).name || slug;
+const bankOf = (list) => list.reduce((a, e) => a + (Number(e.questions) || 0), 0);
 
 // Only grades that actually hold an exam are listed; an empty slot is never shown.
 const GRADES_WITH_EXAMS = GRADES.filter((g) => examsOf(g.slug).length);
+const TOTAL_QUESTIONS = bankOf(EXAMS);
 
-function examCard(e) {
-  return `<div class="crd">
-<b style="font-size:16px;font-weight:900">${esc(label(e))}</b>
-<span style="display:block;color:var(--mut);font-size:12.5px;margin:6px 0 14px">${e.perAttempt} سؤال في المحاولة · بنك ${e.questions} سؤال · ${e.minutes} دقيقة</span>
-<div class="btns"><a class="btn2 cy" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a><a class="btn2 ol" href="${examPath(e)}">المقال وطريقة الحل</a></div>
-</div>`;
+// Level 1 card: a grade, nothing inside it.
+function gradeCard(g, i) {
+  const list = examsOf(g.slug);
+  return `<a class="gc" href="/exams/${g.slug}"><span class="gcn">${i + 1}</span><span class="gct"><b>${esc(g.name)}</b><i>${list.length} ${list.length === 1 ? 'مادة' : 'مواد'} · ${fmt(bankOf(list))} سؤال في البنوك</i></span><span class="gca">المواد ←</span></a>`;
+}
+
+// Level 2 card: one subject of the grade; it opens the article, not the exam.
+function subjectCard(e) {
+  const s = subStyle(e.subject);
+  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${fmt(e.minutes)} دقيقة · ${fmt(e.perAttempt)} في المحاولة</i></span><span class="sca">المقال ←</span></a>`;
 }
 
 function indexBody() {
-  const gradeCards = GRADES_WITH_EXAMS.map((g) => {
-    const list = examsOf(g.slug);
-    const sub = list.map((e) => `${SUBJECTS[e.subject].name} (${e.perAttempt} سؤال)`).join(' · ');
-    return `<a class="xg" href="/exams/${g.slug}"><b>${esc(g.name)}</b><span>${esc(sub)}</span></a>`;
-  }).join('');
-  return `<style>${CSS}</style><div class="wrap">
-<div class="sect ctr" style="margin-top:6px">
+  return `<style>${CSS}</style>
+<section class="wrap ctr" style="padding-bottom:0">
 <span class="pill2">اختبارات إلكترونية</span>
-<h1 class="h1">اختبارات إلكترونية على منهج الترم الأول</h1>
-<p class="lead">اختبارات على منهج كتاب الوزارة، مقسومة صفوف ومواد. كل اختبار بمؤقته وخريطة أسئلته، تصحيح تلقائي، وكشف حلول فيه توضيح ومصدر لكل سؤال.</p>
+<h1 class="h1">اختبارات الترم الأول — اختار صفك</h1>
+<p class="lead">اختبارات على منهج كتاب الوزارة، مقسومة صفوف ومواد. تدوس على الصف تختار المادة، والمادة بتفتح مقالها، ومن آخر المقال بتبدأ الاختبار.</p>
+<div class="hstats">
+<div><b>${fmt(GRADES_WITH_EXAMS.length)}</b><span>صفوف دراسية</span></div>
+<div><b>${fmt(Object.keys(SUBJECTS).length)}</b><span>مواد</span></div>
+<div><b>${fmt(EXAMS.length)}</b><span>اختبار جاهز</span></div>
+<div><b>${fmt(TOTAL_QUESTIONS)}</b><span>سؤال في البنوك</span></div>
 </div>
-<div class="sect">
-<h2 class="h2">اختار الصف</h2>
-<p class="h2s">${GRADES_WITH_EXAMS.length} صفوف، و${EXAMS.length} اختبار جاهز.</p>
-<div class="gr two">${gradeCards}</div>
-</div>
-<div class="sect">
-<h2 class="h2">الاختبارات المتاحة</h2>
-<p class="h2s">${EXAMS.length} اختبار متاح دلوقتي في القسم.</p>
-<div class="gr two">${EXAMS.map(examCard).join('')}</div>
-</div>
-<div class="cta"><b>الأسئلة من كتاب الوزارة</b><p>كل سؤال مكتوب معاه مصدره في الكتاب، والتوضيح بالعربي عشان ترجع للمعلومة بسرعة.</p></div>
+</section>
+<div class="wrap" style="padding-top:0">
+<div class="gcards">${GRADES_WITH_EXAMS.map(gradeCard).join('')}</div>
+<div class="cta"><b>الأسئلة من كتاب الوزارة</b><p>كل سؤال مكتوب معاه مصدره في الكتاب، والتوضيح بالعربي عشان ترجع للمعلومة بسرعة. التصحيح وكشف الحلول بيظهروا أول ما تسلّم الورقة.</p></div>
 </div>`;
 }
 
@@ -102,13 +142,13 @@ function gradeBody(g) {
   const list = examsOf(g.slug);
   return `<style>${CSS}</style><div class="wrap">
 <div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">الاختبارات</a><span>›</span><span>${esc(g.name)}</span></div>
-<div class="sect" style="margin-top:18px">
+<div class="ctr sect" style="margin-top:16px">
 <span class="pill2">${esc(g.name)}</span>
-<h1 class="h1">اختبارات ${esc(g.name)}</h1>
-<p class="lead" style="margin:0">اختار المادة اللي عايز تختبرها، ولكل اختبار مقاله اللي بيشرح اللي بيغطيه وإزاي تحله.</p>
+<h1 class="h1">مواد ${esc(g.name)}</h1>
+<p class="lead">${list.length} ${list.length === 1 ? 'مادة' : 'مواد'} من منهج الترم الأول، و${fmt(bankOf(list))} سؤال في البنوك. اختار المادة، واقرأ مقالها اللي بيشرح اللي بيغطيه وإزاي تحله، ومن آخر المقال تبدأ الاختبار.</p>
 </div>
-<div class="sect"><div class="gr two">${list.map(examCard).join('')}</div></div>
-<div class="sect"><a class="btn2 ol" href="/exams">كل الصفوف والاختبارات</a></div>
+<div class="scs">${list.map(subjectCard).join('')}</div>
+<div class="sect btns"><a class="btn2 ol" href="/exams">كل الصفوف</a></div>
 </div>`;
 }
 
@@ -148,7 +188,9 @@ ${chapters}
 <div class="crd"><ul class="tips">${tips}</ul></div>
 </div>
 <div class="cta"><b>جاهز تبدأ؟</b><p>${e.perAttempt} سؤال في ${e.minutes} دقيقة من بنك ${e.questions} سؤال، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.</p>
-<a class="btn2 cy" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ اختبار ${esc(SUBJECTS[e.subject].name)}</a></div>
+<a class="start" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a>
+</div>
+<div class="sect btns"><a class="btn2 ol" href="/exams/${g.slug}">رجوع لمواد ${esc(g.name)}</a></div>
 </div>`;
 }
 
@@ -174,7 +216,7 @@ module.exports = async function handler(req, res) {
     return send(res, 200, page({
       host, path: `/exams/${g.slug}`, current: '/exams',
       title: `اختبارات ${g.name} — الترم الأول | Eslam Atef`,
-      description: `اختبارات إلكترونية على منهج الترم الأول ل${g.name}: اختار المادة، ابدأ الاختبار بمؤقته، وشوف الحلول والتوضيح والمصدر لكل سؤال.`,
+      description: `اختبارات إلكترونية على منهج الترم الأول ل${g.name}: اختار المادة، اقرأ مقالها، وابدأ الاختبار بمؤقته، وشوف الحلول والتوضيح والمصدر لكل سؤال.`,
       body: gradeBody(g),
     }), CACHE);
   }
