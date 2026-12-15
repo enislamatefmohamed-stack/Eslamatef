@@ -19,7 +19,7 @@ const getOneLive = (id) => getDoc('courses', id, { live: true }); // the course 
 
 const HIDDEN = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
 const COURSES = [
-  { id: '01_cs_fundamentals', n: '01', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', open: true, color: '#00E5FF', image: 'assets/images/courses/course_01.png', desc: 'المدخل الشامل لفهم ما بداخل الكمبيوتر، كيفية عمل الإنترنت والشبكات، الأمان الرقمي، ومدخل الخوارزميات والتفكير البرمجي.' },
+  { id: '01_cs_fundamentals', n: '01', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', open: true, color: '#00E5FF', image: 'assets/images/courses/course_01.webp', desc: 'المدخل الشامل لفهم ما بداخل الكمبيوتر، كيفية عمل الإنترنت والشبكات، الأمان الرقمي، ومدخل الخوارزميات والتفكير البرمجي.' },
 ];
 // Courses that are not published on YouTube yet: no page on the site, and an old link goes back to /courses.
 const RETIRED = new Set(['02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity', '03_scratch', '08_roblox_lua', '06_ai_agents', '06_roblox']);

@@ -104,15 +104,15 @@ flutter:
     - assets/images/articles/2027/03/12/
     - assets/images/articles/2027/03/19/
     - assets/images/articles/2027/03/26/
-    - assets/images/slide1.png
-    - assets/images/slide2.png
-    - assets/images/slide3.png
-    - assets/images/slide4.png
-    - assets/images/slide5.png
+    - assets/images/slide1.webp
+    - assets/images/slide2.webp
+    - assets/images/slide3.webp
+    - assets/images/slide4.webp
+    - assets/images/slide5.webp
     - assets/images/logo.jpeg
-    - assets/images/islam.png
-    - assets/images/Weekly.png
-    - assets/images/qu.png
+    - assets/images/islam.webp
+    - assets/images/Weekly.webp
+    - assets/images/qu.webp
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

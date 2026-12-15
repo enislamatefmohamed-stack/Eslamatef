@@ -6,6 +6,15 @@
 //   /read/article/:id          one article
 //   /read/course/:id           one course + lesson list
 //   /read/lesson/:cid/:lid     one lesson
+const PNG_KEEP = new Set(['images/articles/37/4.png', 'images/articles/47/2.png']);
+function webpRefs(html) {
+  return String(html).replace(/[^\s"'`()<>,[\]{}=|;\\]*\.png/gi, (m) => {
+    if (!/(^|\/)images\//.test(m)) return m;
+    if (PNG_KEEP.has(m.replace(/^\/+/, ''))) return m;
+    return m.replace(/\.png$/i, '.webp');
+  });
+}
+
 const PROJECT = process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai';
 const KEY = process.env.FIREBASE_API_KEY || 'AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U';
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
@@ -226,7 +235,7 @@ function send(res, code, html, cache) {
   res.statusCode = code;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', cache || CACHE);
-  res.end(html);
+  res.end(webpRefs(html));
 }
 
 // One document, one URL. The clean paths are what the sitemap lists and what the

@@ -7,7 +7,7 @@ const EX = require('./exams');
 
 // The platform's official courses (same list the app shows). Hidden/removed courses stay out.
 const COURSES = [
-  { id: '01_cs_fundamentals', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', badge: 'متاح الآن بالكامل ', image: 'assets/images/courses/course_01.png' },
+  { id: '01_cs_fundamentals', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', badge: 'متاح الآن بالكامل ', image: 'assets/images/courses/course_01.webp' },
 ];
 const HIDDEN = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents', '02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity']);
 const courseColor = (id) => /algorithm/.test(id) ? '#8B5CF6' : /python/.test(id) ? '#10B981' : /agent/.test(id) ? '#EC4899' : /tools/.test(id) ? '#F59E0B' : '#00E5FF';
@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
     href: `/blog/${encodeURIComponent(a._id)}`, title: a.title || 'مقال تعليمي جديد',
     sub: a.category || 'مدونة علوم الحاسب والذكاء الاصطناعي', label: 'مقال تفاعلي ', color: '#10B981',
     icon: ICON.article.replace(/width="22" height="22"/, 'width="16" height="16"'), cta: 'قراءة المقال',
-    image: a.imageUrl || a.image || a.thumbnail || a.cover || 'assets/images/courses/course_01.png',
+    image: a.imageUrl || a.image || a.thumbnail || a.cover || 'assets/images/courses/course_01.webp',
   }));
 
   const cItems = COURSES.map((c) => ({
@@ -55,7 +55,7 @@ module.exports = async function handler(req, res) {
       cItems.push({
         href: `/courses/${encodeURIComponent(c._id)}/${encodeURIComponent(l.id)}`, title: l.title,
         sub: `ضمن ${ctitle}`, label: 'محاضرة تطبيقية ', color: '#FF7A00', icon: ICON.play, cta: 'شاهد المحاضرة',
-        image: l.imageUrl || l.image || (off && off.image) || c.imageUrl || c.image || 'assets/images/courses/course_01.png',
+        image: l.imageUrl || l.image || (off && off.image) || c.imageUrl || c.image || 'assets/images/courses/course_01.webp',
       });
     }
   }

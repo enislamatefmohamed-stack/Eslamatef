@@ -115,7 +115,7 @@ html[data-theme=dark] .ok b{color:#34D399}
 
 // ---------------------------------------------------------------- about
 function aboutBody(host) {
-  const av = `<img src="${thumb('assets/images/islam.png')}" onerror="this.onerror=null;this.src='${original('assets/images/islam.png')}'" alt="م. إسلام عاطف" width="140" height="140" loading="eager" fetchpriority="high">`;
+  const av = `<img src="${thumb('assets/images/islam.webp')}" onerror="this.onerror=null;this.src='${original('assets/images/islam.webp')}'" alt="م. إسلام عاطف" width="140" height="140" loading="eager" fetchpriority="high">`;
   const stats = [
     ['users', '+209,000', 'طالب ومتعلم مستفيد'],
     ['clock', '+10 سنوات', 'خبرة برمجية وهندسية'],

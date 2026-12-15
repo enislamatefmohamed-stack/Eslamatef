@@ -93,8 +93,8 @@ function thumb(p) {
   if (/^https?:/i.test(s)) return s;
   s = s.replace(/^\/+/, '');
   if (s.startsWith('assets/assets/')) s = s.slice(7);
-  if (!/\.(png|jpe?g)$/i.test(s)) return '/' + s;
-  return '/t/' + s.replace(/\.(png|jpe?g)$/i, '.webp');
+  if (!/\.(png|jpe?g|webp)$/i.test(s)) return '/' + s;
+  return '/t/' + s.replace(/\.(png|jpe?g|webp)$/i, '.webp');
 }
 // The original, used as the fallback when a thumbnail does not exist yet.
 function original(p) {
@@ -364,11 +364,24 @@ ${noFab ? '' : fab()}
 </body></html>`;
 }
 
+// Every image in the site was converted from PNG to WebP. Article HTML still comes
+// live from Firestore with the old .png paths, so every rendered page has its image
+// paths pointed at the .webp file before it goes out. Two files are still PNG: one
+// original is truncated and one WebP came out bigger than the PNG.
+const PNG_KEEP = new Set(['images/articles/37/4.png', 'images/articles/47/2.png']);
+function webpRefs(html) {
+  return String(html).replace(/[^\s"'`()<>,[\]{}=|;\\]*\.png/gi, (m) => {
+    if (!/(^|\/)images\//.test(m)) return m;
+    if (PNG_KEEP.has(m.replace(/^\/+/, ''))) return m;
+    return m.replace(/\.png$/i, '.webp');
+  });
+}
+
 function send(res, code, html, cache) {
   res.statusCode = code;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', cache || CACHE);
-  res.end(html);
+  res.end(webpRefs(html));
 }
 
-module.exports = { esc, list, getDoc, live, thumb, original, page, send, ICON, CACHE, SHORT_CACHE, waLink, PROJECT, KEY };
+module.exports = { esc, list, getDoc, live, thumb, original, page, send, ICON, CACHE, SHORT_CACHE, waLink, PROJECT, KEY, webpRefs };
