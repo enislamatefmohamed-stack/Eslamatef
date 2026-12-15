@@ -76,4 +76,16 @@ node scripts/thumbs.js build/web || true
 # next update check: it clears the old caches and unregisters itself.
 cp scripts/kill-sw.js build/web/flutter_service_worker.js
 
+# Nothing is published unless every page and every exam file really renders.
+# scripts/verify-build.js checks the exam files and renders every page (home, articles,
+# courses, exams, tools, /read) with the same handlers the site uses, so a page that
+# would come out empty, tiny or as an error page stops the build here. Vercel then keeps
+# the previous deployment live instead of publishing a broken one.
+node scripts/verify-build.js
+
+# Which commit this deployment is. The live check after the deploy
+# (.github/workflows/site-health.yml) waits for this before it starts, so it never
+# checks the previous deployment by mistake.
+node -e 'require("fs").writeFileSync("build/web/deploy-info.json", JSON.stringify({ sha: process.env.VERCEL_GIT_COMMIT_SHA || "local", at: new Date().toISOString() }))'
+
 echo "=== Static site build complete ==="
