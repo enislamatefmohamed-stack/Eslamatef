@@ -1,0 +1,1516 @@
+{
+ "subject": "اللغة الإنجليزية",
+ "grade": "الصف الرابع الابتدائي",
+ "term": 1,
+ "durationMinutes": 90,
+ "questions": [
+  {
+   "id": "en4-u1-01",
+   "q": "Which sense do we use with our eyes?",
+   "options": [
+    "Taste",
+    "Hearing",
+    "Smell",
+    "Sight"
+   ],
+   "answer": 3,
+   "explain": "بنشوف بالعين، فالحاسة هي البصر (sight).",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ٧ (The Five Senses)"
+  },
+  {
+   "id": "en4-u1-02",
+   "q": "Which part of the body do we use to taste?",
+   "options": [
+    "The ears",
+    "The hands",
+    "The nose",
+    "The tongue"
+   ],
+   "answer": 3,
+   "explain": "التذوق باللسان.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ٧ (The Five Senses)"
+  },
+  {
+   "id": "en4-u1-03",
+   "q": "Which sense do we use with our ears?",
+   "options": [
+    "Hearing",
+    "Touch",
+    "Sight",
+    "Taste"
+   ],
+   "answer": 0,
+   "explain": "السمع بالأذن.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ٧ (The Five Senses)"
+  },
+  {
+   "id": "en4-u1-04",
+   "q": "Which sense do we use with our hands?",
+   "options": [
+    "Smell",
+    "Hearing",
+    "Touch",
+    "Taste"
+   ],
+   "answer": 2,
+   "explain": "اللمس بالإيد.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ٧ (The Five Senses)"
+  },
+  {
+   "id": "en4-u1-05",
+   "q": "How many senses do we have?",
+   "options": [
+    "Three",
+    "Five",
+    "Four",
+    "Six"
+   ],
+   "answer": 1,
+   "explain": "عندنا خمس حواس: بصر وسمع وشم وتذوق ولمس.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ٨ (The Five Senses)"
+  },
+  {
+   "id": "en4-u1-06",
+   "q": "Why are our senses important?",
+   "options": [
+    "They help us understand the world and stay safe",
+    "They make us tall",
+    "They help us sleep",
+    "They give us money"
+   ],
+   "answer": 0,
+   "explain": "الحواس بتساعدنا نفهم العالم ونفضل آمنين.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ٩ (Let's Talk About Our Senses)"
+  },
+  {
+   "id": "en4-u1-07",
+   "q": "What time does Sarah wake up?",
+   "options": [
+    "5:00 a.m.",
+    "8:00 a.m.",
+    "6:00 a.m.",
+    "7:00 a.m."
+   ],
+   "answer": 2,
+   "explain": "سارة بتصحى الساعة ٦ الصبح.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٠ (Reading: My Healthy Day)"
+  },
+  {
+   "id": "en4-u1-08",
+   "q": "How many hours does Sarah sleep every night?",
+   "options": [
+    "Seven hours",
+    "Twelve hours",
+    "Nine hours",
+    "Five hours"
+   ],
+   "answer": 2,
+   "explain": "بتنام ٩ ساعات كل ليلة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٠ (Reading: My Healthy Day)"
+  },
+  {
+   "id": "en4-u1-09",
+   "q": "With he, she and it in the present simple we add ...... .",
+   "options": [
+    "ed to the verb",
+    "nothing",
+    "s, es or ies to the verb",
+    "ing to the verb"
+   ],
+   "answer": 2,
+   "explain": "مع he/she/it بنزود s أو es أو ies: plays, brushes, carries.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٢ (Language in Use: Present Simple)"
+  },
+  {
+   "id": "en4-u1-10",
+   "q": "We use the present simple for ...... .",
+   "options": [
+    "future plans",
+    "finished past actions",
+    "actions happening now",
+    "habits and daily routines"
+   ],
+   "answer": 3,
+   "explain": "المضارع البسيط للعادات والروتين اليومي.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٢ (Language in Use: Present Simple)"
+  },
+  {
+   "id": "en4-u1-11",
+   "q": "She ...... her teeth every morning.",
+   "options": [
+    "brushed",
+    "brush",
+    "brushing",
+    "brushes"
+   ],
+   "answer": 3,
+   "explain": "مع she نضيف es: brushes.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٢ (Language in Use: Present Simple)"
+  },
+  {
+   "id": "en4-u1-12",
+   "q": "They ...... football every Friday.",
+   "options": [
+    "playing",
+    "plays",
+    "played",
+    "play"
+   ],
+   "answer": 3,
+   "explain": "مع they بنستخدم الفعل بدون s.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٢ (Language in Use: Present Simple)"
+  },
+  {
+   "id": "en4-u1-13",
+   "q": "In the story, why was Goha hungry?",
+   "options": [
+    "He was travelling",
+    "He smelled a delicious meal",
+    "He lost his food",
+    "He forgot his money"
+   ],
+   "answer": 1,
+   "explain": "جحا كان جعان وشم ريحة أكل حلو.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٣ (Goha and the Smell of the Meal)"
+  },
+  {
+   "id": "en4-u1-14",
+   "q": "How did Goha pay the greedy owner?",
+   "options": [
+    "With the sound of coins",
+    "With a gold coin",
+    "He did not pay",
+    "With food"
+   ],
+   "answer": 0,
+   "explain": "جحا رد عليه بصوت العملات، زي ما هو باعه ريحة الأكل.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١٥ (Goha and the Smell of the Meal)"
+  },
+  {
+   "id": "en4-u1-15",
+   "q": "What are the characters in a story?",
+   "options": [
+    "The ending only",
+    "The title",
+    "The people and animals in it",
+    "The place of the story"
+   ],
+   "answer": 2,
+   "explain": "الشخصيات هي الناس والحيوانات في القصة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١ (Story Elements)"
+  },
+  {
+   "id": "en4-u1-16",
+   "q": "What is the setting of a story?",
+   "options": [
+    "The moral",
+    "The problem",
+    "The writer's name",
+    "The time and place"
+   ],
+   "answer": 3,
+   "explain": "المكان والزمان هو الـsetting.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١ (Story Elements)"
+  },
+  {
+   "id": "en4-u1-17",
+   "q": "Which word has a long vowel sound?",
+   "options": [
+    "Hat",
+    "Plate",
+    "Pen",
+    "Pot"
+   ],
+   "answer": 1,
+   "explain": "plate فيها a طويل، وhat فيها a قصير.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١ (Phonics: Short and Long Vowels)"
+  },
+  {
+   "id": "en4-u1-18",
+   "q": "Which sequence word comes first in a recipe?",
+   "options": [
+    "First",
+    "After that",
+    "Finally",
+    "Then"
+   ],
+   "answer": 0,
+   "explain": "الترتيب بيبدأ بـFirst وبينتهي بـFinally.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١ (Sequence Words)"
+  },
+  {
+   "id": "en4-u2-01",
+   "q": "What does \"volunteer\" mean?",
+   "options": [
+    "To help without being paid",
+    "To study hard",
+    "To work for money",
+    "To rest at home"
+   ],
+   "answer": 0,
+   "explain": "volunteer = يساعد من غير مقابل.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٢٤ (Helping Our Community)"
+  },
+  {
+   "id": "en4-u2-02",
+   "q": "Which actions help the community?",
+   "options": [
+    "Buying sweets",
+    "Cleaning, collecting, planting and feeding",
+    "Staying at home",
+    "Throwing rubbish"
+   ],
+   "answer": 1,
+   "explain": "تنضيف وجمع وزراعة وإطعام حاجات بتساعد المجتمع.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٢٤ (Helping Our Community)"
+  },
+  {
+   "id": "en4-u2-03",
+   "q": "What does Adam do to help?",
+   "options": [
+    "He drives a bus",
+    "He cleans trash, plants trees and feeds dogs and cats",
+    "He sells clothes",
+    "He paints the school"
+   ],
+   "answer": 1,
+   "explain": "آدم بينضف وبيزرع وبيطعم الحيوانات.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢ (Helping Hands)"
+  },
+  {
+   "id": "en4-u2-04",
+   "q": "What does Amira collect?",
+   "options": [
+    "Money for toys",
+    "Clothes for people in need",
+    "Water bottles",
+    "Books for herself"
+   ],
+   "answer": 1,
+   "explain": "أميرة بتجمع هدوم للناس المحتاجة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢ (Helping Hands)"
+  },
+  {
+   "id": "en4-u2-05",
+   "q": "What is a good solution for traffic near schools?",
+   "options": [
+    "Parking anywhere",
+    "Driving more cars",
+    "Using the school bus",
+    "Closing the school"
+   ],
+   "answer": 2,
+   "explain": "استخدام أتوبيس المدرسة بيقلل الزحمة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢ (Community Problems and Solutions)"
+  },
+  {
+   "id": "en4-u2-06",
+   "q": "What is a good solution for trash on the ground?",
+   "options": [
+    "Burning rubbish",
+    "Throwing paper",
+    "Putting bins everywhere",
+    "Ignoring it"
+   ],
+   "answer": 2,
+   "explain": "سلال الزبالة في كل مكان حل بسيط وفعال.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢ (Community Problems and Solutions)"
+  },
+  {
+   "id": "en4-u2-07",
+   "q": "The negative with he, she and it is formed with ...... .",
+   "options": [
+    "isn't + verb",
+    "doesn't + verb",
+    "don't + verb",
+    "not + verb"
+   ],
+   "answer": 1,
+   "explain": "مع he/she/it النفي بـdoesn't + مصدر.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٢٨ (Present Simple Negative and Questions)"
+  },
+  {
+   "id": "en4-u2-08",
+   "q": "...... you help your neighbours?",
+   "options": [
+    "Are",
+    "Does",
+    "Is",
+    "Do"
+   ],
+   "answer": 3,
+   "explain": "السؤال مع you بـDo.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢ (Present Simple Negative and Questions)"
+  },
+  {
+   "id": "en4-u2-09",
+   "q": "She ...... like fast food.",
+   "options": [
+    "don't",
+    "isn't",
+    "doesn't",
+    "aren't"
+   ],
+   "answer": 2,
+   "explain": "النفي مع she بـdoesn't.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٢٨ (Present Simple Negative and Questions)"
+  },
+  {
+   "id": "en4-u2-10",
+   "q": "Where is the Delta?",
+   "options": [
+    "In Sinai",
+    "In the south",
+    "In the west",
+    "In the north"
+   ],
+   "answer": 3,
+   "explain": "الدلتا في شمال مصر، والصعيد في الجنوب.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٢٩ (Reading: Delta and Upper Egypt)"
+  },
+  {
+   "id": "en4-u2-11",
+   "q": "What is the Spring Festival famous in the Delta?",
+   "options": [
+    "It is a festival in Upper Egypt",
+    "It is a kind of food",
+    "It is a school day",
+    "It is a festival in the Delta"
+   ],
+   "answer": 3,
+   "explain": "عيد الربيع من مظاهر الدلتا في النص.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٢٩ (Reading: Delta and Upper Egypt)"
+  },
+  {
+   "id": "en4-u2-12",
+   "q": "Which crops grow in the Delta?",
+   "options": [
+    "Only dates",
+    "Rice and cotton",
+    "Only olives",
+    "Only tea"
+   ],
+   "answer": 1,
+   "explain": "الدلتا بتزرع رز وقطن.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٠ (Reading: Delta and Upper Egypt)"
+  },
+  {
+   "id": "en4-u2-13",
+   "q": "Which sound is voiceless?",
+   "options": [
+    "/v/",
+    "/f/",
+    "/d/",
+    "/b/"
+   ],
+   "answer": 1,
+   "explain": "/f/ مهموس، و/v/ مجهور.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢ (Pronunciation: /f/ and /v/)"
+  },
+  {
+   "id": "en4-u2-14",
+   "q": "What does the prefix \"dis-\" mean?",
+   "options": [
+    "Two",
+    "Before",
+    "Not or the opposite",
+    "Again"
+   ],
+   "answer": 2,
+   "explain": "dis- معناها النفي أو العكس زي dislike.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٢ (Prefixes: dis, il, ir)"
+  },
+  {
+   "id": "en4-u2-15",
+   "q": "What does the prefix \"il-\" mean?",
+   "options": [
+    "After",
+    "Wrongly",
+    "Two",
+    "Not"
+   ],
+   "answer": 3,
+   "explain": "il- معناها النفي زي illegal.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٢ (Prefixes: dis, il, ir)"
+  },
+  {
+   "id": "en4-u2-16",
+   "q": "What does the prefix \"ir-\" mean?",
+   "options": [
+    "Again",
+    "Before",
+    "Two",
+    "Not"
+   ],
+   "answer": 3,
+   "explain": "ir- معناها النفي زي irregular.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٢ (Prefixes: dis, il, ir)"
+  },
+  {
+   "id": "en4-u2-17",
+   "q": "How does a diary entry start?",
+   "options": [
+    "With a question",
+    "With the date and Dear diary",
+    "With a formal greeting",
+    "With a list"
+   ],
+   "answer": 1,
+   "explain": "اليوميات بتبدأ بالتاريخ وDear diary.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٣ (Diary Entry)"
+  },
+  {
+   "id": "en4-u2-18",
+   "q": "How does a diary entry end?",
+   "options": [
+    "With a question mark",
+    "With a closing and your name",
+    "With a title",
+    "With a photo"
+   ],
+   "answer": 1,
+   "explain": "اليوميات بتقفل بـYours truly واسمك.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٤ (Diary Entry)"
+  },
+  {
+   "id": "en4-u3-01",
+   "q": "Which animal has a long neck and eats leaves from tall trees?",
+   "options": [
+    "The zebra",
+    "The monkey",
+    "The giraffe",
+    "The elephant"
+   ],
+   "answer": 2,
+   "explain": "الزرافة رقبتها طويلة وبتاكل ورق الشجر العالي.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٣٩ (Let's Meet the Animals)"
+  },
+  {
+   "id": "en4-u3-02",
+   "q": "Which animal uses its trunk?",
+   "options": [
+    "The zebra",
+    "The elephant",
+    "The giraffe",
+    "The monkey"
+   ],
+   "answer": 1,
+   "explain": "الفيل بيستخدم خرطومه.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٣٩ (Let's Meet the Animals)"
+  },
+  {
+   "id": "en4-u3-03",
+   "q": "Which animal climbs trees and has a long tail?",
+   "options": [
+    "The lion",
+    "The monkey",
+    "The giraffe",
+    "The elephant"
+   ],
+   "answer": 1,
+   "explain": "القرد بيتسلق الشجر وذيله طويل.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٠ (Let's Meet the Animals)"
+  },
+  {
+   "id": "en4-u3-04",
+   "q": "When do lions hunt?",
+   "options": [
+    "In the morning",
+    "At night",
+    "They never hunt",
+    "At noon"
+   ],
+   "answer": 1,
+   "explain": "الأسود بتصطاد بالليل وتنام بالنهار.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣ (A Day at the Forest Park)"
+  },
+  {
+   "id": "en4-u3-05",
+   "q": "What is Nadia's dad's job?",
+   "options": [
+    "A doctor",
+    "A forest guide",
+    "A vet",
+    "A teacher"
+   ],
+   "answer": 1,
+   "explain": "بابا نادية مرشد في الغابة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣ (A Day at the Forest Park)"
+  },
+  {
+   "id": "en4-u3-06",
+   "q": "What do vets do?",
+   "options": [
+    "They check animals' health",
+    "They sell pets",
+    "They feed only lions",
+    "They protect forests"
+   ],
+   "answer": 0,
+   "explain": "الدكتور البيطري بيفحص صحة الحيوانات.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٢ (Taking Care of Animals)"
+  },
+  {
+   "id": "en4-u3-07",
+   "q": "What do forest officers do?",
+   "options": [
+    "They sell trees",
+    "They protect wild animals and their homes",
+    "They catch pets",
+    "They build houses"
+   ],
+   "answer": 1,
+   "explain": "حراس الغابة بيحموا الحيوانات البرية وبيوتها.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٢ (Taking Care of Animals)"
+  },
+  {
+   "id": "en4-u3-08",
+   "q": "The comparative of short adjectives is formed by ...... .",
+   "options": [
+    "adding the",
+    "adding -est",
+    "adding -er",
+    "adding more"
+   ],
+   "answer": 2,
+   "explain": "الصفة القصيرة بتاخد er: shorter.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٤ (Comparative Adjectives)"
+  },
+  {
+   "id": "en4-u3-09",
+   "q": "The comparative of \"big\" is ...... .",
+   "options": [
+    "bigger",
+    "biger",
+    "more big",
+    "biggest"
+   ],
+   "answer": 0,
+   "explain": "بنضاعف الحرف الأخير: bigger.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٤ (Comparative Adjectives)"
+  },
+  {
+   "id": "en4-u3-10",
+   "q": "The comparative of \"safe\" is ...... .",
+   "options": [
+    "safeer",
+    "safer",
+    "safest",
+    "more safe"
+   ],
+   "answer": 1,
+   "explain": "بنضيف r بس: safer.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٤ (Comparative Adjectives)"
+  },
+  {
+   "id": "en4-u3-11",
+   "q": "What did the old lion pretend?",
+   "options": [
+    "That he was hungry",
+    "That he was young",
+    "That he was sick",
+    "That he was lost"
+   ],
+   "answer": 2,
+   "explain": "الأسد العجوز كان بيتظاهر بالمرض.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٥ (The Old Lion and the Fox)"
+  },
+  {
+   "id": "en4-u3-12",
+   "q": "How did the fox know about the lion's trick?",
+   "options": [
+    "He saw the cave",
+    "The lion told him",
+    "He saw the footprints going in but not coming out",
+    "He heard the animals"
+   ],
+   "answer": 2,
+   "explain": "الثعلب شاف آثار الأقدام داخلة ومش خارجة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٧ (The Old Lion and the Fox)"
+  },
+  {
+   "id": "en4-u3-13",
+   "q": "What does \"endangered\" mean?",
+   "options": [
+    "Very big",
+    "Very fast",
+    "In danger of disappearing",
+    "Very common"
+   ],
+   "answer": 2,
+   "explain": "endangered = مهدد بالانقراض.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٩ (Research Report: Endangered Animals)"
+  },
+  {
+   "id": "en4-u3-14",
+   "q": "How many Arabian Leopards are left in the wild?",
+   "options": [
+    "Less than 200",
+    "About 10,000",
+    "None",
+    "More than 2,000"
+   ],
+   "answer": 0,
+   "explain": "أقل من ٢٠٠ فهد عربي في البرية.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٩ (Research Report: Endangered Animals)"
+  },
+  {
+   "id": "en4-u3-15",
+   "q": "What endangers the Red Sea Dugong?",
+   "options": [
+    "Tourists",
+    "Cold weather",
+    "Too much food",
+    "Pollution and fishing nets"
+   ],
+   "answer": 3,
+   "explain": "التلوث وشبكات الصيد من أخطر حاجات على الدوجونج.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٥٠ (Research Report: Endangered Animals)"
+  },
+  {
+   "id": "en4-u3-16",
+   "q": "Which words have the blend \"fr\"?",
+   "options": [
+    "Fruit and frog",
+    "Blue and black",
+    "Plant and plane",
+    "Drum and draw"
+   ],
+   "answer": 0,
+   "explain": "fr في fruit وfrog.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣ (Pronunciation: Blends fr, dr, pl)"
+  },
+  {
+   "id": "en4-u3-17",
+   "q": "What does a research report include?",
+   "options": [
+    "A shopping list",
+    "A story only",
+    "Only pictures",
+    "A title, facts and sources"
+   ],
+   "answer": 3,
+   "explain": "التقرير فيه عنوان وحقائق ومصادر.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٥٠ (Research Report)"
+  },
+  {
+   "id": "en4-u3-18",
+   "q": "Who takes care of pets every day?",
+   "options": [
+    "Teachers",
+    "Forest officers",
+    "Vets only",
+    "Their owners"
+   ],
+   "answer": 3,
+   "explain": "أصحاب الحيوانات الأليفة هم اللي بيهتموا بيها يوميًا.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣، صفحة ٤٢ (Taking Care of Animals)"
+  },
+  {
+   "id": "en4-u4-01",
+   "q": "What were the Pyramids built with?",
+   "options": [
+    "Glass",
+    "Wood only",
+    "Mud and leaves",
+    "Giant stones"
+   ],
+   "answer": 3,
+   "explain": "الأهرامات اتبنت بحجارة ضخمة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Places in Egypt)"
+  },
+  {
+   "id": "en4-u4-02",
+   "q": "Which place in Egypt is a very long river?",
+   "options": [
+    "The Egyptian Museum",
+    "Siwa Oasis",
+    "The Nile River",
+    "Cairo Tower"
+   ],
+   "answer": 2,
+   "explain": "النيل نهر طويل جدًا.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Places in Egypt)"
+  },
+  {
+   "id": "en4-u4-03",
+   "q": "What is very tall in Cairo?",
+   "options": [
+    "Siwa Oasis",
+    "The Pyramids",
+    "The Nile",
+    "Cairo Tower"
+   ],
+   "answer": 3,
+   "explain": "برج القاهرة عالي جدًا.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Places in Egypt)"
+  },
+  {
+   "id": "en4-u4-04",
+   "q": "What is Ali's job?",
+   "options": [
+    "A tour guide",
+    "A teacher",
+    "A doctor",
+    "A farmer"
+   ],
+   "answer": 0,
+   "explain": "علي مرشد سياحي.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Exploring Egypt with Ali)"
+  },
+  {
+   "id": "en4-u4-05",
+   "q": "What do tourists do at the Pyramids?",
+   "options": [
+    "They take pictures and ride camels",
+    "They cook",
+    "They study",
+    "They swim"
+   ],
+   "answer": 0,
+   "explain": "السواح بيصوّروا وبيركبوا جمال عند الأهرامات.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Exploring Egypt with Ali)"
+  },
+  {
+   "id": "en4-u4-06",
+   "q": "Where do students learn and meet friends?",
+   "options": [
+    "At the museum",
+    "At the post office",
+    "At the hospital",
+    "At school"
+   ],
+   "answer": 3,
+   "explain": "المدرسة مكان التعلم والأصحاب.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (My City)"
+  },
+  {
+   "id": "en4-u4-07",
+   "q": "Who helps sick people in a hospital?",
+   "options": [
+    "Doctors and nurses",
+    "Tour guides",
+    "Teachers",
+    "Engineers"
+   ],
+   "answer": 0,
+   "explain": "الدكاترة والممرضين بيساعدوا المرضى.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (My City)"
+  },
+  {
+   "id": "en4-u4-08",
+   "q": "The cat is ...... the box. (inside it)",
+   "options": [
+    "in",
+    "behind",
+    "between",
+    "on"
+   ],
+   "answer": 0,
+   "explain": "in = جوه.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Prepositions of Place)"
+  },
+  {
+   "id": "en4-u4-09",
+   "q": "The book is ...... the desk. (touching the top)",
+   "options": [
+    "in",
+    "next to",
+    "under",
+    "on"
+   ],
+   "answer": 3,
+   "explain": "on = على السطح.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Prepositions of Place)"
+  },
+  {
+   "id": "en4-u4-10",
+   "q": "The ball is ...... the two chairs.",
+   "options": [
+    "on",
+    "in",
+    "between",
+    "behind"
+   ],
+   "answer": 2,
+   "explain": "between = بين حاجتين.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Prepositions of Place)"
+  },
+  {
+   "id": "en4-u4-11",
+   "q": "A billion is ...... .",
+   "options": [
+    "ten million",
+    "a thousand million",
+    "a hundred million",
+    "a thousand thousand"
+   ],
+   "answer": 1,
+   "explain": "المليار = ألف مليون.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤، صفحة ٦٧ (Numbers up to a Billion)"
+  },
+  {
+   "id": "en4-u4-12",
+   "q": "How do we write one billion in numbers?",
+   "options": [
+    "1,000,000,000",
+    "10,000,000",
+    "100,000,000",
+    "1,000,000"
+   ],
+   "answer": 0,
+   "explain": "المليار فيه ٩ أصفار.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤، صفحة ٦٧ (Numbers up to a Billion)"
+  },
+  {
+   "id": "en4-u4-13",
+   "q": "Which sound is voiceless?",
+   "options": [
+    "/p/",
+    "/g/",
+    "/d/",
+    "/b/"
+   ],
+   "answer": 0,
+   "explain": "/p/ مهموس و/b/ مجهور.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Pronunciation: /p/ and /b/)"
+  },
+  {
+   "id": "en4-u4-14",
+   "q": "What is the main heading of a leaflet?",
+   "options": [
+    "The address",
+    "The small title",
+    "The big title",
+    "The picture"
+   ],
+   "answer": 2,
+   "explain": "العنوان الرئيسي هو أكبر عنوان.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤، صفحة ٧٣ (Leaflet)"
+  },
+  {
+   "id": "en4-u4-15",
+   "q": "What is a sub-heading in a leaflet?",
+   "options": [
+    "The closing",
+    "The photo",
+    "The writer's name",
+    "The smaller title"
+   ],
+   "answer": 3,
+   "explain": "العنوان الفرعي أصغر من الرئيسي.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤، صفحة ٧٣ (Leaflet)"
+  },
+  {
+   "id": "en4-u4-16",
+   "q": "What should a leaflet include with the detailed description?",
+   "options": [
+    "A long story",
+    "Reasons to visit and advice",
+    "Only prices",
+    "Only names"
+   ],
+   "answer": 1,
+   "explain": "الوصف المفصل فيه أسباب الزيارة ونصايح.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤، صفحة ٧٤ (Leaflet)"
+  },
+  {
+   "id": "en4-u4-17",
+   "q": "Where is St. Catherine Mountain?",
+   "options": [
+    "In Alexandria",
+    "In the Delta",
+    "In South Sinai",
+    "In Siwa"
+   ],
+   "answer": 2,
+   "explain": "جبل سانت كاترين في جنوب سيناء.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Blog: A Visit to St. Catherine Mountain)"
+  },
+  {
+   "id": "en4-u4-18",
+   "q": "Why do tourists wear warm clothes at St. Catherine Mountain?",
+   "options": [
+    "Because it is cold at the top",
+    "Because it rains",
+    "Because they like the colour",
+    "Because it is a rule"
+   ],
+   "answer": 0,
+   "explain": "الجو بارد فوق الجبل.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤ (Blog: A Visit to St. Catherine Mountain)"
+  },
+  {
+   "id": "en4-u5-01",
+   "q": "Who wears a white coat?",
+   "options": [
+    "A firefighter",
+    "A police officer",
+    "An engineer",
+    "A doctor"
+   ],
+   "answer": 3,
+   "explain": "الدكتور بيلبس بالطو أبيض.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٧٩ (Different Jobs)"
+  },
+  {
+   "id": "en4-u5-02",
+   "q": "Who wears a yellow helmet and vest?",
+   "options": [
+    "A doctor",
+    "An engineer",
+    "A nurse",
+    "A teacher"
+   ],
+   "answer": 1,
+   "explain": "المهندس بيلبس خوذة وسترة صفراء.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٧٩ (Different Jobs)"
+  },
+  {
+   "id": "en4-u5-03",
+   "q": "Who wears a blue uniform and a red helmet?",
+   "options": [
+    "A nurse",
+    "A firefighter",
+    "A doctor",
+    "A farmer"
+   ],
+   "answer": 1,
+   "explain": "رجل الإطفاء بيلبس يونيفورم أزرق وخوذة حمراء.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٧٩ (Different Jobs)"
+  },
+  {
+   "id": "en4-u5-04",
+   "q": "What does an engineer do?",
+   "options": [
+    "Drives a bus",
+    "Takes photos",
+    "Designs new buildings",
+    "Helps sick people"
+   ],
+   "answer": 2,
+   "explain": "المهندس بيصمم مباني جديدة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (When I Grow Up...)"
+  },
+  {
+   "id": "en4-u5-05",
+   "q": "What does a nurse do?",
+   "options": [
+    "Designs buildings",
+    "Fights fires",
+    "Helps the doctor and sick people",
+    "Grows plants"
+   ],
+   "answer": 2,
+   "explain": "الممرض بيساعد الدكتور والمرضى.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (When I Grow Up...)"
+  },
+  {
+   "id": "en4-u5-06",
+   "q": "What is Noha's job?",
+   "options": [
+    "A mentor",
+    "A carpenter",
+    "A nurse",
+    "A photographer"
+   ],
+   "answer": 0,
+   "explain": "نهى مرشدة (mentor) بتساعد الطلبة الخجولين.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Jobs I Love: Four Amazing Jobs)"
+  },
+  {
+   "id": "en4-u5-07",
+   "q": "What does Amr photograph?",
+   "options": [
+    "Wild animals",
+    "Buildings",
+    "Cars",
+    "Flowers only"
+   ],
+   "answer": 0,
+   "explain": "عمرو مصور حياة برية.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Jobs I Love: Four Amazing Jobs)"
+  },
+  {
+   "id": "en4-u5-08",
+   "q": "The superlative of \"tall\" is ...... .",
+   "options": [
+    "the tallest",
+    "tallest than",
+    "taller",
+    "more tall"
+   ],
+   "answer": 0,
+   "explain": "التفضيل (الأعلى) بـthe + est.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٨٤ (Superlative Adjectives)"
+  },
+  {
+   "id": "en4-u5-09",
+   "q": "The superlative of \"happy\" is ...... .",
+   "options": [
+    "the happiest",
+    "more happy",
+    "the happyest",
+    "happyer"
+   ],
+   "answer": 0,
+   "explain": "y بتتحول لـi وبعدها est: happiest.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٨٤ (Superlative Adjectives)"
+  },
+  {
+   "id": "en4-u5-10",
+   "q": "The superlative of \"big\" is ...... .",
+   "options": [
+    "bigger",
+    "more big",
+    "the biggest",
+    "the bigest"
+   ],
+   "answer": 2,
+   "explain": "بنضاعف g ونضيف est: biggest.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٨٤ (Superlative Adjectives)"
+  },
+  {
+   "id": "en4-u5-11",
+   "q": "What was Sami's job?",
+   "options": [
+    "A farmer",
+    "A carpenter",
+    "A teacher",
+    "A king"
+   ],
+   "answer": 1,
+   "explain": "سامي كان نجار شاطر.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٨٥ (Sami the Carpenter)"
+  },
+  {
+   "id": "en4-u5-12",
+   "q": "What did the king ask Sami to build?",
+   "options": [
+    "One last house",
+    "A big ship",
+    "A garden",
+    "A school"
+   ],
+   "answer": 0,
+   "explain": "الملك طلب منه يبني بيت أخير.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Sami the Carpenter)"
+  },
+  {
+   "id": "en4-u5-13",
+   "q": "Why did Sami's last house fall down?",
+   "options": [
+    "It rained a lot",
+    "It was too small",
+    "The king broke it",
+    "He used weak wood and worked carelessly"
+   ],
+   "answer": 3,
+   "explain": "استخدم خشب ضعيف واشتغل بلا اهتمام، فالبيت وقع.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥، صفحة ٨٧ (Sami the Carpenter)"
+  },
+  {
+   "id": "en4-u5-14",
+   "q": "What does a silent e at the end of a word do?",
+   "options": [
+    "It makes the word plural",
+    "It makes the vowel short",
+    "It makes the vowel long",
+    "It adds a syllable"
+   ],
+   "answer": 2,
+   "explain": "الـe الصامتة بتخلي الحرف المتحرك طويل.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Phonics: Silent e)"
+  },
+  {
+   "id": "en4-u5-15",
+   "q": "Which word has a silent e?",
+   "options": [
+    "Sun",
+    "Stone",
+    "Sit",
+    "Stop"
+   ],
+   "answer": 1,
+   "explain": "stone فيها e صامتة بتطوّل الحرف المتحرك.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Phonics: Silent e)"
+  },
+  {
+   "id": "en4-u5-16",
+   "q": "What does Omar wear to fight fires?",
+   "options": [
+    "A white coat",
+    "A blue cap",
+    "A thick uniform and a heavy helmet",
+    "A yellow vest"
+   ],
+   "answer": 2,
+   "explain": "عمر بيلبس يونيفورم سميك وخوذة تقيلة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Heroes Who Fight Fires)"
+  },
+  {
+   "id": "en4-u5-17",
+   "q": "What do they use to put out fires?",
+   "options": [
+    "Spoons",
+    "Books and pens",
+    "Cameras",
+    "Water hoses, ladders and oxygen masks"
+   ],
+   "answer": 3,
+   "explain": "خراطيم مياه وسلالم وأقنعة أكسجين.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Heroes Who Fight Fires)"
+  },
+  {
+   "id": "en4-u5-18",
+   "q": "Why is putting out fires a dangerous job?",
+   "options": [
+    "Because it is boring",
+    "Because it is far from home",
+    "Because it is at night",
+    "Because fire and smoke can hurt people"
+   ],
+   "answer": 3,
+   "explain": "النار والدخان خطرين.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Heroes Who Fight Fires)"
+  },
+  {
+   "id": "en4-u6-01",
+   "q": "What does \"faded\" mean?",
+   "options": [
+    "Light in colour because it is old",
+    "Very clean",
+    "Very new",
+    "Very expensive"
+   ],
+   "answer": 0,
+   "explain": "faded = لونه باهت لأنه قديم.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ٩٧ (Story Vocabulary)"
+  },
+  {
+   "id": "en4-u6-02",
+   "q": "What does \"popular\" mean?",
+   "options": [
+    "Known by many people",
+    "Very quiet",
+    "Unknown",
+    "Very old"
+   ],
+   "answer": 0,
+   "explain": "popular = مشهور ومعروف عند ناس كتير.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ٩٨ (Story Vocabulary)"
+  },
+  {
+   "id": "en4-u6-03",
+   "q": "What does \"annoying\" mean?",
+   "options": [
+    "Very funny",
+    "Making you feel unhappy or a little angry",
+    "Very fast",
+    "Very kind"
+   ],
+   "answer": 1,
+   "explain": "annoying = مزعج.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ٩٨ (Story Vocabulary)"
+  },
+  {
+   "id": "en4-u6-04",
+   "q": "What does \"absent\" mean?",
+   "options": [
+    "Very happy",
+    "Very late",
+    "Not in class",
+    "Very early"
+   ],
+   "answer": 2,
+   "explain": "absent = غايب.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ٩٧ (Story Vocabulary)"
+  },
+  {
+   "id": "en4-u6-05",
+   "q": "What did Wanda wear every day?",
+   "options": [
+    "The same faded blue dress",
+    "A new red dress",
+    "A long coat",
+    "A school uniform"
+   ],
+   "answer": 0,
+   "explain": "واندا كانت بتلبس نفس الفستان الأزرق الباهت كل يوم.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ٩٨ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-06",
+   "q": "What did Wanda say she had in her closet?",
+   "options": [
+    "One new dress",
+    "A hundred dresses",
+    "A hundred books",
+    "Ten shoes"
+   ],
+   "answer": 1,
+   "explain": "قالت عندها مية فستان في الدولاب.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ٩٩ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-07",
+   "q": "Who annoyed Wanda?",
+   "options": [
+    "The teacher",
+    "Miss Mason",
+    "Peggy and Maddie",
+    "Her mother"
+   ],
+   "answer": 2,
+   "explain": "بيجي ومادي كانوا بيضايقوها.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠٠ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-08",
+   "q": "What did Wanda win?",
+   "options": [
+    "The drawing contest",
+    "A music prize",
+    "A spelling bee",
+    "A running race"
+   ],
+   "answer": 0,
+   "explain": "واندا كسبت مسابقة الرسم.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠١ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-09",
+   "q": "Who is the teacher in the story?",
+   "options": [
+    "Peggy",
+    "Wanda",
+    "Maddie",
+    "Miss Mason"
+   ],
+   "answer": 3,
+   "explain": "الأستاذة اسمها ميس ماسون.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠٢ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-10",
+   "q": "What is the moral of the story?",
+   "options": [
+    "We shouldn't judge others by their appearance",
+    "Always win contests",
+    "Money is everything",
+    "Never go to school"
+   ],
+   "answer": 0,
+   "explain": "ماينفعش نحكم على حد من شكله.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠٥ (Story Elements and Moral)"
+  },
+  {
+   "id": "en4-u6-11",
+   "q": "Why did Wanda's family leave the town?",
+   "options": [
+    "They went on holiday",
+    "They moved to a big city",
+    "They won a prize",
+    "They were ill"
+   ],
+   "answer": 1,
+   "explain": "عيلة واندا انتقلت لمدينة كبيرة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠٤ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-12",
+   "q": "How did the two girls feel at the end?",
+   "options": [
+    "Angry with Wanda",
+    "Afraid",
+    "Happy and proud",
+    "Sorry and sad"
+   ],
+   "answer": 3,
+   "explain": "حسّوا بالندم والحزن على معاملتهم لواندا.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠٠ (The Hundred Dresses)"
+  },
+  {
+   "id": "en4-u6-13",
+   "q": "Where does the story happen?",
+   "options": [
+    "At the sea",
+    "At a hospital",
+    "In the forest",
+    "At the school"
+   ],
+   "answer": 3,
+   "explain": "مكان القصة المدرسة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٦، صفحة ١٠٥ (Story Elements and Moral)"
+  },
+  {
+   "id": "en4-r1-01",
+   "q": "Which sentence is in the present simple?",
+   "options": [
+    "She goes to school every day.",
+    "She will go tomorrow.",
+    "She is going now.",
+    "She went yesterday."
+   ],
+   "answer": 0,
+   "explain": "every day = عادة، فالمضارع البسيط.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ١ و٢ (Quick Review)"
+  },
+  {
+   "id": "en4-r1-02",
+   "q": "Choose the correct comparative: A car is ...... than a bike.",
+   "options": [
+    "faster",
+    "fastest",
+    "fast",
+    "more fast"
+   ],
+   "answer": 0,
+   "explain": "مقارنة بين اتنين: faster.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ١ و٢ (Review)"
+  },
+  {
+   "id": "en4-r1-03",
+   "q": "Choose the correct preposition: The cat is ...... the table. (under it)",
+   "options": [
+    "on",
+    "between",
+    "under",
+    "in"
+   ],
+   "answer": 2,
+   "explain": "under = تحت.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ١ و٢ (Review)"
+  },
+  {
+   "id": "en4-r1-04",
+   "q": "Which word means \"to help without money\"?",
+   "options": [
+    "volunteer",
+    "travel",
+    "sell",
+    "buy"
+   ],
+   "answer": 0,
+   "explain": "volunteer = تطوّع.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ١ و٢ (Quick Review)"
+  },
+  {
+   "id": "en4-r2-01",
+   "q": "Which place is in Cairo and very tall?",
+   "options": [
+    "The Nile",
+    "Cairo Tower",
+    "St. Catherine",
+    "Siwa Oasis"
+   ],
+   "answer": 1,
+   "explain": "برج القاهرة في القاهرة وعالي.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ٤ إلى ٦ (Review)"
+  },
+  {
+   "id": "en4-r2-02",
+   "q": "Which job helps sick people?",
+   "options": [
+    "An engineer",
+    "A carpenter",
+    "A tour guide",
+    "A doctor"
+   ],
+   "answer": 3,
+   "explain": "الدكتور بيساعد المرضى.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ٤ إلى ٦ (Review)"
+  },
+  {
+   "id": "en4-r2-03",
+   "q": "Which word has a long vowel because of a silent e?",
+   "options": [
+    "Sun",
+    "Sock",
+    "Slip",
+    "Slide"
+   ],
+   "answer": 3,
+   "explain": "slide فيها e صامتة.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ٤ إلى ٦ (Review)"
+  },
+  {
+   "id": "en4-r2-04",
+   "q": "Which sentence uses the superlative correctly?",
+   "options": [
+    "He is the tallest boy in class.",
+    "He is tall than boy.",
+    "He is more tall boy.",
+    "He is taller than class."
+   ],
+   "answer": 0,
+   "explain": "التفضيل: the + est.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — مراجعة الوحدة ٤ إلى ٦ (Review)"
+  },
+  {
+   "id": "en4-u1-19",
+   "q": "What does Sarah drink to stay healthy?",
+   "options": [
+    "Soda",
+    "Juice only",
+    "Water",
+    "Milk only"
+   ],
+   "answer": 2,
+   "explain": "سارة بتشرب مياه عشان تفضل صحية.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ١، صفحة ١١ (Reading: My Healthy Day)"
+  },
+  {
+   "id": "en4-u2-19",
+   "q": "Why do people volunteer in their community?",
+   "options": [
+    "To get a lot of money",
+    "To travel",
+    "To make life better for everyone",
+    "To be famous"
+   ],
+   "answer": 2,
+   "explain": "التطوّع بيخلي حياة الكل أحسن.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٢، صفحة ٣٦ (Helping Our Community)"
+  },
+  {
+   "id": "en4-u3-19",
+   "q": "Which words have the blend \"dr\"?",
+   "options": [
+    "Drum and draw",
+    "Frog and fruit",
+    "Plant and plane",
+    "Blue and black"
+   ],
+   "answer": 0,
+   "explain": "dr في drum وdraw.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٣ (Pronunciation: Blends fr, dr, pl)"
+  },
+  {
+   "id": "en4-u4-19",
+   "q": "Which number is \"eight billion, one hundred ninety-nine million\" about?",
+   "options": [
+    "81,990,000",
+    "819,000,000",
+    "8,199,000",
+    "8,199,000,000"
+   ],
+   "answer": 3,
+   "explain": "٨ مليار و١٩٩ مليون = 8,199,000,000.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٤، صفحة ٦٧ (Numbers up to a Billion)"
+  },
+  {
+   "id": "en4-u5-19",
+   "q": "What is a mentor's job?",
+   "options": [
+    "To cook food",
+    "To drive trains",
+    "To help people learn and become brave",
+    "To build houses"
+   ],
+   "answer": 2,
+   "explain": "المرشد بيساعد الناس يتعلموا ويبقوا شجعان.",
+   "source": "كتاب الوزارة، الصف الرابع الابتدائي — الوحدة ٥ (Jobs I Love: Four Amazing Jobs)"
+  }
+ ]
+}

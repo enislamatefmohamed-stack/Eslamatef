@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>امتحان إلكتروني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.pv { font-family: 'Cairo', system-ui, sans-serif; direction: rtl; text-align: right; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; }
+.pv button { font-family: inherit; cursor: pointer; }
+.pv-panel { max-width: 660px; margin: 0 auto; padding: 16px 14px max(18px, env(safe-area-inset-bottom)); }
+
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-id b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.pv-id span { display: block; font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-timer { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #64748B; letter-spacing: .02em; }
+.pv-ring { position: relative; display: grid; place-items: center; color: #0284C7; flex: none; }
+.pv-ring svg { position: absolute; inset: 0; }
+.pv-ring span { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #0F172A; }
+
+.pv-progress { height: 3px; border-radius: 99px; background: #EDF1F6; margin: 16px 0 14px; overflow: hidden; }
+.pv-progress span { display: block; height: 100%; border-radius: 99px; background: #0284C7; transition: width .45s cubic-bezier(.22,.8,.24,1); }
+
+.pv-map-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.pv-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
+.pv-map button { height: 34px; border: 0; border-radius: 9px; background: #F1F5F9; color: #8A94A6; font-size: 11.5px; font-weight: 800; padding: 0; transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
+.pv-map button.done { background: #0284C7; color: #fff; }
+.pv-map button.now { outline: 2px solid #0284C7; outline-offset: 1px; color: #0284C7; }
+.pv-map button.done.now { color: #fff; }
+.pv-count { font-size: 11.5px; font-weight: 800; color: #8A94A6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pv-qcard { will-change: transform, opacity; }
+.pv-qcard.f { animation: pvInF .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qcard.b { animation: pvInB .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qnum { font-size: 11.5px; font-weight: 800; color: #8A94A6; margin: 0 0 8px; letter-spacing: .02em; }
+.pv-prompt { font-size: 21px; font-weight: 700; line-height: 1.75; margin: 0 0 20px; letter-spacing: -.01em; }
+
+.pv-opts { display: grid; gap: 10px; }
+.pv-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; background: #fff; border: 1px solid #E7EDF4; border-radius: 14px; padding: 15px 14px; font-size: 16px; font-weight: 600; color: #1E293B; transition: transform .18s cubic-bezier(.22,.8,.24,1), border-color .18s, background .18s, box-shadow .22s, color .18s; }
+.pv-opt:active { transform: scale(.985); }
+.pv-opt.on { border-color: #0284C7; background: #F5FAFF; box-shadow: 0 8px 20px rgba(2, 132, 199, .12); transform: translateY(-1px); }
+.pv-letter { width: 28px; height: 28px; flex: none; border-radius: 9px; background: #F1F5F9; color: #8A94A6; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; transition: background .18s, color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-letter { background: #0284C7; color: #fff; transform: scale(1.06); }
+.pv-text { flex: 1; }
+.pv-check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid #E2E8F0; color: #fff; display: grid; place-items: center; transition: background .18s, border-color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-check svg { opacity: 0; transform: scale(.6); transition: opacity .16s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-check { background: #0284C7; border-color: #0284C7; }
+.pv-opt.on .pv-check svg { opacity: 1; transform: scale(1); }
+
+.pv-nav { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.pv-cta { flex: 1; height: 52px; border: 0; border-radius: 14px; background: #0284C7; color: #fff; font-size: 16px; font-weight: 800; transition: transform .16s, box-shadow .2s, filter .2s; }
+.pv-cta:active { transform: scale(.985); }
+.pv-ghost { flex: none; height: 52px; padding: 0 18px; border: 0; background: transparent; color: #64748B; font-size: 15px; font-weight: 700; border-radius: 14px; }
+.pv-ghost:disabled { opacity: .35; }
+.pv-end { display: block; margin: 14px auto 0; border: 0; background: none; color: #A3ABBA; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+
+/* result */
+.pv-result { animation: pvIn .4s cubic-bezier(.22,.8,.24,1) both; padding-top: 8px; }
+.pv-result:not(.with-key) { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 18px; }
+.pv-score-cap { margin: 0 0 10px; text-align: center; font-size: 12.5px; font-weight: 800; color: #94A3B8; }
+.pv-score { position: relative; width: 168px; height: 168px; margin: 6px auto 0; display: grid; place-items: center; color: #0284C7; }
+.pv-score-ring { position: absolute; inset: 0; }
+.pv-score-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.22,.8,.24,1); }
+.pv-score-num { position: relative; text-align: center; }
+.pv-score-num b { display: block; font-size: 58px; font-weight: 900; line-height: 1; color: #0F172A; letter-spacing: -.02em; }
+.pv-score-num span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #8A94A6; }
+.pv-score-line { text-align: center; font-size: 13px; font-weight: 700; color: #8A94A6; margin: 12px 0 0; }
+.pv-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+.pv-chip { font-size: 11.5px; font-weight: 800; padding: 7px 12px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-chip.ok { background: #E7F8EE; color: #15803D; }
+.pv-chip.bad { background: #FDECEC; color: #B91C1C; }
+.pv-chip.skip { background: #F1F5F9; color: #64748B; }
+.pv-result .pv-cta { width: 100%; flex: 0 0 auto; height: 52px; }
+.pv-result .pv-ghost { display: block; width: 100%; margin-top: 6px; flex: 0 0 auto; height: 52px; }
+
+/* answer key */
+.pv-key-wrap { margin-top: 26px; animation: pvIn .35s cubic-bezier(.22,.8,.24,1) both; }
+.pv-key-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #E9EEF4; padding-bottom: 10px; margin-bottom: 14px; }
+.pv-key-head h3 { margin: 0; font-size: 16px; font-weight: 900; }
+.pv-key-head span { font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-q { border: 1px solid #EDF1F6; border-radius: 16px; padding: 14px; margin-bottom: 10px; background: #fff; }
+.pv-q.ok { box-shadow: inset 3px 0 0 #16A34A; }
+.pv-q.bad { box-shadow: inset 3px 0 0 #E11D48; }
+.pv-q.skip { box-shadow: inset 3px 0 0 #CBD5E1; }
+.pv-q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pv-q-n { width: 24px; height: 24px; border-radius: 8px; background: #F1F5F9; color: #475569; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+.pv-q-state { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-q.ok .pv-q-state { background: #E7F8EE; color: #15803D; }
+.pv-q.bad .pv-q-state { background: #FDECEC; color: #B91C1C; }
+.pv-q-text { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; line-height: 1.8; }
+.pv-q-answers { display: grid; gap: 6px; }
+.pv-line { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13.5px; }
+.pv-line b { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+.pv-line.ok b { background: #E7F8EE; color: #15803D; }
+.pv-line.bad b { background: #FDECEC; color: #B91C1C; }
+.pv-line span { font-weight: 700; }
+.pv-why { margin-top: 10px; background: #F8FAFC; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.9; color: #334155; }
+.pv-why b { display: block; font-size: 10.5px; font-weight: 800; color: #8A94A6; margin-bottom: 2px; }
+.pv-src { margin: 8px 0 0; font-size: 10.5px; font-weight: 600; color: #A3ABBA; }
+
+@media (min-width: 768px) {
+    .pv-map { grid-template-columns: repeat(12, 1fr); }
+    .pv-prompt { font-size: 24px; }
+    .pv-opt { padding: 17px 16px; font-size: 16.5px; }
+    .pv-panel { padding-top: 22px; }
+}
+
+/* p1: check appears only when chosen */
+.pv-p1 .pv-check { visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s, background .18s, border-color .18s; }
+.pv-p1 .pv-opt.on .pv-check { visibility: visible; opacity: 1; }
+/* ---------- standalone shell ---------- */
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+.pv-boot { max-width: 520px; margin: 18vh auto 0; padding: 0 18px; text-align: center; font-family: 'Cairo', system-ui, sans-serif; direction: rtl; color: #0F172A; }
+.pv-boot h1 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.pv-boot p { font-size: 14px; line-height: 1.9; color: #64748B; margin: 0 0 10px; }
+.pv-boot code { font-family: ui-monospace, monospace; background: #F1F5F9; padding: 2px 6px; border-radius: 6px; font-size: 12.5px; direction: ltr; display: inline-block; }
+.pv-boot ol { text-align: right; font-size: 13.5px; line-height: 2; color: #475569; padding-inline-start: 18px; }
+
+/* ---------- variable question counts ---------- */
+.pv-map.dense { max-height: 122px; overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
+.pv-map.dense button { height: 32px; font-size: 11px; }
+.pv-map.dense::-webkit-scrollbar { width: 5px; }
+.pv-map.dense::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+.pv-prompt, .pv-text, .pv-q-text, .pv-line span, .pv-why, .pv-src { text-align: start; }
+@media (max-width: 359px) { .pv-map { gap: 5px; } .pv-map button { height: 32px; font-size: 11px; } }
+@media (min-width: 768px) { .pv-map.dense { max-height: 168px; } }
+
+</style>
+</head>
+<body>
+<script id="bank-data">window.__BANK__ = {"subject":"اللغة الإنجليزية","grade":"الصف الأول الإعدادي","term":1,"durationMinutes":120,"questions":[{"id":"en7-u1-01","q":"What does Tarek do every morning?","options":["He reads a paper book","He watches TV","He plays football","He checks his phone"],"answer":3,"explain":"طارق بيبدأ يومه بإنه يبص على تليفونه.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٤ (نص A Day in My Digital Life)"},{"id":"en7-u1-02","q":"How does Tarek read ebooks on his tablet?","options":["In night mode","With the light off","By printing them","On the smartboard"],"answer":0,"explain":"بيقرأ الإيبوك على التابلت بوضع الليل عشان عينه ترتاح.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٤ (نص A Day in My Digital Life)"},{"id":"en7-u1-03","q":"Which of these is a digital device?","options":["Smartboard","Blackboard","Chair","Notebook"],"answer":0,"explain":"السبورة الذكية جهاز رقمي، أما الدفتر والسبورة العادية مش أجهزة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٥ (Digital Devices)"},{"id":"en7-u1-04","q":"A noun is ...... .","options":["an action word","a person, thing, animal or place","a describing word","a joining word"],"answer":1,"explain":"الاسم بيدل على شخص أو حيوان أو مكان أو حاجة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٥ (Parts of Speech)"},{"id":"en7-u1-05","q":"The word \"digital\" is ...... .","options":["an adverb","a noun","a verb","an adjective"],"answer":3,"explain":"digital صفة بتوصف الاسم زي digital world.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٥ (Parts of Speech)"},{"id":"en7-u1-06","q":"\"Always\" means ...... of the time.","options":["0%","50%","100%","10%"],"answer":2,"explain":"always = دايمًا ١٠٠٪، sometimes = ٥٠٪، rarely = ١٠٪، never = ٠٪.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٧ (Adverbs of Frequency)"},{"id":"en7-u1-07","q":"Where does the adverb of frequency go with the verb \"be\"?","options":["At the end of the sentence only","At the start of the sentence only","After the verb be","Before the verb be"],"answer":2,"explain":"مع be بنحط الظرف بعده، ومع الفعل العادي قبله.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٧ (Adverbs of Frequency)"},{"id":"en7-u1-08","q":"She often ...... her tablet for homework.","options":["uses","using","use","used"],"answer":0,"explain":"المضارع البسيط مع she بنزود s: uses.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٧ (The Present Simple)"},{"id":"en7-u1-09","q":"He ...... like video calls.","options":["isn't","don't","doesn't","aren't"],"answer":2,"explain":"النفي في المضارع البسيط مع he: doesn't + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٧ (The Present Simple)"},{"id":"en7-u1-10","q":"Which device is used to make video calls?","options":["Keyboard","Speakers","Printer","Webcam"],"answer":3,"explain":"الكاميرا هي اللي بتتصوّر بيها في مكالمات الفيديو.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٨ (Digital Devices)"},{"id":"en7-u1-11","q":"What does the printer do?","options":["It plays music","It types your words","It prints your homework","It stores your photos"],"answer":2,"explain":"الطابعة بتطبع الشغل الورقي.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٨ (Digital Devices)"},{"id":"en7-u1-12","q":"The word \"smartboard\" is built from the word family of ...... .","options":["smart","home","work","board"],"answer":3,"explain":"عائلة الكلمة: board, noticeboard, smartboard, board game.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ١٩ (Word Families)"},{"id":"en7-u1-13","q":"Who felt nervous in Chapter One of \"The Magic Classroom\"?","options":["Omar","Sara","Mr. Adam","Zain"],"answer":0,"explain":"عمر هو اللي كان متوتر، وزين شجّعه.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ٢٠ (قصة The Magic Classroom، الفصل الأول)"},{"id":"en7-u1-14","q":"Who encouraged Omar?","options":["Zain","The teacher only","Sara","His parents"],"answer":0,"explain":"زين شجّع عمر إنه يكمّل التحدي.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ٢٠ (قصة The Magic Classroom، الفصل الأول)"},{"id":"en7-u1-15","q":"How should you start an email to a friend?","options":["Hi plus your friend's name","Dear Sir or Madam","To whom it may concern","With your address first"],"answer":0,"explain":"الإيميل لصديق بيبدأ بـHi واسم الصديق، وبينتهي بـWrite back soon.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ٢٢ (An Email to a Friend)"},{"id":"en7-u1-16","q":"How many target words should the email include?","options":["No target words","At least two","At least six","At least twelve"],"answer":2,"explain":"المطلوب على الأقل ٦ كلمات من كلمات الوحدة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ٢٢ (An Email to a Friend)"},{"id":"en7-u1-17","q":"Which word needs a capital letter?","options":["Egypt","screen","homework","tablet"],"answer":0,"explain":"أسماء البلاد والمدن والأيام واللغات بتتكتب بحرف كابيتال.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ٢٣ (Capital Letters)"},{"id":"en7-u1-18","q":"Which of these does NOT take a capital letter in English?","options":["Days of the week","Months","Languages","Seasons"],"answer":3,"explain":"فصول السنة مبتاخدش كابيتال، لكن الأيام والشهور واللغات بتاخد.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ١، صفحة ٢٣ (Capital Letters)"},{"id":"en7-u2-01","q":"A visual learner learns best by ...... .","options":["listening and discussing","sleeping early","pictures, colourful notes and mind maps","moving and touching"],"answer":2,"explain":"المتعلم البصري بيستفيد من الصور والملاحظات الملونة والخرايط الذهنية.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٢٨ (Learning Styles)"},{"id":"en7-u2-02","q":"An auditory learner learns best by ...... .","options":["reading silently","drawing mind maps","listening, discussing and repeating out loud","doing experiments"],"answer":2,"explain":"المتعلم السمعي بيستفيد من الاستماع والمناقشة والتكرار بصوت عالي.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٢٨ (Learning Styles)"},{"id":"en7-u2-03","q":"A kinesthetic learner learns best by ...... .","options":["watching videos only","writing long notes","listening to audio only","moving, touching and doing experiments"],"answer":3,"explain":"المتعلم الحركي بيتعلم بالحركة واللمس والتجربة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٢٨ (Learning Styles)"},{"id":"en7-u2-04","q":"What do good learners do regularly?","options":["They never take breaks","They ask questions and review regularly","They copy their friends' notes","They study only before exams"],"answer":1,"explain":"المتعلم الجيد بيسأل وبيراجع بانتظام.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٢٩ (Learning Challenges)"},{"id":"en7-u2-05","q":"Which advice helps you study better?","options":["Take short breaks and avoid distractions","Keep your phone beside you","Study for five hours without a break","Study in a noisy room"],"answer":0,"explain":"الفواصل القصيرة والبعد عن المشتتات بيساعدوا على التركيز.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٢٩ (Learning Challenges)"},{"id":"en7-u2-06","q":"\"Can\" is followed by ...... .","options":["to + infinitive","the past participle","verb-ing","the infinitive without to"],"answer":3,"explain":"can + مصدر بدون to: I can swim.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣١ (Can and Present Continuous)"},{"id":"en7-u2-07","q":"She ...... answer the hard question. (negative ability)","options":["not can","can't","don't can","doesn't can"],"answer":1,"explain":"النفي: can't + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣١ (Can and Present Continuous)"},{"id":"en7-u2-08","q":"The present continuous is used for ...... .","options":["habits and routines","actions happening now","future predictions only","finished past actions"],"answer":1,"explain":"المضارع المستمر للأحداث اللي بتحصل دلوقتي.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣١ (Present Continuous)"},{"id":"en7-u2-09","q":"What does teamwork build?","options":["Confidence and communication","Competition only","Fear of speaking","Silence in class"],"answer":0,"explain":"العمل الجماعي بيبني الثقة والتواصل.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٢ (Learning Together)"},{"id":"en7-u2-10","q":"Which skills does group work develop?","options":["Cooperation, leadership and creativity","Only writing skills","Only spelling","Only listening skills"],"answer":0,"explain":"الشغل الجماعي بينمّي التعاون والقيادة والإبداع.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٢ (Learning Together)"},{"id":"en7-u2-11","q":"What is a spidergram?","options":["A diagram that organizes ideas","A grammar rule","A reading passage","A type of exam"],"answer":0,"explain":"السبايدرجَرام مخطط بيرتب الأفكار.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٣ (Spidergrams)"},{"id":"en7-u2-12","q":"In a spidergram, where is the main idea?","options":["In the title only","At the bottom right","In the middle","Outside the diagram"],"answer":2,"explain":"الفكرة الرئيسية في النص، والتفاصيل على الأرجل.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٣ (Spidergrams)"},{"id":"en7-u2-13","q":"What did the students find in Chapter Two of \"The Magic Classroom\"?","options":["A golden key","A hidden book","An invisible bridge","A new classroom"],"answer":2,"explain":"لقوا كوبري مش باين، وعدّوه بالتعاون.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٤ (قصة The Magic Classroom، الفصل الثاني)"},{"id":"en7-u2-14","q":"What opened the door in Chapter Two?","options":["A magic key","Singing together","The teacher's voice","A password"],"answer":1,"explain":"غنّوا مع بعض فالباب اتفتح.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٤ (قصة The Magic Classroom، الفصل الثاني)"},{"id":"en7-u2-15","q":"Which values are mentioned in Chapter Two?","options":["Speed and luck","Money and fame","Silence and fear","Respect, ambition and courage"],"answer":3,"explain":"من القيم في الفصل: الاحترام والطموح والشجاعة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٥ (قصة The Magic Classroom، الفصل الثاني)"},{"id":"en7-u2-16","q":"A question mark is used at the end of ...... .","options":["a list","a name","a question","a statement"],"answer":2,"explain":"علامة الاستفهام بتقفل السؤال، والنقطة بتقفل الجملة الخبرية.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٧ (Punctuation: Period and Question Mark)"},{"id":"en7-u2-17","q":"How should a learning plan start?","options":["With a quotation","With a question mark","With a list of names","With a topic sentence"],"answer":3,"explain":"الخطة بتبدأ بجملة موضوعية وبعدها تفاصيل.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٧ (My Learning Plan)"},{"id":"en7-u2-18","q":"How many words should the learning plan be?","options":["80 to 100 words","200 words","300 words","20 words"],"answer":0,"explain":"الكتاب بيحدد من ٨٠ لـ١٠٠ كلمة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٢، صفحة ٣٧ (My Learning Plan)"},{"id":"en7-u3-01","q":"Who is Dr. Samira Moussa?","options":["One of the first Egyptian women with a PhD in Atomic Radiation","A famous football player","The first Egyptian pilot","An Egyptian actress"],"answer":0,"explain":"سميرة موسى من أول المصريات اللي خدوا دكتوراه في الإشعاع الذري.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٢ (نص Dr. Samira Moussa)"},{"id":"en7-u3-02","q":"What did Dr. Samira Moussa want science to be used for?","options":["Entertainment","War","Peace","Business"],"answer":2,"explain":"كانت عايزة العلم يخدم السلام مش الحروب.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٢ (نص Dr. Samira Moussa)"},{"id":"en7-u3-03","q":"What was Dr. Samira Moussa's wish?","options":["A big house","To be a teacher","To travel the world","Cancer treatment as cheap as aspirin"],"answer":3,"explain":"أمنيتها إن علاج السرطان يبقى رخيص زي الأسبرين.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٣ (نص Dr. Samira Moussa)"},{"id":"en7-u3-04","q":"A role model is ...... .","options":["a person from history only","a famous singer only","someone you admire and try to be like","someone who copies you"],"answer":2,"explain":"القدوة شخص بتعجب بيه وبتحاول تبقى زيه.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٤ (Heroes and Role Models)"},{"id":"en7-u3-05","q":"The word \"inspire\" means ...... .","options":["to punish someone","to motivate or encourage","to make someone tired","to forget something"],"answer":1,"explain":"inspire = يلهم أو يشجّع.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٤ (Heroes and Role Models)"},{"id":"en7-u3-06","q":"The past simple of regular verbs is formed by ...... .","options":["adding -ing","adding -ed","adding -s","adding will"],"answer":1,"explain":"الأفعال المنتظمة بتاخد ed، والشاذة بتتغير زي went وbought.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٥ (The Past Simple)"},{"id":"en7-u3-07","q":"The negative of the past simple is ...... .","options":["not + past form","wasn't + infinitive","didn't + infinitive","don't + infinitive"],"answer":2,"explain":"النفي: didn't + المصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٥ (The Past Simple)"},{"id":"en7-u3-08","q":"...... you visit your grandmother yesterday?","options":["Are","Was","Do","Did"],"answer":3,"explain":"السؤال في الماضي البسيط: Did + فاعل + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٥ (The Past Simple)"},{"id":"en7-u3-09","q":"Who is Dr. Gamal Hemdan?","options":["A football coach","A famous Egyptian geographer and writer","A doctor in Cairo","An engineer in Alexandria"],"answer":1,"explain":"جمال حمدان جغرافي وكاتب مصري مشهور.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٦ (نص Dr. Gamal Hemdan)"},{"id":"en7-u3-10","q":"Where was Dr. Gamal Hemdan born?","options":["Aswan","Port Said","Qalyubia","Alexandria"],"answer":2,"explain":"اتولد في القليوبية سنة ١٩٢٨.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٦ (نص Dr. Gamal Hemdan)"},{"id":"en7-u3-11","q":"Which book made Dr. Gamal Hemdan famous?","options":["Egypt's Future","The Dream Team","The Magic Classroom","The Personality of Egypt"],"answer":3,"explain":"كتابه «شخصية مصر» هو أشهر أعماله.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٧ (نص Dr. Gamal Hemdan)"},{"id":"en7-u3-12","q":"Which award did Dr. Gamal Hemdan win in 1986?","options":["An Olympic medal","The State Appreciation Award","The Nobel Prize","The Booker Prize"],"answer":1,"explain":"خد جائزة الدولة التقديرية سنة ١٩٨٦.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٧ (نص Dr. Gamal Hemdan)"},{"id":"en7-u3-13","q":"A suffix is added ...... .","options":["in the middle of a word","at the end of a word","at the beginning of a word","only to verbs"],"answer":1,"explain":"اللاحقة بتتضاف في آخر الكلمة، والسابقة في أولها.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٧ (Prefixes and Suffixes)"},{"id":"en7-u3-14","q":"Which prefix means \"not\" in \"unhappy\"?","options":["-ful","-ment","-er","un-"],"answer":3,"explain":"un- سابقة بتعني النفي، زي unhappy.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٧ (Prefixes and Suffixes)"},{"id":"en7-u3-15","q":"What did the students find in Chapter Three of \"The Magic Classroom\"?","options":["An invisible bridge","A glowing book on a crystal stand","A map of Egypt","A golden door"],"answer":1,"explain":"لقوا كتاب مضيء على حامل من الكريستال.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٨ (قصة The Magic Classroom، الفصل الثالث)"},{"id":"en7-u3-16","q":"Which values does Chapter Three focus on?","options":["Responsibility, curiosity, teamwork and respect","Speed and luck","Silence and fear","Money and power"],"answer":0,"explain":"الفصل بيركّز على المسؤولية والفضول والشغل الجماعي والاحترام.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٤٨ (قصة The Magic Classroom، الفصل الثالث)"},{"id":"en7-u3-17","q":"Who is Dr. Mohamed Ghoniem?","options":["A pilot","An Egyptian hero who made a difference","A singer","A football player"],"answer":1,"explain":"د. محمد غنيم مثال لبطل مصري عمل فرق في مجاله.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٥٠ (نص A Hero Who Made a Difference)"},{"id":"en7-u3-18","q":"Which qualities should you mention when writing about a hero?","options":["Brave, kind and determined","Quiet and shy","Lucky and fast","Rich and famous"],"answer":0,"explain":"الكتاب بيطلب إنك تذكر صفات البطل زي الشجاعة واللطف والإصرار.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٣، صفحة ٥١ (A Hero Who Made a Difference)"},{"id":"en7-u4-01","q":"What does \"evaluate\" mean?","options":["To choose quickly without thinking","To think carefully about the good and bad sides","To copy a friend's decision","To ignore the problem"],"answer":1,"explain":"evaluate = تقيّم الموقف وتشوف الإيجابيات والسلبيات.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٠ (Think Before You Choose)"},{"id":"en7-u4-02","q":"What did Youssef do before his birthday party?","options":["He invited the whole school","He bought new clothes only","He cancelled the party","He invited eight close friends"],"answer":3,"explain":"يوسف فكّر وقرر يعزم ٨ أصحاب مقربين بس.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٠ (Think Before You Choose)"},{"id":"en7-u4-03","q":"A consequence is ...... .","options":["a goal you want","a type of question","a kind of decision","the result or effect of an action"],"answer":3,"explain":"consequence = النتيجة أو الأثر المترتب على الفعل.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٢ (Decisions and Consequences)"},{"id":"en7-u4-04","q":"What does the unit say about every choice?","options":["Only big choices matter","Every choice has a consequence","Choices have no effect","Choices can be undone easily"],"answer":1,"explain":"كل اختيار ليه نتيجة، فلازم نفكر قبل ما نختار.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٢ (Decisions and Consequences)"},{"id":"en7-u4-05","q":"The first conditional is formed with ...... .","options":["If + past perfect, would have + p.p.","If + will, present simple","If + past simple, would + infinitive","If + present simple, will + infinitive"],"answer":3,"explain":"الشرط الأول: If + مضارع بسيط، والنتيجة will + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٣ (The First Conditional)"},{"id":"en7-u4-06","q":"If you study hard, you ...... the exam.","options":["have passed","would pass","will pass","passed"],"answer":2,"explain":"النتيجة في الشرط الأول بـwill + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٣ (The First Conditional)"},{"id":"en7-u4-07","q":"If you don't study, you ...... pass.","options":["aren't","don't","won't","didn't"],"answer":2,"explain":"النفي في النتيجة: won't + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٣ (The First Conditional)"},{"id":"en7-u4-08","q":"\"Should\" is used to ...... .","options":["ask for permission","give advice","talk about the past","show obligation stronger than must"],"answer":1,"explain":"should وshouldn't للنصيحة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٣ (Should and Shouldn't)"},{"id":"en7-u4-09","q":"You ...... waste your time before the exam.","options":["shouldn't","can","should","must"],"answer":0,"explain":"نصيحة سلبية: shouldn't + مصدر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٤ (Should and Shouldn't)"},{"id":"en7-u4-10","q":"What happened to Adam before a big race?","options":["He forgot his number","He missed the bus","He injured his foot","He lost his shoes"],"answer":2,"explain":"آدم اتصاب في رجله قبل سباق كبير.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٤ (An Interview with an Athlete)"},{"id":"en7-u4-11","q":"What decision did Adam take about the race?","options":["He ran anyway and won","He asked another runner to run for him","He changed the race date","He chose to rest and not run"],"answer":3,"explain":"قرر يرتاح ومايجريش، وده قرار صح.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٥ (An Interview with an Athlete)"},{"id":"en7-u4-12","q":"What did Adam achieve in the next season?","options":["He won a gold medal","He broke his record","He became a coach","He stopped training"],"answer":0,"explain":"بعد الراحة والعلاج كسب ميدالية ذهبية في الموسم اللي بعده.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٤ (An Interview with an Athlete)"},{"id":"en7-u4-13","q":"What did the team build in Chapter One of \"The Dream Team\"?","options":["A talking robot","A Water-Saving Machine","A small car","A magic classroom"],"answer":1,"explain":"الفريق بنى ماكينة لتوفير المياه.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٦ (قصة The Dream Team، الفصل الأول)"},{"id":"en7-u4-14","q":"How did Lily feel in Chapter One?","options":["Angry with everyone","Bored","Left out","Proud"],"answer":2,"explain":"ليلي حسّت إنها بره الشغل، وده كان مشكلة لازم تتحل.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٧ (قصة The Dream Team، الفصل الأول)"},{"id":"en7-u4-15","q":"What did each member of the team have?","options":["A copy of the plan","A role","A new laptop","A prize"],"answer":1,"explain":"كل واحد في الفريق كان ليه دور واضح.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٧ (قصة The Dream Team، الفصل الأول)"},{"id":"en7-u4-16","q":"What should a piece of advice start with?","options":["Your address","A list of numbers","An interesting title","A question mark"],"answer":2,"explain":"الكتابة بتبدأ بعنوان جاذب وبعدها تفاصيل المشكلة والنصيحة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٨ (Asking for and Giving Advice)"},{"id":"en7-u4-17","q":"Which words should you use when giving advice?","options":["Was and were","Going to","Should and shouldn't","Mustn't only"],"answer":2,"explain":"النصيحة بـshould وshouldn't.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٨ (Asking for and Giving Advice)"},{"id":"en7-u4-18","q":"An exclamation mark is used for ...... .","options":["a question","a list of items","strong emotion","possession"],"answer":2,"explain":"علامة التعجب للانفعال القوي زي الفرح أو الدهشة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٤، صفحة ٦٩ (Punctuation: The Exclamation Mark)"},{"id":"en7-u5-01","q":"What does the career workshop advertisement help you find?","options":["A school to study in","Your ambition and skills","A free ticket","A new phone"],"answer":1,"explain":"الإعلان عن ورشة بتساعدك تكتشف طموحك ومهاراتك.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٤ (Discover Your Future)"},{"id":"en7-u5-02","q":"Which of these is a job mentioned in the unit?","options":["Astronaut only","Bus driver","Designer","Football referee"],"answer":2,"explain":"من الوظايف اللي في الوحدة: designer، ومعاها كلمات زي opportunity وpassion.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٤ (Discover Your Future)"},{"id":"en7-u5-03","q":"What did Dr. Farouq El-Baz study?","options":["Space and geology","Art and design","Medicine and surgery","Law and history"],"answer":0,"explain":"د. فاروق الباز درس الفضاء والجيولوجيا.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٦ (An Interview with a Scientist)"},{"id":"en7-u5-04","q":"How did Dr. Farouq El-Baz help astronauts?","options":["He flew the rocket","He helped them by studying the surface of the moon","He designed their clothes","He trained them in the gym"],"answer":1,"explain":"ساعد رواد الفضاء بدراسته لسطح القمر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٦ (An Interview with a Scientist)"},{"id":"en7-u5-05","q":"What does the unit say about talent?","options":["Talent only matters in sport","Talent is not important","Talent is enough by itself","Talent is not enough without hard work"],"answer":3,"explain":"الموهبة لوحدها مش كفاية من غير اجتهاد.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٦ (An Interview with a Scientist)"},{"id":"en7-u5-06","q":"\"Going to\" is formed with ...... .","options":["be + going to + infinitive","do + going to","will + going to","have + going to + infinitive"],"answer":0,"explain":"be going to + مصدر للخطط والنوايا المستقبلية.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٧ (Going To for the Future)"},{"id":"en7-u5-07","q":"We ...... going to buy a car next year.","options":["am","is","be","are"],"answer":3,"explain":"مع we بنستخدم are going to.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٧ (Going To for the Future)"},{"id":"en7-u5-08","q":"Look at those clouds! It ...... going to rain.","options":["is","be","am","are"],"answer":0,"explain":"التوقع بدليل (السحاب) بـis going to.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٧ (Going To for the Future)"},{"id":"en7-u5-09","q":"How old is Omar and what does he want to be?","options":["He is 9 and wants to be a pilot","He is 14 and wants to be a teacher","He is 16 and wants to be an engineer","He is 11 and wants to be a doctor"],"answer":3,"explain":"عمر عنده ١١ سنة وعايز يبقى دكتور.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٨ (My Plan for a Future Career)"},{"id":"en7-u5-10","q":"What is Omar's biggest dream?","options":["To own a big house","To travel abroad","To be famous","To help people feel better"],"answer":3,"explain":"أكبر حلمه إنه يساعد الناس تحس إنها أحسن.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٩ (My Plan for a Future Career)"},{"id":"en7-u5-11","q":"How did some members of the Dream Team feel in Chapter Two?","options":["Discouraged","Angry with Lily","Sure of winning","Bored of the machine"],"answer":0,"explain":"بعض أعضاء الفريق حسّوا بإحباط.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨٠ (قصة The Dream Team، الفصل الثاني)"},{"id":"en7-u5-12","q":"What did Lily find in Chapter Two?","options":["A map","A new machine","Her voice","A gold medal"],"answer":2,"explain":"ليلي لقيت صوتها، يعني بقت تعبّر عن رأيها.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨٠ (قصة The Dream Team، الفصل الثاني)"},{"id":"en7-u5-13","q":"What were the team proud of in Chapter Two?","options":["The machine and their friendship","The new classroom","The prize money","Their teacher"],"answer":0,"explain":"افتخروا بالماكينة وبصداقتهم.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨١ (قصة The Dream Team، الفصل الثاني)"},{"id":"en7-u5-14","q":"An apostrophe is used for ...... .","options":["questions only","strong feelings only","possession and contractions","lists"],"answer":2,"explain":"الأبوستروف بيوضح الملكية زي Noha's book، والاختصار زي I'm.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨٣ (Punctuation: The Apostrophe)"},{"id":"en7-u5-15","q":"Where does the apostrophe go in \"the room of the teachers\"?","options":["It takes no apostrophe","After the s: the teachers' room","Before the s: the teacher's room","In the middle of the word"],"answer":1,"explain":"الجمع المنتهي بـs بياخد الأبوستروف بعده: teachers'.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨٣ (Punctuation: The Apostrophe)"},{"id":"en7-u5-16","q":"What should a dream job review include?","options":["What the job is and its good and bad sides","Only the salary","A long story about your family","Only your name"],"answer":0,"explain":"المراجعة بتقول الوظيفة إيه، ومميزاتها وعيوبها، ورأيك فيها.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨٣ (My Dream Job Review)"},{"id":"en7-u5-17","q":"How many words should the dream job review be?","options":["250 words","80 to 100 words","20 words","500 words"],"answer":1,"explain":"المطلوب من ٨٠ لـ١٠٠ كلمة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٨٣ (My Dream Job Review)"},{"id":"en7-u5-18","q":"What will Omar study at university?","options":["Law","Medicine","Design","Engineering"],"answer":1,"explain":"عمر خطط إنه يدرس طب في الجامعة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٥، صفحة ٧٩ (My Plan for a Future Career)"},{"id":"en7-u6-01","q":"What is a global citizen?","options":["Someone who lives abroad","Someone who cares about the world and helps their community","Someone who speaks many languages","Someone who travels a lot"],"answer":1,"explain":"المواطن العالمي بيهتم بالعالم ومجتمعه.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٨٨ (Being a Global Citizen)"},{"id":"en7-u6-02","q":"Which actions show you are a global citizen at school?","options":["Using more water","Leaving lights on","Keeping the school clean and saving water and electricity","Throwing rubbish in the yard"],"answer":2,"explain":"من الأفعال: نظافة المدرسة وترشيد المياه والكهرباء.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٨٨ (Being a Global Citizen)"},{"id":"en7-u6-03","q":"What does the unit say about small actions?","options":["Small actions are for adults only","Only big actions matter","Small actions are useless","Even small actions make a difference"],"answer":3,"explain":"حتى الأفعال الصغيرة بتعمل فرق.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٨٩ (Being a Global Citizen)"},{"id":"en7-u6-04","q":"What community work is mentioned in the Global Citizen Talk?","options":["Cleaning the park and planting flowers","Building a new mall","Selling old books","Painting the school gate only"],"answer":0,"explain":"من الأعمال: تنظيف الحديقة وزراعة ورد.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٠ (Global Citizen Talk)"},{"id":"en7-u6-05","q":"\"Must\" is used for ...... .","options":["something forbidden","a polite request","a past habit","something necessary"],"answer":3,"explain":"must = ضروري، وmustn't = ممنوع.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٢ (Must and Mustn't)"},{"id":"en7-u6-06","q":"We ...... waste water.","options":["must","should","can","mustn't"],"answer":3,"explain":"إهدار المياه ممنوع: mustn't.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٢ (Must and Mustn't)"},{"id":"en7-u6-07","q":"We ...... be kind to each other.","options":["won't","must","can't","mustn't"],"answer":1,"explain":"اللطف ضروري: must.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٢ (Must and Mustn't)"},{"id":"en7-u6-08","q":"What harms sea life according to the unit?","options":["Rubbish and plastic","Clean water","Sea plants","Fishing boats only"],"answer":0,"explain":"الزبالة والبلاستيك بيأذوا حياة البحر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٢ (A Global Responsibility)"},{"id":"en7-u6-09","q":"What can you use instead of plastic?","options":["Glass bottles thrown away","Reusable items","More plastic bags","Paper cups only"],"answer":1,"explain":"بنستبدل البلاستيك بحاجات قابلة للاستخدام أكتر من مرة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٢ (A Global Responsibility)"},{"id":"en7-u6-10","q":"Which connector shows contrast?","options":["Because","And","So","Although"],"answer":3,"explain":"although وbut للتقابل، because للسبب، so للنتيجة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٣ (Connectors)"},{"id":"en7-u6-11","q":"What happened at the Invention Fair in Chapter Three?","options":["Another team won first prize, but the teacher called them the real winners","No one judged the projects","The Dream Team won first prize","The fair was cancelled"],"answer":0,"explain":"فريق تاني خد المركز الأول، لكن المدرس قال إنهم الفائزين الحقيقيين.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٤ (قصة The Dream Team، الفصل الثالث)"},{"id":"en7-u6-12","q":"What impressed the judges at the fair?","options":["The posters only","The price of the project","The size of the machine","The teamwork"],"answer":3,"explain":"الحكام اتبسطوا من الشغل الجماعي.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٥ (قصة The Dream Team، الفصل الثالث)"},{"id":"en7-u6-13","q":"How should a social media post start?","options":["With a long apology","With a catchy intro","With a list of rules","With your full name"],"answer":1,"explain":"البوست بيبدأ بمقدمة جاذبة وجمل قصيرة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٦ (A Social Media Post)"},{"id":"en7-u6-14","q":"How many emojis should you use in a post?","options":["One per word","None at all","A few, not too many","As many as possible"],"answer":2,"explain":"الإيموجي بيضيف إحساس، لكن مش كتير.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٦ (A Social Media Post)"},{"id":"en7-u6-15","q":"How many words should the global citizen post be?","options":["80 to 100 words","150 words","20 words","400 words"],"answer":0,"explain":"المطلوب من ٨٠ لـ١٠٠ كلمة.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٧ (A Social Media Post)"},{"id":"en7-u6-16","q":"What does the unit mean by \"unfair\"?","options":["Not treating people in the right or equal way","Working hard","Being late","Being very kind"],"answer":0,"explain":"unfair = مش عادل، وضدها fair.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٨٩ (Being a Global Citizen)"},{"id":"en7-u6-17","q":"Which word means working without payment to help others?","options":["Employ","Volunteer","Resign","Apply"],"answer":1,"explain":"volunteer = يتطوع، من غير مقابل.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٠ (Global Citizen Talk)"},{"id":"en7-u6-18","q":"What is one result of beach clean-ups?","options":["Less rubbish in the sea","More plastic in the water","Dirtier beaches","Fewer fish"],"answer":0,"explain":"تنظيف الشواطئ بيقلل الزبالة في البحر.","source":"كتاب الوزارة، الصف الأول الإعدادي — الوحدة ٦، صفحة ٩٣ (A Global Responsibility)"},{"id":"en7-rv-01","q":"Review 1 of the book covers ...... .","options":["Units 2 to 5","Units 1 to 3","Units 1 to 6","Units 4 to 6"],"answer":1,"explain":"مراجعة ١ للوحدات ١–٣، ومراجعة ٢ للوحدات ٤–٦.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ٥٦ (Review 1)"},{"id":"en7-rv-02","q":"Which grammar point belongs to Unit 1?","options":["The past simple","Must","Going to","Adverbs of frequency and the present simple"],"answer":3,"explain":"الوحدة ١ = ظروف التكرار والمضارع البسيط.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ٥٦ (Review 1)"},{"id":"en7-rv-03","q":"Which grammar point belongs to Unit 2?","options":["Connectors","The past simple","The first conditional","Can and the present continuous"],"answer":3,"explain":"الوحدة ٢ = can والمضارع المستمر.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ٥٦ (Review 1)"},{"id":"en7-rv-04","q":"Which grammar point belongs to Unit 3?","options":["Must","Going to","Adverbs of frequency","Past-tense verbs, regular and irregular"],"answer":3,"explain":"الوحدة ٣ = الماضي البسيط.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ٥٧ (Review 1)"},{"id":"en7-rv-05","q":"Review 2 of the book covers ...... .","options":["Units 1 to 6","Units 1 to 3","Units 3 to 5","Units 4 to 6"],"answer":3,"explain":"مراجعة ٢ للوحدات ٤–٦.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ١٠١ (Review 2)"},{"id":"en7-rv-06","q":"Which grammar point belongs to Unit 4?","options":["The past simple","Going to","Must and mustn't","The first conditional and should"],"answer":3,"explain":"الوحدة ٤ = الشرط الأول والنصيحة بـshould.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ١٠١ (Review 2)"},{"id":"en7-rv-07","q":"Which grammar point belongs to Unit 5?","options":["The present simple","Connectors","Going to for future plans","The first conditional"],"answer":2,"explain":"الوحدة ٥ = going to للخطط المستقبلية.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ١٠٢ (Review 2)"},{"id":"en7-rv-08","q":"Which grammar point belongs to Unit 6?","options":["Must and mustn't","Adverbs of frequency","The past simple","Going to"],"answer":0,"explain":"الوحدة ٦ = must وmustn't والروابط.","source":"كتاب الوزارة، الصف الأول الإعدادي — صفحة ١٠٢ (Review 2)"}]};</script>
+
+<div id="app" class="pv pv-p1">
+  <div class="pv-panel"><div class="pv-boot"><h1>بيتم تحميل الامتحان…</h1></div></div>
+</div>
+<noscript><div class="pv-boot"><h1>لازم تشغّل JavaScript</h1><p>الامتحان محتاج المتصفح يشغّل JavaScript.</p></div></noscript>
+<script>
+(function () {
+  'use strict';
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
+  var app = document.getElementById('app');
+  var bank = null, S = null, ticker = null;
+
+  function clock(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function boot(html) { app.innerHTML = '<div class="pv-panel">' + html + '</div>'; }
+
+  function loadBank() {
+    if (window.__BANK__) return Promise.resolve(window.__BANK__);
+    var name = new URLSearchParams(location.search).get('bank') || 'bank.json';
+    return fetch(name, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function normalise(raw) {
+    if (!raw || !Array.isArray(raw.questions) || !raw.questions.length) throw new Error('bank.json مفيهوش أسئلة');
+    var qs = raw.questions.map(function (q, i) {
+      return {
+        id: q.id == null ? i + 1 : q.id,
+        q: String(q.q || '').trim(),
+        options: (q.options || []).map(function (o) { return String(o); }),
+        answer: Number(q.answer),
+        explain: String(q.explain || ''),
+        source: String(q.source || '')
+      };
+    });
+    qs.forEach(function (q, i) {
+      if (!q.q) throw new Error('السؤال رقم ' + (i + 1) + ' نصه فاضي');
+      if (q.options.length !== 4) throw new Error('السؤال رقم ' + (i + 1) + ' لازم يكون ليه ٤ اختيارات');
+      if (!(q.answer >= 0 && q.answer <= 3)) throw new Error('السؤال رقم ' + (i + 1) + ': answer لازم يكون من 0 لـ 3');
+    });
+    var mins = Number(raw.durationMinutes);
+    return {
+      subject: String(raw.subject || 'امتحان'),
+      grade: String(raw.grade || ''),
+      term: String(raw.term || ''),
+      minutes: mins > 0 ? Math.round(mins) : 15,
+      questions: qs
+    };
+  }
+
+  function start(b) {
+    bank = b;
+    document.title = bank.subject + (bank.grade ? ' — ' + bank.grade : '');
+    S = { answers: bank.questions.map(function () { return null; }), index: 0, left: bank.minutes * 60, submitted: false, showKey: false, dir: 'f' };
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function answered() { return S.answers.filter(function (a) { return a !== null; }).length; }
+  function correctCount() {
+    return S.answers.reduce(function (sum, a, i) { return a === bank.questions[i].answer ? sum + 1 : sum; }, 0);
+  }
+  function used() { return bank.minutes * 60 - S.left; }
+
+  function go(i) {
+    S.dir = i >= S.index ? 'f' : 'b';
+    S.index = Math.max(0, Math.min(bank.questions.length - 1, i));
+    render();
+  }
+  function choose(oi) { S.answers[S.index] = oi; render(); }
+  function submit() {
+    if (S.submitted) return;
+    S.submitted = true;
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    render();
+  }
+  function restart() {
+    S.answers = bank.questions.map(function () { return null; });
+    S.index = 0; S.left = bank.minutes * 60; S.submitted = false; S.showKey = false;
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function render() { if (S.submitted) renderResult(); else renderQuestion(); }
+
+  function renderQuestion() {
+    var q = bank.questions[S.index], total = bank.questions.length, dense = total > 30;
+    var map = bank.questions.map(function (item, i) {
+      var cls = (S.answers[i] !== null ? 'done' : '') + (i === S.index ? ' now' : '');
+      return '<button type="button" data-go="' + i + '" aria-label="سؤال ' + (i + 1) + '" class="' + cls.trim() + '">' + (i + 1) + '</button>';
+    }).join('');
+    var opts = q.options.map(function (o, oi) {
+      return '<button type="button" data-pick="' + oi + '" class="pv-opt' + (S.answers[S.index] === oi ? ' on' : '') + '">' +
+        '<span class="pv-letter">' + LETTERS[oi] + '</span>' +
+        '<span class="pv-text" dir="auto">' + esc(o) + '</span>' +
+        '<span class="pv-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>' +
+        '</button>';
+    }).join('');
+    var last = S.index === total - 1;
+    boot(
+      '<header class="pv-head">' +
+        '<div class="pv-id"><b>' + esc(bank.subject) + '</b><span>' + esc(bank.grade) + '</span></div>' +
+        '<div class="pv-timer">' + clock(S.left) + '</div>' +
+      '</header>' +
+      '<div class="pv-progress"><span style="width:' + ((answered() / total) * 100) + '%"></span></div>' +
+      '<div class="pv-map-row">' +
+        '<div class="pv-map' + (dense ? ' dense' : '') + '">' + map + '</div>' +
+        '<span class="pv-count">' + answered() + '/' + total + '</span>' +
+      '</div>' +
+      '<div class="pv-qcard ' + S.dir + '">' +
+        '<p class="pv-qnum">سؤال ' + (S.index + 1) + '</p>' +
+        '<h2 class="pv-prompt" dir="auto">' + esc(q.q) + '</h2>' +
+        '<div class="pv-opts">' + opts + '</div>' +
+      '</div>' +
+      '<div class="pv-nav">' +
+        '<button type="button" class="pv-ghost" data-go="' + (S.index - 1) + '"' + (S.index === 0 ? ' disabled' : '') + '>السابق</button>' +
+        (last
+          ? '<button type="button" class="pv-cta" data-submit="1">سلّم الامتحان</button>'
+          : '<button type="button" class="pv-cta" data-go="' + (S.index + 1) + '">التالي</button>') +
+      '</div>' +
+      (last ? '' : '<button type="button" class="pv-end" data-submit="1">إنهاء وتسليم الورقة</button>')
+    );
+    var now = document.querySelector('.pv-map button.now');
+    if (dense && now && now.scrollIntoView) now.scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderResult() {
+    var total = bank.questions.length, c = correctCount(), pct = Math.round((c / total) * 100);
+    var wrong = S.answers.filter(function (a, i) { return a !== null && a !== bank.questions[i].answer; }).length;
+    var skipped = S.answers.filter(function (a) { return a === null; }).length;
+    var size = 168, r = size / 2 - 8, circ = 2 * Math.PI * r;
+    boot(
+      '<div class="pv-result' + (S.showKey ? ' with-key' : '') + '">' +
+        '<p class="pv-score-cap">نتيجتك</p>' +
+        '<div class="pv-score">' +
+          '<svg class="pv-score-ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="9"/>' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')" class="pv-score-arc"/>' +
+          '</svg>' +
+          '<div class="pv-score-num"><b>' + c + '</b><span>من ' + total + '</span></div>' +
+        '</div>' +
+        '<p class="pv-score-line">' + pct + '% · الوقت ' + clock(used()) + '</p>' +
+        '<div class="pv-chips">' +
+          '<span class="pv-chip ok">' + c + ' صح</span>' +
+          '<span class="pv-chip bad">' + wrong + ' غلط</span>' +
+          '<span class="pv-chip skip">' + skipped + ' مش مجاوب</span>' +
+        '</div>' +
+        '<button type="button" class="pv-cta" data-key="1">شوف الحلول</button>' +
+        '<button type="button" class="pv-ghost" data-restart="1">إعادة الامتحان</button>' +
+        (S.showKey ? '<div class="pv-key-wrap" id="key">' + keyHtml() + '</div>' : '') +
+      '</div>'
+    );
+    var arc = document.querySelector('.pv-score-arc');
+    if (arc) {
+      var finalOffset = String(circ - (circ * pct) / 100);
+      requestAnimationFrame(function () {
+        setTimeout(function () { arc.style.strokeDashoffset = finalOffset; }, 80);
+      });
+      setTimeout(function () { arc.style.transition = 'none'; arc.style.strokeDashoffset = finalOffset; }, 1400);
+    }
+    if (S.showKey) {
+      var k = document.getElementById('key');
+      if (k && k.scrollIntoView) setTimeout(function () { k.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    }
+  }
+
+  function keyHtml() {
+    var total = bank.questions.length;
+    var head = '<div class="pv-key-head"><h3>كشف الحلول</h3><span>' + correctCount() + ' صح من ' + total + '</span></div>';
+    var cards = bank.questions.map(function (q, i) {
+      var picked = S.answers[i], ok = picked === q.answer;
+      var state = ok ? 'ok' : picked === null ? 'skip' : 'bad';
+      var label = ok ? 'صحيح' : picked === null ? 'مش مجاوب' : 'غلط';
+      var mine = ok ? '' : '<p class="pv-line bad"><b>إجابتك</b><span dir="auto">' + (picked === null ? 'مفيش إجابة' : esc(q.options[picked])) + '</span></p>';
+      return '<article class="pv-q ' + state + '">' +
+        '<div class="pv-q-top"><span class="pv-q-n">' + (i + 1) + '</span><span class="pv-q-state">' + label + '</span></div>' +
+        '<p class="pv-q-text" dir="auto">' + esc(q.q) + '</p>' +
+        '<div class="pv-q-answers"><p class="pv-line ok"><b>الصح</b><span dir="auto">' + esc(q.options[q.answer]) + '</span></p>' + mine + '</div>' +
+        (q.explain ? '<div class="pv-why" dir="auto"><b>ليه؟</b>' + esc(q.explain) + '</div>' : '') +
+        (q.source ? '<p class="pv-src">' + esc(q.source) + '</p>' : '') +
+        '</article>';
+    }).join('');
+    return head + cards;
+  }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-pick],[data-submit],[data-key],[data-restart]');
+    if (!t || !S) return;
+    if (t.hasAttribute('data-go')) { go(Number(t.getAttribute('data-go'))); return; }
+    if (t.hasAttribute('data-pick')) { choose(Number(t.getAttribute('data-pick'))); return; }
+    if (t.hasAttribute('data-submit')) { submit(); return; }
+    if (t.hasAttribute('data-key')) { S.showKey = true; renderResult(); return; }
+    if (t.hasAttribute('data-restart')) { restart(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!S || S.submitted) return;
+    if (e.key === 'ArrowLeft') go(S.index + 1);
+    if (e.key === 'ArrowRight') go(S.index - 1);
+    if (['1', '2', '3', '4'].indexOf(e.key) !== -1) choose(Number(e.key) - 1);
+  });
+
+  loadBank().then(function (raw) { start(normalise(raw)); }).catch(function (err) {
+    boot('<h1>الامتحان مش قادر يقرأ bank.json</h1>' +
+      '<p>القالب بيقرأ بياناته من ملف <code>bank.json</code> جنبه. لو فتحت الملف مباشرة من الجهاز، المتصفح بيمنع القراءة لأسباب أمان.</p>' +
+      '<ol><li>شغّل <code>node build.mjs</code> وافتح الناتج <code>dist/exam.html</code> — ده ملف واحد فيه البيانات ويفتح بالدبل كليك.</li>' +
+      '<li>أو ارفع <code>exam.html</code> و<code>bank.json</code> مع بعض على أي استضافة.</li></ol>' +
+      '<p style="font-size:12px;color:#94A3B8">تفاصيل الخطأ: ' + esc(err && err.message) + '</p>');
+  });
+})();
+</script>
+</body>
+</html>

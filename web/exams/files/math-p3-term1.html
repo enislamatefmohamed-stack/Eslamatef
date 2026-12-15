@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>امتحان إلكتروني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.pv { font-family: 'Cairo', system-ui, sans-serif; direction: rtl; text-align: right; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; }
+.pv button { font-family: inherit; cursor: pointer; }
+.pv-panel { max-width: 660px; margin: 0 auto; padding: 16px 14px max(18px, env(safe-area-inset-bottom)); }
+
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-id b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.pv-id span { display: block; font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-timer { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #64748B; letter-spacing: .02em; }
+.pv-ring { position: relative; display: grid; place-items: center; color: #0284C7; flex: none; }
+.pv-ring svg { position: absolute; inset: 0; }
+.pv-ring span { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #0F172A; }
+
+.pv-progress { height: 3px; border-radius: 99px; background: #EDF1F6; margin: 16px 0 14px; overflow: hidden; }
+.pv-progress span { display: block; height: 100%; border-radius: 99px; background: #0284C7; transition: width .45s cubic-bezier(.22,.8,.24,1); }
+
+.pv-map-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.pv-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
+.pv-map button { height: 34px; border: 0; border-radius: 9px; background: #F1F5F9; color: #8A94A6; font-size: 11.5px; font-weight: 800; padding: 0; transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
+.pv-map button.done { background: #0284C7; color: #fff; }
+.pv-map button.now { outline: 2px solid #0284C7; outline-offset: 1px; color: #0284C7; }
+.pv-map button.done.now { color: #fff; }
+.pv-count { font-size: 11.5px; font-weight: 800; color: #8A94A6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pv-qcard { will-change: transform, opacity; }
+.pv-qcard.f { animation: pvInF .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qcard.b { animation: pvInB .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qnum { font-size: 11.5px; font-weight: 800; color: #8A94A6; margin: 0 0 8px; letter-spacing: .02em; }
+.pv-prompt { font-size: 21px; font-weight: 700; line-height: 1.75; margin: 0 0 20px; letter-spacing: -.01em; }
+
+.pv-opts { display: grid; gap: 10px; }
+.pv-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; background: #fff; border: 1px solid #E7EDF4; border-radius: 14px; padding: 15px 14px; font-size: 16px; font-weight: 600; color: #1E293B; transition: transform .18s cubic-bezier(.22,.8,.24,1), border-color .18s, background .18s, box-shadow .22s, color .18s; }
+.pv-opt:active { transform: scale(.985); }
+.pv-opt.on { border-color: #0284C7; background: #F5FAFF; box-shadow: 0 8px 20px rgba(2, 132, 199, .12); transform: translateY(-1px); }
+.pv-letter { width: 28px; height: 28px; flex: none; border-radius: 9px; background: #F1F5F9; color: #8A94A6; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; transition: background .18s, color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-letter { background: #0284C7; color: #fff; transform: scale(1.06); }
+.pv-text { flex: 1; }
+.pv-check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid #E2E8F0; color: #fff; display: grid; place-items: center; transition: background .18s, border-color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-check svg { opacity: 0; transform: scale(.6); transition: opacity .16s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-check { background: #0284C7; border-color: #0284C7; }
+.pv-opt.on .pv-check svg { opacity: 1; transform: scale(1); }
+
+.pv-nav { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.pv-cta { flex: 1; height: 52px; border: 0; border-radius: 14px; background: #0284C7; color: #fff; font-size: 16px; font-weight: 800; transition: transform .16s, box-shadow .2s, filter .2s; }
+.pv-cta:active { transform: scale(.985); }
+.pv-ghost { flex: none; height: 52px; padding: 0 18px; border: 0; background: transparent; color: #64748B; font-size: 15px; font-weight: 700; border-radius: 14px; }
+.pv-ghost:disabled { opacity: .35; }
+.pv-end { display: block; margin: 14px auto 0; border: 0; background: none; color: #A3ABBA; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+
+/* result */
+.pv-result { animation: pvIn .4s cubic-bezier(.22,.8,.24,1) both; padding-top: 8px; }
+.pv-result:not(.with-key) { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 18px; }
+.pv-score-cap { margin: 0 0 10px; text-align: center; font-size: 12.5px; font-weight: 800; color: #94A3B8; }
+.pv-score { position: relative; width: 168px; height: 168px; margin: 6px auto 0; display: grid; place-items: center; color: #0284C7; }
+.pv-score-ring { position: absolute; inset: 0; }
+.pv-score-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.22,.8,.24,1); }
+.pv-score-num { position: relative; text-align: center; }
+.pv-score-num b { display: block; font-size: 58px; font-weight: 900; line-height: 1; color: #0F172A; letter-spacing: -.02em; }
+.pv-score-num span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #8A94A6; }
+.pv-score-line { text-align: center; font-size: 13px; font-weight: 700; color: #8A94A6; margin: 12px 0 0; }
+.pv-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+.pv-chip { font-size: 11.5px; font-weight: 800; padding: 7px 12px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-chip.ok { background: #E7F8EE; color: #15803D; }
+.pv-chip.bad { background: #FDECEC; color: #B91C1C; }
+.pv-chip.skip { background: #F1F5F9; color: #64748B; }
+.pv-result .pv-cta { width: 100%; flex: 0 0 auto; height: 52px; }
+.pv-result .pv-ghost { display: block; width: 100%; margin-top: 6px; flex: 0 0 auto; height: 52px; }
+
+/* answer key */
+.pv-key-wrap { margin-top: 26px; animation: pvIn .35s cubic-bezier(.22,.8,.24,1) both; }
+.pv-key-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #E9EEF4; padding-bottom: 10px; margin-bottom: 14px; }
+.pv-key-head h3 { margin: 0; font-size: 16px; font-weight: 900; }
+.pv-key-head span { font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-q { border: 1px solid #EDF1F6; border-radius: 16px; padding: 14px; margin-bottom: 10px; background: #fff; }
+.pv-q.ok { box-shadow: inset 3px 0 0 #16A34A; }
+.pv-q.bad { box-shadow: inset 3px 0 0 #E11D48; }
+.pv-q.skip { box-shadow: inset 3px 0 0 #CBD5E1; }
+.pv-q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pv-q-n { width: 24px; height: 24px; border-radius: 8px; background: #F1F5F9; color: #475569; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+.pv-q-state { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-q.ok .pv-q-state { background: #E7F8EE; color: #15803D; }
+.pv-q.bad .pv-q-state { background: #FDECEC; color: #B91C1C; }
+.pv-q-text { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; line-height: 1.8; }
+.pv-q-answers { display: grid; gap: 6px; }
+.pv-line { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13.5px; }
+.pv-line b { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+.pv-line.ok b { background: #E7F8EE; color: #15803D; }
+.pv-line.bad b { background: #FDECEC; color: #B91C1C; }
+.pv-line span { font-weight: 700; }
+.pv-why { margin-top: 10px; background: #F8FAFC; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.9; color: #334155; }
+.pv-why b { display: block; font-size: 10.5px; font-weight: 800; color: #8A94A6; margin-bottom: 2px; }
+.pv-src { margin: 8px 0 0; font-size: 10.5px; font-weight: 600; color: #A3ABBA; }
+
+@media (min-width: 768px) {
+    .pv-map { grid-template-columns: repeat(12, 1fr); }
+    .pv-prompt { font-size: 24px; }
+    .pv-opt { padding: 17px 16px; font-size: 16.5px; }
+    .pv-panel { padding-top: 22px; }
+}
+
+/* p1: check appears only when chosen */
+.pv-p1 .pv-check { visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s, background .18s, border-color .18s; }
+.pv-p1 .pv-opt.on .pv-check { visibility: visible; opacity: 1; }
+/* ---------- standalone shell ---------- */
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+.pv-boot { max-width: 520px; margin: 18vh auto 0; padding: 0 18px; text-align: center; font-family: 'Cairo', system-ui, sans-serif; direction: rtl; color: #0F172A; }
+.pv-boot h1 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.pv-boot p { font-size: 14px; line-height: 1.9; color: #64748B; margin: 0 0 10px; }
+.pv-boot code { font-family: ui-monospace, monospace; background: #F1F5F9; padding: 2px 6px; border-radius: 6px; font-size: 12.5px; direction: ltr; display: inline-block; }
+.pv-boot ol { text-align: right; font-size: 13.5px; line-height: 2; color: #475569; padding-inline-start: 18px; }
+
+/* ---------- variable question counts ---------- */
+.pv-map.dense { max-height: 122px; overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
+.pv-map.dense button { height: 32px; font-size: 11px; }
+.pv-map.dense::-webkit-scrollbar { width: 5px; }
+.pv-map.dense::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+@media (max-width: 359px) { .pv-map { gap: 5px; } .pv-map button { height: 32px; font-size: 11px; } }
+@media (min-width: 768px) { .pv-map.dense { max-height: 168px; } }
+
+</style>
+</head>
+<body>
+<script id="bank-data">window.__BANK__ = {"subject":"الرياضيات","grade":"الصف الثالث الابتدائي","term":"الترم الأول","durationMinutes":90,"questions":[{"id":"p3t1-001","q":"ناتج ٧ × ١٠ يساوي:","options":["٧٠٠","٧٠","٧","١٧"],"answer":1,"explain":"أي عدد مضروب في ١٠ نضيف له صفرًا: ٧×١٠ = ٧٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-002","q":"ناتج ٩ × ٠ يساوي:","options":["٠","٩","٩٠","١٠"],"answer":0,"explain":"أي عدد مضروب في ٠ يساوي ٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-003","q":"٥ × ٨ يساوي ٨ × ٥ بسبب خاصية:","options":["التوزيع","التجميع","الجمع","الإبدال في الضرب"],"answer":3,"explain":"تبديل ترتيب الأعداد في الضرب لا يغير الناتج.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-004","q":"إذا كان ٦ × ٧ = ٤٢ فإن ٧ × ٦ يساوي:","options":["١٣","٤٩","٤٢","٣٦"],"answer":2,"explain":"الإبدال يجعل الناتج نفسه: ٤٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-005","q":"٨ × ٥ يزيد عن ٧ × ٥ بمقدار:","options":["١","٥","٨","٧"],"answer":1,"explain":"٤٠ − ٣٥ = ٥، أي بمقدار المضروب فيه.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-006","q":"٣ × ٩ يساوي:","options":["٢٧","١٢","٢٤","٣٩"],"answer":0,"explain":"٣×٩ = ٢٧.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-007","q":"ناتج ٤ × ٦ يساوي:","options":["١٠","٢٠","٢٨","٢٤"],"answer":3,"explain":"٤×٦ = ٢٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-008","q":"٨ أشخاص حصل كل منهم على ١٠ قطع حلوى، فإجمالي القطع يساوي:","options":["٨٨ قطعة","١٨ قطعة","٨٠ قطعة","٨ قطع"],"answer":2,"explain":"٨×١٠ = ٨٠ قطعة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-009","q":"٦ × ٤ = ٥ × ٤ + ...","options":["١٠","٥","٦","٤"],"answer":3,"explain":"٦×٤ = ٢٤ و٥×٤ = ٢٠، فالفرق ٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-010","q":"أي العمليتين لهما الناتج نفسه؟","options":["٣×٧ و٧−٣","٣×٧ و٣+٧","٣×٧ و٧×٣","٣×٧ و٣×٣"],"answer":2,"explain":"خاصية الإبدال في الضرب تعطي نفس الناتج ٢١.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١ قواعد الضرب — ص ٠–٠"},{"id":"p3t1-011","q":"عدد الدقائق في ساعة واحدة يساوي:","options":["٦٠ دقيقة","٣٠ دقيقة","١٠٠ دقيقة","٢٤ دقيقة"],"answer":0,"explain":"الساعة = ٦٠ دقيقة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-012","q":"عدد الساعات في اليوم الواحد يساوي:","options":["١٢ ساعة","٦٠ ساعة","٣٦ ساعة","٢٤ ساعة"],"answer":3,"explain":"اليوم = ٢٤ ساعة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-013","q":"٢ ساعة تساوي من الدقائق:","options":["٩٠ دقيقة","١٤٠ دقيقة","١٠٠ دقيقة","١٢٠ دقيقة"],"answer":3,"explain":"٢×٦٠ = ١٢٠ دقيقة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-014","q":"الساعة ٢:٣٠ تعني:","options":["الثالثة والنصف","الثانية والنصف","الثانية والربع","الثانية والثلث"],"answer":1,"explain":"٣٠ دقيقة تعني النصف، فالوقت الثانية والنصف.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-015","q":"إذا بدأ الدرس ٩:٠٠ وانتهى ٩:٤٥ فمدة الدرس:","options":["٣٠ دقيقة","٦٠ دقيقة","٤٥ دقيقة","١٥ دقيقة"],"answer":2,"explain":"٤٥ − ٠ = ٤٥ دقيقة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-016","q":"٩٠ دقيقة تساوي:","options":["ساعة و٣٠ دقيقة","ساعة ونصف الساعة فقط","ساعة و١٥ دقيقة","ساعتين"],"answer":0,"explain":"٩٠ = ٦٠ + ٣٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-017","q":"نصف ساعة يساوي:","options":["١٥ دقيقة","٤٥ دقيقة","٦٠ دقيقة","٣٠ دقيقة"],"answer":3,"explain":"٦٠ ÷ ٢ = ٣٠ دقيقة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-018","q":"٣ ساعات و١٥ دقيقة تساوي من الدقائق:","options":["١٦٥ دقيقة","١٨٠ دقيقة","١٩٥ دقيقة","٢٠٥ دقيقة"],"answer":2,"explain":"٣×٦٠ = ١٨٠ ثم + ١٥ = ١٩٥.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-019","q":"إذا كانت الساعة الآن ١٠:٤٠ فبعد ٢٥ دقيقة تصبح:","options":["١١:١٥","١١:٠٥","١١:٠٠","١٠:٦٥"],"answer":1,"explain":"٤٠ + ٢٥ = ٦٥ دقيقة = ساعة و٥ دقائق، فتصبح ١١:٠٥.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-020","q":"أي وحدة أنسب لقياس مدة حصة الدرس؟","options":["الثانية","اليوم","الدقيقة","الشهر"],"answer":2,"explain":"مدة الحصة عشرات الدقائق، فالدقيقة هي الأنسب.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٢ الوقت والمدة الزمنية — ص ٠–٠"},{"id":"p3t1-021","q":"ناتج ١٢ ÷ ٣ يساوي:","options":["٤","٩","٦","٣"],"answer":0,"explain":"٣×٤ = ١٢، فالناتج ٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-022","q":"ناتج ٢٤ ÷ ٦ يساوي:","options":["٤","٨","٦","٣"],"answer":0,"explain":"٦×٤ = ٢٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-023","q":"٣٦ ÷ ٩ يساوي:","options":["٤","٩","٦","٣"],"answer":0,"explain":"٩×٤ = ٣٦.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-024","q":"إذا قُسم ٢٠ قلمًا على ٥ أطفال بالتساوي، فكل طفل يأخذ:","options":["٤ أقلام","٢ أقلام","١٠ أقلام","٥ أقلام"],"answer":0,"explain":"٢٠ ÷ ٥ = ٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-025","q":"في القسمة ١٨ ÷ ٣ = ٦ فإن ٦ تُسمى:","options":["ناتج القسمة","المقسوم عليه","الباقي","المقسوم"],"answer":0,"explain":"٦ هي ناتج القسمة، و١٨ المقسوم و٣ المقسوم عليه.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-026","q":"٤٥ ÷ ٥ يساوي:","options":["٥","٨","٩","١٠"],"answer":2,"explain":"٥×٩ = ٤٥.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-027","q":"القسمة عملية عكسية لعملية:","options":["الجمع","الطرح","القياس","الضرب"],"answer":3,"explain":"٤×٥ = ٢٠ و٢٠÷٥ = ٤، فالقسمة عكس الضرب.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-028","q":"٣٢ ÷ ٤ يساوي:","options":["٩","٧","٨","٦"],"answer":2,"explain":"٤×٨ = ٣٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-029","q":"إذا وزّع ١٨ كرة على ٣ سلال بالتساوي فكل سلة بها:","options":["٩ كرات","٣ كرات","٥ كرات","٦ كرات"],"answer":3,"explain":"١٨ ÷ ٣ = ٦.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-030","q":"أي مما يلي ناتجه ٧؟","options":["٢١ ÷ ٣","٢٨ ÷ ٧","٢٤ ÷ ٤","١٨ ÷ ٣"],"answer":0,"explain":"٢١ ÷ ٣ = ٧.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٣ القسمة — ص ٠–٠"},{"id":"p3t1-031","q":"ناتج ٣٤٥ + ٢٥٥ يساوي:","options":["٥٩٠","٦١٠","٥٠٠","٦٠٠"],"answer":3,"explain":"٣٤٥ + ٢٥٥ = ٦٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-032","q":"ناتج ٧٠٠ − ٢٥٠ يساوي:","options":["٤٠٠","٥٥٠","٤٧٥","٤٥٠"],"answer":3,"explain":"٧٠٠ − ٢٥٠ = ٤٥٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-033","q":"ناتج ١٢٦ + ٣٧٤ يساوي:","options":["٥١٠","٥٠٠","٤٩٠","٤٠٠"],"answer":1,"explain":"١٢٦ + ٣٧٤ = ٥٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-034","q":"عند جمع ٤٨ + ٢٧ نجمع الوحدات أولًا فيكون ٨ + ٧ = ١٥، فنكتب ٥ ونحتفظ بـ:","options":["٥","٢","١","١٠"],"answer":2,"explain":"١٥ وحدة = ٥ وحدات وعشرة واحدة تُحفظ للعشرات.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-035","q":"ناتج ٥٠٠ − ١٢٥ يساوي:","options":["٤٢٥","٣٥٠","٣٧٥","٤٧٥"],"answer":2,"explain":"٥٠٠ − ١٢٥ = ٣٧٥.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-036","q":"أي عملية ناتجها ٩٠٠؟","options":["٦٠٠ + ٢٠٠","٤٥٠ + ٤٥٠","٥٠٠ + ٣٠٠","٨٠٠ + ٥٠"],"answer":1,"explain":"٤٥٠ + ٤٥٠ = ٩٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-037","q":"٣٨ + ٢٥ يساوي:","options":["٦٥","٦٣","٥٣","٧٣"],"answer":1,"explain":"٣٨ + ٢٥ = ٦٣.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-038","q":"٨٤ − ٤٧ يساوي:","options":["٤٣","٤٧","٢٧","٣٧"],"answer":3,"explain":"٨٤ − ٤٧ = ٣٧.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-039","q":"إذا كان مع سارة ٢٥٠ جنيهًا وأنفقت ٨٠ جنيهًا، فالباقي:","options":["١٦٠ جنيهًا","١٩٠ جنيهًا","١٧٠ جنيهًا","١٨٠ جنيهًا"],"answer":2,"explain":"٢٥٠ − ٨٠ = ١٧٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-040","q":"للتأكد من صحة ٤٥٠ + ٣٥٠ = ٨٠٠ نستخدم:","options":["٤٥٠ − ٣٥٠ = ٨٠٠","٨٠٠ − ٣٥٠ = ٤٥٠","٨٠٠ + ٤٥٠ = ٣٥٠","٨٠٠ + ٣٥٠ = ٤٥٠"],"answer":1,"explain":"الطرح عملية عكسية للجمع، فنطرح أحد الجزأين من الناتج.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٤ الجمع والطرح — ص ٠–٠"},{"id":"p3t1-041","q":"عدد السنتيمترات في المتر الواحد يساوي:","options":["١٠٠٠ سم","١٠ سم","١٠٠ سم","٥٠ سم"],"answer":2,"explain":"المتر = ١٠٠ سنتيمتر.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-042","q":"٢ متر تساوي من السنتيمترات:","options":["٢٠ سم","١٢٠ سم","٢٠٠ سم","٢٠٠٠ سم"],"answer":2,"explain":"٢×١٠٠ = ٢٠٠ سم.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-043","q":"٣٥٠ سم تساوي:","options":["٣ متر و٥٠ سم","٣ متر","٣٥ مترًا","٣,٥ متر و٥ سم"],"answer":0,"explain":"٣٥٠ = ٣٠٠ + ٥٠ = ٣ متر و٥٠ سم.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-044","q":"أي وحدة أنسب لقياس طول القلم؟","options":["السنتيمتر","الكيلومتر","المتر","الملليمتر"],"answer":0,"explain":"طول القلم عشرات السنتيمترات.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-045","q":"٥ متر و٢٥ سم تساوي من السنتيمترات:","options":["٧٥ سم","٥٢٥ سم","٥٢,٥ سم","٥٢٥٠ سم"],"answer":1,"explain":"٥×١٠٠ + ٢٥ = ٥٢٥ سم.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-046","q":"٨٠٠ سم تساوي:","options":["٨٠٠ متر","٨ أمتار","٨٠ مترًا","٨٠ سم"],"answer":1,"explain":"٨٠٠ ÷ ١٠٠ = ٨ أمتار.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-047","q":"طول طاولة ١٥٠ سم، وطول أخرى ٢ متر، فالفرق بينهما:","options":["٢٥٠ سم","٥٠ سم","١٠٠ سم","٥٠ مترًا"],"answer":1,"explain":"٢ متر = ٢٠٠ سم، والفرق ٥٠ سم.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-048","q":"إذا كان طول خيط ٣ متر وقُصّ منه ٧٥ سم، فالباقي بالسنتيمتر:","options":["٢٧٥ سم","٢٢٥ سم","٢٠٠ سم","٢٥ سم"],"answer":1,"explain":"٣٠٠ − ٧٥ = ٢٢٥ سم.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-049","q":"أي القياسات أطول؟","options":["٢ متر","٩٠ سم","١٥٠ سم","١٠٠٠ مم"],"answer":0,"explain":"٢ متر = ٢٠٠ سم وهي الأطول.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-050","q":"لتحويل المتر إلى سنتيمتر نضرب في:","options":["٦٠","١٠٠٠","١٠٠","١٠"],"answer":2,"explain":"١ متر = ١٠٠ سم.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٥ الطول — ص ٠–٠"},{"id":"p3t1-051","q":"الجدول الذي يوضح عدد مرات تكرار كل قيمة يسمى:","options":["خط أعداد","مقياس رسم","جدول ضرب","جدولًا تكراريًا"],"answer":3,"explain":"الجدول التكراري يوضح تكرار كل قيمة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-052","q":"إذا تكررت القيمة «تفاح» ٦ مرات في جدول فتكرارها يساوي:","options":["٥","٦","١٢","١"],"answer":1,"explain":"التكرار هو عدد المرات: ٦.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-053","q":"في جدول تكراري تكرارات الألوان: أحمر ٣، أزرق ٥، أخضر ٢، فمجموع التكرارات:","options":["٥","١٠","٣","٨"],"answer":1,"explain":"٣+٥+٢ = ١٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-054","q":"أي لون هو الأكثر تكرارًا إذا كانت التكرارات ٣ و٥ و٢؟","options":["الأزرق","الأخضر","الأحمر","كلها متساوية"],"answer":0,"explain":"الأزرق تكراره ٥ وهو الأكبر.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-055","q":"الرسم الذي يستخدم أعمدة لمقارنة التكرارات يسمى:","options":["خطًا مستقيمًا","قطاعًا دائريًا","مدرجًا تكراريًا","مكعبًا"],"answer":2,"explain":"المدرج التكراري يعرض التكرارات بأعمدة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-056","q":"إذا كان عدد الطلاب الذين يفضلون كرة القدم ٨ وكرة السلة ٤، فمجموعهم:","options":["٨","٤","١٢","٣٢"],"answer":2,"explain":"٨+٤ = ١٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-057","q":"البيانات التي نجمعها بأنفسنا تسمى:","options":["كسورًا","أعدادًا أولية","بيانات","زوايا"],"answer":2,"explain":"المعلومات المجمعة عن شيء ما تسمى بيانات.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-058","q":"إذا كان تكرار قيمة ٠ في جدول فهذا يعني:","options":["أنها الأكبر","أن الجدول خطأ","أنها ظهرت مرة","أن هذه القيمة لم تظهر"],"answer":3,"explain":"التكرار صفر يعني عدم ظهور القيمة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-059","q":"لتنظيم بيانات عن وسائل المواصلات نستخدم:","options":["ساعة","ميزانًا","جدولًا تكراريًا","مسطرة"],"answer":2,"explain":"الجدول التكراري يناسب تنظيم البيانات الوصفية.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-060","q":"إذا كانت التكرارات ٢، ٢، ٢ فمجموعها:","options":["٨","٦","٣","٢"],"answer":1,"explain":"٢+٢+٢ = ٦.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٦ تنظيم البيانات — ص ٠–٠"},{"id":"p3t1-061","q":"لحساب ٩٨ + ٥ ذهنيًا نساعد أنفسنا بـ:","options":["١٠٠ + ٥","٩٠ + ٥","١٠٠ + ٣","٩٨ + ١٠"],"answer":2,"explain":"٢٥٬٤٠٠ = ٢٥ ألفًا و٤٠٠، فتُقرأ خمسة وعشرين ألفًا وأربعمائة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-062","q":"لحساب ٢٩ + ٤٦ ذهنيًا الأسهل:","options":["٢٠ + ٤٦","٢٩ + ٤٠","٣٠ + ٤٥","٣٠ + ٤٦"],"answer":2,"explain":"نضيف ١ للـ٢٩ ونطرح ١ من ٤٦: ٣٠ + ٤٥ = ٧٥.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-063","q":"٥٠٠ − ٩٩ تساوي:","options":["٣٩٩","٤٠١","٤٠٩","٤٩٩"],"answer":1,"explain":"٥٠٠ − ١٠٠ = ٤٠٠ ثم + ١ = ٤٠١.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-064","q":"٤٧ + ٥٣ تساوي:","options":["٩٤","١١٠","١٠٠","٩٠"],"answer":2,"explain":"٤٧ + ٣ = ٥٠ و٥٣ − ٣ = ٥٠، فالمجموع ١٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-065","q":"١٢٥ + ١٢٥ تساوي:","options":["٢٥٠","٢٠٠","٢٤٠","٣٥٠"],"answer":0,"explain":"١٢٥ + ١٢٥ = ٢٥٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-066","q":"لحساب ٦ × ٩ ذهنيًا يمكن استخدام:","options":["٦ × ١٠ − ٦","٦ × ١٠ + ٦","٥ × ٩ + ٩","٣ × ٩"],"answer":0,"explain":"٦×٩ = ٦×١٠ − ٦ = ٦٠ − ٦ = ٥٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-067","q":"٩٩ + ١ تساوي:","options":["١٠١","٩٨","٩٩","١٠٠"],"answer":3,"explain":"٩٩ + ١ = ١٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-068","q":"٢٠٠ − ١٥٠ تساوي:","options":["٦٥","١٥٠","٥٠","٧٥"],"answer":2,"explain":"٢٠٠ − ١٥٠ = ٥٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-069","q":"٨ × ٥ تساوي:","options":["٣٥","٥٥","٤٥","٤٠"],"answer":3,"explain":"٨×٥ = ٤٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-070","q":"الحساب الذهني يعني:","options":["كتابة كل الخطوات","إجراء العملية في العقل بدون كتابة","تخمين الناتج","استخدام الآلة الحاسبة"],"answer":1,"explain":"الحساب الذهني إجراء العمليات ذهنيًا بطرق مساعدة.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٧ الحساب الذهني — ص ٠–٠"},{"id":"p3t1-071","q":"عند قسمة ١٧ ÷ ٥ يكون الناتج:","options":["٢ والباقي ٧","٤ والباقي ٠","٣ والباقي ١","٣ والباقي ٢"],"answer":3,"explain":"٥×٣ = ١٥ والباقي ١٧−١٥ = ٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-072","q":"عند قسمة ٢٣ ÷ ٤ يكون الباقي:","options":["٢","١","٠","٣"],"answer":3,"explain":"٤×٥ = ٢٠ والباقي ٣.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-073","q":"الباقي دائمًا:","options":["يساوي المقسوم عليه","أكبر من المقسوم عليه","أصغر من المقسوم عليه","أي عدد"],"answer":2,"explain":"لو كان الباقي أكبر أو مساويًا لأمكن إضافة واحد للناتج.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-074","q":"١٩ ÷ ٣ يساوي:","options":["٦ والباقي ٢","٧ والباقي ٠","٥ والباقي ٤","٦ والباقي ١"],"answer":3,"explain":"٣×٦ = ١٨ والباقي ١.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-075","q":"توزيع ٢٦ قلماً على ٥ أطفال بالتساوي يعطي كل طفل:","options":["٦ أقلام","٥ أقلام ويتبقى ١","٤ أقلام ويتبقى ٦","٥ أقلام بلا باقٍ"],"answer":1,"explain":"٢٦ ÷ ٥ = ٥ والباقي ١.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-076","q":"٢٥ ÷ ٤ يساوي:","options":["٦ والباقي ٣","٧ والباقي ٠","٦ والباقي ١","٥ والباقي ٥"],"answer":2,"explain":"٤×٦ = ٢٤ والباقي ١.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-077","q":"٣٠ ÷ ٧ يساوي:","options":["٤ والباقي ٤","٥ والباقي ٠","٤ والباقي ٢","٣ والباقي ٩"],"answer":2,"explain":"٧×٤ = ٢٨ والباقي ٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-078","q":"إذا قسمنا ٢٠ على ٦ فإن الباقي:","options":["٣","٠","١","٢"],"answer":3,"explain":"٦×٣ = ١٨ والباقي ٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-079","q":"للتأكد من صحة ١٧ ÷ ٥ = ٣ والباقي ٢ نتحقق بـ:","options":["٣×٥ + ٢ = ١٧","٣+٥+٢ = ١٧","٥×٢ = ١٧","٣×٢ + ٥ = ١٧"],"answer":0,"explain":"المقسوم = الناتج × المقسوم عليه + الباقي.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-080","q":"١٨ ÷ ٤ يساوي:","options":["٣ والباقي ٦","٤ والباقي ١","٥ والباقي ٠","٤ والباقي ٢"],"answer":3,"explain":"٤×٤ = ١٦ والباقي ٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٨ القسمة مع الباقي — ص ٠–٠"},{"id":"p3t1-081","q":"العدد ٢٥٬٤٠٠ يُقرأ:","options":["خمسة وعشرون وأربعمائة","ألفان وخمسون","خمسة وعشرون ألفًا وأربعمائة","مائتان وأربعة وخمسون"],"answer":2,"explain":"٥٠٠٠٠؟ لا: ٢٥٬٤٠٠ = ٢٥ ألفًا و٤٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-082","q":"العدد الذي يلي ٩٬٩٩٩ مباشرة هو:","options":["١٠٠٬٠٠٠","١٠٬٠٠٠","٩٬٩٩٨","١٠٬٩٩٩"],"answer":1,"explain":"بإضافة ١ ينتقل إلى عشرة آلاف.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-083","q":"قيمة الرقم ٧ في العدد ٣٧٬٢٥٠ تساوي:","options":["٧٠","٧٠٠٠٠","٧٠٠","٧٠٠٠"],"answer":3,"explain":"٧ في خانة الآلاف، فقيمتها ٧٠٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-084","q":"العدد ١٢٬٣٠٥ يُكتب بالصيغة الممتدة:","options":["١٢٠٠٠ + ٣٠٥","١٠٠٠ + ٢٣٠٥","١٢٣٠٠ + ٥","١٠٠٠٠ + ٢٠٠٠ + ٣٠٠ + ٥"],"answer":3,"explain":"كل رقم في خانته: ١٠٠٠٠+٢٠٠٠+٣٠٠+٥.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-085","q":"أي عدد أكبر؟","options":["٤٠٬٥٦٠","٤٤٬٩٩٩","٤٥٬٠٦٠","٤٥٬٦٠٠"],"answer":3,"explain":"٤٥٬٦٠٠ أكبر لأن خانة المئات ٦ مقابل ٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-086","q":"٩٬٩٠٠ + ١٠٠ تساوي:","options":["٩٬٩٩٩","١٠٬٠٠٠","١٠٬٩٠٠","٩٬٩٠٠"],"answer":1,"explain":"٩٩٠٠+١٠٠ = ١٠٠٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-087","q":"عدد الآلاف في ٨٬٤٥٦ هو:","options":["٤","٨","٦","٥"],"answer":1,"explain":"رقم خانة الآلاف ٨.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-088","q":"١٥٬٠٠٠ − ٥٬٠٠٠ تساوي:","options":["١٠٠٠","٢٠٬٠٠٠","١٠٬٠٠٠","٩٬٠٠٠"],"answer":2,"explain":"١٥ − ٥ = ١٠ آلاف.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-089","q":"أصغر عدد يمكن تكوينه من الأرقام ٣، ٠، ٧، ٥ (بدون تكرار):","options":["٣٬٠٥٧","٧٬٥٣٠","٣٬٥٠٧","٠٬٣٥٧"],"answer":0,"explain":"أصغر عدد يبدأ بأصغر رقم غير الصفر ثم تصاعديًا.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-090","q":"العدد ١٠٬٠٠٠ يساوي:","options":["١٠ آلاف","١٠٠٠ ألف","مائة","ألف"],"answer":0,"explain":"١٠٬٠٠٠ = ١٠ × ١٠٠٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ٩ أعداد أكبر من 10000 — ص ٠–٠"},{"id":"p3t1-091","q":"ناتج ٢٣ × ٤ يساوي:","options":["٨٢","١٠٢","٩٢","٩٢٠"],"answer":2,"explain":"٣×٤ = ١٢ (نكتب ٢ ونحفظ ١)، و٢×٤ = ٨ + ١ = ٩، فالناتج ٩٢.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-092","q":"ناتج ١٢ × ٥ يساوي:","options":["٥٥","١٢٠","٦٠","٦٥"],"answer":2,"explain":"١٢×٥ = ٦٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-093","q":"عند ضرب ٣٤ × ٢ نبدأ بضرب:","options":["الوحدات ثم العشرات","الآلاف أولًا","أي خانة","العشرات ثم الوحدات"],"answer":0,"explain":"نضرب الوحدات أولًا ثم العشرات مع مراعاة الحمل.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-094","q":"ناتج ٤٣ × ٣ يساوي:","options":["١٢٩","١٤٣","١٣٩","١٢٣"],"answer":0,"explain":"٣×٣ = ٩ و٤×٣ = ١٢، فالناتج ١٢٩.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-095","q":"ناتج ٢١ × ٤ يساوي:","options":["٨٠","٦٤","٩٤","٨٤"],"answer":3,"explain":"١×٤ = ٤ و٢×٤ = ٨، فالناتج ٨٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-096","q":"إذا كان ثمن القلم ٧ جنيهات فثمن ١٢ قلمًا:","options":["٧٢ جنيهًا","٩٤ جنيهًا","٨٤ جنيهًا","٦٠ جنيهًا"],"answer":2,"explain":"١٢×٧ = ٨٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-097","q":"ناتج ٥٠ × ٣ يساوي:","options":["١٥٠","٥٣","٨٠","١٥٠٠"],"answer":0,"explain":"٥×٣ = ١٥ ومنها ١٥٠.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-098","q":"في الضرب الرأسي ٢٦ × ٣، ناتج ٦×٣ = ١٨ فنكتب ٨ ونحمل:","options":["٠","٨","٢","١"],"answer":3,"explain":"١٨ = ٨ وحدات وعشرة واحدة تُحمل للعشرات.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-099","q":"ناتج ٣٢ × ٢ يساوي:","options":["٦٢","٥٤","٦٤","٧٤"],"answer":2,"explain":"٢×٢ = ٤ و٣×٢ = ٦، فالناتج ٦٤.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"},{"id":"p3t1-100","q":"ناتج ١١ × ٧ يساوي:","options":["٧٧","٨٧","٧٠","٦٧"],"answer":0,"explain":"١١×٧ = ٧٧.","source":"كتاب الوزارة — رياضيات الصف الثالث الابتدائي، الترم الأول ٢٠٢٦/٢٠٢٧ — درس الفصل ١٠ الضرب الرأسي — ص ٠–٠"}]};</script>
+
+<div id="app" class="pv pv-p1">
+  <div class="pv-panel"><div class="pv-boot"><h1>بيتم تحميل الامتحان…</h1></div></div>
+</div>
+<noscript><div class="pv-boot"><h1>لازم تشغّل JavaScript</h1><p>الامتحان محتاج المتصفح يشغّل JavaScript.</p></div></noscript>
+<script>
+(function () {
+  'use strict';
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
+  var app = document.getElementById('app');
+  var bank = null, S = null, ticker = null;
+
+  function clock(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function boot(html) { app.innerHTML = '<div class="pv-panel">' + html + '</div>'; }
+
+  function loadBank() {
+    if (window.__BANK__) return Promise.resolve(window.__BANK__);
+    var name = new URLSearchParams(location.search).get('bank') || 'bank.json';
+    return fetch(name, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function normalise(raw) {
+    if (!raw || !Array.isArray(raw.questions) || !raw.questions.length) throw new Error('bank.json مفيهوش أسئلة');
+    var qs = raw.questions.map(function (q, i) {
+      return {
+        id: q.id == null ? i + 1 : q.id,
+        q: String(q.q || '').trim(),
+        options: (q.options || []).map(function (o) { return String(o); }),
+        answer: Number(q.answer),
+        explain: String(q.explain || ''),
+        source: String(q.source || '')
+      };
+    });
+    qs.forEach(function (q, i) {
+      if (!q.q) throw new Error('السؤال رقم ' + (i + 1) + ' نصه فاضي');
+      if (q.options.length !== 4) throw new Error('السؤال رقم ' + (i + 1) + ' لازم يكون ليه ٤ اختيارات');
+      if (!(q.answer >= 0 && q.answer <= 3)) throw new Error('السؤال رقم ' + (i + 1) + ': answer لازم يكون من 0 لـ 3');
+    });
+    var mins = Number(raw.durationMinutes);
+    return {
+      subject: String(raw.subject || 'امتحان'),
+      grade: String(raw.grade || ''),
+      term: String(raw.term || ''),
+      minutes: mins > 0 ? Math.round(mins) : 15,
+      questions: qs
+    };
+  }
+
+  function start(b) {
+    bank = b;
+    document.title = bank.subject + (bank.grade ? ' — ' + bank.grade : '');
+    S = { answers: bank.questions.map(function () { return null; }), index: 0, left: bank.minutes * 60, submitted: false, showKey: false, dir: 'f' };
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function answered() { return S.answers.filter(function (a) { return a !== null; }).length; }
+  function correctCount() {
+    return S.answers.reduce(function (sum, a, i) { return a === bank.questions[i].answer ? sum + 1 : sum; }, 0);
+  }
+  function used() { return bank.minutes * 60 - S.left; }
+
+  function go(i) {
+    S.dir = i >= S.index ? 'f' : 'b';
+    S.index = Math.max(0, Math.min(bank.questions.length - 1, i));
+    render();
+  }
+  function choose(oi) { S.answers[S.index] = oi; render(); }
+  function submit() {
+    if (S.submitted) return;
+    S.submitted = true;
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    render();
+  }
+  function restart() {
+    S.answers = bank.questions.map(function () { return null; });
+    S.index = 0; S.left = bank.minutes * 60; S.submitted = false; S.showKey = false;
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function render() { if (S.submitted) renderResult(); else renderQuestion(); }
+
+  function renderQuestion() {
+    var q = bank.questions[S.index], total = bank.questions.length, dense = total > 30;
+    var map = bank.questions.map(function (item, i) {
+      var cls = (S.answers[i] !== null ? 'done' : '') + (i === S.index ? ' now' : '');
+      return '<button type="button" data-go="' + i + '" aria-label="سؤال ' + (i + 1) + '" class="' + cls.trim() + '">' + (i + 1) + '</button>';
+    }).join('');
+    var opts = q.options.map(function (o, oi) {
+      return '<button type="button" data-pick="' + oi + '" class="pv-opt' + (S.answers[S.index] === oi ? ' on' : '') + '">' +
+        '<span class="pv-letter">' + LETTERS[oi] + '</span>' +
+        '<span class="pv-text">' + esc(o) + '</span>' +
+        '<span class="pv-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>' +
+        '</button>';
+    }).join('');
+    var last = S.index === total - 1;
+    boot(
+      '<header class="pv-head">' +
+        '<div class="pv-id"><b>' + esc(bank.subject) + '</b><span>' + esc(bank.grade) + '</span></div>' +
+        '<div class="pv-timer">' + clock(S.left) + '</div>' +
+      '</header>' +
+      '<div class="pv-progress"><span style="width:' + ((answered() / total) * 100) + '%"></span></div>' +
+      '<div class="pv-map-row">' +
+        '<div class="pv-map' + (dense ? ' dense' : '') + '">' + map + '</div>' +
+        '<span class="pv-count">' + answered() + '/' + total + '</span>' +
+      '</div>' +
+      '<div class="pv-qcard ' + S.dir + '">' +
+        '<p class="pv-qnum">سؤال ' + (S.index + 1) + '</p>' +
+        '<h2 class="pv-prompt">' + esc(q.q) + '</h2>' +
+        '<div class="pv-opts">' + opts + '</div>' +
+      '</div>' +
+      '<div class="pv-nav">' +
+        '<button type="button" class="pv-ghost" data-go="' + (S.index - 1) + '"' + (S.index === 0 ? ' disabled' : '') + '>السابق</button>' +
+        (last
+          ? '<button type="button" class="pv-cta" data-submit="1">سلّم الامتحان</button>'
+          : '<button type="button" class="pv-cta" data-go="' + (S.index + 1) + '">التالي</button>') +
+      '</div>' +
+      (last ? '' : '<button type="button" class="pv-end" data-submit="1">إنهاء وتسليم الورقة</button>')
+    );
+    var now = document.querySelector('.pv-map button.now');
+    if (dense && now && now.scrollIntoView) now.scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderResult() {
+    var total = bank.questions.length, c = correctCount(), pct = Math.round((c / total) * 100);
+    var wrong = S.answers.filter(function (a, i) { return a !== null && a !== bank.questions[i].answer; }).length;
+    var skipped = S.answers.filter(function (a) { return a === null; }).length;
+    var size = 168, r = size / 2 - 8, circ = 2 * Math.PI * r;
+    boot(
+      '<div class="pv-result' + (S.showKey ? ' with-key' : '') + '">' +
+        '<p class="pv-score-cap">نتيجتك</p>' +
+        '<div class="pv-score">' +
+          '<svg class="pv-score-ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="9"/>' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')" class="pv-score-arc"/>' +
+          '</svg>' +
+          '<div class="pv-score-num"><b>' + c + '</b><span>من ' + total + '</span></div>' +
+        '</div>' +
+        '<p class="pv-score-line">' + pct + '% · الوقت ' + clock(used()) + '</p>' +
+        '<div class="pv-chips">' +
+          '<span class="pv-chip ok">' + c + ' صح</span>' +
+          '<span class="pv-chip bad">' + wrong + ' غلط</span>' +
+          '<span class="pv-chip skip">' + skipped + ' مش مجاوب</span>' +
+        '</div>' +
+        '<button type="button" class="pv-cta" data-key="1">شوف الحلول</button>' +
+        '<button type="button" class="pv-ghost" data-restart="1">إعادة الامتحان</button>' +
+        (S.showKey ? '<div class="pv-key-wrap" id="key">' + keyHtml() + '</div>' : '') +
+      '</div>'
+    );
+    var arc = document.querySelector('.pv-score-arc');
+    if (arc) {
+      var finalOffset = String(circ - (circ * pct) / 100);
+      requestAnimationFrame(function () {
+        setTimeout(function () { arc.style.strokeDashoffset = finalOffset; }, 80);
+      });
+      setTimeout(function () { arc.style.transition = 'none'; arc.style.strokeDashoffset = finalOffset; }, 1400);
+    }
+    if (S.showKey) {
+      var k = document.getElementById('key');
+      if (k && k.scrollIntoView) setTimeout(function () { k.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    }
+  }
+
+  function keyHtml() {
+    var total = bank.questions.length;
+    var head = '<div class="pv-key-head"><h3>كشف الحلول</h3><span>' + correctCount() + ' صح من ' + total + '</span></div>';
+    var cards = bank.questions.map(function (q, i) {
+      var picked = S.answers[i], ok = picked === q.answer;
+      var state = ok ? 'ok' : picked === null ? 'skip' : 'bad';
+      var label = ok ? 'صحيح' : picked === null ? 'مش مجاوب' : 'غلط';
+      var mine = ok ? '' : '<p class="pv-line bad"><b>إجابتك</b><span>' + (picked === null ? 'مفيش إجابة' : esc(q.options[picked])) + '</span></p>';
+      return '<article class="pv-q ' + state + '">' +
+        '<div class="pv-q-top"><span class="pv-q-n">' + (i + 1) + '</span><span class="pv-q-state">' + label + '</span></div>' +
+        '<p class="pv-q-text">' + esc(q.q) + '</p>' +
+        '<div class="pv-q-answers"><p class="pv-line ok"><b>الصح</b><span>' + esc(q.options[q.answer]) + '</span></p>' + mine + '</div>' +
+        (q.explain ? '<div class="pv-why"><b>ليه؟</b>' + esc(q.explain) + '</div>' : '') +
+        (q.source ? '<p class="pv-src">' + esc(q.source) + '</p>' : '') +
+        '</article>';
+    }).join('');
+    return head + cards;
+  }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-pick],[data-submit],[data-key],[data-restart]');
+    if (!t || !S) return;
+    if (t.hasAttribute('data-go')) { go(Number(t.getAttribute('data-go'))); return; }
+    if (t.hasAttribute('data-pick')) { choose(Number(t.getAttribute('data-pick'))); return; }
+    if (t.hasAttribute('data-submit')) { submit(); return; }
+    if (t.hasAttribute('data-key')) { S.showKey = true; renderResult(); return; }
+    if (t.hasAttribute('data-restart')) { restart(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!S || S.submitted) return;
+    if (e.key === 'ArrowLeft') go(S.index + 1);
+    if (e.key === 'ArrowRight') go(S.index - 1);
+    if (['1', '2', '3', '4'].indexOf(e.key) !== -1) choose(Number(e.key) - 1);
+  });
+
+  loadBank().then(function (raw) { start(normalise(raw)); }).catch(function (err) {
+    boot('<h1>الامتحان مش قادر يقرأ bank.json</h1>' +
+      '<p>القالب بيقرأ بياناته من ملف <code>bank.json</code> جنبه. لو فتحت الملف مباشرة من الجهاز، المتصفح بيمنع القراءة لأسباب أمان.</p>' +
+      '<ol><li>شغّل <code>node build.mjs</code> وافتح الناتج <code>dist/exam.html</code> — ده ملف واحد فيه البيانات ويفتح بالدبل كليك.</li>' +
+      '<li>أو ارفع <code>exam.html</code> و<code>bank.json</code> مع بعض على أي استضافة.</li></ol>' +
+      '<p style="font-size:12px;color:#94A3B8">تفاصيل الخطأ: ' + esc(err && err.message) + '</p>');
+  });
+})();
+</script>
+</body>
+</html>

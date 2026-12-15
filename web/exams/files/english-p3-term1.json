@@ -1,0 +1,1516 @@
+{
+ "subject": "اللغة الإنجليزية",
+ "grade": "الصف الثالث الابتدائي",
+ "term": 1,
+ "durationMinutes": 90,
+ "questions": [
+  {
+   "id": "en3-u1-01",
+   "q": "What do we say when we meet a friend in the morning?",
+   "options": [
+    "Hello!",
+    "Goodbye!",
+    "Thanks!",
+    "Sorry!"
+   ],
+   "answer": 0,
+   "explain": "بنقول Hello للتحية.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٥ (Greetings)"
+  },
+  {
+   "id": "en3-u1-02",
+   "q": "Which sentence greets a new friend?",
+   "options": [
+    "Nice to meet you.",
+    "See you later.",
+    "I am fine.",
+    "How old are you?"
+   ],
+   "answer": 0,
+   "explain": "Nice to meet you بتتقال أول مرة نقابل حد.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٦ (Meeting a New Friend)"
+  },
+  {
+   "id": "en3-u1-03",
+   "q": "Which word means the opposite of \"hello\"?",
+   "options": [
+    "Goodbye",
+    "Fine",
+    "Later",
+    "Morning"
+   ],
+   "answer": 0,
+   "explain": "Goodbye عكس Hello.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٧ (Lesson 1)"
+  },
+  {
+   "id": "en3-u1-04",
+   "q": "Choose the correct response: \"Hello, Sami. How are you?\"",
+   "options": [
+    "My name is Sami.",
+    "I am nine.",
+    "Goodbye, Sami.",
+    "I am fine, thank you."
+   ],
+   "answer": 3,
+   "explain": "الرد على How are you؟ بيكون I am fine.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٨ (Listening and Speaking)"
+  },
+  {
+   "id": "en3-u1-05",
+   "q": "Which one is a classroom rule?",
+   "options": [
+    "Run in the classroom.",
+    "Eat in class.",
+    "Shout at your friend.",
+    "Raise your hand before you speak."
+   ],
+   "answer": 3,
+   "explain": "رفع الإيد قبل الكلام من قواعد الفصل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٩ (Classroom Rules)"
+  },
+  {
+   "id": "en3-u1-06",
+   "q": "What should you do when the teacher is talking?",
+   "options": [
+    "Listen carefully",
+    "Draw on the desk",
+    "Talk to a friend",
+    "Leave the class"
+   ],
+   "answer": 0,
+   "explain": "لازم نسمع لما المدرس بيتكلم.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ١٠ (Classroom Rules)"
+  },
+  {
+   "id": "en3-u1-07",
+   "q": "Which sentence describes yourself?",
+   "options": [
+    "He is nine years old.",
+    "They are nine years old.",
+    "You are nine years old.",
+    "I am nine years old."
+   ],
+   "answer": 3,
+   "explain": "لما نتكلم عن نفسنا بنستخدم I am.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ١٣ (Draw and write about yourself)"
+  },
+  {
+   "id": "en3-u1-08",
+   "q": "I ...... a student.",
+   "options": [
+    "is",
+    "be",
+    "am",
+    "are"
+   ],
+   "answer": 2,
+   "explain": "مع I بنستخدم am.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ١٦ (Present Simple: am, is, are)"
+  },
+  {
+   "id": "en3-u1-09",
+   "q": "She ...... my sister.",
+   "options": [
+    "is",
+    "am",
+    "are",
+    "be"
+   ],
+   "answer": 0,
+   "explain": "مع she بنستخدم is.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ١٦ (Present Simple: am, is, are)"
+  },
+  {
+   "id": "en3-u1-10",
+   "q": "They ...... in the classroom.",
+   "options": [
+    "is",
+    "be",
+    "are",
+    "am"
+   ],
+   "answer": 2,
+   "explain": "مع they بنستخدم are.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١ (Present Simple: am, is, are)"
+  },
+  {
+   "id": "en3-u1-11",
+   "q": "Mona ...... long hair.",
+   "options": [
+    "are",
+    "have",
+    "is",
+    "has"
+   ],
+   "answer": 3,
+   "explain": "مع she/he/it بنستخدم has.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١ (Lesson 3)"
+  },
+  {
+   "id": "en3-u1-12",
+   "q": "Which one is a daily routine?",
+   "options": [
+    "I visited my uncle last week.",
+    "I will travel tomorrow.",
+    "I am flying now.",
+    "I brush my teeth every morning."
+   ],
+   "answer": 3,
+   "explain": "الروتين اليومي بيتكلم عن عادة يومية.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ١٨ (Daily Routines)"
+  },
+  {
+   "id": "en3-u1-13",
+   "q": "What do you do first in the morning?",
+   "options": [
+    "I wake up",
+    "I go to bed",
+    "I do my homework at night",
+    "I sleep"
+   ],
+   "answer": 0,
+   "explain": "أول حاجة بنصحى.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١ (Daily Routines)"
+  },
+  {
+   "id": "en3-u1-14",
+   "q": "What does a student do before going to school?",
+   "options": [
+    "He plays football at night",
+    "He watches TV at school",
+    "He sleeps all day",
+    "He eats breakfast and brushes his teeth"
+   ],
+   "answer": 3,
+   "explain": "قبل المدرسة بيفطر وينضف سنانه.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٢١ (Reading: a student's daily routine)"
+  },
+  {
+   "id": "en3-u1-15",
+   "q": "I go to ...... at eight o'clock.",
+   "options": [
+    "brush",
+    "homework",
+    "school",
+    "bed"
+   ],
+   "answer": 3,
+   "explain": "I go to bed = أروح أنام.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١ (Read and complete)"
+  },
+  {
+   "id": "en3-u1-16",
+   "q": "Which word means \"to clean your teeth\"?",
+   "options": [
+    "dress",
+    "brush",
+    "wash",
+    "wake"
+   ],
+   "answer": 1,
+   "explain": "brush = ينضف بالفرشاة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٢٤ (Listening and Speaking)"
+  },
+  {
+   "id": "en3-u1-17",
+   "q": "\"Is she tall or short?\" This question asks about ...... .",
+   "options": [
+    "the weather",
+    "age",
+    "the time",
+    "appearance"
+   ],
+   "answer": 3,
+   "explain": "tall/short وصف للشكل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ٢٥ (Reading)"
+  },
+  {
+   "id": "en3-u1-18",
+   "q": "We use the present simple to talk about ...... .",
+   "options": [
+    "the past",
+    "facts and descriptions",
+    "actions happening now",
+    "future plans"
+   ],
+   "answer": 1,
+   "explain": "المضارع البسيط للوصف والحقائق.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ١، صفحة ١٥ (Present Simple Tense for Descriptions)"
+  },
+  {
+   "id": "en3-u2-01",
+   "q": "Who is your mother's mother?",
+   "options": [
+    "My aunt",
+    "My cousin",
+    "My grandmother",
+    "My sister"
+   ],
+   "answer": 2,
+   "explain": "أم الأم هي الجدة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢ (Meet My Family)"
+  },
+  {
+   "id": "en3-u2-02",
+   "q": "Which word means a female parent?",
+   "options": [
+    "grandfather",
+    "father",
+    "brother",
+    "mother"
+   ],
+   "answer": 3,
+   "explain": "mother = الأم.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٢٨ (Meet My Family)"
+  },
+  {
+   "id": "en3-u2-03",
+   "q": "Which word means a male parent?",
+   "options": [
+    "father",
+    "mother",
+    "sister",
+    "grandmother"
+   ],
+   "answer": 0,
+   "explain": "father = الأب.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٢٨ (Meet My Family)"
+  },
+  {
+   "id": "en3-u2-04",
+   "q": "This is my father. ...... name is Ahmed.",
+   "options": [
+    "Her",
+    "My",
+    "His",
+    "Their"
+   ],
+   "answer": 2,
+   "explain": "للمذكر بنستخدم His.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢ (his / her / my)"
+  },
+  {
+   "id": "en3-u2-05",
+   "q": "This is my mother. ...... name is Mona.",
+   "options": [
+    "My",
+    "Her",
+    "Your",
+    "His"
+   ],
+   "answer": 1,
+   "explain": "للمؤنث بنستخدم Her.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٢٩ (his / her / my)"
+  },
+  {
+   "id": "en3-u2-06",
+   "q": "I love ...... family.",
+   "options": [
+    "their",
+    "his",
+    "my",
+    "her"
+   ],
+   "answer": 2,
+   "explain": "لما نتكلم عن نفسنا بنقول my.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢ (Fill in the blanks)"
+  },
+  {
+   "id": "en3-u2-07",
+   "q": "Which one is an Egyptian celebration?",
+   "options": [
+    "Christmas in London",
+    "Thanksgiving",
+    "Sham El-Nessim",
+    "Halloween"
+   ],
+   "answer": 2,
+   "explain": "شم النسيم عيد مصري.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣١ (Family Traditions and Celebrations)"
+  },
+  {
+   "id": "en3-u2-08",
+   "q": "Which celebration comes in spring?",
+   "options": [
+    "Eid Al-Fitr",
+    "Mother's Day",
+    "Sham El-Nessim",
+    "6th of October"
+   ],
+   "answer": 2,
+   "explain": "شم النسيم في الربيع.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٢ (Family Traditions and Celebrations)"
+  },
+  {
+   "id": "en3-u2-09",
+   "q": "Which celebration is for mothers?",
+   "options": [
+    "Mother's Day",
+    "6th of October",
+    "Eid Al-Fitr",
+    "Sham El-Nessim"
+   ],
+   "answer": 0,
+   "explain": "عيد الأم تكريم للأمهات.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٣ (Write the correct answer)"
+  },
+  {
+   "id": "en3-u2-10",
+   "q": "The letter \"x\" in \"exam\" sounds like ...... .",
+   "options": [
+    "/ks/",
+    "/gz/",
+    "/z/",
+    "/s/"
+   ],
+   "answer": 1,
+   "explain": "x في exam صوتها /gz/.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٤ (Phonics: Letter x = /gz/)"
+  },
+  {
+   "id": "en3-u2-11",
+   "q": "My mother ...... us food every day.",
+   "options": [
+    "cooked",
+    "cooking",
+    "cooks",
+    "cook"
+   ],
+   "answer": 2,
+   "explain": "مع she بنضيف s للفعل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٥ (Lesson 2)"
+  },
+  {
+   "id": "en3-u2-12",
+   "q": "Who takes Nour to school?",
+   "options": [
+    "Her father",
+    "Her friend",
+    "Her brother",
+    "Her teacher"
+   ],
+   "answer": 0,
+   "explain": "باباها هو اللي بيوديها المدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٦ (Read and answer)"
+  },
+  {
+   "id": "en3-u2-13",
+   "q": "The digraph \"ph\" sounds like ...... .",
+   "options": [
+    "/f/",
+    "/v/",
+    "/p/",
+    "/h/"
+   ],
+   "answer": 0,
+   "explain": "ph صوتها /f/ زي phone.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٧ (Phonics: Digraph ph = /f/)"
+  },
+  {
+   "id": "en3-u2-14",
+   "q": "Who helps sick people?",
+   "options": [
+    "A teacher",
+    "A farmer",
+    "A driver",
+    "A doctor"
+   ],
+   "answer": 3,
+   "explain": "الدكتور بيساعد المرضى.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢ (Jobs in My Family)"
+  },
+  {
+   "id": "en3-u2-15",
+   "q": "Who teaches students at school?",
+   "options": [
+    "A pilot",
+    "A teacher",
+    "A baker",
+    "A doctor"
+   ],
+   "answer": 1,
+   "explain": "المدرس بيدرّس.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢ (Jobs in My Family)"
+  },
+  {
+   "id": "en3-u2-16",
+   "q": "Which job works in a hospital?",
+   "options": [
+    "A nurse",
+    "A teacher",
+    "A driver",
+    "A farmer"
+   ],
+   "answer": 0,
+   "explain": "الممرضة بتشتغل في المستشفى.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢ (Look, read, and match)"
+  },
+  {
+   "id": "en3-u2-17",
+   "q": "My father is a ...... . He drives a bus.",
+   "options": [
+    "farmer",
+    "driver",
+    "teacher",
+    "doctor"
+   ],
+   "answer": 1,
+   "explain": "اللي بيسوق أتوبيس هو السواق.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٤١ (Complete the sentences)"
+  },
+  {
+   "id": "en3-u2-18",
+   "q": "How do we ask about someone's job?",
+   "options": [
+    "What is your name?",
+    "Where is your father?",
+    "What does your father do?",
+    "How old is your father?"
+   ],
+   "answer": 2,
+   "explain": "السؤال عن الوظيفة بـWhat does ... do?",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٩ (Discuss your family's jobs)"
+  },
+  {
+   "id": "en3-u3-01",
+   "q": "Where do we buy food and things for the house?",
+   "options": [
+    "At the supermarket",
+    "At the train station",
+    "At the library",
+    "At the museum"
+   ],
+   "answer": 0,
+   "explain": "السوبر ماركت لشراء الأكل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٣ (Places)"
+  },
+  {
+   "id": "en3-u3-02",
+   "q": "Where can you borrow books?",
+   "options": [
+    "At the park",
+    "At the museum",
+    "At the library",
+    "At the supermarket"
+   ],
+   "answer": 2,
+   "explain": "المكتبة لاستعارة الكتب.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣ (Places)"
+  },
+  {
+   "id": "en3-u3-03",
+   "q": "Where do trains stop?",
+   "options": [
+    "At the train station",
+    "At the park",
+    "At the library",
+    "At the house"
+   ],
+   "answer": 0,
+   "explain": "القطر بيقف في محطة القطر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٤ (train station)"
+  },
+  {
+   "id": "en3-u3-04",
+   "q": "Where do children play?",
+   "options": [
+    "At the park",
+    "At the hospital",
+    "At the museum",
+    "At the library"
+   ],
+   "answer": 0,
+   "explain": "الأطفال بيلعبوا في الحديقة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٥ (Look, read, and write)"
+  },
+  {
+   "id": "en3-u3-05",
+   "q": "Where did Youssef go first?",
+   "options": [
+    "To the supermarket",
+    "To the park",
+    "To the museum",
+    "To the library"
+   ],
+   "answer": 3,
+   "explain": "يوسف راح المكتبة الأول.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٦ (Youssef's story)"
+  },
+  {
+   "id": "en3-u3-06",
+   "q": "If a short word ends with f, l, s or z after a short vowel, we often ...... .",
+   "options": [
+    "add es",
+    "drop the letter",
+    "double the last letter",
+    "change the vowel"
+   ],
+   "answer": 2,
+   "explain": "بنضاعف الحرف الأخير زي buzz وbell.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٨ (Spelling rule)"
+  },
+  {
+   "id": "en3-u3-07",
+   "q": "Which of these is an Egyptian landmark?",
+   "options": [
+    "The Pyramids of Giza",
+    "The Colosseum",
+    "The Eiffel Tower",
+    "Big Ben"
+   ],
+   "answer": 0,
+   "explain": "الأهرامات من معالم مصر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٩ (Egypt's Landmarks)"
+  },
+  {
+   "id": "en3-u3-08",
+   "q": "Where did Laila go on her holiday adventure?",
+   "options": [
+    "To Greece",
+    "To Italy",
+    "To France",
+    "To Egypt"
+   ],
+   "answer": 0,
+   "explain": "ليلى سافرت اليونان في القصة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٠ (Laila's Holiday Adventure)"
+  },
+  {
+   "id": "en3-u3-09",
+   "q": "The digraph \"ck\" sounds like ...... .",
+   "options": [
+    "/tʃ/",
+    "/k/",
+    "/g/",
+    "/s/"
+   ],
+   "answer": 1,
+   "explain": "ck صوتها /k/ زي duck.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٢ (Phonics: Digraph ck = /k/)"
+  },
+  {
+   "id": "en3-u3-10",
+   "q": "We use capital letters ...... .",
+   "options": [
+    "in the middle of every word",
+    "at the end of a sentence",
+    "at the beginning of a sentence",
+    "only in names of animals"
+   ],
+   "answer": 2,
+   "explain": "أول الجملة بحرف كبير.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٣ (Capital letters)"
+  },
+  {
+   "id": "en3-u3-11",
+   "q": "The cat is ...... the box. (inside)",
+   "options": [
+    "in",
+    "under",
+    "between",
+    "on"
+   ],
+   "answer": 0,
+   "explain": "in = جوه.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣ (Prepositions of Place)"
+  },
+  {
+   "id": "en3-u3-12",
+   "q": "The ball is ...... the table. (below it)",
+   "options": [
+    "under",
+    "on",
+    "next to",
+    "in"
+   ],
+   "answer": 0,
+   "explain": "under = تحت.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٤ (Prepositions of Place)"
+  },
+  {
+   "id": "en3-u3-13",
+   "q": "In the story, what did Samy find?",
+   "options": [
+    "A toy car",
+    "A bag",
+    "A book",
+    "A ball"
+   ],
+   "answer": 0,
+   "explain": "سامي كان بيلعب بعربية لعبة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٥ (Samy and the Toy Car)"
+  },
+  {
+   "id": "en3-u3-14",
+   "q": "Where did the Grade Three students go on their trip?",
+   "options": [
+    "To the library",
+    "To the park",
+    "To the zoo",
+    "To the museum"
+   ],
+   "answer": 2,
+   "explain": "الصف التالت راح حديقة الحيوان.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٧ (The class trip)"
+  },
+  {
+   "id": "en3-u3-15",
+   "q": "How did the class go to the zoo?",
+   "options": [
+    "By car",
+    "By train",
+    "On foot",
+    "By bus"
+   ],
+   "answer": 3,
+   "explain": "راحوا بالأتوبيس.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٨ (Read and answer)"
+  },
+  {
+   "id": "en3-u3-16",
+   "q": "We (clean) our classroom yesterday. The correct past form is ...... .",
+   "options": [
+    "cleaning",
+    "cleaned",
+    "clean",
+    "cleans"
+   ],
+   "answer": 1,
+   "explain": "الماضي البسيط للفعل المنتظم بنضيف ed.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٦٠ (Past Simple Tense)"
+  },
+  {
+   "id": "en3-u3-17",
+   "q": "Which tense talks about finished actions in the past?",
+   "options": [
+    "habits every day",
+    "finished actions in the past",
+    "actions now",
+    "future plans"
+   ],
+   "answer": 1,
+   "explain": "الماضي البسيط لأحداث خلصت في الماضي.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٩ (Past Simple Tense)"
+  },
+  {
+   "id": "en3-u3-18",
+   "q": "Which place did Youssef visit to see old things?",
+   "options": [
+    "The museum",
+    "The house",
+    "The library",
+    "The park"
+   ],
+   "answer": 0,
+   "explain": "المتحف مكان الحاجات القديمة والأثرية.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٤٧ (Read the text again)"
+  },
+  {
+   "id": "en3-u4-01",
+   "q": "Which word describes how you feel when you meet new people and you are quiet?",
+   "options": [
+    "bored",
+    "shy",
+    "scared",
+    "happy"
+   ],
+   "answer": 1,
+   "explain": "shy = خجول.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (How We Feel)"
+  },
+  {
+   "id": "en3-u4-02",
+   "q": "Which word means you have nothing to do?",
+   "options": [
+    "tired",
+    "scared",
+    "shy",
+    "bored"
+   ],
+   "answer": 3,
+   "explain": "bored = زهقان.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٦٨ (How We Feel)"
+  },
+  {
+   "id": "en3-u4-03",
+   "q": "Which word means afraid?",
+   "options": [
+    "bored",
+    "scared",
+    "shy",
+    "happy"
+   ],
+   "answer": 1,
+   "explain": "scared = خايف.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٦٨ (How We Feel)"
+  },
+  {
+   "id": "en3-u4-04",
+   "q": "Where did Adam and Omar go in the story?",
+   "options": [
+    "To the garden",
+    "To the museum",
+    "To the zoo",
+    "To school"
+   ],
+   "answer": 0,
+   "explain": "آدم وعمر راحوا الجنينة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٦٩ (Adam and Omar in the Garden)"
+  },
+  {
+   "id": "en3-u4-05",
+   "q": "Which words are linking words in a story?",
+   "options": [
+    "cat, dog, bird",
+    "run, jump, walk",
+    "big, small, tall",
+    "First, then, after that"
+   ],
+   "answer": 3,
+   "explain": "كلمات الربط بتنظم أحداث القصة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٦٩ (Read the story and find linking words)"
+  },
+  {
+   "id": "en3-u4-06",
+   "q": "The past of \"go\" is ...... .",
+   "options": [
+    "went",
+    "goed",
+    "gone",
+    "going"
+   ],
+   "answer": 0,
+   "explain": "go فعل شاذ وماضيه went.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Past Simple Tense)"
+  },
+  {
+   "id": "en3-u4-07",
+   "q": "Why did the two boys go there?",
+   "options": [
+    "They wanted to play",
+    "They studied there",
+    "They were ill",
+    "They were hungry"
+   ],
+   "answer": 0,
+   "explain": "راحوا الجنينة يلعبوا.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Read the story again)"
+  },
+  {
+   "id": "en3-u4-08",
+   "q": "The hard \"c\" in \"cat\" sounds like ...... .",
+   "options": [
+    "/k/",
+    "/tʃ/",
+    "/s/",
+    "/g/"
+   ],
+   "answer": 0,
+   "explain": "حرف c قبل a بيبقى /k/.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Phonics: Hard c = /k/)"
+  },
+  {
+   "id": "en3-u4-09",
+   "q": "Why did Sara go to the park?",
+   "options": [
+    "Because she had a test",
+    "Because she was hungry",
+    "Because she was bored",
+    "Because she was ill"
+   ],
+   "answer": 2,
+   "explain": "سارة راحت الجنينة لأنها كانت زهقانة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٧٣ (Sara in the park)"
+  },
+  {
+   "id": "en3-u4-10",
+   "q": "Sara (go) to the park. The correct past form is ...... .",
+   "options": [
+    "goes",
+    "going",
+    "went",
+    "goed"
+   ],
+   "answer": 2,
+   "explain": "ماضي go هو went.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٧٤ (Circle the past tense verb)"
+  },
+  {
+   "id": "en3-u4-11",
+   "q": "What did Sara do in the park?",
+   "options": [
+    "She drew a picture",
+    "She read a book",
+    "She swam",
+    "She slept"
+   ],
+   "answer": 0,
+   "explain": "سارة رسمت صورة في الجنينة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Read the short story)"
+  },
+  {
+   "id": "en3-u4-12",
+   "q": "How did Omar feel before his first football match?",
+   "options": [
+    "nervous",
+    "shy",
+    "happy",
+    "bored"
+   ],
+   "answer": 0,
+   "explain": "عمر كان متوتر قبل الماتش الأول.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٧٧ (A Big Win)"
+  },
+  {
+   "id": "en3-u4-13",
+   "q": "Omar ...... nervous before the match.",
+   "options": [
+    "are",
+    "were",
+    "is",
+    "was"
+   ],
+   "answer": 3,
+   "explain": "الماضي من is مع المفرد was.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٧٨ (Choose the correct verb)"
+  },
+  {
+   "id": "en3-u4-14",
+   "q": "Which feeling word goes with a smile?",
+   "options": [
+    "happy",
+    "angry",
+    "scared",
+    "shy"
+   ],
+   "answer": 0,
+   "explain": "الابتسامة معناها إننا مبسوطين.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٧٩ (My Feelings)"
+  },
+  {
+   "id": "en3-u4-15",
+   "q": "Which one can you say about yourself after the unit?",
+   "options": [
+    "I can drive a car",
+    "I can name different emotions",
+    "I can cook dinner alone",
+    "I can fly"
+   ],
+   "answer": 1,
+   "explain": "من أهداف الوحدة تسمية المشاعر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٨٠ (What I Learned)"
+  },
+  {
+   "id": "en3-u4-16",
+   "q": "Which sentence is in the past tense?",
+   "options": [
+    "She is playing now.",
+    "She played with her friend.",
+    "She will play tomorrow.",
+    "She plays with her friend."
+   ],
+   "answer": 1,
+   "explain": "played فعل في الماضي.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Lesson 2)"
+  },
+  {
+   "id": "en3-u4-17",
+   "q": "Ahmed ...... clothes to people who need them.",
+   "options": [
+    "donated yesterday only",
+    "donating",
+    "donates",
+    "donate"
+   ],
+   "answer": 2,
+   "explain": "donate = يتبرع؛ ومع he بنضيف s.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٨٣ (Read and number)"
+  },
+  {
+   "id": "en3-u4-18",
+   "q": "Which words are about caring for others?",
+   "options": [
+    "run and jump",
+    "share and care",
+    "big and small",
+    "hot and cold"
+   ],
+   "answer": 1,
+   "explain": "share وcare معناها المشاركة والاهتمام.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤، صفحة ٨٢ (share / care)"
+  },
+  {
+   "id": "en3-u5-01",
+   "q": "Which activity is \"having fun\"?",
+   "options": [
+    "Playing with friends",
+    "Cleaning the street alone",
+    "Doing homework all day",
+    "Sleeping in class"
+   ],
+   "answer": 0,
+   "explain": "اللعب مع الأصحاب متعة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٨٤ (Having Fun)"
+  },
+  {
+   "id": "en3-u5-02",
+   "q": "Who are the two children in the story?",
+   "options": [
+    "Sara and Mona",
+    "Adam and Ziad",
+    "Laila and Nour",
+    "Omar and Youssef"
+   ],
+   "answer": 3,
+   "explain": "عمر ويوسف هما الطفلين في القصة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٨٥ (Choose the correct answer)"
+  },
+  {
+   "id": "en3-u5-03",
+   "q": "What is teamwork?",
+   "options": [
+    "Working alone",
+    "Watching TV",
+    "Playing alone",
+    "Working together to finish a job"
+   ],
+   "answer": 3,
+   "explain": "teamwork = شغل جماعي.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٨٦ (Teamwork at School)"
+  },
+  {
+   "id": "en3-u5-04",
+   "q": "Which word is an action verb?",
+   "options": [
+    "table",
+    "happy",
+    "green",
+    "jump"
+   ],
+   "answer": 3,
+   "explain": "jump فعل حركة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٨٨ (Action Verbs)"
+  },
+  {
+   "id": "en3-u5-05",
+   "q": "Which word is NOT an action verb?",
+   "options": [
+    "chair",
+    "run",
+    "write",
+    "help"
+   ],
+   "answer": 0,
+   "explain": "chair اسم مش فعل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٨٨ (Action Verbs)"
+  },
+  {
+   "id": "en3-u5-06",
+   "q": "I ...... my mother with chores at home.",
+   "options": [
+    "helping",
+    "helped yesterday",
+    "help",
+    "helps"
+   ],
+   "answer": 2,
+   "explain": "مع I بنستخدم الفعل بدون s.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٨٩ (Write a sentence using an action verb)"
+  },
+  {
+   "id": "en3-u5-07",
+   "q": "In \"We win together!\", which word is an action verb?",
+   "options": [
+    "we",
+    "together",
+    "win",
+    "the"
+   ],
+   "answer": 2,
+   "explain": "win فعل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٠ (Teamwork in Sports)"
+  },
+  {
+   "id": "en3-u5-08",
+   "q": "Who played football at school?",
+   "options": [
+    "Omar and his friends",
+    "The teacher",
+    "Laila",
+    "Sara only"
+   ],
+   "answer": 0,
+   "explain": "عمر وأصحابه لعبوا كورة في المدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩١ (Answer the questions)"
+  },
+  {
+   "id": "en3-u5-09",
+   "q": "The soft \"g\" in \"giraffe\" sounds like ...... .",
+   "options": [
+    "/dʒ/",
+    "/s/",
+    "/k/",
+    "/g/"
+   ],
+   "answer": 0,
+   "explain": "g قبل i بتطلع /dʒ/.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٢ (Phonics: Soft g = /dʒ/)"
+  },
+  {
+   "id": "en3-u5-10",
+   "q": "How can you help your community?",
+   "options": [
+    "By throwing rubbish",
+    "By staying at home always",
+    "By shouting at people",
+    "By keeping the street clean"
+   ],
+   "answer": 3,
+   "explain": "النضافة خدمة للمجتمع.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٣ (I Help My Community!)"
+  },
+  {
+   "id": "en3-u5-11",
+   "q": "\"What are you doing?\" The answer must be in ...... .",
+   "options": [
+    "the present continuous",
+    "the past simple",
+    "the future",
+    "the plural"
+   ],
+   "answer": 0,
+   "explain": "السؤال بـdoing بياخد مضارع مستمر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٤ (Read the dialog in pairs)"
+  },
+  {
+   "id": "en3-u5-12",
+   "q": "In \"We Help Our Neighborhood!\", what do the children do?",
+   "options": [
+    "They sleep",
+    "They play football",
+    "They cook",
+    "They help clean and tidy the street"
+   ],
+   "answer": 3,
+   "explain": "الأطفال ساعدوا في تنضيف الحي.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٥ (We Help Our Neighborhood!)"
+  },
+  {
+   "id": "en3-u5-13",
+   "q": "Which verb means \"to give something to someone\"?",
+   "options": [
+    "sit",
+    "give",
+    "take",
+    "sleep"
+   ],
+   "answer": 1,
+   "explain": "give = يعطي.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥ (Answer the questions)"
+  },
+  {
+   "id": "en3-u5-14",
+   "q": "What does a good team member do?",
+   "options": [
+    "Works alone always",
+    "Takes everything",
+    "Never listens",
+    "Shares and helps others"
+   ],
+   "answer": 3,
+   "explain": "عضو الفريق بيشارك ويساعد.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٧ (Lesson 4)"
+  },
+  {
+   "id": "en3-u5-15",
+   "q": "Which sentence uses an action verb?",
+   "options": [
+    "Sara is tall.",
+    "Sara reads a book.",
+    "Sara is happy.",
+    "Sara is nine."
+   ],
+   "answer": 1,
+   "explain": "reads فعل.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥ (Lesson 2)"
+  },
+  {
+   "id": "en3-u5-16",
+   "q": "Why is teamwork useful in sports?",
+   "options": [
+    "Because players help each other to win",
+    "Because nobody practises",
+    "Because it is a rule only",
+    "Because one player does everything"
+   ],
+   "answer": 0,
+   "explain": "التعاون بيخلي الفريق يكسب.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٠ (Teamwork in Sports)"
+  },
+  {
+   "id": "en3-u5-17",
+   "q": "Which word tells how the children helped?",
+   "options": [
+    "slept",
+    "ate",
+    "played",
+    "cleaned"
+   ],
+   "answer": 3,
+   "explain": "cleaned فعل ماضي معناه نظّفوا.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٥ (We Help Our Neighborhood!)"
+  },
+  {
+   "id": "en3-u5-18",
+   "q": "Which place does a community include?",
+   "options": [
+    "Only the sea",
+    "The street and the school",
+    "Only the airport",
+    "Only the desert"
+   ],
+   "answer": 1,
+   "explain": "الحي فيه الشارع والمدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٣ (I Help My Community!)"
+  },
+  {
+   "id": "en3-u6-01",
+   "q": "What is a goal?",
+   "options": [
+    "Something you want to achieve",
+    "A kind of food",
+    "A place to sleep",
+    "A school subject"
+   ],
+   "answer": 0,
+   "explain": "goal = هدف بنحاول نحققه.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦ (My Goal, My Dream)"
+  },
+  {
+   "id": "en3-u6-02",
+   "q": "Samer practices football every day. He wants to be ...... .",
+   "options": [
+    "a teacher",
+    "a driver",
+    "a doctor",
+    "a good player"
+   ],
+   "answer": 3,
+   "explain": "سامر بيتمرن عشان يبقى لاعب شاطر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٠ (Read and number)"
+  },
+  {
+   "id": "en3-u6-03",
+   "q": "What is Samer's goal?",
+   "options": [
+    "To play in the school team",
+    "To be a singer",
+    "To travel",
+    "To be a doctor"
+   ],
+   "answer": 0,
+   "explain": "هدف سامر يلعب في فريق المدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠١ (Samer's Goal)"
+  },
+  {
+   "id": "en3-u6-04",
+   "q": "Which tense do we use for actions happening right now?",
+   "options": [
+    "actions happening now",
+    "finished past actions",
+    "daily habits only",
+    "the future only"
+   ],
+   "answer": 0,
+   "explain": "المضارع المستمر للحاصل دلوقتي.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٢ (Present Continuous Tense)"
+  },
+  {
+   "id": "en3-u6-05",
+   "q": "She ...... playing outside now.",
+   "options": [
+    "are",
+    "be",
+    "am",
+    "is"
+   ],
+   "answer": 3,
+   "explain": "مع she بنستخدم is + ing.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦ (Present Continuous Tense)"
+  },
+  {
+   "id": "en3-u6-06",
+   "q": "What is Laila doing outside?",
+   "options": [
+    "She is studying",
+    "She is sleeping",
+    "She is spraying water and laughing",
+    "She is cooking"
+   ],
+   "answer": 2,
+   "explain": "ليلى بترش مياه وبتضحك.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٣ (Spring story)"
+  },
+  {
+   "id": "en3-u6-07",
+   "q": "Which sentence starts with a capital letter and ends correctly?",
+   "options": [
+    "she is spraying water.",
+    "She is spraying water",
+    "she is spraying water",
+    "She is spraying water."
+   ],
+   "answer": 3,
+   "explain": "حرف كبير في الأول ونقطة في الآخر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٤ (Punctuation)"
+  },
+  {
+   "id": "en3-u6-08",
+   "q": "What is Mona learning?",
+   "options": [
+    "How to swim",
+    "How to cook",
+    "How to ride her bike",
+    "How to draw"
+   ],
+   "answer": 2,
+   "explain": "منى بتتعلم تركب العجلة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٥ (Mona's bike)"
+  },
+  {
+   "id": "en3-u6-09",
+   "q": "How does Mona practise?",
+   "options": [
+    "Every day in the garden after school",
+    "Once a month",
+    "Only on holidays",
+    "In the classroom"
+   ],
+   "answer": 0,
+   "explain": "بتتمرن كل يوم في الجنينة بعد المدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٦ (Write one sentence)"
+  },
+  {
+   "id": "en3-u6-10",
+   "q": "Why did Tamer feel nervous on exam day?",
+   "options": [
+    "He was late",
+    "He was hungry",
+    "He forgot his pen only",
+    "He wanted to do well"
+   ],
+   "answer": 3,
+   "explain": "كان متوتر عشان عايز ينجح ويجيب نتيجة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٧ (Tamer's story)"
+  },
+  {
+   "id": "en3-u6-11",
+   "q": "What did Tamer study for?",
+   "options": [
+    "His drawing test",
+    "His English exam",
+    "His football match",
+    "His math exam"
+   ],
+   "answer": 3,
+   "explain": "تامر ذاكر لامتحان الرياضيات.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٨ (Read the story again)"
+  },
+  {
+   "id": "en3-u6-12",
+   "q": "What is Yara good at?",
+   "options": [
+    "Swimming",
+    "Running",
+    "Drawing",
+    "Singing"
+   ],
+   "answer": 1,
+   "explain": "يارا سريعة في الجري.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦ (Yara's story)"
+  },
+  {
+   "id": "en3-u6-13",
+   "q": "How did Yara practise her goal?",
+   "options": [
+    "She practised every day at the school field",
+    "She practised once",
+    "She practised at home only",
+    "She never practised"
+   ],
+   "answer": 0,
+   "explain": "اتمرنت كل يوم في ملعب المدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١١٠ (Write one sentence)"
+  },
+  {
+   "id": "en3-u6-14",
+   "q": "Which sentence shows a goal?",
+   "options": [
+    "I can fly a plane.",
+    "I am a doctor.",
+    "I can set a goal to achieve.",
+    "I have three cars."
+   ],
+   "answer": 2,
+   "explain": "تحديد هدف من أهداف الوحدة.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١١٢ (What I Learned)"
+  },
+  {
+   "id": "en3-u6-15",
+   "q": "What did you do to practise your goal? The answer should use ...... .",
+   "options": [
+    "the past simple",
+    "the future only",
+    "no verb",
+    "the plural"
+   ],
+   "answer": 0,
+   "explain": "السؤال عن حاجة عملتها → ماضي بسيط.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦ (Draw a picture of yourself practising)"
+  },
+  {
+   "id": "en3-u6-16",
+   "q": "Which word means a hope for the future?",
+   "options": [
+    "pencil",
+    "chair",
+    "window",
+    "dream"
+   ],
+   "answer": 3,
+   "explain": "dream = حلم/أمنية.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٠ (My Goal, My Dream)"
+  },
+  {
+   "id": "en3-u6-17",
+   "q": "Which tense is \"She is laughing\"?",
+   "options": [
+    "present simple",
+    "past simple",
+    "future",
+    "present continuous"
+   ],
+   "answer": 3,
+   "explain": "is + ing = مضارع مستمر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦، صفحة ١٠٣ (Spring story)"
+  },
+  {
+   "id": "en3-u6-18",
+   "q": "They ...... practising now.",
+   "options": [
+    "am",
+    "was",
+    "is",
+    "are"
+   ],
+   "answer": 3,
+   "explain": "مع they بنستخدم are + ing.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٦ (Present Continuous Tense)"
+  },
+  {
+   "id": "en3-r1-01",
+   "q": "Choose the correct sentence.",
+   "options": [
+    "She am my sister.",
+    "She be my sister.",
+    "She are my sister.",
+    "She is my sister."
+   ],
+   "answer": 3,
+   "explain": "مع she بنستخدم is.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ١–٣، صفحة ٦٢ (Review 1)"
+  },
+  {
+   "id": "en3-r1-02",
+   "q": "Choose the correct sentence in the past.",
+   "options": [
+    "We cleans yesterday.",
+    "We cleaned the classroom yesterday.",
+    "We cleaning the classroom yesterday.",
+    "We clean the classroom yesterday."
+   ],
+   "answer": 1,
+   "explain": "yesterday معناها ماضي بسيط.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ١–٣، صفحة ٦٣ (Review 1)"
+  },
+  {
+   "id": "en3-r1-03",
+   "q": "...... is your name?",
+   "options": [
+    "When",
+    "What",
+    "Where",
+    "Who"
+   ],
+   "answer": 1,
+   "explain": "السؤال عن الاسم بـWhat.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ١–٣ (Review 1)"
+  },
+  {
+   "id": "en3-r1-04",
+   "q": "Which animal is big and grey with a trunk?",
+   "options": [
+    "cat",
+    "duck",
+    "bird",
+    "elephant"
+   ],
+   "answer": 3,
+   "explain": "الفيل كبير ورمادي وله خرطوم.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ١–٣، صفحة ٦٤ (Review 1)"
+  },
+  {
+   "id": "en3-r2-01",
+   "q": "Match: \"scared\" means ...... .",
+   "options": [
+    "happy",
+    "tall",
+    "afraid",
+    "fast"
+   ],
+   "answer": 2,
+   "explain": "scared = خايف.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ٤–٦، صفحة ١١٣ (Review 2)"
+  },
+  {
+   "id": "en3-r2-02",
+   "q": "She was ...... because she had nothing to do.",
+   "options": [
+    "excited",
+    "tired",
+    "bored",
+    "scared"
+   ],
+   "answer": 2,
+   "explain": "bored = زهقان.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ٤–٦، صفحة ١١٥ (Review 2)"
+  },
+  {
+   "id": "en3-r2-03",
+   "q": "Which sentence is written correctly?",
+   "options": [
+    "first he made a plan.",
+    "First he made a plan",
+    "First, he made a plan.",
+    "first, he made a plan"
+   ],
+   "answer": 2,
+   "explain": "حرف كبير في الأول ونقطة في الآخر.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ٤–٦، صفحة ١١٦ (Review 2)"
+  },
+  {
+   "id": "en3-r2-04",
+   "q": "Which word has a soft g?",
+   "options": [
+    "gate",
+    "dog",
+    "giraffe",
+    "good"
+   ],
+   "answer": 2,
+   "explain": "g في giraffe ناعمة /dʒ/.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ٤–٦، صفحة ١١٤ (Review 2)"
+  }
+ ]
+}

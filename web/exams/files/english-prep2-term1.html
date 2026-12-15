@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>امتحان إلكتروني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.pv { font-family: 'Cairo', system-ui, sans-serif; direction: rtl; text-align: right; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; }
+.pv button { font-family: inherit; cursor: pointer; }
+.pv-panel { max-width: 660px; margin: 0 auto; padding: 16px 14px max(18px, env(safe-area-inset-bottom)); }
+
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-id b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.pv-id span { display: block; font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-timer { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #64748B; letter-spacing: .02em; }
+.pv-ring { position: relative; display: grid; place-items: center; color: #0284C7; flex: none; }
+.pv-ring svg { position: absolute; inset: 0; }
+.pv-ring span { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #0F172A; }
+
+.pv-progress { height: 3px; border-radius: 99px; background: #EDF1F6; margin: 16px 0 14px; overflow: hidden; }
+.pv-progress span { display: block; height: 100%; border-radius: 99px; background: #0284C7; transition: width .45s cubic-bezier(.22,.8,.24,1); }
+
+.pv-map-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.pv-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
+.pv-map button { height: 34px; border: 0; border-radius: 9px; background: #F1F5F9; color: #8A94A6; font-size: 11.5px; font-weight: 800; padding: 0; transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
+.pv-map button.done { background: #0284C7; color: #fff; }
+.pv-map button.now { outline: 2px solid #0284C7; outline-offset: 1px; color: #0284C7; }
+.pv-map button.done.now { color: #fff; }
+.pv-count { font-size: 11.5px; font-weight: 800; color: #8A94A6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pv-qcard { will-change: transform, opacity; }
+.pv-qcard.f { animation: pvInF .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qcard.b { animation: pvInB .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qnum { font-size: 11.5px; font-weight: 800; color: #8A94A6; margin: 0 0 8px; letter-spacing: .02em; }
+.pv-prompt { font-size: 21px; font-weight: 700; line-height: 1.75; margin: 0 0 20px; letter-spacing: -.01em; }
+
+.pv-opts { display: grid; gap: 10px; }
+.pv-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; background: #fff; border: 1px solid #E7EDF4; border-radius: 14px; padding: 15px 14px; font-size: 16px; font-weight: 600; color: #1E293B; transition: transform .18s cubic-bezier(.22,.8,.24,1), border-color .18s, background .18s, box-shadow .22s, color .18s; }
+.pv-opt:active { transform: scale(.985); }
+.pv-opt.on { border-color: #0284C7; background: #F5FAFF; box-shadow: 0 8px 20px rgba(2, 132, 199, .12); transform: translateY(-1px); }
+.pv-letter { width: 28px; height: 28px; flex: none; border-radius: 9px; background: #F1F5F9; color: #8A94A6; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; transition: background .18s, color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-letter { background: #0284C7; color: #fff; transform: scale(1.06); }
+.pv-text { flex: 1; }
+.pv-check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid #E2E8F0; color: #fff; display: grid; place-items: center; transition: background .18s, border-color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-check svg { opacity: 0; transform: scale(.6); transition: opacity .16s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-check { background: #0284C7; border-color: #0284C7; }
+.pv-opt.on .pv-check svg { opacity: 1; transform: scale(1); }
+
+.pv-nav { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.pv-cta { flex: 1; height: 52px; border: 0; border-radius: 14px; background: #0284C7; color: #fff; font-size: 16px; font-weight: 800; transition: transform .16s, box-shadow .2s, filter .2s; }
+.pv-cta:active { transform: scale(.985); }
+.pv-ghost { flex: none; height: 52px; padding: 0 18px; border: 0; background: transparent; color: #64748B; font-size: 15px; font-weight: 700; border-radius: 14px; }
+.pv-ghost:disabled { opacity: .35; }
+.pv-end { display: block; margin: 14px auto 0; border: 0; background: none; color: #A3ABBA; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+
+/* result */
+.pv-result { animation: pvIn .4s cubic-bezier(.22,.8,.24,1) both; padding-top: 8px; }
+.pv-result:not(.with-key) { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 18px; }
+.pv-score-cap { margin: 0 0 10px; text-align: center; font-size: 12.5px; font-weight: 800; color: #94A3B8; }
+.pv-score { position: relative; width: 168px; height: 168px; margin: 6px auto 0; display: grid; place-items: center; color: #0284C7; }
+.pv-score-ring { position: absolute; inset: 0; }
+.pv-score-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.22,.8,.24,1); }
+.pv-score-num { position: relative; text-align: center; }
+.pv-score-num b { display: block; font-size: 58px; font-weight: 900; line-height: 1; color: #0F172A; letter-spacing: -.02em; }
+.pv-score-num span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #8A94A6; }
+.pv-score-line { text-align: center; font-size: 13px; font-weight: 700; color: #8A94A6; margin: 12px 0 0; }
+.pv-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+.pv-chip { font-size: 11.5px; font-weight: 800; padding: 7px 12px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-chip.ok { background: #E7F8EE; color: #15803D; }
+.pv-chip.bad { background: #FDECEC; color: #B91C1C; }
+.pv-chip.skip { background: #F1F5F9; color: #64748B; }
+.pv-result .pv-cta { width: 100%; flex: 0 0 auto; height: 52px; }
+.pv-result .pv-ghost { display: block; width: 100%; margin-top: 6px; flex: 0 0 auto; height: 52px; }
+
+/* answer key */
+.pv-key-wrap { margin-top: 26px; animation: pvIn .35s cubic-bezier(.22,.8,.24,1) both; }
+.pv-key-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #E9EEF4; padding-bottom: 10px; margin-bottom: 14px; }
+.pv-key-head h3 { margin: 0; font-size: 16px; font-weight: 900; }
+.pv-key-head span { font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-q { border: 1px solid #EDF1F6; border-radius: 16px; padding: 14px; margin-bottom: 10px; background: #fff; }
+.pv-q.ok { box-shadow: inset 3px 0 0 #16A34A; }
+.pv-q.bad { box-shadow: inset 3px 0 0 #E11D48; }
+.pv-q.skip { box-shadow: inset 3px 0 0 #CBD5E1; }
+.pv-q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pv-q-n { width: 24px; height: 24px; border-radius: 8px; background: #F1F5F9; color: #475569; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+.pv-q-state { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-q.ok .pv-q-state { background: #E7F8EE; color: #15803D; }
+.pv-q.bad .pv-q-state { background: #FDECEC; color: #B91C1C; }
+.pv-q-text { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; line-height: 1.8; }
+.pv-q-answers { display: grid; gap: 6px; }
+.pv-line { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13.5px; }
+.pv-line b { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+.pv-line.ok b { background: #E7F8EE; color: #15803D; }
+.pv-line.bad b { background: #FDECEC; color: #B91C1C; }
+.pv-line span { font-weight: 700; }
+.pv-why { margin-top: 10px; background: #F8FAFC; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.9; color: #334155; }
+.pv-why b { display: block; font-size: 10.5px; font-weight: 800; color: #8A94A6; margin-bottom: 2px; }
+.pv-src { margin: 8px 0 0; font-size: 10.5px; font-weight: 600; color: #A3ABBA; }
+
+@media (min-width: 768px) {
+    .pv-map { grid-template-columns: repeat(12, 1fr); }
+    .pv-prompt { font-size: 24px; }
+    .pv-opt { padding: 17px 16px; font-size: 16.5px; }
+    .pv-panel { padding-top: 22px; }
+}
+
+/* p1: check appears only when chosen */
+.pv-p1 .pv-check { visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s, background .18s, border-color .18s; }
+.pv-p1 .pv-opt.on .pv-check { visibility: visible; opacity: 1; }
+/* ---------- standalone shell ---------- */
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+.pv-boot { max-width: 520px; margin: 18vh auto 0; padding: 0 18px; text-align: center; font-family: 'Cairo', system-ui, sans-serif; direction: rtl; color: #0F172A; }
+.pv-boot h1 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.pv-boot p { font-size: 14px; line-height: 1.9; color: #64748B; margin: 0 0 10px; }
+.pv-boot code { font-family: ui-monospace, monospace; background: #F1F5F9; padding: 2px 6px; border-radius: 6px; font-size: 12.5px; direction: ltr; display: inline-block; }
+.pv-boot ol { text-align: right; font-size: 13.5px; line-height: 2; color: #475569; padding-inline-start: 18px; }
+
+/* ---------- variable question counts ---------- */
+.pv-map.dense { max-height: 122px; overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
+.pv-map.dense button { height: 32px; font-size: 11px; }
+.pv-map.dense::-webkit-scrollbar { width: 5px; }
+.pv-map.dense::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+.pv-prompt, .pv-text, .pv-q-text, .pv-line span, .pv-why, .pv-src { text-align: start; }
+@media (max-width: 359px) { .pv-map { gap: 5px; } .pv-map button { height: 32px; font-size: 11px; } }
+@media (min-width: 768px) { .pv-map.dense { max-height: 168px; } }
+
+</style>
+</head>
+<body>
+<script id="bank-data">window.__BANK__ = {"subject":"اللغة الإنجليزية","grade":"الصف الثاني الإعدادي","term":1,"durationMinutes":120,"questions":[{"id":"en8-u1-01","q":"What is Gen Alpha?","options":["People born between 1997 and 2012","People who do not use technology","The generation born from about 2010 to the mid-2020s","The generation born before 1990"],"answer":2,"explain":"جيل ألفا هو اللي اتولد من حوالي ٢٠١٠ لحد نص العشرينات، وعشان كده بيسموه جيل رقمي.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٤ (نص Gen Alpha)"},{"id":"en8-u1-02","q":"Why are Gen Alpha called \"digital natives\"?","options":["They only use computers at school","They grew up with technology and rarely spend a day without it","They invented the internet","They refuse social media"],"answer":1,"explain":"digital natives يعني كبروا مع التكنولوجيا ومايعدّيوش يوم من غيرها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٤ (نص Gen Alpha)"},{"id":"en8-u1-03","q":"What are parents of Gen Alpha trying to balance?","options":["School marks and pocket money","Screen time and other activities","Two jobs and travel","Sports and music lessons"],"answer":1,"explain":"النص بيقول إن الأهل بيحاولوا يوازنوا بين وقت الشاشة وباقي الأنشطة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٥ (نص Meet Gen Alpha)"},{"id":"en8-u1-04","q":"The present continuous is formed with ...... .","options":["am / is / are + verb-ing","have / has + past participle","did + infinitive","will + infinitive"],"answer":0,"explain":"المضارع المستمر: am/is/are + الفعل + ing.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٧ (Language in Use: The Present Continuous)"},{"id":"en8-u1-05","q":"She ...... her homework right now.","options":["is doing","does","has done","did"],"answer":0,"explain":"كلمة right now بتدل على المضارع المستمر: is doing.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٧ (The Present Continuous)"},{"id":"en8-u1-06","q":"We use the present continuous for ...... .","options":["habits and routines","finished actions in the past","actions happening now and temporary actions","actions completed in the future only"],"answer":2,"explain":"المضارع المستمر للحاجات اللي بتحصل دلوقتي أو المؤقتة، وكمان للترتيبات المستقبلية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٧ (The Present Continuous)"},{"id":"en8-u1-07","q":"According to \"The Digital Bridge\", what do Gen Z and Gen Alpha have in common?","options":["They both live in the same city","They both refuse to use phones","They were born in the same year","They both speak the same digital language"],"answer":3,"explain":"الاتنين بيتكلموا نفس اللغة الرقمية، وده اللي بيقرّب بينهم.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٨ (نص The Digital Bridge)"},{"id":"en8-u1-08","q":"Which generation was born between 1997 and 2012?","options":["Gen X","Gen Z","Gen Alpha","The silent generation"],"answer":1,"explain":"جيل زد من ١٩٩٧ لـ٢٠١٢، وجيل ألفا من ٢٠١٠ لحد دلوقتي.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٨ (نص The Digital Bridge)"},{"id":"en8-u1-09","q":"What did Amal build in Chapter One of \"The Little Inventor\"?","options":["A small car","A model bridge","A talking robot","A computer game"],"answer":2,"explain":"أمل بنت روبوت بيتكلم، وده مشروعها في القصة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٠ (قصة The Little Inventor، الفصل الأول)"},{"id":"en8-u1-10","q":"Who encouraged Amal in Chapter One?","options":["A neighbour","The head teacher","Yara","Her brother"],"answer":2,"explain":"يارا هي اللي شجّعتها تكمّل مشروعها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٠ (قصة The Little Inventor، الفصل الأول)"},{"id":"en8-u1-11","q":"What did Amal do before downloading materials for her project?","options":["She asked her teacher to download it","She asked for permission","She copied her friend's work","She paid for a program"],"answer":1,"explain":"أمل استأذنت قبل ما تنزّل أي حاجة، وده سلوك صح للاستخدام الآمن.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٠ (قصة The Little Inventor، الفصل الأول)"},{"id":"en8-u1-12","q":"How old is Saja and how much screen time does she have?","options":["She is 16 and never uses screens","She is 12 and uses screens one hour a day","She is 14 and uses screens five to six hours a day","She is 13 and uses screens ten hours a day"],"answer":2,"explain":"سجى عندها ١٤ سنة وبتستخدم الشاشات من ٥ لـ٦ ساعات في اليوم.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٣ (نص Finding Balance)"},{"id":"en8-u1-13","q":"Which advice does the text give about screen time?","options":["Keep the phone on all night","Put the phone away during meals and limit it before bed","Use the phone more during meals","Never use a phone at all"],"answer":1,"explain":"من النصايح: تسيب الموبايل وقت الأكل وتقلل استخدامه قبل النوم.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٣ (نص Finding Balance)"},{"id":"en8-u1-14","q":"What is a blog?","options":["A private message","An online journal","A school textbook","A printed newspaper"],"answer":1,"explain":"البلوج هو يوميات أو مقالات بتتنشر على الإنترنت.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٥ (Writing a Blog)"},{"id":"en8-u1-15","q":"How many words should the blog in Unit 1 be?","options":["90 to 100 words","200 words","500 words","30 to 40 words"],"answer":0,"explain":"الكتاب بيحدد من ٩٠ لـ١٠٠ كلمة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٥ (Writing a Blog)"},{"id":"en8-u1-16","q":"In the Unit 1 blog task, you should use at least ...... target words.","options":["two","six","twenty","twelve"],"answer":1,"explain":"المطلوب على الأقل ٦ كلمات من كلمات الوحدة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ٢٦ (Assessment Corner)"},{"id":"en8-u1-17","q":"Gen Alpha express their feelings online using ...... .","options":["printed photos","long letters","emojis","telephone calls"],"answer":2,"explain":"الجيل ده بيعبّر عن إحساسه بالإيموجي والرموز الرقمية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٥ (نص Meet Gen Alpha)"},{"id":"en8-u1-18","q":"I ...... travelling tomorrow. (future arrangement)","options":["have been","am","will be","was"],"answer":1,"explain":"المضارع المستمر بيستخدم كمان للترتيبات المستقبلية: I am travelling tomorrow.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ١، صفحة ١٧ (The Present Continuous: future arrangements)"},{"id":"en8-u2-01","q":"What is a digital footprint?","options":["The traces you leave behind when you use the internet","A mark on your phone screen","The time you spend sleeping","The number of devices you own"],"answer":0,"explain":"البصمة الرقمية هي الأثر اللي بتسيبه وراك على الإنترنت.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٢٨ (My Digital Footprint)"},{"id":"en8-u2-02","q":"What makes a strong password?","options":["Four digits only","The same word for all accounts","Your name and birthday","Letters, numbers and symbols"],"answer":3,"explain":"كلمة السر القوية فيها حروف وأرقام ورموز، ومش اسمها أو تاريخ ميلادك.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٢٨ (Protecting Your Privacy)"},{"id":"en8-u2-03","q":"Which advice about privacy is given in the unit?","options":["Share your password with close friends","Use the same password everywhere","Never share your address or personal details online","Post your address to be found easily"],"answer":2,"explain":"ممنوع مشاركة العنوان أو البيانات الشخصية على الإنترنت.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٢٩ (Protecting Your Privacy)"},{"id":"en8-u2-04","q":"The present simple passive is formed with ...... .","options":["will + past participle","do + past participle","am / is / are + past participle","have / has + past participle"],"answer":2,"explain":"المبني للمجهول في المضارع البسيط: am/is/are + التصريف التالت.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣١ (Language in Use: The Passive Voice)"},{"id":"en8-u2-05","q":"Photos ...... online every day.","options":["share","are shared","is shared","sharing"],"answer":1,"explain":"الصور هي اللي بتتشير، فالمبني للمجهول: are shared.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣١ (The Passive Voice)"},{"id":"en8-u2-06","q":"Passwords ...... secret.","options":["should kept","should be keep","should keep","should be kept"],"answer":3,"explain":"مع modal في المبني للمجهول: should be + p.p.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣١ (Modal passive)"},{"id":"en8-u2-07","q":"What should you do if something online feels wrong?","options":["Delete the whole app only","Keep it a secret","Tell a trusted adult","Answer the stranger"],"answer":2,"explain":"لو حاجة على الإنترنت مقلقة، لازم تقول لشخص كبير موثوق.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٠ (نص Staying Safe Online)"},{"id":"en8-u2-08","q":"What does the unit advise before you post something online?","options":["Post only at night","Think before you post","Post the same thing everywhere","Post first and check later"],"answer":1,"explain":"قبل ما تنشر فكّر، لأن اللي بتكتبه بيفضل على الإنترنت.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٠ (نص Staying Safe Online)"},{"id":"en8-u2-09","q":"What is an active digital footprint?","options":["The speed of your internet","The number of photos on your phone","Data collected without your knowledge","What you choose to share on purpose"],"answer":3,"explain":"البصمة النشطة هي اللي بتشاركها بنفسك، والسلبية بتتجمع من غير ما تعرف.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٢ (Social Media and Your Footprint)"},{"id":"en8-u2-10","q":"What is a passive digital footprint?","options":["Data collected about you without your knowledge","Photos you upload","Posts you write yourself","Messages you send"],"answer":0,"explain":"البصمة السلبية بيانات بتتجمع عنك من غير علمك زي المواقع اللي بتزورها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٢ (Social Media and Your Footprint)"},{"id":"en8-u2-11","q":"Why does your digital footprint matter?","options":["It hides your name","It deletes old posts","It builds your online identity and can be seen by others","It makes your phone faster"],"answer":2,"explain":"بصمتك بتبني هويتك على الإنترنت وناس تانية بتشوفها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٣ (Social Media and Your Footprint)"},{"id":"en8-u2-12","q":"What went wrong with Amal's robot in Chapter Two?","options":["It was too small","It started a fire","It flew away","It would not talk and the wires kept breaking"],"answer":3,"explain":"الروبوت ماكانش بيتكلم والأسلاك كانت بتتكسر، وده اللي حيّرها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٤ (قصة The Little Inventor، الفصل الثاني)"},{"id":"en8-u2-13","q":"What did Amal decide when her robot failed?","options":["To throw the robot away","To stop studying science","Not to give up and to persevere","To copy another project"],"answer":2,"explain":"قررت تكمّل وتصبر، وده معنى persevere.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٤ (قصة The Little Inventor، الفصل الثاني)"},{"id":"en8-u2-14","q":"What did Amal always do with information she found?","options":["She checked her sources and never copied work","She sold it to friends","She copied it as it was","She hid it from her teacher"],"answer":0,"explain":"كانت بتتأكد من المصادر ومابتنسخش شغل حد.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٥ (قصة The Little Inventor، الفصل الثاني)"},{"id":"en8-u2-15","q":"Why should you update your software regularly?","options":["Updates stop the internet","Updates delete your files","New software is always prettier","Old software can be used to steal your data"],"answer":3,"explain":"البرامج القديمة ممكن تُستغل لسرقة بياناتك، فالتحديث مهم.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٦ (Staying Safe Online: conversation)"},{"id":"en8-u2-16","q":"What should you check regularly on your accounts?","options":["The number of friends","Your battery level","Your profile picture only","Privacy settings"],"answer":3,"explain":"مراجعة إعدادات الخصوصية بانتظام بتحمي حسابك.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣٦ (Staying Safe Online: conversation)"},{"id":"en8-u2-17","q":"Which sentence is correct in the passive?","options":["The message wrote by a stranger.","The message was written by a stranger.","The message writing by a stranger.","The message is write by a stranger."],"answer":1,"explain":"المبني للمجهول لازم فعل be + التصريف التالت: was written.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٣١ (The Passive Voice)"},{"id":"en8-u2-18","q":"Why is a strong password important?","options":["It makes your phone faster","It gives you more followers","It hides your photos from you","It protects your accounts from being hacked"],"answer":3,"explain":"كلمة السر القوية بتحمي حساباتك من الاختراق.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٢، صفحة ٢٩ (Protecting Your Privacy)"},{"id":"en8-u3-01","q":"What challenge did Soha face?","options":["She missed many school days","She struggled with grammar","She could not read","She had no friends"],"answer":1,"explain":"سها كانت بتعاني في القواعد، وده كان تحديها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٢ (نص Overcoming Challenges)"},{"id":"en8-u3-02","q":"What advice did Soha's teacher give her?","options":["Copy from a friend","Take it step by step","Stop studying grammar","Study only before exams"],"answer":1,"explain":"المدرسة نصيحتها: خديها خطوة خطوة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٢ (نص Overcoming Challenges)"},{"id":"en8-u3-03","q":"How did Soha improve?","options":["She changed school","She stopped doing homework","She practised, watched videos and kept trying","She asked her friends to answer for her"],"answer":2,"explain":"اتمرنت واتفرجت على فيديوهات وكمّلت محاولة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٢ (نص Overcoming Challenges)"},{"id":"en8-u3-04","q":"What happened to Laila during her long race?","options":["She gave up at the start","She won easily","She forgot the way","She fell down but kept going"],"answer":3,"explain":"ليلى وقعت بس كمّلت، وده اللي بيوضح معنى الإصرار.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٤ (Advice for Facing Challenges)"},{"id":"en8-u3-05","q":"What does Soha's story show?","options":["Grammar cannot be learned","Teachers solve everything for you","Determination helps you overcome challenges","Exams are not important"],"answer":2,"explain":"سها غلبت صعوبة القواعد بالإصرار والمحاولة، وده معنى determination.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٢ (نص Overcoming Challenges)"},{"id":"en8-u3-06","q":"The past continuous is formed with ...... .","options":["have / has + verb-ing","will + verb-ing","did + verb-ing","was / were + verb-ing"],"answer":3,"explain":"الماضي المستمر: was/were + الفعل + ing.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٥ (Past Simple and Past Continuous)"},{"id":"en8-u3-07","q":"While I ...... home, I saw my friend.","options":["have walked","was walking","walked","walk"],"answer":1,"explain":"مع while بنستخدم الماضي المستمر للحدث الطويل.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٥ (Past Simple and Past Continuous)"},{"id":"en8-u3-08","q":"Which sentence is correct?","options":["I reading when the phone rang.","I was read when the phone rang.","I was reading when the phone rang.","I read when the phone was ringing."],"answer":2,"explain":"الحدث الطويل في الماضي المستمر والحدث القصير في الماضي البسيط مع when.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٥ (Past Simple and Past Continuous)"},{"id":"en8-u3-09","q":"Which problems does traffic cause?","options":["Pollution and stress","Better sleep","More free time","Cleaner air"],"answer":0,"explain":"الزحمة بتسبب تلوث وضغط نفسي.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٦ (Facing Traffic Challenges)"},{"id":"en8-u3-10","q":"Which solutions to traffic are mentioned in the unit?","options":["More private cars","Metro lines, bridges and a monorail","Higher petrol prices only","Closing the roads"],"answer":1,"explain":"الحلول: خطوط مترو وكباري ومونوريل وقطار كهربائي.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٦ (Facing Traffic Challenges)"},{"id":"en8-u3-11","q":"Why does Egypt want more metro lines and roads?","options":["To make travel easier","To reduce the number of schools","To increase traffic","To sell more cars"],"answer":0,"explain":"الهدف تسهيل الحركة وتقليل الزحمة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٧ (Facing Traffic Challenges)"},{"id":"en8-u3-12","q":"What did Amal's robot say in Chapter Three?","options":["Be yourself. Never give up!","I cannot speak.","You failed again.","Turn me off now."],"answer":0,"explain":"رسالة الروبوت: كن نفسك وما تستسلمش.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٨ (قصة The Little Inventor، الفصل الثالث)"},{"id":"en8-u3-13","q":"How did the children react to Amal's work?","options":["They ignored it","They broke it","They laughed at it","They admired it"],"answer":3,"explain":"الأطفال أعجبوا بشغلها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٨ (قصة The Little Inventor، الفصل الثالث)"},{"id":"en8-u3-14","q":"Why did Amal feel proud in Chapter Three?","options":["Because she left school","Because she hid her robot","Because she expressed her creativity honestly","Because she won money"],"answer":2,"explain":"افتخرت لأنها عبّرت عن إبداعها بصدق.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٩ (قصة The Little Inventor، الفصل الثالث)"},{"id":"en8-u3-15","q":"Which word means something that stands in your way?","options":["Reward","Achievement","Habit","Obstacle"],"answer":3,"explain":"obstacle = عقبة أو حاجة بتقف في طريقك.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٣ (Overcoming Challenges: vocabulary)"},{"id":"en8-u3-16","q":"Which word means the ability to keep trying even when it is hard?","options":["Determination","Distraction","Permission","Celebration"],"answer":0,"explain":"determination = إصرار واستمرار.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٣ (Overcoming Challenges: vocabulary)"},{"id":"en8-u3-17","q":"She ...... TV when her father came home.","options":["has watched","watched","watches","was watching"],"answer":3,"explain":"حدث طويل في الماضي مع حدث قصير: was watching.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٥ (Past Simple and Past Continuous)"},{"id":"en8-u3-18","q":"What did Laila win against?","options":["The weather","Her teacher","The other runners","Her fear"],"answer":3,"explain":"ليلى انتصرت على خوفها، وده أهم من كسب السباق.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٣، صفحة ٤٤ (Advice for Facing Challenges)"},{"id":"en8-u4-01","q":"What is an artwork?","options":["A machine used for painting walls","A printed school book","Something created to express ideas and emotions","A photo taken by a camera only"],"answer":2,"explain":"العمل الفني بيعبّر عن أفكار ومشاعر، مش مجرد حاجة مادية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٥٩ (A World of Imagination)"},{"id":"en8-u4-02","q":"Where can you see artworks?","options":["In a supermarket","In a garage","In a bank only","In a gallery"],"answer":3,"explain":"الجاليري هو المكان اللي بيعرض فيه الأعمال الفنية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٥٩ (A World of Imagination)"},{"id":"en8-u4-03","q":"The unit describes creativity as ...... .","options":["a school subject only","a valuable life skill","a waste of time","a way to earn money fast"],"answer":1,"explain":"الإبداع مهارة حياتية مهمة، مش مادة دراسية بس.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٥٩ (A World of Imagination)"},{"id":"en8-u4-04","q":"What does the artist Youssef use to create his art?","options":["Wood and metal only","Plastic bottles","Clay","Glass only"],"answer":2,"explain":"يوسف الفنان بيستخدم الطين في أعماله.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦١ (Exploring Art)"},{"id":"en8-u4-05","q":"What is interactive art?","options":["Art made by machines","Art shown only in books","Art that lets people take part in it","Art that cannot be touched"],"answer":2,"explain":"الفن التفاعلي بيخلي الناس تشارك فيه.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦١ (Exploring Art)"},{"id":"en8-u4-06","q":"\"Because\" is used to show ...... .","options":["contrast","time","cause","result"],"answer":2,"explain":"because = السبب، so = النتيجة، but/although = التقابل.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٢ (Connectors)"},{"id":"en8-u4-07","q":"\"So\" is used to show ...... .","options":["result","contrast","addition","cause"],"answer":0,"explain":"so بتوضح النتيجة اللي جت من السبب.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٢ (Connectors)"},{"id":"en8-u4-08","q":"Which connector shows contrast?","options":["Because","And","So","Although"],"answer":3,"explain":"although وbut بيعبّروا عن التقابل.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٢ (Connectors)"},{"id":"en8-u4-09","q":"When was Mahmoud Mokhtar born?","options":["1934","1891","1834","1919"],"answer":1,"explain":"مختار اتولد سنة ١٨٩١ وتوفي ١٩٣٤.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٣ (نص Mahmoud Mokhtar)"},{"id":"en8-u4-10","q":"What is the name of Mokhtar's famous statue?","options":["The Sphinx","The Great Pyramid","Al-Khamaseen Storm","Nahdat Misr"],"answer":3,"explain":"نهضة مصر هي أشهر تماثيله، ورمز لنهضة البلد.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٣ (نص Mahmoud Mokhtar)"},{"id":"en8-u4-11","q":"What does Mokhtar's work \"al-Khamaseen\" show?","options":["A king and his soldiers","A fisherman at sea","A city street at night","A peasant woman and a sandstorm"],"answer":3,"explain":"العمل بيوضح فلاحة وعاصفة رملية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٤ (نص Mahmoud Mokhtar)"},{"id":"en8-u4-12","q":"What did the friends find in Chapter One of \"The Hidden Island\"?","options":["A treasure box","A cave full of gold","A boat","An old map"],"answer":3,"explain":"لقوا خريطة قديمة بدأت منها المغامرة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٥ (قصة The Hidden Island، الفصل الأول)"},{"id":"en8-u4-13","q":"How did the friends treat each other's ideas?","options":["They ignored them","They laughed at each other","They let one person decide everything","They respected them and no one was the boss"],"answer":3,"explain":"احترموا آراء بعض، وماكانش فيهم حد بيتحكم لوحده.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٥ (قصة The Hidden Island، الفصل الأول)"},{"id":"en8-u4-14","q":"When writing about art, what should you describe?","options":["Only the price","The artist's address","Your school marks","Colours, people and buildings"],"answer":3,"explain":"الوصف بيشمل الألوان والناس والمباني، وبعدها تقول ليه عجبك.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٩ (Writing about Art)"},{"id":"en8-u4-15","q":"How many words should the art writing task be?","options":["150 words","20 words","300 words","90 to 100 words"],"answer":3,"explain":"المطلوب من ٩٠ لـ١٠٠ كلمة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٧٠ (Assessment Corner)"},{"id":"en8-u4-16","q":"What advice is given to students looking at art?","options":["Be brave and describe everything you see","Say nothing at all","Only look at the price","Copy the artist's words"],"answer":0,"explain":"النصيحة: كن جسور واوصف كل حاجة شايفها.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦١ (Exploring Art)"},{"id":"en8-u4-17","q":"It was raining, ...... we still went out.","options":["but","unless","because","so that"],"answer":0,"explain":"التقابل هنا بـbut.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٢ (Connectors)"},{"id":"en8-u4-18","q":"Which word means a work of art that is special and original?","options":["Cheap and copied","Broken and old","Valuable and original","Boring and common"],"answer":2,"explain":"من مفردات الوحدة: valuable وoriginal لوصف العمل الفني.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٤، صفحة ٦٠ (A Journey Through Art: vocabulary)"},{"id":"en8-u5-01","q":"Which countries did Rokaya visit?","options":["Italy and Spain","China and Brazil","Turkey and Egypt","Japan and Morocco"],"answer":3,"explain":"رقية سافرت اليابان والمغرب.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٣ (A Blogger's Journey)"},{"id":"en8-u5-02","q":"How does the unit describe Tokyo?","options":["Very noisy and dirty","Hot all year","Small and empty","Organized with polite people"],"answer":3,"explain":"طوكيو منظمة وناسها مؤدبين.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٣ (A Blogger's Journey)"},{"id":"en8-u5-03","q":"What does a Japanese tea ceremony show?","options":["Calmness and kindness","Wealth and power","Silence only","Speed and competition"],"answer":0,"explain":"حفل الشاي بيوضح الهدوء واللطف.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٣ (A Blogger's Journey)"},{"id":"en8-u5-04","q":"Which place is described as a treasure in Cairo?","options":["A sports club","A shopping mall","The airport","The Grand Egyptian Museum"],"answer":3,"explain":"المتحف المصري الكبير كنز فيه آثار ومومياوات وأقنعة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٥ (A Tour around Cairo)"},{"id":"en8-u5-05","q":"Why do tourists buy souvenirs?","options":["To sell them online","To remember the trip","To give them to the museum","To use them at school"],"answer":1,"explain":"الهدايا التذكارية بيفضلوا بيها فاكرين الرحلة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٥ (A Tour around Cairo)"},{"id":"en8-u5-06","q":"The comparative of \"big\" is ...... .","options":["biggest than","bigger than","the biggest","more big"],"answer":1,"explain":"الصفات القصيرة بتاخد er + than في المقارنة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٦ (Comparatives and Superlatives)"},{"id":"en8-u5-07","q":"The superlative of \"small\" is ...... .","options":["smallest than","more small","smaller","the smallest"],"answer":3,"explain":"التفضيل للصفات القصيرة: the + est.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٦ (Comparatives and Superlatives)"},{"id":"en8-u5-08","q":"Tokyo's population is ...... Marrakech's.","options":["the biggest","bigger than","big than","more bigger than"],"answer":1,"explain":"مقارنة بين مدينتين: bigger than.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٦ (Comparatives and Superlatives)"},{"id":"en8-u5-09","q":"Where is Petra?","options":["In Peru, on a mountain","In Jordan, carved into red rocks","In Iceland, near a glacier","In Morocco, painted blue"],"answer":1,"explain":"البترا في الأردن ومنحوتة في الصخر الأحمر.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٧ (Four Amazing Places)"},{"id":"en8-u5-10","q":"Which place is known as the Blue City?","options":["Machu Picchu in Peru","Petra in Jordan","Reykjavik in Iceland","Chefchaouen in Morocco"],"answer":3,"explain":"شفشاون المغربية مشهورة بلونها الأزرق.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٧ (Four Amazing Places)"},{"id":"en8-u5-11","q":"What is Machu Picchu?","options":["An old Inca city in Peru","A mountain in Iceland","A modern museum in Egypt","A market in Morocco"],"answer":0,"explain":"ماتشو بيتشو مدينة إنكا قديمة في بيرو.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٨ (Four Amazing Places)"},{"id":"en8-u5-12","q":"What did the friends see in Chapter Two of \"The Hidden Island\"?","options":["A school and a library","Strange plants, colourful birds and mysterious caves","Only sand and rocks","A big city and cars"],"answer":1,"explain":"شافوا نباتات غريبة وطيور ملوّنة وكهوف غامضة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٩ (قصة The Hidden Island، الفصل الثاني)"},{"id":"en8-u5-13","q":"What did Malik do on the island?","options":["He wrote a song","He drew maps","He cooked food","He fixed the boat"],"answer":1,"explain":"مالك كان بيرسم خرائط للمكان.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٩ (قصة The Hidden Island، الفصل الثاني)"},{"id":"en8-u5-14","q":"Why did Sami like the island?","options":["He could sleep all day","He felt free to be himself","He found gold","He met his family"],"answer":1,"explain":"سامي حسّ إنه حر يبقى نفسه هناك.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٨٠ (قصة The Hidden Island، الفصل الثاني)"},{"id":"en8-u5-15","q":"How should a social media post start?","options":["With a long apology","With a catchy intro","With your address","With a list of numbers"],"answer":1,"explain":"أول خطوة: مقدمة جاذبة وقصيرة تلفت الانتباه.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٨٤ (Tip: A Social Media Post)"},{"id":"en8-u5-16","q":"What should you check before posting?","options":["Your spelling and grammar","The number of followers","Your battery level","Your friend's post"],"answer":0,"explain":"من خطوات البوست: راجع الإملاء والقواعد قبل النشر.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٨٤ (Tip: A Social Media Post)"},{"id":"en8-u5-17","q":"Which word means a famous place people visit?","options":["Population","Continent","Landmark","Capital"],"answer":2,"explain":"landmark = معلم مشهور بيتزار.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٤ (A Blogger's Journey: vocabulary)"},{"id":"en8-u5-18","q":"Which word means the number of people living in a place?","options":["Landmark","Souvenir","Population","Continent"],"answer":2,"explain":"population = عدد السكان.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٥، صفحة ٧٤ (A Blogger's Journey: vocabulary)"},{"id":"en8-u6-01","q":"What is the first step to make your ideas happen?","options":["Wait for luck","Buy new tools","Find a problem","Copy a famous idea"],"answer":2,"explain":"البداية إنك تلاقي مشكلة حقيقية، وبعدها خطة ونموذج وتجربة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٨٨ (Making Your Ideas Happen)"},{"id":"en8-u6-02","q":"What should you do after building a model?","options":["Test it and make changes","Sell it immediately","Start a completely new project","Hide it from others"],"answer":0,"explain":"بتجرب النموذج وتعدّل عليه لحد ما يبقى أحسن.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٨٨ (Making Your Ideas Happen)"},{"id":"en8-u6-03","q":"What is the most important thing about an invention?","options":["Its size","Its impact on people","Its colour","Its price"],"answer":1,"explain":"أهم حاجة تأثير الاختراع على الناس.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٨٩ (Making Your Ideas Happen)"},{"id":"en8-u6-04","q":"Where was Ahmed Zewail born?","options":["Cairo","Alexandria","Damanhur","Aswan"],"answer":2,"explain":"أحمد زويل اتولد في دمنهور.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٠ (Inspiring Innovators)"},{"id":"en8-u6-05","q":"What did Ahmed Zewail win?","options":["The Nobel Prize in Chemistry","The Nobel Prize in Literature","An Olympic medal","A World Cup"],"answer":0,"explain":"زويل خد نوبل في الكيمياء.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٠ (Inspiring Innovators)"},{"id":"en8-u6-06","q":"What advice did Zewail give young people?","options":["To travel abroad only","To work hard","To avoid science","To wait for luck"],"answer":1,"explain":"نصيحته للشباب: الاجتهاد والشغل.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩١ (Inspiring Innovators)"},{"id":"en8-u6-07","q":"The first conditional is formed with ...... .","options":["If + past perfect, would have + p.p.","If + present continuous only","If + present simple, will + infinitive","If + past simple, would + infinitive"],"answer":2,"explain":"الشرط الأول: If + مضارع بسيط، والنتيجة will + مصدر.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩١ (Conditionals)"},{"id":"en8-u6-08","q":"If you study, you ...... the exam.","options":["passed","would pass","have passed","will pass"],"answer":3,"explain":"الشرط الأول بيستخدم will في النتيجة.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩١ (Conditionals)"},{"id":"en8-u6-09","q":"If I had a plane, I ...... around the world.","options":["would fly","have flown","will fly","flew"],"answer":0,"explain":"الشرط التاني (خيالي): If + ماضي بسيط، would + مصدر.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩١ (Conditionals)"},{"id":"en8-u6-10","q":"Who is Hany Azer?","options":["A famous Egyptian engineer","An English teacher","A football player","A doctor in Cairo"],"answer":0,"explain":"هاني عازر مهندس مصري مشهور.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٢ (نص A Man of Impact)"},{"id":"en8-u6-11","q":"What was Hany Azer the chief engineer of?","options":["Berlin Main Station","Cairo Airport","The Suez Canal","The Grand Egyptian Museum"],"answer":0,"explain":"كان كبير مهندسي محطة برلين الرئيسية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٢ (نص A Man of Impact)"},{"id":"en8-u6-12","q":"What do biomedical engineers use?","options":["Sensors","Compasses","Clay","Paints"],"answer":0,"explain":"مهندسو الطب الحيوي بيستخدموا حساسات (sensors).","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٢ (نص A Man of Impact)"},{"id":"en8-u6-13","q":"What was the main lesson of Chapter Three of \"The Hidden Island\"?","options":["Teamwork and caring for others","Working alone is best","Adventure is dangerous","Money is everything"],"answer":0,"explain":"الفصل بيركّز على الشغل الجماعي والاهتمام بالآخرين.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٣ (قصة The Hidden Island، الفصل الثالث)"},{"id":"en8-u6-14","q":"What did the friends call themselves at the end?","options":["The Hidden Team","The Island Kings","The Island Explorers","The Sea Rangers"],"answer":2,"explain":"سمّوا نفسهم «مستكشفو الجزيرة».","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٤ (قصة The Hidden Island، الفصل الثالث)"},{"id":"en8-u6-15","q":"According to the unit, innovations ...... .","options":["must be perfect from the first try","must be expensive","do not have to be perfect but must solve a real problem","must be secret"],"answer":2,"explain":"الاختراع مش لازم يكون كامل، لكن لازم يحل مشكلة حقيقية.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٥ (Young Innovators: conversation)"},{"id":"en8-u6-16","q":"Which words are used in the innovation conversation?","options":["Punctuation and spelling","Brainstorm, feedback and model","Souvenir and landmark","Sculpture and clay"],"answer":1,"explain":"من مفردات الدرس: brainstorm وfeedback وmodel.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٦ (Young Innovators: conversation)"},{"id":"en8-u6-17","q":"When writing about an innovator, which tense should you use for their life events?","options":["The imperative","The present perfect only","The past simple","The future"],"answer":2,"explain":"أحداث حياة الشخص في الماضي، فبنستخدم الماضي البسيط.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٩٧ (Writing about an Innovator)"},{"id":"en8-u6-18","q":"A \"model\" of an idea is used for ...... .","options":["decorating the classroom","writing the report","selling the invention","testing if the idea works"],"answer":3,"explain":"النموذج بيستخدم لاختبار الفكرة قبل التنفيذ.","source":"كتاب الوزارة، الصف الثاني الإعدادي — الوحدة ٦، صفحة ٨٩ (Making Your Ideas Happen)"},{"id":"en8-rv-01","q":"In the Unit 1 review, Gen Alpha are described as ...... .","options":["a group of inventors only","digital natives who grew up with technology","the oldest generation alive","people who avoid the internet"],"answer":1,"explain":"مراجعة الوحدة الأولى بترجّع على فكرة الجيل الرقمي.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ١٠١ (Assessment Corner / Review 1)"},{"id":"en8-rv-02","q":"Review 1 of the book covers Units ...... .","options":["2 to 5","1 to 3","4 to 6","1 to 6"],"answer":1,"explain":"مراجعة ١ للوحدات ١–٣، ومراجعة ٢ للوحدات ٤–٦.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ٥٥ (Review 1: Units 1 to 3)"},{"id":"en8-rv-03","q":"Which grammar point belongs to Unit 2?","options":["Conditionals","Comparatives","The present continuous","The passive voice"],"answer":3,"explain":"الوحدة ٢ = المبني للمجهول، الوحدة ١ = المضارع المستمر، الوحدة ٣ = الماضي البسيط والمستمر.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ٥٥ (Review 1)"},{"id":"en8-rv-04","q":"Which grammar point belongs to Unit 3?","options":["The passive voice","Past simple and past continuous","Comparatives","Conditionals"],"answer":1,"explain":"الوحدة ٣ = الماضي البسيط والمستمر.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ٥٥ (Review 1)"},{"id":"en8-rv-05","q":"Review 2 of the book covers Units ...... .","options":["1 to 6","3 to 5","4 to 6","1 to 3"],"answer":2,"explain":"مراجعة ٢ للوحدات ٤–٦.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ١٠٠ (Review 2: Units 4 to 6)"},{"id":"en8-rv-06","q":"Which grammar point belongs to Unit 4?","options":["Comparatives","Connectors (because, so, but, although)","The passive","Conditionals"],"answer":1,"explain":"الوحدة ٤ = الروابط.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ١٠٠ (Review 2)"},{"id":"en8-rv-07","q":"Which grammar point belongs to Unit 5?","options":["Connectors","Comparatives and superlatives","Conditionals","The present continuous"],"answer":1,"explain":"الوحدة ٥ = المقارنة والتفضيل.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ١٠٠ (Review 2)"},{"id":"en8-rv-08","q":"Which grammar point belongs to Unit 6?","options":["Connectors","Conditionals","Comparatives","The passive"],"answer":1,"explain":"الوحدة ٦ = الشرط الأول والتاني.","source":"كتاب الوزارة، الصف الثاني الإعدادي — صفحة ١٠١ (Review 2)"}]};</script>
+
+<div id="app" class="pv pv-p1">
+  <div class="pv-panel"><div class="pv-boot"><h1>بيتم تحميل الامتحان…</h1></div></div>
+</div>
+<noscript><div class="pv-boot"><h1>لازم تشغّل JavaScript</h1><p>الامتحان محتاج المتصفح يشغّل JavaScript.</p></div></noscript>
+<script>
+(function () {
+  'use strict';
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
+  var app = document.getElementById('app');
+  var bank = null, S = null, ticker = null;
+
+  function clock(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function boot(html) { app.innerHTML = '<div class="pv-panel">' + html + '</div>'; }
+
+  function loadBank() {
+    if (window.__BANK__) return Promise.resolve(window.__BANK__);
+    var name = new URLSearchParams(location.search).get('bank') || 'bank.json';
+    return fetch(name, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function normalise(raw) {
+    if (!raw || !Array.isArray(raw.questions) || !raw.questions.length) throw new Error('bank.json مفيهوش أسئلة');
+    var qs = raw.questions.map(function (q, i) {
+      return {
+        id: q.id == null ? i + 1 : q.id,
+        q: String(q.q || '').trim(),
+        options: (q.options || []).map(function (o) { return String(o); }),
+        answer: Number(q.answer),
+        explain: String(q.explain || ''),
+        source: String(q.source || '')
+      };
+    });
+    qs.forEach(function (q, i) {
+      if (!q.q) throw new Error('السؤال رقم ' + (i + 1) + ' نصه فاضي');
+      if (q.options.length !== 4) throw new Error('السؤال رقم ' + (i + 1) + ' لازم يكون ليه ٤ اختيارات');
+      if (!(q.answer >= 0 && q.answer <= 3)) throw new Error('السؤال رقم ' + (i + 1) + ': answer لازم يكون من 0 لـ 3');
+    });
+    var mins = Number(raw.durationMinutes);
+    return {
+      subject: String(raw.subject || 'امتحان'),
+      grade: String(raw.grade || ''),
+      term: String(raw.term || ''),
+      minutes: mins > 0 ? Math.round(mins) : 15,
+      questions: qs
+    };
+  }
+
+  function start(b) {
+    bank = b;
+    document.title = bank.subject + (bank.grade ? ' — ' + bank.grade : '');
+    S = { answers: bank.questions.map(function () { return null; }), index: 0, left: bank.minutes * 60, submitted: false, showKey: false, dir: 'f' };
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function answered() { return S.answers.filter(function (a) { return a !== null; }).length; }
+  function correctCount() {
+    return S.answers.reduce(function (sum, a, i) { return a === bank.questions[i].answer ? sum + 1 : sum; }, 0);
+  }
+  function used() { return bank.minutes * 60 - S.left; }
+
+  function go(i) {
+    S.dir = i >= S.index ? 'f' : 'b';
+    S.index = Math.max(0, Math.min(bank.questions.length - 1, i));
+    render();
+  }
+  function choose(oi) { S.answers[S.index] = oi; render(); }
+  function submit() {
+    if (S.submitted) return;
+    S.submitted = true;
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    render();
+  }
+  function restart() {
+    S.answers = bank.questions.map(function () { return null; });
+    S.index = 0; S.left = bank.minutes * 60; S.submitted = false; S.showKey = false;
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function render() { if (S.submitted) renderResult(); else renderQuestion(); }
+
+  function renderQuestion() {
+    var q = bank.questions[S.index], total = bank.questions.length, dense = total > 30;
+    var map = bank.questions.map(function (item, i) {
+      var cls = (S.answers[i] !== null ? 'done' : '') + (i === S.index ? ' now' : '');
+      return '<button type="button" data-go="' + i + '" aria-label="سؤال ' + (i + 1) + '" class="' + cls.trim() + '">' + (i + 1) + '</button>';
+    }).join('');
+    var opts = q.options.map(function (o, oi) {
+      return '<button type="button" data-pick="' + oi + '" class="pv-opt' + (S.answers[S.index] === oi ? ' on' : '') + '">' +
+        '<span class="pv-letter">' + LETTERS[oi] + '</span>' +
+        '<span class="pv-text" dir="auto">' + esc(o) + '</span>' +
+        '<span class="pv-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>' +
+        '</button>';
+    }).join('');
+    var last = S.index === total - 1;
+    boot(
+      '<header class="pv-head">' +
+        '<div class="pv-id"><b>' + esc(bank.subject) + '</b><span>' + esc(bank.grade) + '</span></div>' +
+        '<div class="pv-timer">' + clock(S.left) + '</div>' +
+      '</header>' +
+      '<div class="pv-progress"><span style="width:' + ((answered() / total) * 100) + '%"></span></div>' +
+      '<div class="pv-map-row">' +
+        '<div class="pv-map' + (dense ? ' dense' : '') + '">' + map + '</div>' +
+        '<span class="pv-count">' + answered() + '/' + total + '</span>' +
+      '</div>' +
+      '<div class="pv-qcard ' + S.dir + '">' +
+        '<p class="pv-qnum">سؤال ' + (S.index + 1) + '</p>' +
+        '<h2 class="pv-prompt" dir="auto">' + esc(q.q) + '</h2>' +
+        '<div class="pv-opts">' + opts + '</div>' +
+      '</div>' +
+      '<div class="pv-nav">' +
+        '<button type="button" class="pv-ghost" data-go="' + (S.index - 1) + '"' + (S.index === 0 ? ' disabled' : '') + '>السابق</button>' +
+        (last
+          ? '<button type="button" class="pv-cta" data-submit="1">سلّم الامتحان</button>'
+          : '<button type="button" class="pv-cta" data-go="' + (S.index + 1) + '">التالي</button>') +
+      '</div>' +
+      (last ? '' : '<button type="button" class="pv-end" data-submit="1">إنهاء وتسليم الورقة</button>')
+    );
+    var now = document.querySelector('.pv-map button.now');
+    if (dense && now && now.scrollIntoView) now.scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderResult() {
+    var total = bank.questions.length, c = correctCount(), pct = Math.round((c / total) * 100);
+    var wrong = S.answers.filter(function (a, i) { return a !== null && a !== bank.questions[i].answer; }).length;
+    var skipped = S.answers.filter(function (a) { return a === null; }).length;
+    var size = 168, r = size / 2 - 8, circ = 2 * Math.PI * r;
+    boot(
+      '<div class="pv-result' + (S.showKey ? ' with-key' : '') + '">' +
+        '<p class="pv-score-cap">نتيجتك</p>' +
+        '<div class="pv-score">' +
+          '<svg class="pv-score-ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="9"/>' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')" class="pv-score-arc"/>' +
+          '</svg>' +
+          '<div class="pv-score-num"><b>' + c + '</b><span>من ' + total + '</span></div>' +
+        '</div>' +
+        '<p class="pv-score-line">' + pct + '% · الوقت ' + clock(used()) + '</p>' +
+        '<div class="pv-chips">' +
+          '<span class="pv-chip ok">' + c + ' صح</span>' +
+          '<span class="pv-chip bad">' + wrong + ' غلط</span>' +
+          '<span class="pv-chip skip">' + skipped + ' مش مجاوب</span>' +
+        '</div>' +
+        '<button type="button" class="pv-cta" data-key="1">شوف الحلول</button>' +
+        '<button type="button" class="pv-ghost" data-restart="1">إعادة الامتحان</button>' +
+        (S.showKey ? '<div class="pv-key-wrap" id="key">' + keyHtml() + '</div>' : '') +
+      '</div>'
+    );
+    var arc = document.querySelector('.pv-score-arc');
+    if (arc) {
+      var finalOffset = String(circ - (circ * pct) / 100);
+      requestAnimationFrame(function () {
+        setTimeout(function () { arc.style.strokeDashoffset = finalOffset; }, 80);
+      });
+      setTimeout(function () { arc.style.transition = 'none'; arc.style.strokeDashoffset = finalOffset; }, 1400);
+    }
+    if (S.showKey) {
+      var k = document.getElementById('key');
+      if (k && k.scrollIntoView) setTimeout(function () { k.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    }
+  }
+
+  function keyHtml() {
+    var total = bank.questions.length;
+    var head = '<div class="pv-key-head"><h3>كشف الحلول</h3><span>' + correctCount() + ' صح من ' + total + '</span></div>';
+    var cards = bank.questions.map(function (q, i) {
+      var picked = S.answers[i], ok = picked === q.answer;
+      var state = ok ? 'ok' : picked === null ? 'skip' : 'bad';
+      var label = ok ? 'صحيح' : picked === null ? 'مش مجاوب' : 'غلط';
+      var mine = ok ? '' : '<p class="pv-line bad"><b>إجابتك</b><span dir="auto">' + (picked === null ? 'مفيش إجابة' : esc(q.options[picked])) + '</span></p>';
+      return '<article class="pv-q ' + state + '">' +
+        '<div class="pv-q-top"><span class="pv-q-n">' + (i + 1) + '</span><span class="pv-q-state">' + label + '</span></div>' +
+        '<p class="pv-q-text" dir="auto">' + esc(q.q) + '</p>' +
+        '<div class="pv-q-answers"><p class="pv-line ok"><b>الصح</b><span dir="auto">' + esc(q.options[q.answer]) + '</span></p>' + mine + '</div>' +
+        (q.explain ? '<div class="pv-why" dir="auto"><b>ليه؟</b>' + esc(q.explain) + '</div>' : '') +
+        (q.source ? '<p class="pv-src">' + esc(q.source) + '</p>' : '') +
+        '</article>';
+    }).join('');
+    return head + cards;
+  }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-pick],[data-submit],[data-key],[data-restart]');
+    if (!t || !S) return;
+    if (t.hasAttribute('data-go')) { go(Number(t.getAttribute('data-go'))); return; }
+    if (t.hasAttribute('data-pick')) { choose(Number(t.getAttribute('data-pick'))); return; }
+    if (t.hasAttribute('data-submit')) { submit(); return; }
+    if (t.hasAttribute('data-key')) { S.showKey = true; renderResult(); return; }
+    if (t.hasAttribute('data-restart')) { restart(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!S || S.submitted) return;
+    if (e.key === 'ArrowLeft') go(S.index + 1);
+    if (e.key === 'ArrowRight') go(S.index - 1);
+    if (['1', '2', '3', '4'].indexOf(e.key) !== -1) choose(Number(e.key) - 1);
+  });
+
+  loadBank().then(function (raw) { start(normalise(raw)); }).catch(function (err) {
+    boot('<h1>الامتحان مش قادر يقرأ bank.json</h1>' +
+      '<p>القالب بيقرأ بياناته من ملف <code>bank.json</code> جنبه. لو فتحت الملف مباشرة من الجهاز، المتصفح بيمنع القراءة لأسباب أمان.</p>' +
+      '<ol><li>شغّل <code>node build.mjs</code> وافتح الناتج <code>dist/exam.html</code> — ده ملف واحد فيه البيانات ويفتح بالدبل كليك.</li>' +
+      '<li>أو ارفع <code>exam.html</code> و<code>bank.json</code> مع بعض على أي استضافة.</li></ol>' +
+      '<p style="font-size:12px;color:#94A3B8">تفاصيل الخطأ: ' + esc(err && err.message) + '</p>');
+  });
+})();
+</script>
+</body>
+</html>

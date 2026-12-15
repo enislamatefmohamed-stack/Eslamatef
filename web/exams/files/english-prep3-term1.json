@@ -1,0 +1,1503 @@
+{
+ "subject": "اللغة الإنجليزية",
+ "grade": "الصف الثالث الإعدادي",
+ "term": 1,
+ "durationMinutes": 120,
+ "questions": [
+  {
+   "id": "en9-u1-01",
+   "q": "What does Ahmed say his family values?",
+   "options": [
+    "Sports and music",
+    "Hard work and kindness",
+    "Money and fame",
+    "Travel and adventure"
+   ],
+   "answer": 1,
+   "explain": "أحمد بيقول إنه جاي من عيلة بتقدّر الشغل واللطف، والقيم دي بتشكّل شخصيته.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٤ (نص Beyond My Looks)"
+  },
+  {
+   "id": "en9-u1-02",
+   "q": "Ahmed says that listening is one of his ...... .",
+   "options": [
+    "weaknesses",
+    "problems",
+    "strengths",
+    "hobbies"
+   ],
+   "answer": 2,
+   "explain": "في النص: listening is one of his strengths، يعني الاستماع من نقاط قوته.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٤ (نص Beyond My Looks)"
+  },
+  {
+   "id": "en9-u1-03",
+   "q": "What sometimes makes Ahmed feel stressed?",
+   "options": [
+    "Living in Giza",
+    "His marks in science",
+    "Pressure from social media to change how he acts or dresses",
+    "Speaking in class"
+   ],
+   "answer": 2,
+   "explain": "النص بيقول إن السوشيال ميديا بتخليه stressed إنه يغيّر طريقته أو لبسه.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٤ (نص Beyond My Looks)"
+  },
+  {
+   "id": "en9-u1-04",
+   "q": "What does Ahmed remind himself when he feels stressed?",
+   "options": [
+    "He needs to be the loudest in class",
+    "He must copy his classmates",
+    "He should stop using the internet",
+    "Being real is more important than being popular"
+   ],
+   "answer": 3,
+   "explain": "النص: بيفكّر نفسه إن يبقى حقيقي أهم من إنه يبقى مشهور.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٤ (نص Beyond My Looks)"
+  },
+  {
+   "id": "en9-u1-05",
+   "q": "The word \"background\" means ...... .",
+   "options": [
+    "where someone comes from",
+    "who a person is",
+    "learning more about yourself",
+    "having a high opinion of someone"
+   ],
+   "answer": 0,
+   "explain": "background = الخلفية اللي الشخص جاي منها، زي العيلة والمكان.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٥ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u1-06",
+   "q": "The word \"self-discovery\" means ...... .",
+   "options": [
+    "where someone comes from",
+    "learning more about who you are",
+    "being popular at school",
+    "changing your clothes"
+   ],
+   "answer": 1,
+   "explain": "self-discovery = إنك تكتشف نفسك وتتعلم أكتر عن نفسك.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٥ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u1-07",
+   "q": "So much homework usually makes students feel ...... .",
+   "options": [
+    "stressed",
+    "popular",
+    "confident",
+    "unique"
+   ],
+   "answer": 0,
+   "explain": "الضغط من الواجب بيخلي الطلبة stressed، والكلمة من صندوق الكلمات في التمرين.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٥ (تمرين: Fill in the blanks)"
+  },
+  {
+   "id": "en9-u1-08",
+   "q": "His ...... grew after he scored three goals in the final match.",
+   "options": [
+    "background",
+    "confidence",
+    "stress",
+    "identity"
+   ],
+   "answer": 1,
+   "explain": "بعد ما جاب تلات أهداف، ثقته في نفسه زادت: confidence.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٥ (تمرين: Fill in the blanks)"
+  },
+  {
+   "id": "en9-u1-09",
+   "q": "I ...... English since I was six.",
+   "options": [
+    "have studied",
+    "has studied",
+    "studied",
+    "am studying"
+   ],
+   "answer": 0,
+   "explain": "مع I بنستخدم have + التصريف التالت، و since بتحدد بداية الفترة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٧ (Present Perfect Tense، تمرين Choose the correct form)"
+  },
+  {
+   "id": "en9-u1-10",
+   "q": "The museum ...... by many tourists.",
+   "options": [
+    "is visiting",
+    "has been visited",
+    "has visited",
+    "visits"
+   ],
+   "answer": 1,
+   "explain": "المبني للمجهول في المضارع التام: has/have + been + التصريف التالت.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٧ (Passive: have/has been + p.p.)"
+  },
+  {
+   "id": "en9-u1-11",
+   "q": "I've spoken English ...... 1992.",
+   "options": [
+    "for",
+    "since",
+    "from",
+    "ago"
+   ],
+   "answer": 1,
+   "explain": "since مع نقطة زمن محددة (سنة)، و for مع مدة زمنية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٧ (Tip: Since + point of time)"
+  },
+  {
+   "id": "en9-u1-12",
+   "q": "I've spoken English ...... 20 years.",
+   "options": [
+    "since",
+    "yet",
+    "for",
+    "during"
+   ],
+   "answer": 2,
+   "explain": "for مع مدة زمنية زي 20 years.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٧ (Tip: For + period of time)"
+  },
+  {
+   "id": "en9-u1-13",
+   "q": "Nour stood in front of the mirror because she was trying to ...... .",
+   "options": [
+    "have a look at herself",
+    "practise for a play",
+    "draw her face",
+    "talk to herself"
+   ],
+   "answer": 0,
+   "explain": "النص بيقول إنها كانت واقفة قدام المراية تبص على نفسها وتظبط هدومها.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٨ (نص The Mirror Moment)"
+  },
+  {
+   "id": "en9-u1-14",
+   "q": "Nour loved drawing ...... .",
+   "options": [
+    "real faces",
+    "flowers",
+    "perfect faces",
+    "animals"
+   ],
+   "answer": 0,
+   "explain": "كانت بتحب ترسم وجوه حقيقية مش مثالية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٨ (نص The Mirror Moment)"
+  },
+  {
+   "id": "en9-u1-15",
+   "q": "When Ms. Hanan introduced the project, Nour felt ...... .",
+   "options": [
+    "proud of herself",
+    "angry",
+    "confused",
+    "happy but ashamed"
+   ],
+   "answer": 3,
+   "explain": "شعورها كان فرحانة بس محرجة، زي ما النص بيوصف.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٨ (نص The Mirror Moment)"
+  },
+  {
+   "id": "en9-u1-16",
+   "q": "Why was it hard for Zeina to start her idea at school?",
+   "options": [
+    "She did not like the teachers",
+    "She was a new student and wasn't sure anyone would listen",
+    "The school refused all projects",
+    "She had no time after classes"
+   ],
+   "answer": 1,
+   "explain": "زينة كانت جديدة في المدرسة وماكانتش متأكدة إن حد هيسمعها.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ٢٠ (قصة The School Garden Project، الفصل الأول)"
+  },
+  {
+   "id": "en9-u1-17",
+   "q": "According to Leila, what does identity mean?",
+   "options": [
+    "Looking like famous people",
+    "Winning competitions",
+    "Being yourself and growing as an individual",
+    "Changing your school"
+   ],
+   "answer": 2,
+   "explain": "ليلى قالت إن الهوية معناها إنك تبقى نفسك وتكبر بطريقتك.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٦ (الاستماع: Self-Discovery)"
+  },
+  {
+   "id": "en9-u1-18",
+   "q": "What helped Leila gain confidence?",
+   "options": [
+    "Reading books",
+    "Winning a sports competition",
+    "Support from her teachers",
+    "Changing her school"
+   ],
+   "answer": 2,
+   "explain": "دعم المدرسين هو اللي ساعدها تكتسب ثقة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ١، صفحة ١٦ (الاستماع: Self-Discovery)"
+  },
+  {
+   "id": "en9-u2-01",
+   "q": "Besides words, what else is part of good communication?",
+   "options": [
+    "Only writing skills",
+    "Silence and distance",
+    "Only listening",
+    "Tone, facial expressions and body language"
+   ],
+   "answer": 3,
+   "explain": "التواصل مش كلام بس: نبرة الصوت وتعبيرات الوش ولغة الجسم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٢٨ (نص Stay Connected)"
+  },
+  {
+   "id": "en9-u2-02",
+   "q": "According to the unit, miscommunication can cause ...... .",
+   "options": [
+    "cooperation",
+    "confidence",
+    "creativity",
+    "conflict"
+   ],
+   "answer": 3,
+   "explain": "سوء الفهم بيوصل للخلاف: conflict.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٢٨ (نص Stay Connected)"
+  },
+  {
+   "id": "en9-u2-03",
+   "q": "What helps avoid conflict in a conversation?",
+   "options": [
+    "Changing the subject",
+    "Listening and respecting the other point of view",
+    "Ending the conversation",
+    "Speaking louder"
+   ],
+   "answer": 1,
+   "explain": "الاستماع واحترام رأي التاني بيقلل الخلاف.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٢٨ (نص Stay Connected)"
+  },
+  {
+   "id": "en9-u2-04",
+   "q": "The third conditional is formed with ...... .",
+   "options": [
+    "If + past perfect, would have + past participle",
+    "If + past simple, would + infinitive",
+    "If + present simple, will + infinitive",
+    "If + present perfect, would + infinitive"
+   ],
+   "answer": 0,
+   "explain": "الشكل: If + had + p.p. ، would have + p.p. وهو لحالة غير حقيقية في الماضي.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣١ (Tip: The Third Conditional)"
+  },
+  {
+   "id": "en9-u2-05",
+   "q": "If I had studied hard, I ...... the exam.",
+   "options": [
+    "would pass",
+    "will pass",
+    "would have passed",
+    "passed"
+   ],
+   "answer": 2,
+   "explain": "الشرط التالت: النتيجة would have + التصريف التالت.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣١ (تمرين: Correct the mistake / Complete)"
+  },
+  {
+   "id": "en9-u2-06",
+   "q": "If she had left early, she ...... the train.",
+   "options": [
+    "will catch",
+    "catches",
+    "would catch",
+    "would have caught"
+   ],
+   "answer": 3,
+   "explain": "النتيجة في الشرط التالت: would have + p.p. (caught).",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣١ (تمرين: Correct the mistake)"
+  },
+  {
+   "id": "en9-u2-07",
+   "q": "If we had brought the map, we ...... lost.",
+   "options": [
+    "don't get",
+    "wouldn't have got",
+    "wouldn't get",
+    "won't get"
+   ],
+   "answer": 1,
+   "explain": "النفي في النتيجة: wouldn't have + p.p.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣١ (تمرين: Correct the mistake)"
+  },
+  {
+   "id": "en9-u2-08",
+   "q": "We use the third conditional to ...... .",
+   "options": [
+    "describe habits",
+    "talk about future plans",
+    "express regret about an unreal situation in the past",
+    "give instructions"
+   ],
+   "answer": 2,
+   "explain": "الشرط التالت بيعبّر عن ندم أو تخيّل لحاجة حصلت في الماضي وماكانتش كده.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣١ (Tip: We use it to express regret)"
+  },
+  {
+   "id": "en9-u2-09",
+   "q": "The word \"awkward\" means ...... .",
+   "options": [
+    "full of importance",
+    "feeling uncomfortable or strange",
+    "feeling sure of yourself",
+    "building a relationship again"
+   ],
+   "answer": 1,
+   "explain": "awkward = إحساس بعدم الراحة أو الغرابة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u2-10",
+   "q": "The word \"gesture\" means ...... .",
+   "options": [
+    "a written message",
+    "a sign or action that shows feeling or intent",
+    "a long conversation",
+    "a family meeting"
+   ],
+   "answer": 1,
+   "explain": "gesture = إشارة أو حركة بتوصّل إحساس أو نية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u2-11",
+   "q": "The word \"reconnect\" means ...... .",
+   "options": [
+    "to end a friendship",
+    "to build a relationship again",
+    "to move to a new city",
+    "to forget a promise"
+   ],
+   "answer": 1,
+   "explain": "reconnect = ترجع تبني العلاقة تاني.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u2-12",
+   "q": "The word \"frustrated\" means ...... .",
+   "options": [
+    "feeling calm and relaxed",
+    "feeling upset because of a difficulty",
+    "feeling proud of others",
+    "feeling bored of school"
+   ],
+   "answer": 1,
+   "explain": "frustrated = متضايق بسبب صعوبة أو عائق.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u2-13",
+   "q": "The word \"meaningful\" means ...... .",
+   "options": [
+    "difficult to understand",
+    "very short and simple",
+    "full of importance or feeling",
+    "lacking any purpose"
+   ],
+   "answer": 2,
+   "explain": "meaningful = مليان معنى أو إحساس مهم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين المفردات: Match the words)"
+  },
+  {
+   "id": "en9-u2-14",
+   "q": "If I ...... my homework, the teacher wouldn't have been angry.",
+   "options": [
+    "did",
+    "have done",
+    "do",
+    "had done"
+   ],
+   "answer": 3,
+   "explain": "جملة الشرط في التالت بتبدأ بـ had + p.p.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين: Fill in with the Third Conditional)"
+  },
+  {
+   "id": "en9-u2-15",
+   "q": "If she ...... about the test, she would have studied harder.",
+   "options": [
+    "had known",
+    "has known",
+    "knows",
+    "knew"
+   ],
+   "answer": 0,
+   "explain": "had known = التصريف التالت بعد had في جملة الشرط.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٩ (تمرين: Fill in with the Third Conditional)"
+  },
+  {
+   "id": "en9-u2-16",
+   "q": "Who helped Zeina speak to the other students about her plan?",
+   "options": [
+    "The head of the school",
+    "Nancy, her classmate",
+    "Ms. Hoda, the biology teacher",
+    "Her parents"
+   ],
+   "answer": 2,
+   "explain": "مس هدى مدرسة الأحياء ساعدت زينة تتكلم مع الطلبة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٥ (قصة The School Garden Project، الفصل الثاني)"
+  },
+  {
+   "id": "en9-u2-17",
+   "q": "In the writing task of Unit 2, you should use at least ...... target words.",
+   "options": [
+    "ten",
+    "six",
+    "fifteen",
+    "two"
+   ],
+   "answer": 1,
+   "explain": "المطلوب في الكتاب: على الأقل ٦ كلمات من كلمات الوحدة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٨ (Target vocabulary: at least 6 words)"
+  },
+  {
+   "id": "en9-u2-18",
+   "q": "What did Naglaa and her cousin do after their misunderstanding?",
+   "options": [
+    "They stopped speaking for ever",
+    "They talked openly and rebuilt their bond",
+    "They moved to different schools",
+    "They asked the teacher to decide"
+   ],
+   "answer": 1,
+   "explain": "الكلام الصريح رجّع العلاقة تاني، وده درس الدرس في Let's Talk.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٢، صفحة ٣٦ (Let's Talk)"
+  },
+  {
+   "id": "en9-u3-01",
+   "q": "What is the difference between a robot and AI?",
+   "options": [
+    "A robot is a machine that moves and does tasks; AI is the brain inside it",
+    "They are exactly the same thing",
+    "A robot thinks like a human; AI has no use",
+    "AI is a machine and a robot is software"
+   ],
+   "answer": 0,
+   "explain": "الروبوت جسم بيتحرك وبينفّذ مهام، والذكاء الاصطناعي هو العقل اللي جواه.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٢ (Robots and AI)"
+  },
+  {
+   "id": "en9-u3-02",
+   "q": "Which of these is a limit of AI mentioned in the unit?",
+   "options": [
+    "It cannot store information",
+    "It cannot be used in factories",
+    "It can never be improved",
+    "It has no real emotions"
+   ],
+   "answer": 3,
+   "explain": "من حدود الذكاء الاصطناعي إنه ماعندوش مشاعر حقيقية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٢ (Limits of AI)"
+  },
+  {
+   "id": "en9-u3-03",
+   "q": "The word \"innovation\" means ...... .",
+   "options": [
+    "buying new machines",
+    "invention and improvement",
+    "stopping work",
+    "copying old ideas"
+   ],
+   "answer": 1,
+   "explain": "innovation = ابتكار وتحسين، مش مجرد تقليد.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٤ (AI Technology)"
+  },
+  {
+   "id": "en9-u3-04",
+   "q": "According to the unit, AI is ...... .",
+   "options": [
+    "only used in games",
+    "a tool, not a replacement for humans",
+    "a replacement for all teachers",
+    "useless in daily life"
+   ],
+   "answer": 1,
+   "explain": "الوحدة بتأكد إن الذكاء الاصطناعي أداة مساعدة مش بديل عن الإنسان.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٤ (AI Technology)"
+  },
+  {
+   "id": "en9-u3-05",
+   "q": "The future simple passive is formed with ...... .",
+   "options": [
+    "will be + past participle",
+    "will + past participle",
+    "is + past participle",
+    "will have + past participle"
+   ],
+   "answer": 0,
+   "explain": "المستقبل المبني للمجهول: will be + التصريف التالت.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٥ (Tip: The Future Simple Passive)"
+  },
+  {
+   "id": "en9-u3-06",
+   "q": "This project ...... next Friday.",
+   "options": [
+    "will finish",
+    "will be finished",
+    "will have finish",
+    "is finishing"
+   ],
+   "answer": 1,
+   "explain": "المشروع هو اللي هيتعمل، فالمبني للمجهول: will be + p.p.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٥ (Tip: Active and Passive)"
+  },
+  {
+   "id": "en9-u3-07",
+   "q": "The exam papers ...... by the teacher.",
+   "options": [
+    "will check",
+    "are check",
+    "will checked",
+    "will be checked"
+   ],
+   "answer": 3,
+   "explain": "أوراق الامتحان هتتصحح، فبنستخدم will be + checked.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٥ (تمرين: Complete with the correct form)"
+  },
+  {
+   "id": "en9-u3-08",
+   "q": "The test will ...... by the teacher. (Find the correct sentence.)",
+   "options": [
+    "The test will corrected by the teacher.",
+    "The test will correcting by the teacher.",
+    "The test will be corrected by the teacher.",
+    "The test will corrects by the teacher."
+   ],
+   "answer": 2,
+   "explain": "لازم be قبل التصريف التالت في المبني للمجهول: will be corrected.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٥ (تمرين: Find and correct the mistakes)"
+  },
+  {
+   "id": "en9-u3-09",
+   "q": "Why did Sara miss her real teacher?",
+   "options": [
+    "Because the robot spoke Arabic",
+    "Because technology can help but cannot replace a teacher's care",
+    "Because the robot was too slow",
+    "Because the lessons were too easy"
+   ],
+   "answer": 1,
+   "explain": "سارة افتقدت مدرسها الحقيقي لأن التقنية بتساعد بس مش بديل عن اهتمام المدرس.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٦ (نص A Robot Teacher)"
+  },
+  {
+   "id": "en9-u3-10",
+   "q": "What was special about the lessons the robot taught?",
+   "options": [
+    "They had no exercises",
+    "They were customized for each student",
+    "They were all the same",
+    "They were only about history"
+   ],
+   "answer": 1,
+   "explain": "دروس الروبوت كانت متظبطة لكل طالب على حدة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٦ (نص A Robot Teacher)"
+  },
+  {
+   "id": "en9-u3-11",
+   "q": "The word that means the point where something stops or cannot go further is ...... .",
+   "options": [
+    "tasks",
+    "advanced",
+    "feelings",
+    "limits"
+   ],
+   "answer": 3,
+   "explain": "limits = الحدود اللي الحاجة بتقف عندها.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٥٣ (تمرين المفردات: Choose the correct answer)"
+  },
+  {
+   "id": "en9-u3-12",
+   "q": "Robots can't truly understand ...... .",
+   "options": [
+    "technology",
+    "music",
+    "emotions",
+    "orders"
+   ],
+   "answer": 2,
+   "explain": "الروبوت مابيفهمش المشاعر الحقيقية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٥٣ (تمرين المفردات: Choose the correct answer)"
+  },
+  {
+   "id": "en9-u3-13",
+   "q": "AI can ...... music and write poetry.",
+   "options": [
+    "compose",
+    "do",
+    "imagine",
+    "feel"
+   ],
+   "answer": 0,
+   "explain": "compose = يألّف، وهي الفعل المناسب مع music.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٥٣ (تمرين المفردات: Choose the correct answer)"
+  },
+  {
+   "id": "en9-u3-14",
+   "q": "Driverless cars will ...... everywhere.",
+   "options": [
+    "be used",
+    "used",
+    "be using",
+    "using"
+   ],
+   "answer": 0,
+   "explain": "العربيات هتُستخدم، فالمبني للمجهول: will be used.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٥٣ (تمرين: Read and complete with the correct form)"
+  },
+  {
+   "id": "en9-u3-15",
+   "q": "Why did Amal want to give up on the garden project?",
+   "options": [
+    "The school closed the garden",
+    "The students refused to help",
+    "Rain killed the first plants",
+    "They lost the tools"
+   ],
+   "answer": 2,
+   "explain": "المطر أضّر بالنباتات الأولى، فأمل حبّت تستسلم، وبعدها بحثوا عن حل.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٩ (قصة The School Garden Project، الفصل الثالث)"
+  },
+  {
+   "id": "en9-u3-16",
+   "q": "How did the students solve the garden problem in Chapter Three?",
+   "options": [
+    "They moved the garden indoors",
+    "They researched the climate and built a better watering system",
+    "They asked another school to plant it",
+    "They planted plastic flowers"
+   ],
+   "answer": 1,
+   "explain": "بحثوا عن المناخ وبنوا نظام ري أحسن.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٩ (قصة The School Garden Project، الفصل الثالث)"
+  },
+  {
+   "id": "en9-u3-17",
+   "q": "What did Zeina ask the community for?",
+   "options": [
+    "A new classroom",
+    "A school bus",
+    "Donations for seeds, tools and soil",
+    "Free books for students"
+   ],
+   "answer": 2,
+   "explain": "زينة طلبت تبرعات للبذور والأدوات والتراب.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٨ (قصة The School Garden Project، الفصل الثالث)"
+  },
+  {
+   "id": "en9-u3-18",
+   "q": "According to the unit, AI can help people by ...... .",
+   "options": [
+    "stopping new inventions",
+    "working without any data",
+    "replacing all human feelings",
+    "reducing human errors in many fields"
+   ],
+   "answer": 3,
+   "explain": "من فوائد الذكاء الاصطناعي إنه بيقلل الأخطاء البشرية في مجالات كتير.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٣، صفحة ٤٤ (AI Technology)"
+  },
+  {
+   "id": "en9-u4-01",
+   "q": "What does \"screen time\" mean?",
+   "options": [
+    "The size of a phone screen",
+    "The brightness of a screen",
+    "The total time a person spends looking at screens",
+    "The time spent doing homework"
+   ],
+   "answer": 2,
+   "explain": "screen time = مجموع الوقت اللي بنقضيه قدام الشاشات.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٥٩ (Screen Time)"
+  },
+  {
+   "id": "en9-u4-02",
+   "q": "According to experts in the unit, entertainment screen time should be under ...... .",
+   "options": [
+    "ten hours a day",
+    "two hours a day",
+    "six hours a day",
+    "half an hour a week"
+   ],
+   "answer": 1,
+   "explain": "الخبراء بينصحوا بأقل من ساعتين ترفيه على الشاشة في اليوم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٥٩ (Screen Time)"
+  },
+  {
+   "id": "en9-u4-03",
+   "q": "Which problem is caused by too much screen time?",
+   "options": [
+    "Better sleep",
+    "Tired eyes, headaches and poor sleep",
+    "Stronger eyesight",
+    "More energy"
+   ],
+   "answer": 1,
+   "explain": "الجلوس الطويل قدام الشاشة بيسبب إجهاد العين والصداع وقلة النوم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٥٩ (Screen Time)"
+  },
+  {
+   "id": "en9-u4-04",
+   "q": "Which smart project in Egypt is mentioned in the unit?",
+   "options": [
+    "The Suez Canal",
+    "The High Dam",
+    "The Monorail",
+    "The Cairo Tower"
+   ],
+   "answer": 2,
+   "explain": "الوحدة بتذكر مشروعات ذكية زي المونوريل والعاصمة الإدارية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٢ (نص Egypt's Smart Future)"
+  },
+  {
+   "id": "en9-u4-05",
+   "q": "We use \"must\" to express ...... .",
+   "options": [
+    "permission",
+    "contrast",
+    "obligation",
+    "advice"
+   ],
+   "answer": 2,
+   "explain": "must = إلزام، وmustn't = منع، وcan = إذن، وshould = نصيحة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٣ (Language in Use: Modal verbs)"
+  },
+  {
+   "id": "en9-u4-06",
+   "q": "You ...... use your phone during the exam. It is not allowed.",
+   "options": [
+    "should",
+    "must",
+    "can",
+    "mustn't"
+   ],
+   "answer": 3,
+   "explain": "منع = mustn't، لأن استخدام الموبايل ممنوع في الامتحان.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٣ (Language in Use: Modal verbs)"
+  },
+  {
+   "id": "en9-u4-07",
+   "q": "You look tired. You ...... go to bed early.",
+   "options": [
+    "should",
+    "mustn't",
+    "can't",
+    "will"
+   ],
+   "answer": 0,
+   "explain": "النصيحة بـ should.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٣ (Language in Use: Modal verbs)"
+  },
+  {
+   "id": "en9-u4-08",
+   "q": "...... it was late, he kept studying.",
+   "options": [
+    "So",
+    "Unless",
+    "Although",
+    "Because"
+   ],
+   "answer": 2,
+   "explain": "although = رغم أن، وبتستخدم للتقابل بين جملتين.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٣ (Language in Use: Connectors)"
+  },
+  {
+   "id": "en9-u4-09",
+   "q": "How many hours a day did the writer of the text use his phone?",
+   "options": [
+    "Almost one hour",
+    "Almost three hours",
+    "Almost twelve hours",
+    "Almost six hours"
+   ],
+   "answer": 3,
+   "explain": "الكاتب قال إنه كان بيستخدم الموبايل تقريبًا ٦ ساعات في اليوم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٤ (نص Balancing Screen Time)"
+  },
+  {
+   "id": "en9-u4-10",
+   "q": "What was the first step in the writer's plan to reduce screen time?",
+   "options": [
+    "Deleting all his apps at once",
+    "Stopping homework on the computer",
+    "Buying a new phone",
+    "One hour of use after school with notifications off"
+   ],
+   "answer": 3,
+   "explain": "الخطة بدأت بساعة واحدة بعد المدرسة وإطفاء الإشعارات.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٤ (نص Balancing Screen Time)"
+  },
+  {
+   "id": "en9-u4-11",
+   "q": "What did the writer do before bed instead of using his phone?",
+   "options": [
+    "Read a book or write a journal",
+    "Call his friends",
+    "Play games online",
+    "Watch a film"
+   ],
+   "answer": 0,
+   "explain": "بدّل الموبايل قبل النوم بقراءة كتاب أو كتابة يومياته.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٤ (نص Balancing Screen Time)"
+  },
+  {
+   "id": "en9-u4-12",
+   "q": "In Unit 4, the advice about screens includes avoiding them ...... .",
+   "options": [
+    "in the morning only",
+    "during meals and before bed",
+    "while doing homework",
+    "during the school day"
+   ],
+   "answer": 1,
+   "explain": "من النصايح: تجنّب الشاشات وقت الأكل وقبل النوم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٧٠ (Talking About Screen Time)"
+  },
+  {
+   "id": "en9-u4-13",
+   "q": "What did the cafeteria do with the vegetables from the garden?",
+   "options": [
+    "They used them in school meals",
+    "They sold them to a market",
+    "They gave them to the teachers only",
+    "They threw them away"
+   ],
+   "answer": 0,
+   "explain": "المقصف استخدم خضار الجنينة في أكل المدرسة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٦ (قصة The School Garden Project، الفصل الرابع)"
+  },
+  {
+   "id": "en9-u4-14",
+   "q": "According to Chapter Four, a good leader is one who ...... .",
+   "options": [
+    "only plans and never works",
+    "avoids the hard decisions",
+    "never listens to others",
+    "is responsible for both successes and mistakes"
+   ],
+   "answer": 3,
+   "explain": "القائد بتحمّل مسؤولية النجاح والأخطاء مع بعض.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٦ (قصة The School Garden Project، الفصل الرابع)"
+  },
+  {
+   "id": "en9-u4-15",
+   "q": "Which method did the students use to keep the garden eco-friendly?",
+   "options": [
+    "Spraying pesticides weekly",
+    "No chemicals and natural fertilizers",
+    "Using plastic soil",
+    "Cutting the plants often"
+   ],
+   "answer": 1,
+   "explain": "استخدموا طرق صديقة للبيئة: من غير كيماويات وبأسمدة طبيعية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٦ (قصة The School Garden Project، الفصل الرابع)"
+  },
+  {
+   "id": "en9-u4-16",
+   "q": "\"While\" is used in the unit to ...... .",
+   "options": [
+    "show contrast between two ideas",
+    "ask a question",
+    "show a result",
+    "give a reason"
+   ],
+   "answer": 0,
+   "explain": "while من روابط التقابل زي although و even though.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٣ (Language in Use: Connectors)"
+  },
+  {
+   "id": "en9-u4-17",
+   "q": "A blog post in Unit 4 should end with ...... .",
+   "options": [
+    "a call to action",
+    "a table of numbers",
+    "a list of references",
+    "a long apology"
+   ],
+   "answer": 0,
+   "explain": "من خطوات كتابة البوست: عنوان جاذب، تفاصيل، صور، وفي الآخر call to action.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٩ (Writing: A Blog Post)"
+  },
+  {
+   "id": "en9-u4-18",
+   "q": "Which of these is described in the unit as a useful side of screen time?",
+   "options": [
+    "Sleeping less at night",
+    "Doing homework and learning new skills",
+    "Skipping school lessons",
+    "Avoiding family meals"
+   ],
+   "answer": 1,
+   "explain": "الاستخدام المفيد للشاشة: الواجب وتعلم مهارات جديدة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٤، صفحة ٦٠ (Screen Time: useful uses)"
+  },
+  {
+   "id": "en9-u5-01",
+   "q": "According to the unit, designers are ...... .",
+   "options": [
+    "everyday problem-solvers",
+    "people who sell products",
+    "only artists who paint",
+    "teachers of drawing"
+   ],
+   "answer": 0,
+   "explain": "المصمم في الوحدة هو حلّال مشاكل في حياته اليومية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٢ (Think Like a Designer)"
+  },
+  {
+   "id": "en9-u5-02",
+   "q": "What is a prototype?",
+   "options": [
+    "A final product sold in shops",
+    "A list of rules for designers",
+    "A written report about a problem",
+    "A simple model used to test an idea"
+   ],
+   "answer": 3,
+   "explain": "prototype = نموذج بسيط بيتجرب بيه الفكرة قبل التنفيذ.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٢ (Think Like a Designer)"
+  },
+  {
+   "id": "en9-u5-03",
+   "q": "Which skills does the unit say designers need?",
+   "options": [
+    "Memory, writing and drawing",
+    "Speed, silence and strength",
+    "Creativity, listening and curiosity",
+    "Money, power and fame"
+   ],
+   "answer": 2,
+   "explain": "الإبداع والاستماع والفضول من أهم مهارات المصمم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٢ (Think Like a Designer)"
+  },
+  {
+   "id": "en9-u5-04",
+   "q": "How many ideas did the students brainstorm in Sara's design sprint?",
+   "options": [
+    "About 5",
+    "Only 3",
+    "Exactly 100",
+    "More than 50"
+   ],
+   "answer": 3,
+   "explain": "في الـdesign sprint الطلبة جمعوا أكتر من ٥٠ فكرة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٥ (نص Design Sprint)"
+  },
+  {
+   "id": "en9-u5-05",
+   "q": "Imperatives are used to ...... .",
+   "options": [
+    "give commands and instructions",
+    "ask polite questions",
+    "describe the past",
+    "report speech"
+   ],
+   "answer": 0,
+   "explain": "صيغة الأمر (Imperative) بتستخدم للأوامر والتعليمات.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٦ (Tip: What are imperatives?)"
+  },
+  {
+   "id": "en9-u5-06",
+   "q": "Which sentence is a correct negative imperative?",
+   "options": [
+    "Not judge ideas during brainstorming.",
+    "Doesn't judge ideas during brainstorming.",
+    "Don't judge ideas during brainstorming.",
+    "You don't judge ideas during brainstorming."
+   ],
+   "answer": 2,
+   "explain": "النفي في الأمر بـ Don't + المصدر.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٦ (Tip: What are imperatives?)"
+  },
+  {
+   "id": "en9-u5-07",
+   "q": "...... as many ideas as possible.",
+   "options": [
+    "To brainstorm",
+    "Brainstorm",
+    "Brainstorming",
+    "Brainstorms"
+   ],
+   "answer": 1,
+   "explain": "الأمر بيبدأ بالفعل في المصدر من غير to.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٦ (Tip: What are imperatives?)"
+  },
+  {
+   "id": "en9-u5-08",
+   "q": "What was Omar's design challenge?",
+   "options": [
+    "Writing a blog about design",
+    "Building a new classroom",
+    "Fixing the school garden",
+    "Helping new students at school"
+   ],
+   "answer": 3,
+   "explain": "تحدي عمر كان مساعدة الطلبة الجدد.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٧ (نص See through Their Eyes)"
+  },
+  {
+   "id": "en9-u5-09",
+   "q": "How did Omar understand Karim's problem?",
+   "options": [
+    "He read a book about new students",
+    "He wrote a questionnaire only",
+    "He spent a day with him and watched how he felt",
+    "He asked the teacher to explain"
+   ],
+   "answer": 2,
+   "explain": "عمر قضى يوم مع كريم وشاف إحساسه، وده أساس التصميم: تفهم المستخدم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٧ (نص See through Their Eyes)"
+  },
+  {
+   "id": "en9-u5-10",
+   "q": "How did Karim look when Omar watched him?",
+   "options": [
+    "Happy and relaxed",
+    "Confused and nervous",
+    "Angry and loud",
+    "Bored and sleepy"
+   ],
+   "answer": 1,
+   "explain": "كريم كان باين عليه الحيرة والتوتر في أول يوم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٧ (نص See through Their Eyes)"
+  },
+  {
+   "id": "en9-u5-11",
+   "q": "What is the main lesson of \"See through Their Eyes\"?",
+   "options": [
+    "Prototypes are useless",
+    "Good design starts with real people and real feelings",
+    "Design is only about drawing",
+    "Only experts can solve problems"
+   ],
+   "answer": 1,
+   "explain": "التصميم الجيد بيبدأ من الناس الحقيقية وإحساسهم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٧ (نص See through Their Eyes)"
+  },
+  {
+   "id": "en9-u5-12",
+   "q": "What made Zeina a better leader in Chapter Five?",
+   "options": [
+    "Her ability to hide problems",
+    "Her honesty about her limits",
+    "Her decision to work alone",
+    "Her plan to cancel the garden"
+   ],
+   "answer": 1,
+   "explain": "صراحة زينة عن حدودها خلاتها قائدة أحسن.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٨٠ (قصة The School Garden Project، الفصل الخامس)"
+  },
+  {
+   "id": "en9-u5-13",
+   "q": "What happened to the amount of trash students threw after the garden project?",
+   "options": [
+    "It was never measured",
+    "It stayed the same",
+    "It decreased",
+    "It doubled"
+   ],
+   "answer": 2,
+   "explain": "الطلبة رموا زبالة أقل بعد ما الجنينة بقت حقيقية.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٨٠ (قصة The School Garden Project، الفصل الخامس)"
+  },
+  {
+   "id": "en9-u5-14",
+   "q": "What did Nancy want to study later?",
+   "options": [
+    "Medicine",
+    "Journalism",
+    "Agriculture",
+    "Engineering"
+   ],
+   "answer": 2,
+   "explain": "نانسي حبّت تدرس زراعة بعد تجربة الجنينة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٨ (قصة The School Garden Project، الفصل الخامس)"
+  },
+  {
+   "id": "en9-u5-15",
+   "q": "In the design thinking steps of the unit, after you understand the users you should ...... .",
+   "options": [
+    "think of many ideas",
+    "delete the prototype",
+    "sell the product",
+    "write the final report"
+   ],
+   "answer": 0,
+   "explain": "الخطوات: تفهم المستخدم، تجيب أفكار كتير، تعمل نموذج، تجربه وتاخد رأي وتطوّر.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٨٤ (Learning About Design Thinking)"
+  },
+  {
+   "id": "en9-u5-16",
+   "q": "A design review should start with ...... .",
+   "options": [
+    "the final product",
+    "your name",
+    "the problem",
+    "the price"
+   ],
+   "answer": 2,
+   "explain": "مراجعة التصميم بتبدأ بالمشكلة وبعدها الفكرة والاختبار والتحسين.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٨٤ (Writing: A Design Review)"
+  },
+  {
+   "id": "en9-u5-17",
+   "q": "What did the students do after building the prototype?",
+   "options": [
+    "They started a new project",
+    "They sold it immediately",
+    "They tested it and got feedback",
+    "They hid it from the teacher"
+   ],
+   "answer": 2,
+   "explain": "بعد النموذج بيسيبوا الناس تجربه وياخدوا ملاحظات.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٥ (نص Design Sprint)"
+  },
+  {
+   "id": "en9-u5-18",
+   "q": "Why does a designer ask \"who will use it and what do they need?\"",
+   "options": [
+    "To avoid testing",
+    "To design something that fits real users",
+    "To make the product expensive",
+    "To finish faster"
+   ],
+   "answer": 1,
+   "explain": "السؤال ده بيخلي التصميم مناسب للمستخدم الحقيقي.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٥، صفحة ٧٢ (Think Like a Designer)"
+  },
+  {
+   "id": "en9-u6-01",
+   "q": "According to the unit, why do we like stories?",
+   "options": [
+    "They never teach anything",
+    "They have no conflict",
+    "They are always short",
+    "They let us explore problems without living them"
+   ],
+   "answer": 3,
+   "explain": "القصص بتخلينا نستكشف مشاكل من غير ما نعيشها فعلاً.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٦ (The Power of Stories)"
+  },
+  {
+   "id": "en9-u6-02",
+   "q": "What do stories build in us?",
+   "options": [
+    "Empathy and new points of view",
+    "Fear of reading",
+    "Weak imagination",
+    "A love of silence"
+   ],
+   "answer": 0,
+   "explain": "القصص بتبني التعاطف وتفتح زوايا نظر جديدة وتشغّل الخيال.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٦ (The Power of Stories)"
+  },
+  {
+   "id": "en9-u6-03",
+   "q": "Which of these does the unit mention as a benefit of stories?",
+   "options": [
+    "They replace teachers",
+    "They stop imagination",
+    "They make reading harder",
+    "They make learning enjoyable"
+   ],
+   "answer": 3,
+   "explain": "القصص بتخلي التعلم ممتع وتفتح الخيال.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٦ (The Power of Stories)"
+  },
+  {
+   "id": "en9-u6-04",
+   "q": "Reported speech is used to ...... .",
+   "options": [
+    "copy a sentence exactly",
+    "report what someone said without quoting the exact words",
+    "ask a question politely",
+    "give a command"
+   ],
+   "answer": 1,
+   "explain": "الكلام المنقول بنحكي بيه كلام حد من غير اقتباس حرفي.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٩ (Tip: Reported statements)"
+  },
+  {
+   "id": "en9-u6-05",
+   "q": "He said, \"I am tired.\" → He said that he ...... tired.",
+   "options": [
+    "was",
+    "has been",
+    "is",
+    "were"
+   ],
+   "answer": 0,
+   "explain": "المضارع البسيط بيتحول لماضي بسيط في الكلام المنقول.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٩ (Tip: Reported statements)"
+  },
+  {
+   "id": "en9-u6-06",
+   "q": "In reported speech, \"today\" changes to ...... .",
+   "options": [
+    "yesterday",
+    "this day",
+    "the next day",
+    "that day"
+   ],
+   "answer": 3,
+   "explain": "today → that day، وtomorrow → the following day.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٩ (Tip: Reported statements)"
+  },
+  {
+   "id": "en9-u6-07",
+   "q": "In reported speech, \"tomorrow\" changes to ...... .",
+   "options": [
+    "the following day",
+    "today",
+    "yesterday",
+    "that day"
+   ],
+   "answer": 0,
+   "explain": "تعبيرات الزمن بتتغير: tomorrow → the following day.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٩ (Tip: Reported statements)"
+  },
+  {
+   "id": "en9-u6-08",
+   "q": "Where is the story of \"The Clever Fox\" set?",
+   "options": [
+    "In a small village",
+    "On a farm by the sea",
+    "In a city school",
+    "In a faraway forest"
+   ],
+   "answer": 3,
+   "explain": "المكان في القصة: غابة بعيدة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٠ (قصة The Clever Fox: setting)"
+  },
+  {
+   "id": "en9-u6-09",
+   "q": "How did the fox get the crow's cheese?",
+   "options": [
+    "By asking the crow politely",
+    "By climbing the tree quickly",
+    "By flattering the crow until she opened her beak",
+    "By sharing his food with her"
+   ],
+   "answer": 2,
+   "explain": "الثعلب مدح الغراب لحد ما فتح منقاره ووقع الجبنة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٠ (قصة The Clever Fox)"
+  },
+  {
+   "id": "en9-u6-10",
+   "q": "What is the conflict in \"The Clever Fox\"?",
+   "options": [
+    "The fox wants the crow's cheese",
+    "The crow cannot sing",
+    "The crow wants to fly away",
+    "The fox is lost in the forest"
+   ],
+   "answer": 0,
+   "explain": "الصراع إن الثعلب عايز الجبنة اللي مع الغراب.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٠ (قصة The Clever Fox)"
+  },
+  {
+   "id": "en9-u6-11",
+   "q": "What did Zeina become in Chapter Six?",
+   "options": [
+    "School gardener",
+    "Head of the school",
+    "Biology teacher",
+    "Student council president"
+   ],
+   "answer": 3,
+   "explain": "زينة بقت رئيسة اتحاد الطلبة في الفصل السادس.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٣ (قصة The School Garden Project، الفصل السادس)"
+  },
+  {
+   "id": "en9-u6-12",
+   "q": "What was Zeina's message as a leader?",
+   "options": [
+    "Money is the only way to improve schools",
+    "The garden was a waste of time",
+    "Only teachers can make changes",
+    "Students can believe they can change their school"
+   ],
+   "answer": 3,
+   "explain": "رسالتها إن الطلبة يثقوا إنهم يقدروا يغيّروا مدرستهم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٣ (قصة The School Garden Project، الفصل السادس)"
+  },
+  {
+   "id": "en9-u6-13",
+   "q": "What did the garden become at the end of the story?",
+   "options": [
+    "A private garden for teachers",
+    "A place the school closed",
+    "A symbol of what students can do",
+    "A parking area"
+   ],
+   "answer": 2,
+   "explain": "الجنينة بقت رمز لتغيير الطلبة لمدرستهم.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٣ (قصة The School Garden Project، الفصل السادس)"
+  },
+  {
+   "id": "en9-u6-14",
+   "q": "Every good story has ...... .",
+   "options": [
+    "no setting",
+    "conflict and a solution",
+    "a long list of facts",
+    "only happy characters"
+   ],
+   "answer": 1,
+   "explain": "القصة الجيدة فيها صراع وحل، ومكان وشخصيات.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٨ (Let's Talk: The Power of Stories)"
+  },
+  {
+   "id": "en9-u6-15",
+   "q": "A story's moral is ...... .",
+   "options": [
+    "the place where it happens",
+    "the name of the writer",
+    "the life lesson it teaches",
+    "the number of pages"
+   ],
+   "answer": 2,
+   "explain": "moral = الدرس أو الحكمة اللي القصة بتعلمها.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٩ (The Power of Stories)"
+  },
+  {
+   "id": "en9-u6-16",
+   "q": "When writing your own story, the middle part should contain ...... .",
+   "options": [
+    "the list of characters' names",
+    "the problem",
+    "the moral only",
+    "the title only"
+   ],
+   "answer": 1,
+   "explain": "البداية: المكان والشخصيات، الوسط: المشكلة، النهاية: الحل والدرس.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٩٩ (Writing: My Own Story)"
+  },
+  {
+   "id": "en9-u6-17",
+   "q": "What helped Ali stay calm during the class debate?",
+   "options": [
+    "A short break",
+    "A story he remembered",
+    "His friend's notes",
+    "His teacher's warning"
+   ],
+   "answer": 1,
+   "explain": "علي افتكر قصة ساعدته يفضل هادي ويحترم الآخرين.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٧ (نص The Story That Helped Me)"
+  },
+  {
+   "id": "en9-u6-18",
+   "q": "What effect did Ali's story have on Omar?",
+   "options": [
+    "Omar forgot the debate",
+    "Omar became interested in reading",
+    "Omar stopped talking to Ali",
+    "Omar left the class"
+   ],
+   "answer": 1,
+   "explain": "القصة خلت عمر يهتم بالقراءة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — الوحدة ٦، صفحة ٨٧ (نص The Story That Helped Me)"
+  },
+  {
+   "id": "en9-rv-01",
+   "q": "Review 1 of the book covers Units ...... .",
+   "options": [
+    "4 to 6",
+    "1 to 3",
+    "2 to 4",
+    "1 to 6"
+   ],
+   "answer": 1,
+   "explain": "مراجعة ١ بتغطي الوحدات ١–٣، ومراجعة ٢ الوحدات ٤–٦.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ٥٥ (Review 1: Units 1 to 3)"
+  },
+  {
+   "id": "en9-rv-02",
+   "q": "In Review 1, what did Dr. Magdi Yacoub wonder about as a young man?",
+   "options": [
+    "How to become a famous writer",
+    "How doctors could save people with heart problems",
+    "How to build new hospitals",
+    "How to teach biology"
+   ],
+   "answer": 1,
+   "explain": "كان بيسأل نفسه إزاي الأطباء ينقذوا الناس اللي عندها مشاكل في القلب، وده اللي خلاّه يدرس الطب.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ١٠٤ (Review 1: نص Dr. Magdi Yacoub)"
+  },
+  {
+   "id": "en9-rv-03",
+   "q": "Why does Mariam prefer face-to-face talk when something is serious?",
+   "options": [
+    "Because she has no phone",
+    "Because her teacher asked her to",
+    "Because messaging made a misunderstanding worse",
+    "Because texting is slower"
+   ],
+   "answer": 2,
+   "explain": "مريم قالت إن المشكلة كبرت بالرسائل، ولما اتكلموا وش لوش اتفهموا وحلوها.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ١٠٤ (Review 1: محادثة مريم)"
+  },
+  {
+   "id": "en9-rv-04",
+   "q": "According to the Review 1 passage, big projects in Egypt need ...... .",
+   "options": [
+    "more cars on the roads",
+    "fewer schools",
+    "students who study abroad",
+    "smart citizens who use technology wisely"
+   ],
+   "answer": 3,
+   "explain": "النص بيقول إن المشروعات الكبيرة محتاجة مواطنين أذكياء بيستخدموا التكنولوجيا بحكمة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ١٠٥ (Review 1: نص Egypt — Where the Past Meets the Future)"
+  },
+  {
+   "id": "en9-rv-06",
+   "q": "In the Review 2 design sprint, what did the students who tested the idea like?",
+   "options": [
+    "The express line idea",
+    "The new app",
+    "The garden plan",
+    "The cafeteria menu"
+   ],
+   "answer": 0,
+   "explain": "الطلبة في التجربة حبّوا فكرة الخط السريع ومااهتموش بالأبليكيشن.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ١٠٦ (Review 2: تجربة التصميم)"
+  },
+  {
+   "id": "en9-rv-07",
+   "q": "In the Review 2 passage, how long does Ahmed plan to study maths daily?",
+   "options": [
+    "One hour",
+    "Two hours",
+    "Thirty minutes",
+    "Three hours"
+   ],
+   "answer": 1,
+   "explain": "أحمد خطط: رياضيات ساعتين، قراءة إنجليزي ساعة، ورياضة ٣٠ دقيقة يوميًا.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ١٠٧ (Review 2: نص عادات المذاكرة)"
+  },
+  {
+   "id": "en9-rv-08",
+   "q": "What did Ali learn from the story he read?",
+   "options": [
+    "That staying calm and respectful helps in a debate",
+    "That stories are a waste of time",
+    "That debates should be cancelled",
+    "That reading is only for exams"
+   ],
+   "answer": 0,
+   "explain": "علي اتعلم من القصة إنه يفضل هادي ومحترم، وده ساعده في المناظرة.",
+   "source": "كتاب الوزارة، الصف الثالث الإعدادي — صفحة ١٠٧ (Review 2: محادثة علي)"
+  }
+ ]
+}

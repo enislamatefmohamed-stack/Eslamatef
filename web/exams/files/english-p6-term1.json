@@ -1,0 +1,1516 @@
+{
+ "subject": "اللغة الإنجليزية",
+ "grade": "الصف السادس الابتدائي",
+ "term": 1,
+ "durationMinutes": 90,
+ "questions": [
+  {
+   "id": "en6-u1-01",
+   "q": "Where is Ras Mohamed National Park?",
+   "options": [
+    "Near Alexandria",
+    "In Aswan",
+    "In Fayoum",
+    "In the south of Sinai"
+   ],
+   "answer": 3,
+   "explain": "رأس محمد محمية وطنية في جنوب سينا.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Beauty of Ras Mohamed)"
+  },
+  {
+   "id": "en6-u1-02",
+   "q": "What can visitors see in Ras Mohamed?",
+   "options": [
+    "Ancient pyramids only",
+    "Big factories",
+    "Coral reefs and sea turtles",
+    "Snow and ice"
+   ],
+   "answer": 2,
+   "explain": "المحمية فيها شعب مرجانية وسلاحف ودلافين وطيور.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Beauty of Ras Mohamed)"
+  },
+  {
+   "id": "en6-u1-03",
+   "q": "What do carpenters in Damietta make?",
+   "options": [
+    "Cars",
+    "Clothes",
+    "Bread",
+    "Furniture"
+   ],
+   "answer": 3,
+   "explain": "نجارين دمياط بيعملوا أثاث.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٣ (A Day in Egypt)"
+  },
+  {
+   "id": "en6-u1-04",
+   "q": "The present simple is used for ...... .",
+   "options": [
+    "habits and routines",
+    "finished past actions",
+    "future plans",
+    "actions happening now"
+   ],
+   "answer": 0,
+   "explain": "المضارع البسيط للعادات والروتين اليومي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Present Simple Tense)"
+  },
+  {
+   "id": "en6-u1-05",
+   "q": "She ...... photos every day.",
+   "options": [
+    "taking",
+    "take",
+    "took",
+    "takes"
+   ],
+   "answer": 3,
+   "explain": "مع she في المضارع البسيط بنزود s: takes.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Present Simple Tense)"
+  },
+  {
+   "id": "en6-u1-06",
+   "q": "...... he visit the museum every week?",
+   "options": [
+    "Is",
+    "Do",
+    "Does",
+    "Did"
+   ],
+   "answer": 2,
+   "explain": "السؤال مع he: Does + فاعل + مصدر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Present Simple Tense)"
+  },
+  {
+   "id": "en6-u1-07",
+   "q": "They ...... live in Cairo.",
+   "options": [
+    "don't",
+    "doesn't",
+    "isn't",
+    "aren't"
+   ],
+   "answer": 0,
+   "explain": "النفي مع they: don't + مصدر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Present Simple Tense)"
+  },
+  {
+   "id": "en6-u1-08",
+   "q": "What does \"accompany\" mean?",
+   "options": [
+    "To take a photo",
+    "To travel alone",
+    "To buy a ticket",
+    "To go somewhere with another person"
+   ],
+   "answer": 3,
+   "explain": "accompany = يرافق حد في مكان.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٣ (Around Egypt: vocabulary)"
+  },
+  {
+   "id": "en6-u1-09",
+   "q": "What are looms used for?",
+   "options": [
+    "Carrying water",
+    "Making cloth and carpets",
+    "Catching fish",
+    "Colouring cloth"
+   ],
+   "answer": 1,
+   "explain": "الأنوال (looms) ماكينات بتعمل قماش وسجاد.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٣ (Around Egypt: vocabulary)"
+  },
+  {
+   "id": "en6-u1-10",
+   "q": "What does \"dye\" mean?",
+   "options": [
+    "To sell cloth",
+    "To wash cloth",
+    "To cut cloth",
+    "To colour cloth"
+   ],
+   "answer": 3,
+   "explain": "dye = يصبغ أو يلوّن القماش.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٣ (Around Egypt: vocabulary)"
+  },
+  {
+   "id": "en6-u1-11",
+   "q": "What time does Fady's school day start?",
+   "options": [
+    "6:30",
+    "7:30",
+    "9:00",
+    "8:00"
+   ],
+   "answer": 1,
+   "explain": "يومه المدرسي بيبدأ ٧:٣٠ وينتهي ١:٣٠.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٥ (A Day in My School: an informal email)"
+  },
+  {
+   "id": "en6-u1-12",
+   "q": "What does an informal email to a friend include?",
+   "options": [
+    "A list of prices",
+    "A greeting, a subject, the main body and a closing",
+    "Only a photo",
+    "A formal signature"
+   ],
+   "answer": 1,
+   "explain": "الإيميل غير الرسمي فيه تحية وموضوع ونص وخاتمة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٦ (An informal email)"
+  },
+  {
+   "id": "en6-u1-13",
+   "q": "What should a poster have?",
+   "options": [
+    "Long paragraphs only",
+    "Only small letters",
+    "A clear title, a description and pictures",
+    "No colours"
+   ],
+   "answer": 2,
+   "explain": "البوستر محتاج عنوان واضح ووصف وصور أو رسومات.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٧ (Posters and Daily Life)"
+  },
+  {
+   "id": "en6-u1-14",
+   "q": "What do people in Beni Suef work in?",
+   "options": [
+    "Only mining",
+    "Only fishing",
+    "Only tourism",
+    "Farms and factories"
+   ],
+   "answer": 3,
+   "explain": "في بني سويف الناس بتشتغل في الزراعة والمصانع.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٧ (Posters and Daily Life)"
+  },
+  {
+   "id": "en6-u1-15",
+   "q": "The /er/ sound appears in ...... .",
+   "options": [
+    "book and look",
+    "wear and stare",
+    "spoon and moon",
+    "cat and hat"
+   ],
+   "answer": 1,
+   "explain": "أصوات /er/ زي wear وstare وpear.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٤ (The /er/ sound)"
+  },
+  {
+   "id": "en6-u1-16",
+   "q": "Tourists visit ancient sites in Egypt to ...... .",
+   "options": [
+    "see history and take photos",
+    "study medicine",
+    "work in factories",
+    "buy cars"
+   ],
+   "answer": 0,
+   "explain": "السايحين بيزوروا الأماكن القديمة يتفرجوا ويصوّروا.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٣ (A Day in Egypt)"
+  },
+  {
+   "id": "en6-u1-17",
+   "q": "A fishing net is a tool used to ...... .",
+   "options": [
+    "build houses",
+    "make cloth",
+    "colour clothes",
+    "catch fish"
+   ],
+   "answer": 3,
+   "explain": "شبكة الصيد بتستخدم لصيد السمك.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٣ (Around Egypt: vocabulary)"
+  },
+  {
+   "id": "en6-u1-18",
+   "q": "Ras Mohamed has ...... .",
+   "options": [
+    "mountains and mangrove trees",
+    "deserts only",
+    "snow",
+    "big cities"
+   ],
+   "answer": 0,
+   "explain": "فيها جبال ومانجروف وشعاب مرجانية.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ١، صفحة ١٢ (The Beauty of Ras Mohamed)"
+  },
+  {
+   "id": "en6-u2-01",
+   "q": "Which herbs does Grandpa grow?",
+   "options": [
+    "Mint, parsley and basil",
+    "Apples and grapes",
+    "Rice and wheat",
+    "Cotton and corn"
+   ],
+   "answer": 0,
+   "explain": "الجد بيزرع أعشاب زي النعناع والبقدونس والريحان.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٠ (Caring for Plants)"
+  },
+  {
+   "id": "en6-u2-02",
+   "q": "What do plants need?",
+   "options": [
+    "Only sunlight",
+    "Sand and salt",
+    "Water, sunlight and care",
+    "Only water"
+   ],
+   "answer": 2,
+   "explain": "النبات محتاج مياه وشمس واهتمام.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٠ (Caring for Plants)"
+  },
+  {
+   "id": "en6-u2-03",
+   "q": "What does \"pull out\" mean in the text?",
+   "options": [
+    "To remove a plant from the ground",
+    "To water a plant",
+    "To draw a plant",
+    "To sell a plant"
+   ],
+   "answer": 0,
+   "explain": "pull out = تشيل أو تقلع الحاجة من الأرض.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٢ (Caring for Plants: vocabulary)"
+  },
+  {
+   "id": "en6-u2-04",
+   "q": "The present continuous is used for ...... .",
+   "options": [
+    "actions happening now",
+    "habits",
+    "past events",
+    "rules and laws"
+   ],
+   "answer": 0,
+   "explain": "المضارع المستمر للحدث اللي بيحصل دلوقتي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٥ (Present Continuous)"
+  },
+  {
+   "id": "en6-u2-05",
+   "q": "Ahmed ...... football now.",
+   "options": [
+    "played",
+    "will play",
+    "plays",
+    "is playing"
+   ],
+   "answer": 3,
+   "explain": "مع now بنستخدم المضارع المستمر: is playing.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٥ (Present Continuous)"
+  },
+  {
+   "id": "en6-u2-06",
+   "q": "They ...... studying at the moment.",
+   "options": [
+    "is not",
+    "do not",
+    "not",
+    "are not"
+   ],
+   "answer": 3,
+   "explain": "النفي: are + not + الفعل ing.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٥ (Present Continuous)"
+  },
+  {
+   "id": "en6-u2-07",
+   "q": "...... you listening to me?",
+   "options": [
+    "Do",
+    "Did",
+    "Are",
+    "Is"
+   ],
+   "answer": 2,
+   "explain": "السؤال: Are + فاعل + ing.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٥ (Present Continuous)"
+  },
+  {
+   "id": "en6-u2-08",
+   "q": "How long is the Nile?",
+   "options": [
+    "About 1,000 kilometres",
+    "About 6,650 kilometres",
+    "About 650 kilometres",
+    "About 66,500 kilometres"
+   ],
+   "answer": 1,
+   "explain": "طول النيل حوالي ٦٦٥٠ كيلومتر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٧ (The Wonderful Nile River)"
+  },
+  {
+   "id": "en6-u2-09",
+   "q": "Which direction does the Nile flow?",
+   "options": [
+    "From east to west",
+    "From north to south",
+    "It does not flow",
+    "From south to north"
+   ],
+   "answer": 3,
+   "explain": "النيل بيجري من الجنوب للشمال.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٧ (The Wonderful Nile River)"
+  },
+  {
+   "id": "en6-u2-10",
+   "q": "Which animal is mentioned as living in the Nile?",
+   "options": [
+    "Penguins",
+    "Kangaroos",
+    "Camels",
+    "Crocodiles"
+   ],
+   "answer": 3,
+   "explain": "من حيوانات النيل: البلطي وقشر البياض والتماسيح.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٧ (The Wonderful Nile River)"
+  },
+  {
+   "id": "en6-u2-11",
+   "q": "What does the weather look like in Alexandria in Youssef's email?",
+   "options": [
+    "Windy and rainy",
+    "Cloudy with no rain",
+    "Snowy",
+    "Hot and dry"
+   ],
+   "answer": 0,
+   "explain": "يوسف كتب إن الإسكندرية فيها رياح ومطر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٣ (Weather in Egypt)"
+  },
+  {
+   "id": "en6-u2-12",
+   "q": "Why do farmers in Aswan water plants early?",
+   "options": [
+    "Because it rains all day",
+    "Because water is expensive",
+    "Because it is very hot there",
+    "Because plants sleep at night"
+   ],
+   "answer": 2,
+   "explain": "أسوان حارة جدًا، فبيرووا الصبح بدري.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٨ (Weather in Egypt)"
+  },
+  {
+   "id": "en6-u2-13",
+   "q": "Where is Wadi El Rayan National Park?",
+   "options": [
+    "In Alexandria",
+    "In Sinai",
+    "In Fayoum",
+    "In Aswan"
+   ],
+   "answer": 2,
+   "explain": "وادي الريان في الفيوم.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٣٠ (Unforgettable Trip to Wadi El Rayan)"
+  },
+  {
+   "id": "en6-u2-14",
+   "q": "What is Wadi El-Hitan famous for?",
+   "options": [
+    "Tall buildings",
+    "Whale fossils",
+    "Big waterfalls",
+    "Gold mines"
+   ],
+   "answer": 1,
+   "explain": "وادي الحيتان مشهور بحفريات الحيتان.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٣٠ (Unforgettable Trip to Wadi El Rayan)"
+  },
+  {
+   "id": "en6-u2-15",
+   "q": "What can you see in Wadi El Rayan?",
+   "options": [
+    "Snow and ice",
+    "Lakes, waterfalls and palm trees",
+    "Big factories",
+    "Deserts only"
+   ],
+   "answer": 1,
+   "explain": "فيه بحيرات وشلالات ونخل.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٣٠ (Unforgettable Trip to Wadi El Rayan)"
+  },
+  {
+   "id": "en6-u2-16",
+   "q": "Hibiscus is used to make ...... .",
+   "options": [
+    "cloth",
+    "soap",
+    "a drink",
+    "paper"
+   ],
+   "answer": 2,
+   "explain": "الكركديه بيتعمل منه مشروب.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٠ (Caring for Plants)"
+  },
+  {
+   "id": "en6-u2-17",
+   "q": "Which sentence is in the present continuous?",
+   "options": [
+    "She is watering the plants now.",
+    "She will water the plants.",
+    "She waters the plants every day.",
+    "She watered the plants yesterday."
+   ],
+   "answer": 0,
+   "explain": "الجملة اللي فيها is + ing + now هي المضارع المستمر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٥ (Present Continuous)"
+  },
+  {
+   "id": "en6-u2-18",
+   "q": "Which word means \"to give water to plants\"?",
+   "options": [
+    "Pull out",
+    "Dye",
+    "Accompany",
+    "Water"
+   ],
+   "answer": 3,
+   "explain": "water كفعل معناها تسقي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٢، صفحة ٢٢ (Caring for Plants: vocabulary)"
+  },
+  {
+   "id": "en6-u3-01",
+   "q": "Who helps people in an emergency and takes them to hospital?",
+   "options": [
+    "A street cleaner",
+    "A mechanic",
+    "A tailor",
+    "A paramedic"
+   ],
+   "answer": 3,
+   "explain": "المسعف (paramedic) بيساعد في الطوارئ وينقل المصابين.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٦ (Jobs in the Community)"
+  },
+  {
+   "id": "en6-u3-02",
+   "q": "Who fixes cars?",
+   "options": [
+    "A tailor",
+    "A paramedic",
+    "A mechanic",
+    "A water resources engineer"
+   ],
+   "answer": 2,
+   "explain": "الميكانيكي بيصلّح العربيات.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٦ (Jobs in the Community)"
+  },
+  {
+   "id": "en6-u3-03",
+   "q": "Who makes and repairs clothes?",
+   "options": [
+    "A tailor",
+    "A traffic officer",
+    "A street cleaner",
+    "A delivery person"
+   ],
+   "answer": 0,
+   "explain": "الترزي بيعمل ويصلّح الهدوم.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٧ (Jobs in the Community)"
+  },
+  {
+   "id": "en6-u3-04",
+   "q": "What problem is mentioned near the school?",
+   "options": [
+    "No water",
+    "Broken windows",
+    "Too many trees",
+    "Traffic that is noisy and dangerous"
+   ],
+   "answer": 3,
+   "explain": "المشكلة كانت زحمة مرور بصوت عالي وخطر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٨ (Helping the Community)"
+  },
+  {
+   "id": "en6-u3-05",
+   "q": "Which solutions are suggested for the traffic problem?",
+   "options": [
+    "Driving faster",
+    "Building a new road only",
+    "Making posters, walking or riding bikes and putting signs",
+    "Closing the school"
+   ],
+   "answer": 2,
+   "explain": "الحلول: بوسترات، مشي أو دراجات، ولافتات «Drive slowly».",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٨ (Helping the Community)"
+  },
+  {
+   "id": "en6-u3-06",
+   "q": "\"Can\" is followed by ...... .",
+   "options": [
+    "the infinitive without to",
+    "verb-ing",
+    "to + infinitive",
+    "the past participle"
+   ],
+   "answer": 0,
+   "explain": "can + مصدر بدون to: I can help.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٠ (Using can / can't / able to)"
+  },
+  {
+   "id": "en6-u3-07",
+   "q": "She ...... able to speak three languages.",
+   "options": [
+    "are",
+    "am",
+    "be",
+    "is"
+   ],
+   "answer": 3,
+   "explain": "مع she: is able to + مصدر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٠ (Using can / can't / able to)"
+  },
+  {
+   "id": "en6-u3-08",
+   "q": "...... they help us clean the park?",
+   "options": [
+    "Is",
+    "Do",
+    "Can",
+    "Are"
+   ],
+   "answer": 2,
+   "explain": "السؤال بالقدرة: Can + فاعل + مصدر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤١ (Using can / can't / able to)"
+  },
+  {
+   "id": "en6-u3-09",
+   "q": "What did the proud rose do to the cactus?",
+   "options": [
+    "She gave him water",
+    "She made fun of him",
+    "She moved away",
+    "She helped him grow"
+   ],
+   "answer": 1,
+   "explain": "الوردة المتكبرة كانت بتضحك على الصبار.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٢ (The Proud Rose)"
+  },
+  {
+   "id": "en6-u3-10",
+   "q": "What happened in the hot summer?",
+   "options": [
+    "It rained every day",
+    "The rose became thirsty and the cactus shared his water",
+    "The cactus died",
+    "The rose grew bigger"
+   ],
+   "answer": 1,
+   "explain": "الصبار شارك الوردة المية لما عطشت.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٢ (The Proud Rose)"
+  },
+  {
+   "id": "en6-u3-11",
+   "q": "What are thorns?",
+   "options": [
+    "Plant seeds",
+    "Flower petals",
+    "Tree leaves",
+    "Sharp points on a plant"
+   ],
+   "answer": 3,
+   "explain": "thorns = أشواك النبات.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٢ (The Proud Rose: vocabulary)"
+  },
+  {
+   "id": "en6-u3-12",
+   "q": "Who is Dr. Mostafa El-Sayed?",
+   "options": [
+    "An Egyptian singer",
+    "A brilliant Egyptian scientist",
+    "A famous footballer",
+    "A pilot"
+   ],
+   "answer": 1,
+   "explain": "د. مصطفى السيد عالم مصري بارع.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٥ (A Biography of an Egyptian Hero)"
+  },
+  {
+   "id": "en6-u3-13",
+   "q": "When was Dr. Mostafa El-Sayed born?",
+   "options": [
+    "1923",
+    "1953",
+    "1933",
+    "1943"
+   ],
+   "answer": 2,
+   "explain": "اتولد سنة ١٩٣٣.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٥ (A Biography of an Egyptian Hero)"
+  },
+  {
+   "id": "en6-u3-14",
+   "q": "Where did Dr. Mostafa El-Sayed study first?",
+   "options": [
+    "Cairo University",
+    "Alexandria University",
+    "Ain Shams University",
+    "A school in London"
+   ],
+   "answer": 2,
+   "explain": "درس في جامعة عين شمس، وبعدها سافر أمريكا.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٦ (A Biography of an Egyptian Hero)"
+  },
+  {
+   "id": "en6-u3-15",
+   "q": "In word stress, which syllable is usually stressed in two-syllable words?",
+   "options": [
+    "The first syllable",
+    "Neither",
+    "The last syllable",
+    "Both equally"
+   ],
+   "answer": 0,
+   "explain": "في الكلمات ذات المقطعين بنشدّد على الأول غالبًا.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٤٤ (Word Stress)"
+  },
+  {
+   "id": "en6-u3-16",
+   "q": "What does a water resources engineer work on?",
+   "options": [
+    "Cars and engines",
+    "Road signs",
+    "Clothes and fabric",
+    "Water systems and research"
+   ],
+   "answer": 3,
+   "explain": "مهندس الموارد المائية بيشتغل على أنظمة المياه والبحث.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٦ (Jobs in the Community)"
+  },
+  {
+   "id": "en6-u3-17",
+   "q": "What does a delivery person do?",
+   "options": [
+    "Teaches at school",
+    "Cleans the streets",
+    "Fixes cars",
+    "Takes things to people's homes"
+   ],
+   "answer": 3,
+   "explain": "موصّل الطلبات بيوصل الحاجات للناس.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٦ (Jobs in the Community)"
+  },
+  {
+   "id": "en6-u3-18",
+   "q": "What happens when everyone helps?",
+   "options": [
+    "The problem gets worse",
+    "Nothing changes",
+    "People stop working",
+    "The community becomes better"
+   ],
+   "answer": 3,
+   "explain": "لما كلنا نساعد، المجتمع يبقى أحسن.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٣، صفحة ٣٨ (Helping the Community)"
+  },
+  {
+   "id": "en6-u4-01",
+   "q": "What did ancient Egyptians write on?",
+   "options": [
+    "Plastic",
+    "Metal sheets",
+    "Papyrus",
+    "Paper made from wood"
+   ],
+   "answer": 2,
+   "explain": "المصري القديم كتب على ورق البردي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٥ (Ancient Materials)"
+  },
+  {
+   "id": "en6-u4-02",
+   "q": "Which material did ancient Egyptians use for clothes in hot weather?",
+   "options": [
+    "Leather",
+    "Plastic",
+    "Linen",
+    "Wool"
+   ],
+   "answer": 2,
+   "explain": "الكتان كان مناسب للجو الحار.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٥ (Ancient Materials)"
+  },
+  {
+   "id": "en6-u4-03",
+   "q": "What is granite?",
+   "options": [
+    "A type of paper",
+    "A liquid fuel",
+    "A hard stone used in building",
+    "A kind of cloth"
+   ],
+   "answer": 2,
+   "explain": "الجرانيت حجر صلب استُخدم في البناء والتماثيل.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٥ (Ancient Materials)"
+  },
+  {
+   "id": "en6-u4-04",
+   "q": "What kind of energy is clean and comes from the sun?",
+   "options": [
+    "Oil",
+    "Solar power",
+    "Coal",
+    "Gas"
+   ],
+   "answer": 1,
+   "explain": "الطاقة الشمسية نظيفة ومصدرها الشمس.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٧ (Saving Energy)"
+  },
+  {
+   "id": "en6-u4-05",
+   "q": "Which energy sources can harm the Earth?",
+   "options": [
+    "Wind",
+    "Solar power",
+    "Water",
+    "Oil and gas"
+   ],
+   "answer": 3,
+   "explain": "النفط والغاز ممكن يأذوا البيئة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٨ (Saving Energy)"
+  },
+  {
+   "id": "en6-u4-06",
+   "q": "How can you save energy at home?",
+   "options": [
+    "Keep the TV on",
+    "Use more gas",
+    "Turn off lights and walk or ride a bike",
+    "Leave lights on all day"
+   ],
+   "answer": 2,
+   "explain": "إطفاء النور والمشي أو ركوب الدراجة بيوفّر الطاقة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٨ (Saving Energy)"
+  },
+  {
+   "id": "en6-u4-07",
+   "q": "\"Must\" is used for ...... .",
+   "options": [
+    "something not allowed",
+    "something very important or a rule",
+    "a past action",
+    "advice only"
+   ],
+   "answer": 1,
+   "explain": "must = حاجة مهمة جدًا أو قاعدة، وmustn't = ممنوع.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٩ (Modal Verbs: Must / Mustn't / Should / Shouldn't)"
+  },
+  {
+   "id": "en6-u4-08",
+   "q": "You ...... throw rubbish in the street. It is not allowed.",
+   "options": [
+    "can",
+    "mustn't",
+    "should",
+    "must"
+   ],
+   "answer": 1,
+   "explain": "المنع بـmustn't.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٥٩ (Modal Verbs)"
+  },
+  {
+   "id": "en6-u4-09",
+   "q": "You ...... drink more water in hot weather. (advice)",
+   "options": [
+    "mustn't",
+    "can't",
+    "won't",
+    "should"
+   ],
+   "answer": 3,
+   "explain": "النصيحة بـshould.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٠ (Modal Verbs)"
+  },
+  {
+   "id": "en6-u4-10",
+   "q": "Where is oil found in Egypt?",
+   "options": [
+    "In Alexandria only",
+    "In the Nile only",
+    "Only in Cairo",
+    "In the Western Desert and Sinai"
+   ],
+   "answer": 3,
+   "explain": "البترول في الصحراء الغربية وسينا.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦١ (Minerals in Egypt)"
+  },
+  {
+   "id": "en6-u4-11",
+   "q": "What is natural gas used for?",
+   "options": [
+    "Building roads",
+    "Making clothes",
+    "Writing paper",
+    "Cooking, heating and electricity"
+   ],
+   "answer": 3,
+   "explain": "الغاز الطبيعي للطبخ والتدفئة والكهرباء.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦١ (Minerals in Egypt)"
+  },
+  {
+   "id": "en6-u4-12",
+   "q": "Where is gold found in Egypt?",
+   "options": [
+    "In the Delta",
+    "In Fayoum",
+    "In the Eastern Desert",
+    "In Sinai only"
+   ],
+   "answer": 2,
+   "explain": "الذهب في الصحراء الشرقية.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٢ (Minerals in Egypt)"
+  },
+  {
+   "id": "en6-u4-13",
+   "q": "What is iron used for?",
+   "options": [
+    "Making paper",
+    "Making glass",
+    "Making clothes",
+    "Making steel"
+   ],
+   "answer": 3,
+   "explain": "الحديد بيتعمل منه الصلب.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٢ (Minerals in Egypt)"
+  },
+  {
+   "id": "en6-u4-14",
+   "q": "Which word has the long /u:/ sound?",
+   "options": [
+    "Spoon",
+    "Wood",
+    "Book",
+    "Foot"
+   ],
+   "answer": 0,
+   "explain": "spoon فيها /u:/ الطويلة، وbook فيها /u/ القصيرة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٣ (Pronunciation: long and short oo)"
+  },
+  {
+   "id": "en6-u4-15",
+   "q": "Which word has the short /u/ sound?",
+   "options": [
+    "Moon",
+    "Book",
+    "School",
+    "Spoon"
+   ],
+   "answer": 1,
+   "explain": "book وgood وfoot فيهم الصوت القصير.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٣ (Pronunciation: long and short oo)"
+  },
+  {
+   "id": "en6-u4-16",
+   "q": "What are man-made resources?",
+   "options": [
+    "Things found in nature as they are",
+    "Things made from natural materials",
+    "Things made by animals",
+    "Things from space"
+   ],
+   "answer": 1,
+   "explain": "الموارد المصنّعة بتتعمل من مواد طبيعية.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٤ (Research and Man-made Resources)"
+  },
+  {
+   "id": "en6-u4-17",
+   "q": "Plastic is made from ...... .",
+   "options": [
+    "oil",
+    "sand",
+    "clay",
+    "trees"
+   ],
+   "answer": 0,
+   "explain": "البلاستيك من البترول، والزجاج من الرمل، والورق من الشجر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٤ (Research and Man-made Resources)"
+  },
+  {
+   "id": "en6-u4-18",
+   "q": "Glass is made from ...... .",
+   "options": [
+    "oil",
+    "cotton",
+    "clay",
+    "sand"
+   ],
+   "answer": 3,
+   "explain": "الزجاج بيتصنع من الرمل.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٤، صفحة ٦٤ (Research and Man-made Resources)"
+  },
+  {
+   "id": "en6-u5-01",
+   "q": "Which word means a small book with pictures and information for tourists?",
+   "options": [
+    "Luggage",
+    "Brochure",
+    "Passport",
+    "Souvenir"
+   ],
+   "answer": 1,
+   "explain": "brochure = كتيب فيه معلومات وصور للسياح.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٦٩ (A Trip Through Time: vocabulary)"
+  },
+  {
+   "id": "en6-u5-02",
+   "q": "What is a souvenir?",
+   "options": [
+    "A bag for clothes",
+    "Something you buy to remember a place",
+    "A travel document",
+    "A guided tour"
+   ],
+   "answer": 1,
+   "explain": "souvenir = هدية تذكارية بتفكّرك بالمكان.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧١ (A Trip Through Time: vocabulary)"
+  },
+  {
+   "id": "en6-u5-03",
+   "q": "Which verb means to get on a plane or a train?",
+   "options": [
+    "Pack",
+    "Travel",
+    "Board",
+    "Book"
+   ],
+   "answer": 2,
+   "explain": "board = تستقل الطيارة أو القطر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٦٩ (A Trip Through Time: vocabulary)"
+  },
+  {
+   "id": "en6-u5-04",
+   "q": "Where is Al Galala City?",
+   "options": [
+    "Near Alexandria",
+    "In Aswan",
+    "Near Ain Sokhna on the Al Galala Plateau",
+    "In Fayoum"
+   ],
+   "answer": 2,
+   "explain": "الجلالة قريبة من العين السخنة على هضبة الجلالة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٣ (A Dream Comes True: Al Galala City)"
+  },
+  {
+   "id": "en6-u5-05",
+   "q": "When was the national plan that Al Galala is part of devised?",
+   "options": [
+    "2005",
+    "2020",
+    "2019",
+    "2015"
+   ],
+   "answer": 3,
+   "explain": "الخطة القومية اتعملت سنة ٢٠١٥.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٤ (A Dream Comes True: Al Galala City)"
+  },
+  {
+   "id": "en6-u5-06",
+   "q": "Why was Al Galala built?",
+   "options": [
+    "To make a big factory",
+    "To reduce crowding in cities",
+    "To plant more trees",
+    "To build a new airport"
+   ],
+   "answer": 1,
+   "explain": "المدينة اتبنت لتقليل الزحمة في المدن.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٤ (A Dream Comes True: Al Galala City)"
+  },
+  {
+   "id": "en6-u5-07",
+   "q": "The past simple is used for ...... .",
+   "options": [
+    "finished actions in the past",
+    "future plans",
+    "actions happening now",
+    "habits only"
+   ],
+   "answer": 0,
+   "explain": "الماضي البسيط لأحداث خلصت في الماضي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٤ (Past Simple)"
+  },
+  {
+   "id": "en6-u5-08",
+   "q": "She ...... a cake yesterday.",
+   "options": [
+    "bakes",
+    "baked",
+    "will bake",
+    "is baking"
+   ],
+   "answer": 1,
+   "explain": "مع yesterday بنستخدم الماضي: baked.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٤ (Past Simple)"
+  },
+  {
+   "id": "en6-u5-09",
+   "q": "The past simple of \"cry\" is ...... .",
+   "options": [
+    "cried",
+    "crieded",
+    "cryed",
+    "crying"
+   ],
+   "answer": 0,
+   "explain": "الفعل المنتهي بحرف ساكن + y بيتحول لـied.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٤ (Past Simple: regular verbs)"
+  },
+  {
+   "id": "en6-u5-10",
+   "q": "The past simple of \"go\" is ...... .",
+   "options": [
+    "went",
+    "goed",
+    "going",
+    "gone"
+   ],
+   "answer": 0,
+   "explain": "go فعل شاذ، وماضيه went.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٤ (Past Simple: irregular verbs)"
+  },
+  {
+   "id": "en6-u5-11",
+   "q": "What did the old man show his sons?",
+   "options": [
+    "A new house",
+    "A broken cart",
+    "A bundle of sticks",
+    "A bag of gold"
+   ],
+   "answer": 2,
+   "explain": "الأب ورّى ولاده حزمة عصاية.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٥ (The Bundle of Sticks)"
+  },
+  {
+   "id": "en6-u5-12",
+   "q": "What is the moral of \"The Bundle of Sticks\"?",
+   "options": [
+    "Unity gives strength",
+    "Work alone is better",
+    "Old people are always right",
+    "Money is everything"
+   ],
+   "answer": 0,
+   "explain": "الحكمة: الاتحاد قوة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٦ (The Bundle of Sticks: moral)"
+  },
+  {
+   "id": "en6-u5-13",
+   "q": "Could the sons break the bundle of sticks?",
+   "options": [
+    "Yes, after a long time",
+    "Yes, easily",
+    "They did not try",
+    "No, they could not"
+   ],
+   "answer": 3,
+   "explain": "ماقدروش يكسرروا الحزمة، لكن كسروا العصايا لوحدها.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٦ (The Bundle of Sticks)"
+  },
+  {
+   "id": "en6-u5-14",
+   "q": "The -ed in \"liked\" is pronounced ...... .",
+   "options": [
+    "/ed/",
+    "/d/",
+    "/id/",
+    "/t/"
+   ],
+   "answer": 3,
+   "explain": "بعد الأصوات المهموسة زي k بننطق /t/.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٧ (Pronunciation of -ed endings)"
+  },
+  {
+   "id": "en6-u5-15",
+   "q": "The -ed in \"played\" is pronounced ...... .",
+   "options": [
+    "/t/",
+    "/ed/",
+    "/d/",
+    "/id/"
+   ],
+   "answer": 2,
+   "explain": "بعد الأصوات المجهورة والحروف المتحركة بننطق /d/.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٧ (Pronunciation of -ed endings)"
+  },
+  {
+   "id": "en6-u5-16",
+   "q": "Where is Benban Solar Park?",
+   "options": [
+    "In Alexandria",
+    "Near Aswan",
+    "In Sinai",
+    "Near Cairo"
+   ],
+   "answer": 1,
+   "explain": "بنبان قريبة من أسوان.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٨ (Egypt Goes Green: Benban Solar Park)"
+  },
+  {
+   "id": "en6-u5-17",
+   "q": "When was Benban Solar Park built?",
+   "options": [
+    "Between 2008 and 2009",
+    "In 2015",
+    "In 2020 only",
+    "Between 2018 and 2019"
+   ],
+   "answer": 3,
+   "explain": "اتبنت بين ٢٠١٨ و٢٠١٩.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٩ (Egypt Goes Green: Benban Solar Park)"
+  },
+  {
+   "id": "en6-u5-18",
+   "q": "How many solar panels does Benban have?",
+   "options": [
+    "About six hundred",
+    "More than six million",
+    "More than sixty million",
+    "About six thousand"
+   ],
+   "answer": 1,
+   "explain": "فيها أكتر من ٦ مليون لوح شمسي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٥، صفحة ٧٩ (Egypt Goes Green: Benban Solar Park)"
+  },
+  {
+   "id": "en6-u6-01",
+   "q": "What problem do Noor, Ahmed and Farida notice?",
+   "options": [
+    "A lost book",
+    "A noisy class",
+    "A dripping tap and a broken pipe",
+    "A broken window"
+   ],
+   "answer": 2,
+   "explain": "لاحظوا حنفية بتنقّط وماسورة مكسورة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٦ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-02",
+   "q": "What is the name of their project?",
+   "options": [
+    "Water Savers",
+    "Water Fighters",
+    "Save Energy",
+    "Green School"
+   ],
+   "answer": 0,
+   "explain": "اسم المشروع Water Savers.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٧ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-03",
+   "q": "What did the children make for their project?",
+   "options": [
+    "Posters and photos",
+    "A film",
+    "A new tap",
+    "A website only"
+   ],
+   "answer": 0,
+   "explain": "عملوا بوسترات وصور واتكلموا مع الناس.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٨ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-04",
+   "q": "What does \"precious\" mean?",
+   "options": [
+    "Very valuable",
+    "Very cheap",
+    "Very old",
+    "Very dirty"
+   ],
+   "answer": 0,
+   "explain": "precious = غالي ومهم جدًا، زي المياه.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٧ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-05",
+   "q": "What is a leak?",
+   "options": [
+    "A kind of tap",
+    "A full bucket",
+    "A dry pipe",
+    "A hole where water escapes"
+   ],
+   "answer": 3,
+   "explain": "leak = تسريب أو خرم بيخرج منه المية.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٧ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-06",
+   "q": "What did the children do to spread their idea?",
+   "options": [
+    "They kept it a secret",
+    "They stopped using water",
+    "They made posters and talked to people",
+    "They sold water"
+   ],
+   "answer": 2,
+   "explain": "نشروا الفكرة بالبوسترات والكلام مع الناس.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٨ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-07",
+   "q": "Who did the children talk to at school?",
+   "options": [
+    "A doctor",
+    "The bus driver",
+    "A tourist",
+    "Mr. Youssef"
+   ],
+   "answer": 3,
+   "explain": "اتكلموا مع مستر يوسف.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٩ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-08",
+   "q": "What problem did the children face at school?",
+   "options": [
+    "The teacher refused to help",
+    "The water stopped forever",
+    "They lost their posters",
+    "A classmate bullied them"
+   ],
+   "answer": 3,
+   "explain": "زميلهم كان بيتنمّر عليهم، وده تحدي في القصة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٩٠ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-09",
+   "q": "What are mini-challenges in the story?",
+   "options": [
+    "Water games",
+    "Small tasks the children had to solve",
+    "Big exams",
+    "New lessons"
+   ],
+   "answer": 1,
+   "explain": "تحديات صغيرة كانوا بيحلوها خطوة بخطوة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٩١ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-10",
+   "q": "What is the moral of the story?",
+   "options": [
+    "Only adults can help",
+    "Small actions can save precious water",
+    "Water is unlimited",
+    "Projects are difficult"
+   ],
+   "answer": 1,
+   "explain": "الحكمة إن الأفعال الصغيرة بتوفر مياه غالية.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٩٢ (Events and Moral)"
+  },
+  {
+   "id": "en6-u6-11",
+   "q": "Which word means a pipe that carries water?",
+   "options": [
+    "Puddle",
+    "Hose",
+    "Snap",
+    "Hallway"
+   ],
+   "answer": 1,
+   "explain": "hose = خرطوم أو ماسورة مرنة للمياه.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٤ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-12",
+   "q": "What does \"overflow\" mean?",
+   "options": [
+    "To flow over the top",
+    "To become empty",
+    "To become clean",
+    "To stop moving"
+   ],
+   "answer": 0,
+   "explain": "overflow = يفيض أو يزيد عن الحد.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٧ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-13",
+   "q": "What does \"cheerful\" describe?",
+   "options": [
+    "Someone angry",
+    "Someone happy and positive",
+    "Someone quiet",
+    "Someone tired"
+   ],
+   "answer": 1,
+   "explain": "cheerful = مبسوط ودمه خفيف.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٦ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-14",
+   "q": "What does \"curious\" mean?",
+   "options": [
+    "Being very slow",
+    "Not caring at all",
+    "Feeling afraid",
+    "Wanting to know more"
+   ],
+   "answer": 3,
+   "explain": "curious = عنده فضول يعرف أكتر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٦ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-15",
+   "q": "Which order of events is correct?",
+   "options": [
+    "They never talk to the teacher",
+    "They make posters, then see the leak",
+    "They talk to the teacher before seeing the leak",
+    "They see water leaking, talk to the teacher, then make posters"
+   ],
+   "answer": 3,
+   "explain": "الترتيب: يشوفوا التسريب، يتكلموا مع المدرسة، وبعدها بوسترات.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٨ (Events and Moral)"
+  },
+  {
+   "id": "en6-u6-16",
+   "q": "What does \"fix\" mean in the story?",
+   "options": [
+    "To break something",
+    "To hide something",
+    "To buy something",
+    "To repair something"
+   ],
+   "answer": 3,
+   "explain": "fix = يصلّح.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٨٩ (Story Vocabulary)"
+  },
+  {
+   "id": "en6-u6-17",
+   "q": "Why is water described as precious?",
+   "options": [
+    "Because it is cheap",
+    "Because we cannot live without it and it is limited",
+    "Because it rains a lot",
+    "Because it is easy to find"
+   ],
+   "answer": 1,
+   "explain": "المياه غالية لأنها محدودة ومفيش حياة من غيرها.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٩٠ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-u6-18",
+   "q": "What did the children do to solve their mini-challenges?",
+   "options": [
+    "They gave up",
+    "They changed the project",
+    "They worked together step by step",
+    "They asked their parents to finish"
+   ],
+   "answer": 2,
+   "explain": "حلوها بالشغل الجماعي خطوة بخطوة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — الوحدة ٦، صفحة ٩١ (The Water Savers: the Story)"
+  },
+  {
+   "id": "en6-rv-01",
+   "q": "Review 1 covers Units ...... .",
+   "options": [
+    "2 and 3 only",
+    "4, 5 and 6",
+    "1, 2 and 3",
+    "1 to 6"
+   ],
+   "answer": 2,
+   "explain": "مراجعة ١ للوحدات ١–٣، ومراجعة ٢ للوحدات ٤–٦.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٥٠ (Review 1: Units 1, 2 and 3)"
+  },
+  {
+   "id": "en6-rv-02",
+   "q": "Which grammar point belongs to Unit 1?",
+   "options": [
+    "Verbs that take s with he, she and it",
+    "Verbs after modal verbs",
+    "Verbs that take -ed",
+    "Verbs with -ing"
+   ],
+   "answer": 0,
+   "explain": "الوحدة ١ = المضارع البسيط.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٥٠ (Review 1)"
+  },
+  {
+   "id": "en6-rv-03",
+   "q": "Which grammar point belongs to Unit 2?",
+   "options": [
+    "Verbs that take s",
+    "Verbs after can",
+    "Verbs with -ed",
+    "Verbs with -ing after am, is and are"
+   ],
+   "answer": 3,
+   "explain": "الوحدة ٢ = المضارع المستمر.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٥٠ (Review 1)"
+  },
+  {
+   "id": "en6-rv-04",
+   "q": "Which grammar point belongs to Unit 3?",
+   "options": [
+    "The past simple",
+    "Must and mustn't",
+    "Can, can't and able to",
+    "The present continuous"
+   ],
+   "answer": 2,
+   "explain": "الوحدة ٣ = can وable to.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٥١ (Review 1)"
+  },
+  {
+   "id": "en6-rv-05",
+   "q": "Review 2 covers Units ...... .",
+   "options": [
+    "1 to 6",
+    "4, 5 and 6",
+    "1, 2 and 3",
+    "3 to 5"
+   ],
+   "answer": 1,
+   "explain": "مراجعة ٢ للوحدات ٤–٦.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٩٣ (Review 2: Units 4, 5 and 6)"
+  },
+  {
+   "id": "en6-rv-06",
+   "q": "Which grammar point belongs to Unit 4?",
+   "options": [
+    "Can and able to",
+    "The past simple",
+    "The present simple",
+    "Must, mustn't, should and shouldn't"
+   ],
+   "answer": 3,
+   "explain": "الوحدة ٤ = الأفعال الناقصة.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٩٤ (Review 2)"
+  },
+  {
+   "id": "en6-rv-07",
+   "q": "Which grammar point belongs to Unit 5?",
+   "options": [
+    "Verbs that take s",
+    "Verbs with -ing",
+    "Verbs after must",
+    "Verbs ending in -ed or irregular past forms"
+   ],
+   "answer": 3,
+   "explain": "الوحدة ٥ = الماضي البسيط.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٩٤ (Review 2)"
+  },
+  {
+   "id": "en6-rv-08",
+   "q": "What is the main idea of Unit 6?",
+   "options": [
+    "Jobs in the community",
+    "Saving water and working together",
+    "Ancient materials",
+    "Travelling abroad"
+   ],
+   "answer": 1,
+   "explain": "الوحدة ٦ عن توفير المياه والشغل الجماعي.",
+   "source": "كتاب الوزارة، الصف السادس الابتدائي — صفحة ٩٥ (Review 2)"
+  }
+ ]
+}

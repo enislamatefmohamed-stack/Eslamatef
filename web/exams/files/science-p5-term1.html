@@ -126,7 +126,6 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
 .pv-map.dense button { height: 32px; font-size: 11px; }
 .pv-map.dense::-webkit-scrollbar { width: 5px; }
 .pv-map.dense::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
-.pv-prompt, .pv-text, .pv-q-text, .pv-line span, .pv-why, .pv-src { text-align: start; }
 @media (max-width: 359px) { .pv-map { gap: 5px; } .pv-map button { height: 32px; font-size: 11px; } }
 @media (min-width: 768px) { .pv-map.dense { max-height: 168px; } }
 
@@ -248,7 +247,7 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
     var opts = q.options.map(function (o, oi) {
       return '<button type="button" data-pick="' + oi + '" class="pv-opt' + (S.answers[S.index] === oi ? ' on' : '') + '">' +
         '<span class="pv-letter">' + LETTERS[oi] + '</span>' +
-        '<span class="pv-text" dir="auto">' + esc(o) + '</span>' +
+        '<span class="pv-text">' + esc(o) + '</span>' +
         '<span class="pv-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>' +
         '</button>';
     }).join('');
@@ -265,7 +264,7 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
       '</div>' +
       '<div class="pv-qcard ' + S.dir + '">' +
         '<p class="pv-qnum">سؤال ' + (S.index + 1) + '</p>' +
-        '<h2 class="pv-prompt" dir="auto">' + esc(q.q) + '</h2>' +
+        '<h2 class="pv-prompt">' + esc(q.q) + '</h2>' +
         '<div class="pv-opts">' + opts + '</div>' +
       '</div>' +
       '<div class="pv-nav">' +
@@ -327,12 +326,13 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
       var picked = S.answers[i], ok = picked === q.answer;
       var state = ok ? 'ok' : picked === null ? 'skip' : 'bad';
       var label = ok ? 'صحيح' : picked === null ? 'مش مجاوب' : 'غلط';
-      var mine = ok ? '' : '<p class="pv-line bad"><b>إجابتك</b><span dir="auto">' + (picked === null ? 'مفيش إجابة' : esc(q.options[picked])) + '</span></p>';
+      var mine = ok ? '' : '<p class="pv-line bad"><b>إجابتك</b><span>' + (picked === null ? 'مفيش إجابة' : esc(q.options[picked])) + '</span></p>';
       return '<article class="pv-q ' + state + '">' +
         '<div class="pv-q-top"><span class="pv-q-n">' + (i + 1) + '</span><span class="pv-q-state">' + label + '</span></div>' +
-        '<p class="pv-q-text" dir="auto">' + esc(q.q) + '</p>' +
-        '<div class="pv-q-answers"><p class="pv-line ok"><b>الصح</b><span dir="auto">' + esc(q.options[q.answer]) + '</span></p>' + mine + '</div>' +
-        (q.explain ? '<div class="pv-why" dir="auto"><b>ليه؟</b>' + esc(q.explain) + '</div>' : '') +
+        '<p class="pv-q-text">' + esc(q.q) + '</p>' +
+        '<div class="pv-q-answers"><p class="pv-line ok"><b>الصح</b><span>' + esc(q.options[q.answer]) + '</span></p>' + mine + '</div>' +
+        (q.explain ? '<div class="pv-why"><b>ليه؟</b>' + esc(q.explain) + '</div>' : '') +
+        (q.source ? '<p class="pv-src">' + esc(q.source) + '</p>' : '') +
         '</article>';
     }).join('');
     return head + cards;

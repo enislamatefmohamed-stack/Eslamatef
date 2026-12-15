@@ -1,0 +1,1516 @@
+{
+ "subject": "اللغة الإنجليزية",
+ "grade": "الصف الخامس الابتدائي",
+ "term": 1,
+ "durationMinutes": 90,
+ "questions": [
+  {
+   "id": "en5-u1-01",
+   "q": "What do small fish in the Nile eat?",
+   "options": [
+    "Birds",
+    "Crocodiles",
+    "Water weeds",
+    "Insects only"
+   ],
+   "answer": 2,
+   "explain": "الأسماك الصغيرة بتاكل الحشائش المائية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٧ (Where Life Flows)"
+  },
+  {
+   "id": "en5-u1-02",
+   "q": "Which animal is the king of the Nile?",
+   "options": [
+    "The crocodile",
+    "The lizard",
+    "The owl",
+    "The camel"
+   ],
+   "answer": 0,
+   "explain": "التمساح أقوى كائن في سلسلة النيل.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٧ (Where Life Flows)"
+  },
+  {
+   "id": "en5-u1-03",
+   "q": "What do desert snakes eat?",
+   "options": [
+    "Rats and lizards",
+    "Camels",
+    "Plants only",
+    "Water weeds"
+   ],
+   "answer": 0,
+   "explain": "الثعابين بتاكل الفئران والبرص.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٠ (Food in the Hot Desert)"
+  },
+  {
+   "id": "en5-u1-04",
+   "q": "What do camels eat?",
+   "options": [
+    "Insects",
+    "Plants",
+    "Fish",
+    "Meat"
+   ],
+   "answer": 1,
+   "explain": "الجمال بتاكل نباتات الصحراء.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٨ (Food in the Hot Desert)"
+  },
+  {
+   "id": "en5-u1-05",
+   "q": "\"Always\" means ...... of the time.",
+   "options": [
+    "0%",
+    "20%",
+    "50%",
+    "100%"
+   ],
+   "answer": 3,
+   "explain": "always ١٠٠٪، sometimes ٥٠٪، rarely ٢٠٪، never ٠٪.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١١ (Adverbs of Frequency)"
+  },
+  {
+   "id": "en5-u1-06",
+   "q": "Where does the adverb of frequency go with a main verb?",
+   "options": [
+    "Before the subject",
+    "After the main verb",
+    "Before the main verb",
+    "At the end only"
+   ],
+   "answer": 2,
+   "explain": "مع الفعل العادي بنحط الظرف قبله.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١١ (Adverbs of Frequency)"
+  },
+  {
+   "id": "en5-u1-07",
+   "q": "Lions ...... sleep at night.",
+   "options": [
+    "are usually",
+    "usual",
+    "usually",
+    "usually are"
+   ],
+   "answer": 2,
+   "explain": "الظرف بيجي قبل الفعل العادي.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١ (Adverbs of Frequency)"
+  },
+  {
+   "id": "en5-u1-08",
+   "q": "In \"The Giving Tree\", how did Tom treat the tree at first?",
+   "options": [
+    "He cut it down",
+    "He gave it to his friend",
+    "He watered it every day",
+    "He was selfish and took without caring"
+   ],
+   "answer": 3,
+   "explain": "توم كان أناني في الأول، وبعدين بقى يهتم بالشجرة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٢ (The Giving Tree)"
+  },
+  {
+   "id": "en5-u1-09",
+   "q": "What is the moral of \"The Giving Tree\"?",
+   "options": [
+    "Never share anything",
+    "Care for those who give you",
+    "Money is important",
+    "Trees are useless"
+   ],
+   "answer": 1,
+   "explain": "الحكمة: اهتم باللي بيديك.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١ (The Giving Tree)"
+  },
+  {
+   "id": "en5-u1-10",
+   "q": "What are the parts of a tree mentioned in the story?",
+   "options": [
+    "Leaves and flowers only",
+    "Crown, trunk and branches",
+    "Roots and seeds only",
+    "Fruit and thorns"
+   ],
+   "answer": 1,
+   "explain": "من مفردات القصة: crown وtrunk وbranch.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٢ (The Giving Tree)"
+  },
+  {
+   "id": "en5-u1-11",
+   "q": "A consonant cluster is ...... .",
+   "options": [
+    "two vowels together",
+    "a silent letter",
+    "a long vowel",
+    "two or more consonant sounds together"
+   ],
+   "answer": 3,
+   "explain": "تجمع الحروف الساكنة زي str في strong.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٥ (Consonant Clusters)"
+  },
+  {
+   "id": "en5-u1-12",
+   "q": "Which word has a consonant cluster?",
+   "options": [
+    "Eat",
+    "An",
+    "Strong",
+    "I"
+   ],
+   "answer": 2,
+   "explain": "str في strong تجمع ساكن.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٠ (Consonant Clusters)"
+  },
+  {
+   "id": "en5-u1-13",
+   "q": "Which ingredients are used in koshari?",
+   "options": [
+    "Rice, fish and cheese",
+    "Rice, lentils, pasta and chickpeas",
+    "Bread, eggs and milk",
+    "Meat, potatoes and rice"
+   ],
+   "answer": 1,
+   "explain": "الكشري فيه رز وعدس ومكرونة وحمص.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٦ (Let's Make a Recipe)"
+  },
+  {
+   "id": "en5-u1-14",
+   "q": "Which sequence words are used in a recipe?",
+   "options": [
+    "First, Then, After that, Finally",
+    "If, unless",
+    "Because, so, but",
+    "Was, were"
+   ],
+   "answer": 0,
+   "explain": "كلمات الترتيب في الوصفة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٧ (Let's Make a Recipe)"
+  },
+  {
+   "id": "en5-u1-15",
+   "q": "What is a flyer?",
+   "options": [
+    "A sheet of paper that gives information about something",
+    "A story",
+    "A kind of recipe",
+    "A long book"
+   ],
+   "answer": 0,
+   "explain": "الـflyer ورقة إعلانية فيها عنوان وصورة ومعلومات.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٩ (A Flyer)"
+  },
+  {
+   "id": "en5-u1-16",
+   "q": "What is the main heading of a flyer?",
+   "options": [
+    "The address",
+    "The small title",
+    "The photo",
+    "The big title"
+   ],
+   "answer": 3,
+   "explain": "العنوان الرئيسي هو الكبير، والفرعي أصغر.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٩ (A Flyer)"
+  },
+  {
+   "id": "en5-u1-17",
+   "q": "What is a call to action in a flyer?",
+   "options": [
+    "A photo credit",
+    "A long story",
+    "A price list",
+    "An invitation to do something"
+   ],
+   "answer": 3,
+   "explain": "دعوة للعميل ياخد خطوة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٢١ (A Flyer)"
+  },
+  {
+   "id": "en5-u1-18",
+   "q": "Birds in the Nile eat ...... .",
+   "options": [
+    "plants only",
+    "small fish and insects",
+    "camels",
+    "crocodiles"
+   ],
+   "answer": 1,
+   "explain": "الطيور بتاكل الأسماك الصغيرة والحشرات.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٧ (Where Life Flows)"
+  },
+  {
+   "id": "en5-u2-01",
+   "q": "What does football do for the body?",
+   "options": [
+    "It makes the heart strong and helps muscles grow",
+    "It makes you stressed",
+    "It makes the lungs smaller",
+    "It stops you sleeping"
+   ],
+   "answer": 0,
+   "explain": "الكورة بتقوّي القلب والعضلات.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٥ (Fit, Fast, and Feeling Good)"
+  },
+  {
+   "id": "en5-u2-02",
+   "q": "Which sport makes the lungs stronger?",
+   "options": [
+    "Swimming",
+    "Playing video games",
+    "Watching TV",
+    "Sleeping"
+   ],
+   "answer": 0,
+   "explain": "العوم بيقوّي الرئتين.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٥ (Fit, Fast, and Feeling Good)"
+  },
+  {
+   "id": "en5-u2-03",
+   "q": "What did Adam do before he changed his life?",
+   "options": [
+    "He ran every morning",
+    "He watched TV all day and ate chips and burgers",
+    "He played football every day",
+    "He ate only fruit"
+   ],
+   "answer": 1,
+   "explain": "قبل التغيير كان بيتفرج على التلفزيون طول اليوم وياكل وجبات سريعة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Adam's Journey to a Healthier Life)"
+  },
+  {
+   "id": "en5-u2-04",
+   "q": "What does Adam do now?",
+   "options": [
+    "He stopped exercising",
+    "He plays football and eats fruit and vegetables",
+    "He still watches TV all day",
+    "He eats fast food only"
+   ],
+   "answer": 1,
+   "explain": "دلوقتي بيلعب كورة وياكل فواكه وخضار.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٦ (Adam's Journey to a Healthier Life)"
+  },
+  {
+   "id": "en5-u2-05",
+   "q": "We use \"an\" before ...... .",
+   "options": [
+    "an uncountable noun",
+    "a plural noun",
+    "a singular countable noun with a vowel sound",
+    "a verb"
+   ],
+   "answer": 2,
+   "explain": "an قبل كلمة مفرد بصوت متحرك.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Using a, an, some, any)"
+  },
+  {
+   "id": "en5-u2-06",
+   "q": "I have ...... apple in my bag.",
+   "options": [
+    "some",
+    "any",
+    "an",
+    "a"
+   ],
+   "answer": 2,
+   "explain": "apple بتبدأ بصوت متحرك.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Using a, an, some, any)"
+  },
+  {
+   "id": "en5-u2-07",
+   "q": "There isn't ...... milk in the fridge.",
+   "options": [
+    "some",
+    "a",
+    "an",
+    "any"
+   ],
+   "answer": 3,
+   "explain": "في النفي بنستخدم any.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢ (Using a, an, some, any)"
+  },
+  {
+   "id": "en5-u2-08",
+   "q": "I need ...... water.",
+   "options": [
+    "an",
+    "any",
+    "some",
+    "a"
+   ],
+   "answer": 2,
+   "explain": "في الإيجاب مع غير المعدود بنستخدم some.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Using a, an, some, any)"
+  },
+  {
+   "id": "en5-u2-09",
+   "q": "What does the heart do?",
+   "options": [
+    "It pumps blood to all parts of the body",
+    "It makes oxygen",
+    "It stores food",
+    "It cleans the lungs"
+   ],
+   "answer": 0,
+   "explain": "القلب بيضخ الدم لكل الجسم.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٠ (Heart and Blood)"
+  },
+  {
+   "id": "en5-u2-10",
+   "q": "What does blood carry?",
+   "options": [
+    "Air only",
+    "Oxygen and nutrients",
+    "Only water",
+    "Only sugar"
+   ],
+   "answer": 1,
+   "explain": "الدم بينقل الأكسجين والغذاء.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣١ (Heart and Blood)"
+  },
+  {
+   "id": "en5-u2-11",
+   "q": "How big is the heart about?",
+   "options": [
+    "As big as your head",
+    "As small as a coin",
+    "About the size of your fist",
+    "As big as your arm"
+   ],
+   "answer": 2,
+   "explain": "حجم القلب تقريبًا قد قبضة الإيد.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣١ (Heart and Blood)"
+  },
+  {
+   "id": "en5-u2-12",
+   "q": "What do doctors do?",
+   "options": [
+    "They cook healthy food",
+    "They drive ambulances only",
+    "They sell medicine only",
+    "They check patients and diagnose diseases"
+   ],
+   "answer": 3,
+   "explain": "الدكتور بيفحص ويشخّص المرض.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٣ (Healthcare Heroes)"
+  },
+  {
+   "id": "en5-u2-13",
+   "q": "What do paramedics do?",
+   "options": [
+    "They teach sport",
+    "They help people in emergencies",
+    "They give medicine in a shop",
+    "They check teeth"
+   ],
+   "answer": 1,
+   "explain": "المسعفين بيساعدوا في الطوارئ.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٤ (Healthcare Heroes)"
+  },
+  {
+   "id": "en5-u2-14",
+   "q": "What do pharmacists do?",
+   "options": [
+    "They perform operations",
+    "They give the correct medicine and advice",
+    "They clean hospitals",
+    "They drive ambulances"
+   ],
+   "answer": 1,
+   "explain": "الصيدلي بيدي الدوا الصح والنصيحة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٤ (Healthcare Heroes)"
+  },
+  {
+   "id": "en5-u2-15",
+   "q": "A syllable is ...... .",
+   "options": [
+    "a consonant letter",
+    "a word part with one vowel sound",
+    "a punctuation mark",
+    "a long word"
+   ],
+   "answer": 1,
+   "explain": "المقطع فيه صوت متحرك واحد.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٩ (Clap It Out! One-syllable words)"
+  },
+  {
+   "id": "en5-u2-16",
+   "q": "What makes a good poster?",
+   "options": [
+    "Small letters",
+    "No title",
+    "Long paragraphs only",
+    "A clear title, organized steps and photos"
+   ],
+   "answer": 3,
+   "explain": "البوستر الجيد فيه عنوان وخطوات وصور.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٧ (Writing and Posters)"
+  },
+  {
+   "id": "en5-u2-17",
+   "q": "Which of these is good for your mental health?",
+   "options": [
+    "Exercise and rest",
+    "Eating only chips",
+    "Never moving",
+    "Staying up all night"
+   ],
+   "answer": 0,
+   "explain": "الرياضة والراحة بيحسنوا الصحة النفسية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٥ (Fit, Fast, and Feeling Good)"
+  },
+  {
+   "id": "en5-u2-18",
+   "q": "What is a non-fiction text?",
+   "options": [
+    "A poem only",
+    "A text with true details",
+    "A made-up story",
+    "A shopping list"
+   ],
+   "answer": 1,
+   "explain": "non-fiction بيعرض معلومات حقيقية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢ (Writing and Posters)"
+  },
+  {
+   "id": "en5-u3-01",
+   "q": "What is a flood?",
+   "options": [
+    "No rain for a long time",
+    "A very strong wind",
+    "Too much water covering dry land",
+    "A fire in the forest"
+   ],
+   "answer": 2,
+   "explain": "الفيضان مياه زيادة تغطي أرض جافة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤١ (Extreme Weather)"
+  },
+  {
+   "id": "en5-u3-02",
+   "q": "What is a drought?",
+   "options": [
+    "No rain for a long time",
+    "Heavy rain",
+    "A strong earthquake",
+    "A snow storm"
+   ],
+   "answer": 0,
+   "explain": "الجفاف يعني مفيش مطر لفترة طويلة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣ (Extreme Weather)"
+  },
+  {
+   "id": "en5-u3-03",
+   "q": "What is a sandstorm?",
+   "options": [
+    "Strong winds carrying sand",
+    "A fire in the forest",
+    "Heavy rain",
+    "A very hot day"
+   ],
+   "answer": 0,
+   "explain": "العاصفة الرملية رياح قوية شايلة رمل.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤١ (Extreme Weather)"
+  },
+  {
+   "id": "en5-u3-04",
+   "q": "What problems do floods cause?",
+   "options": [
+    "They cover streets and damage houses",
+    "They bring clean water",
+    "They stop the wind",
+    "They help farmers grow crops"
+   ],
+   "answer": 0,
+   "explain": "الفيضان بيغطي الشوارع ويأذي البيوت.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٢ (When Nature Strikes!)"
+  },
+  {
+   "id": "en5-u3-05",
+   "q": "How do droughts affect farmers?",
+   "options": [
+    "They bring more water",
+    "They help them grow more",
+    "They stop them from growing crops",
+    "They have no effect"
+   ],
+   "answer": 2,
+   "explain": "الجفاف بيمنع الفلاحين من الزراعة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٢ (When Nature Strikes!)"
+  },
+  {
+   "id": "en5-u3-06",
+   "q": "The past simple of \"flood\" is ...... .",
+   "options": [
+    "flood",
+    "floods",
+    "flooded",
+    "flooding"
+   ],
+   "answer": 2,
+   "explain": "الفعل المنتظم بياخد ed في الماضي.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٦ (Past Simple)"
+  },
+  {
+   "id": "en5-u3-07",
+   "q": "The negative of the past simple is formed with ...... .",
+   "options": [
+    "didn't + infinitive",
+    "not + past form",
+    "wasn't + verb-ing",
+    "don't + infinitive"
+   ],
+   "answer": 0,
+   "explain": "النفي: didn't + المصدر.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٦ (Past Simple)"
+  },
+  {
+   "id": "en5-u3-08",
+   "q": "They ...... have modern tools in Ancient Egypt.",
+   "options": [
+    "aren't",
+    "didn't",
+    "wasn't",
+    "don't"
+   ],
+   "answer": 1,
+   "explain": "النفي في الماضي: didn't have.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٦ (Past Simple)"
+  },
+  {
+   "id": "en5-u3-09",
+   "q": "Why did the Nile flood every year in Ancient Egypt?",
+   "options": [
+    "It destroyed all the crops",
+    "It stopped the farmers working",
+    "It made the land salty",
+    "It brought rich soil for farming"
+   ],
+   "answer": 3,
+   "explain": "فيضان النيل كان بيجيب طمي غني للزراعة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٥ (The Weather in Ancient Egypt)"
+  },
+  {
+   "id": "en5-u3-10",
+   "q": "What did Ancient Egyptians build to control water?",
+   "options": [
+    "Canals and basins",
+    "Cars and roads",
+    "Factories",
+    "Hospitals"
+   ],
+   "answer": 0,
+   "explain": "عملوا ترع وأحواض للتحكم في المية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٥ (The Weather in Ancient Egypt)"
+  },
+  {
+   "id": "en5-u3-11",
+   "q": "What happened to the frogs' pond in \"The Two Frogs\"?",
+   "options": [
+    "It froze",
+    "It became bigger",
+    "It dried up in the hot summer",
+    "It turned into a river"
+   ],
+   "answer": 2,
+   "explain": "البركة نشفت في الصيف الحار.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٨ (The Two Frogs)"
+  },
+  {
+   "id": "en5-u3-12",
+   "q": "Why did the frogs not stay in the well?",
+   "options": [
+    "The well was too small",
+    "They thought about it first and chose wisely",
+    "They could not jump",
+    "The water was salty"
+   ],
+   "answer": 1,
+   "explain": "فكروا قبل القرار.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٩ (The Two Frogs)"
+  },
+  {
+   "id": "en5-u3-13",
+   "q": "What is the moral of \"The Two Frogs\"?",
+   "options": [
+    "Frogs cannot swim",
+    "Think before you act",
+    "Always jump fast",
+    "Wells are dangerous"
+   ],
+   "answer": 1,
+   "explain": "الحكمة: فكر قبل ما تتصرف.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٩ (The Two Frogs)"
+  },
+  {
+   "id": "en5-u3-14",
+   "q": "A vowel digraph is ...... .",
+   "options": [
+    "two vowels that make one sound",
+    "a silent letter",
+    "three letters with one sound",
+    "two consonants together"
+   ],
+   "answer": 0,
+   "explain": "حرفين متحركين بصوت واحد زي ea.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥٠ (Vowel Digraphs)"
+  },
+  {
+   "id": "en5-u3-15",
+   "q": "In the word \"boat\", which letters make one sound?",
+   "options": [
+    "ot",
+    "bo",
+    "at",
+    "oa"
+   ],
+   "answer": 3,
+   "explain": "oa بتعمل صوت o الطويل.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥٠ (Vowel Digraphs)"
+  },
+  {
+   "id": "en5-u3-16",
+   "q": "A fiction story is ...... .",
+   "options": [
+    "always true",
+    "made up from the imagination",
+    "a shopping list",
+    "a news report"
+   ],
+   "answer": 1,
+   "explain": "القصة الخيالية من خيال الكاتب.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥١ (Once Upon My Imagination)"
+  },
+  {
+   "id": "en5-u3-17",
+   "q": "What are the parts of a story?",
+   "options": [
+    "Title and price",
+    "Introduction and menu",
+    "Only the ending",
+    "Beginning, middle, climax and ending"
+   ],
+   "answer": 3,
+   "explain": "بداية وشخصيات، مشكلة، ذروة، نهاية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥٢ (Once Upon My Imagination)"
+  },
+  {
+   "id": "en5-u3-18",
+   "q": "Which of these is extreme weather?",
+   "options": [
+    "A sunny morning",
+    "A heat wave",
+    "A light wind",
+    "A cool evening"
+   ],
+   "answer": 1,
+   "explain": "الموجة الحارة من الطقس المتطرف.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٠ (Extreme Weather)"
+  },
+  {
+   "id": "en5-u4-01",
+   "q": "Where can you buy groceries in your community?",
+   "options": [
+    "The theme park",
+    "The supermarket",
+    "The club",
+    "The bakery only"
+   ],
+   "answer": 1,
+   "explain": "السوبر ماركت للبقالة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٠ (Places in Our Community)"
+  },
+  {
+   "id": "en5-u4-02",
+   "q": "What do people do at the club?",
+   "options": [
+    "Study medicine",
+    "Play sports and games",
+    "Watch a film only",
+    "Buy bread"
+   ],
+   "answer": 1,
+   "explain": "النادي للرياضة والألعاب.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤ (Places in Our Community)"
+  },
+  {
+   "id": "en5-u4-03",
+   "q": "What do people do at a theme park?",
+   "options": [
+    "Buy medicine",
+    "Post letters",
+    "Go on rides",
+    "Study"
+   ],
+   "answer": 2,
+   "explain": "مدينة الملاهي للألعاب.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦١ (Places in Our Community)"
+  },
+  {
+   "id": "en5-u4-04",
+   "q": "Which place is the busiest in the village?",
+   "options": [
+    "The field",
+    "The main square",
+    "The barn",
+    "The cottage"
+   ],
+   "answer": 1,
+   "explain": "الميدان الرئيسي أكتر مكان حيوية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٢ (Egyptian Villages)"
+  },
+  {
+   "id": "en5-u4-05",
+   "q": "Where do farmers keep animals in the village?",
+   "options": [
+    "In the field",
+    "In the community center",
+    "In the barn",
+    "In the square"
+   ],
+   "answer": 2,
+   "explain": "الحيوانات في الحظيرة (barn).",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٢ (Egyptian Villages)"
+  },
+  {
+   "id": "en5-u4-06",
+   "q": "We use \"at\" with ...... .",
+   "options": [
+    "months and years",
+    "clock times and mealtimes",
+    "days and dates",
+    "seasons only"
+   ],
+   "answer": 1,
+   "explain": "at مع الساعات، in مع الشهور، on مع الأيام.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"
+  },
+  {
+   "id": "en5-u4-07",
+   "q": "We meet ...... Friday.",
+   "options": [
+    "by",
+    "in",
+    "at",
+    "on"
+   ],
+   "answer": 3,
+   "explain": "مع الأيام بنستخدم on.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"
+  },
+  {
+   "id": "en5-u4-08",
+   "q": "The school starts ...... 8 o'clock.",
+   "options": [
+    "in",
+    "at",
+    "on",
+    "for"
+   ],
+   "answer": 1,
+   "explain": "مع الساعة بنستخدم at.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"
+  },
+  {
+   "id": "en5-u4-09",
+   "q": "We go to the beach ...... summer.",
+   "options": [
+    "in",
+    "on",
+    "to",
+    "at"
+   ],
+   "answer": 0,
+   "explain": "مع الفصول بنستخدم in.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"
+  },
+  {
+   "id": "en5-u4-10",
+   "q": "A trigraph is ...... .",
+   "options": [
+    "a silent letter",
+    "two vowels with one sound",
+    "three words together",
+    "three letters that make one sound"
+   ],
+   "answer": 3,
+   "explain": "٣ حروف بصوت واحد زي dge.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٨ (Trigraphs)"
+  },
+  {
+   "id": "en5-u4-11",
+   "q": "In the word \"bridge\", which letters make the /j/ sound?",
+   "options": [
+    "ge only",
+    "dge",
+    "id",
+    "bri"
+   ],
+   "answer": 1,
+   "explain": "dge بتنطق زي j.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٨ (Trigraphs)"
+  },
+  {
+   "id": "en5-u4-12",
+   "q": "Why is Egypt building new cities?",
+   "options": [
+    "To attract tourists only",
+    "To close old cities",
+    "To reduce crowding in Cairo",
+    "To build more farms"
+   ],
+   "answer": 2,
+   "explain": "المدن الجديدة لتقليل الزحمة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٩ (The New Administrative Capital)"
+  },
+  {
+   "id": "en5-u4-13",
+   "q": "How far is the New Administrative Capital from Cairo?",
+   "options": [
+    "About 100 km south",
+    "About 45 km east",
+    "About 45 km west",
+    "About 10 km north"
+   ],
+   "answer": 1,
+   "explain": "على بعد ٤٥ كم شرق القاهرة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٩ (The New Administrative Capital)"
+  },
+  {
+   "id": "en5-u4-14",
+   "q": "What kind of city is the New Administrative Capital?",
+   "options": [
+    "An old village",
+    "An industrial port",
+    "A smart city",
+    "A desert camp"
+   ],
+   "answer": 2,
+   "explain": "مدينة ذكية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٩ (The New Administrative Capital)"
+  },
+  {
+   "id": "en5-u4-15",
+   "q": "When multiplying 32 x 4, what do you do first?",
+   "options": [
+    "Multiply the tens first",
+    "Multiply the ones: 2 x 4",
+    "Divide by 4",
+    "Add 32 and 4"
+   ],
+   "answer": 1,
+   "explain": "نبدأ بالآحاد.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤ (Multiply It with Words!)"
+  },
+  {
+   "id": "en5-u4-16",
+   "q": "A first-person narrative uses ...... .",
+   "options": [
+    "it and them",
+    "I, me and my",
+    "he, she and they",
+    "you only"
+   ],
+   "answer": 1,
+   "explain": "الحكي بضمير المتكلم.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٠ (Writing and Research)"
+  },
+  {
+   "id": "en5-u4-17",
+   "q": "What is the first step of research?",
+   "options": [
+    "Print the pages",
+    "Write the final report",
+    "Pick a topic and ask a question",
+    "Draw a picture"
+   ],
+   "answer": 2,
+   "explain": "البحث بيبدأ بموضوع وسؤال.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤ (Writing and Research)"
+  },
+  {
+   "id": "en5-u4-18",
+   "q": "Which place serves meals?",
+   "options": [
+    "The restaurant",
+    "The club",
+    "The bakery",
+    "The supermarket"
+   ],
+   "answer": 0,
+   "explain": "المطعم بيقدم أكل.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٠ (Places in Our Community)"
+  },
+  {
+   "id": "en5-u5-01",
+   "q": "What are natural resources?",
+   "options": [
+    "Machines",
+    "Things from nature that people use",
+    "Things made in factories only",
+    "Things you buy in shops"
+   ],
+   "answer": 1,
+   "explain": "موارد من الطبيعة بنستخدمها.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٧ (Natural Resources)"
+  },
+  {
+   "id": "en5-u5-02",
+   "q": "What is the most important water resource in Egypt?",
+   "options": [
+    "The Nile",
+    "Lake Qarun",
+    "The Mediterranean",
+    "The Red Sea"
+   ],
+   "answer": 0,
+   "explain": "النيل أهم مورد مياه.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٦ (Treasures of Egypt)"
+  },
+  {
+   "id": "en5-u5-03",
+   "q": "Which crops grow on Egypt's fertile land?",
+   "options": [
+    "Only tea",
+    "Only rice",
+    "Cotton, wheat and fruit",
+    "Only dates"
+   ],
+   "answer": 2,
+   "explain": "قطن وقمح وفاكهة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٦ (Treasures of Egypt)"
+  },
+  {
+   "id": "en5-u5-04",
+   "q": "Which metal is used for electrical wires?",
+   "options": [
+    "Iron",
+    "Copper",
+    "Gold",
+    "Diamond"
+   ],
+   "answer": 1,
+   "explain": "النحاس للأسلاك الكهربائية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٧ (Metals and Minerals in Our World)"
+  },
+  {
+   "id": "en5-u5-05",
+   "q": "Which material is rare and valuable?",
+   "options": [
+    "Clay",
+    "Sand",
+    "Water",
+    "Diamond"
+   ],
+   "answer": 3,
+   "explain": "الألماس نادر وغالي.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٠ (Metals and Minerals in Our World)"
+  },
+  {
+   "id": "en5-u5-06",
+   "q": "What is gold used for?",
+   "options": [
+    "Cleaning water",
+    "Coins and jewellery",
+    "Building roads",
+    "Making glass"
+   ],
+   "answer": 1,
+   "explain": "الذهب للعملات والمجوهرات.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥ (Metals and Minerals in Our World)"
+  },
+  {
+   "id": "en5-u5-07",
+   "q": "The comparative of short adjectives is formed with ...... .",
+   "options": [
+    "as + adjective",
+    "more + adjective",
+    "the + -est",
+    "-er + than"
+   ],
+   "answer": 3,
+   "explain": "الصفة القصيرة بتاخد er + than.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"
+  },
+  {
+   "id": "en5-u5-08",
+   "q": "Gold is ...... than diamond.",
+   "options": [
+    "cheap",
+    "the cheapest",
+    "cheaper",
+    "more cheap"
+   ],
+   "answer": 2,
+   "explain": "cheap صفة قصيرة فبتاخد er.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"
+  },
+  {
+   "id": "en5-u5-09",
+   "q": "The comparative of \"happy\" is ...... .",
+   "options": [
+    "happiest",
+    "happyer",
+    "happier",
+    "more happy"
+   ],
+   "answer": 2,
+   "explain": "y بتتحول i ونضيف er.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"
+  },
+  {
+   "id": "en5-u5-10",
+   "q": "With long adjectives we use ...... .",
+   "options": [
+    "less + -est",
+    "the + -est",
+    "-er",
+    "more + adjective"
+   ],
+   "answer": 3,
+   "explain": "الصفات الطويلة بتاخد more.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"
+  },
+  {
+   "id": "en5-u5-11",
+   "q": "What happened to the big ship in \"The Little Digger\"?",
+   "options": [
+    "It lost its cargo",
+    "It got stuck in thick mud",
+    "It sank in the sea",
+    "It broke in half"
+   ],
+   "answer": 1,
+   "explain": "السفينة غرزت في الطين.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٣ (The Little Digger)"
+  },
+  {
+   "id": "en5-u5-12",
+   "q": "Who got the big ship out of the mud?",
+   "options": [
+    "A big crane",
+    "Another ship",
+    "A small machine that kept trying",
+    "The sailors"
+   ],
+   "answer": 2,
+   "explain": "الحفار الصغير ساعد.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٤ (The Little Digger)"
+  },
+  {
+   "id": "en5-u5-13",
+   "q": "What is the moral of \"The Little Digger\"?",
+   "options": [
+    "Never help others",
+    "Big machines are useless",
+    "Size does not matter; effort does",
+    "Ships should stay in port"
+   ],
+   "answer": 2,
+   "explain": "الحجم مش المهم، المهم الجهد.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٤ (The Little Digger)"
+  },
+  {
+   "id": "en5-u5-14",
+   "q": "What does the prefix \"dis-\" mean?",
+   "options": [
+    "Two",
+    "Wrongly",
+    "Again",
+    "Not"
+   ],
+   "answer": 3,
+   "explain": "dis- للنفي، bi- اتنين، mis- غلط.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٥ (Prefixes and Stress)"
+  },
+  {
+   "id": "en5-u5-15",
+   "q": "What does the prefix \"bi-\" mean?",
+   "options": [
+    "Wrongly",
+    "Before",
+    "Not",
+    "Two"
+   ],
+   "answer": 3,
+   "explain": "bi- معناها اتنين.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٥ (Prefixes and Stress)"
+  },
+  {
+   "id": "en5-u5-16",
+   "q": "What does the prefix \"mis-\" mean?",
+   "options": [
+    "Not",
+    "After",
+    "Wrongly",
+    "Two"
+   ],
+   "answer": 2,
+   "explain": "mis- معناها بشكل غلط.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٥ (Prefixes and Stress)"
+  },
+  {
+   "id": "en5-u5-17",
+   "q": "In an object-perspective narrative, who speaks?",
+   "options": [
+    "A teacher",
+    "The object itself, using I",
+    "A narrator outside the story",
+    "A reader"
+   ],
+   "answer": 1,
+   "explain": "الشيء نفسه بيتكلم بـI.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٧ (Who Am I? Object-Perspective Narratives)"
+  },
+  {
+   "id": "en5-u5-18",
+   "q": "What should you describe in an object narrative?",
+   "options": [
+    "The school timetable",
+    "How the object feels and what it does",
+    "The weather forecast",
+    "The writer's family"
+   ],
+   "answer": 1,
+   "explain": "بنوصف إحساس الشيء ووظيفته.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٧ (Who Am I? Object-Perspective Narratives)"
+  },
+  {
+   "id": "en5-u6-01",
+   "q": "What does \"native\" mean?",
+   "options": [
+    "Living in a city",
+    "Born or living in a place from the beginning",
+    "Travelling a lot",
+    "Coming from another country"
+   ],
+   "answer": 1,
+   "explain": "native = أصلي في المكان.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-02",
+   "q": "Who are the elders?",
+   "options": [
+    "The children",
+    "The teachers",
+    "The visitors",
+    "The older people in a tribe"
+   ],
+   "answer": 3,
+   "explain": "الكبار في القبيلة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-03",
+   "q": "What did Billie Wind love?",
+   "options": [
+    "Science",
+    "Painting",
+    "Singing",
+    "Cooking"
+   ],
+   "answer": 0,
+   "explain": "بيلي كانت بتحب العلم.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٤ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-04",
+   "q": "What did Billie not believe?",
+   "options": [
+    "That science is useful",
+    "That the swamp existed",
+    "That her family loved her",
+    "That the Earth could talk"
+   ],
+   "answer": 3,
+   "explain": "ماكانتش مصدقة إن الأرض بتتكلم.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٤ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-05",
+   "q": "Where did the elders send Billie?",
+   "options": [
+    "Into the Everglades alone",
+    "To her grandmother's house",
+    "To another school",
+    "To the city"
+   ],
+   "answer": 0,
+   "explain": "بعتوها للإيفرجليدز لوحدها.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٢ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-06",
+   "q": "How did Billie feel when she first arrived in the wild?",
+   "options": [
+    "Sleepy",
+    "Bored",
+    "Afraid",
+    "Angry"
+   ],
+   "answer": 2,
+   "explain": "كانت خايفة في الأول.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٦ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-07",
+   "q": "What did Billie learn during her days in the wild?",
+   "options": [
+    "That the Earth and nature can teach us",
+    "That the swamp is empty",
+    "That science is wrong",
+    "That she should not return"
+   ],
+   "answer": 0,
+   "explain": "اتعلمت إن الطبيعة بتعلّمنا.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٧ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-08",
+   "q": "What does \"survive\" mean?",
+   "options": [
+    "To stay alive in difficult conditions",
+    "To build a shelter",
+    "To hunt animals",
+    "To leave a place quickly"
+   ],
+   "answer": 0,
+   "explain": "survive = يفضل عايش في ظروف صعبة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-09",
+   "q": "What does \"shelter\" mean?",
+   "options": [
+    "A place that protects you",
+    "A group of birds",
+    "A path in the forest",
+    "A kind of animal"
+   ],
+   "answer": 0,
+   "explain": "shelter = مكان بيحميك.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٠ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-10",
+   "q": "What does \"the wild\" mean?",
+   "options": [
+    "A school garden",
+    "A city park",
+    "A natural place far from cities",
+    "A zoo"
+   ],
+   "answer": 2,
+   "explain": "the wild = الطبيعة البعيدة عن المدن.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-11",
+   "q": "What is the setting of the story?",
+   "options": [
+    "The Everglades",
+    "A small village in Sinai",
+    "Cairo",
+    "Alexandria"
+   ],
+   "answer": 0,
+   "explain": "مكان القصة الإيفرجليدز.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٢ (Characters and Events)"
+  },
+  {
+   "id": "en5-u6-12",
+   "q": "What is the correct order of events?",
+   "options": [
+    "She went to the Everglades before meeting the elders",
+    "She told the elders she did not believe, went to the Everglades, then learned from nature",
+    "She learned from nature before leaving home",
+    "She never went to the Everglades"
+   ],
+   "answer": 1,
+   "explain": "الترتيب: الشيوخ، الرحلة، التعلّم.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٣ (Characters and Events)"
+  },
+  {
+   "id": "en5-u6-13",
+   "q": "What does \"wisdom\" mean?",
+   "options": [
+    "Good judgement from experience",
+    "Fast movement",
+    "Great strength",
+    "Loud sound"
+   ],
+   "answer": 0,
+   "explain": "wisdom = حكمة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-14",
+   "q": "What does \"disappointed\" mean?",
+   "options": [
+    "Sad because something was not as good as hoped",
+    "Very excited",
+    "Very tired",
+    "Very angry"
+   ],
+   "answer": 0,
+   "explain": "disappointed = محبط.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-15",
+   "q": "What does \"tribe\" mean?",
+   "options": [
+    "A kind of animal",
+    "A group of people who share a culture",
+    "A type of boat",
+    "A large city"
+   ],
+   "answer": 1,
+   "explain": "tribe = قبيلة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-u6-16",
+   "q": "Why did the elders send Billie into the wild?",
+   "options": [
+    "To find gold",
+    "To punish her forever",
+    "To meet her friends",
+    "To learn that the Earth can teach her"
+   ],
+   "answer": 3,
+   "explain": "عشان تتعلم من الأرض.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٤ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-17",
+   "q": "What changed in Billie at the end of the story?",
+   "options": [
+    "She left her tribe",
+    "She began to respect the wisdom of the elders",
+    "She refused to return",
+    "She stopped loving science"
+   ],
+   "answer": 1,
+   "explain": "بقت تحترم حكمة الشيوخ.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٧ (Billie Wind: the Story)"
+  },
+  {
+   "id": "en5-u6-18",
+   "q": "What does \"struggle\" mean?",
+   "options": [
+    "To rest quietly",
+    "To win easily",
+    "To try hard in a difficult situation",
+    "To eat quickly"
+   ],
+   "answer": 2,
+   "explain": "struggle = يحاول بصعوبة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦ (Story Vocabulary)"
+  },
+  {
+   "id": "en5-rv-01",
+   "q": "Review 1 covers Units ...... .",
+   "options": [
+    "1, 2 and 3",
+    "2 and 3",
+    "1 to 6",
+    "4, 5 and 6"
+   ],
+   "answer": 0,
+   "explain": "مراجعة ١ للوحدات ١–٣.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٦ (Review 1: Units 1, 2 and 3)"
+  },
+  {
+   "id": "en5-rv-02",
+   "q": "Which grammar point belongs to Unit 1?",
+   "options": [
+    "Prepositions of time",
+    "Finished past events",
+    "Comparative adjectives",
+    "Adverbs of frequency"
+   ],
+   "answer": 3,
+   "explain": "الوحدة ١ = ظروف التكرار.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٣ (Review 1)"
+  },
+  {
+   "id": "en5-rv-03",
+   "q": "Which grammar point belongs to Unit 2?",
+   "options": [
+    "Prefixes",
+    "Finished past events",
+    "a, an, some and any",
+    "Adverbs of frequency"
+   ],
+   "answer": 2,
+   "explain": "الوحدة ٢ = a/an/some/any.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٣ (Review 1)"
+  },
+  {
+   "id": "en5-rv-04",
+   "q": "Which grammar point belongs to Unit 3?",
+   "options": [
+    "Talking about finished past events",
+    "a and an",
+    "Comparatives",
+    "Prepositions of time"
+   ],
+   "answer": 0,
+   "explain": "الوحدة ٣ = الماضي البسيط.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٧ (Review 1)"
+  },
+  {
+   "id": "en5-rv-05",
+   "q": "Review 2 covers Units ...... .",
+   "options": [
+    "4, 5 and 6",
+    "3 to 5",
+    "1 to 6",
+    "1, 2 and 3"
+   ],
+   "answer": 0,
+   "explain": "مراجعة ٢ للوحدات ٤–٦.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٥ (Review 2: Units 4, 5 and 6)"
+  },
+  {
+   "id": "en5-rv-06",
+   "q": "Which grammar point belongs to Unit 4?",
+   "options": [
+    "Adverbs of frequency",
+    "at, in and on for time",
+    "Comparatives",
+    "Prefixes"
+   ],
+   "answer": 1,
+   "explain": "الوحدة ٤ = حروف الجر الزمنية.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٥ (Review 2)"
+  },
+  {
+   "id": "en5-rv-07",
+   "q": "Which grammar point belongs to Unit 5?",
+   "options": [
+    "at, in and on",
+    "Comparing two things with -er and more",
+    "a, an and some",
+    "Finished past events"
+   ],
+   "answer": 1,
+   "explain": "الوحدة ٥ = صفات المقارنة.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٦ (Review 2)"
+  },
+  {
+   "id": "en5-rv-08",
+   "q": "What is the main idea of Unit 6?",
+   "options": [
+    "Places in the community",
+    "Healthy food",
+    "Respecting nature and the wisdom of elders",
+    "Saving energy"
+   ],
+   "answer": 2,
+   "explain": "الوحدة ٦ عن احترام الطبيعة وحكمة الكبار.",
+   "source": "كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٦ (Review 2)"
+  }
+ ]
+}

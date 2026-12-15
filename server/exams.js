@@ -97,6 +97,15 @@ const label = (e) => `${SUBJECTS[e.subject].name} — ${findGrade(e.grade).name}
 const gradeName = (slug) => (findGrade(slug) || {}).name || slug;
 const bankOf = (list) => list.reduce((a, e) => a + (Number(e.questions) || 0), 0);
 
+// Exams whose player and bank files are not in the repo yet (the academy Drive folder was deleted).
+// Their article stays readable; the start button is left out until the files are back, and the build
+// checks every other exam's files before it publishes.
+const NO_FILES = new Set([
+  'arabic-p3-term1', 'arabic-p4-term1', 'arabic-p5-term1', 'arabic-p6-term1',
+  'arabic-prep1-term1', 'arabic-prep2-term1', 'arabic-prep3-term1',
+  'social-studies-p6-term1', 'social-studies-prep1-term1', 'social-studies-prep2-term1', 'social-studies-prep3-term1',
+]);
+
 // Only grades that actually hold an exam are listed; an empty slot is never shown.
 const GRADES_WITH_EXAMS = GRADES.filter((g) => examsOf(g.slug).length);
 const TOTAL_QUESTIONS = bankOf(EXAMS);
@@ -173,8 +182,8 @@ ${chapters}
 <h2 class="h2">نصايح قبل ما تبدأ</h2>
 <div class="crd"><ul class="tips">${tips}</ul></div>
 </div>
-<div class="cta"><b>جاهز تبدأ؟</b><p>${e.perAttempt} سؤال في ${e.minutes} دقيقة من بنك ${e.questions} سؤال، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.</p>
-<a class="start" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a>
+<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${e.perAttempt} سؤال في ${e.minutes} دقيقة من بنك ${e.questions} سؤال، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.`}</p>
+${NO_FILES.has(e.file) ? '' : `<a class="start" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a>`}
 </div>
 <div class="sect btns"><a class="btn2 ol" href="/exams/${g.slug}">رجوع لمواد ${esc(g.name)}</a></div>
 </div>`;
@@ -225,6 +234,7 @@ module.exports = async function handler(req, res) {
 
 // The home page builds its exams block from the same data, so there is one source for it.
 module.exports.EXAMS = EXAMS;
+module.exports.NO_FILES = NO_FILES;
 module.exports.GRADES = GRADES;
 module.exports.SUBJECTS = SUBJECTS;
 module.exports.playUrl = playUrl;

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>امتحان إلكتروني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.pv { font-family: 'Cairo', system-ui, sans-serif; direction: rtl; text-align: right; color: #0F172A; -webkit-tap-highlight-color: transparent; }
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; }
+.pv button { font-family: inherit; cursor: pointer; }
+.pv-panel { max-width: 660px; margin: 0 auto; padding: 16px 14px max(18px, env(safe-area-inset-bottom)); }
+
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-id b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.pv-id span { display: block; font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-timer { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #64748B; letter-spacing: .02em; }
+.pv-ring { position: relative; display: grid; place-items: center; color: #0284C7; flex: none; }
+.pv-ring svg { position: absolute; inset: 0; }
+.pv-ring span { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: #0F172A; }
+
+.pv-progress { height: 3px; border-radius: 99px; background: #EDF1F6; margin: 16px 0 14px; overflow: hidden; }
+.pv-progress span { display: block; height: 100%; border-radius: 99px; background: #0284C7; transition: width .45s cubic-bezier(.22,.8,.24,1); }
+
+.pv-map-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.pv-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
+.pv-map button { height: 34px; border: 0; border-radius: 9px; background: #F1F5F9; color: #8A94A6; font-size: 11.5px; font-weight: 800; padding: 0; transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
+.pv-map button.done { background: #0284C7; color: #fff; }
+.pv-map button.now { outline: 2px solid #0284C7; outline-offset: 1px; color: #0284C7; }
+.pv-map button.done.now { color: #fff; }
+.pv-count { font-size: 11.5px; font-weight: 800; color: #8A94A6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pv-qcard { will-change: transform, opacity; }
+.pv-qcard.f { animation: pvInF .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qcard.b { animation: pvInB .32s cubic-bezier(.22,.8,.24,1) both; }
+.pv-qnum { font-size: 11.5px; font-weight: 800; color: #8A94A6; margin: 0 0 8px; letter-spacing: .02em; }
+.pv-prompt { font-size: 21px; font-weight: 700; line-height: 1.75; margin: 0 0 20px; letter-spacing: -.01em; }
+
+.pv-opts { display: grid; gap: 10px; }
+.pv-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; background: #fff; border: 1px solid #E7EDF4; border-radius: 14px; padding: 15px 14px; font-size: 16px; font-weight: 600; color: #1E293B; transition: transform .18s cubic-bezier(.22,.8,.24,1), border-color .18s, background .18s, box-shadow .22s, color .18s; }
+.pv-opt:active { transform: scale(.985); }
+.pv-opt.on { border-color: #0284C7; background: #F5FAFF; box-shadow: 0 8px 20px rgba(2, 132, 199, .12); transform: translateY(-1px); }
+.pv-letter { width: 28px; height: 28px; flex: none; border-radius: 9px; background: #F1F5F9; color: #8A94A6; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; transition: background .18s, color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-letter { background: #0284C7; color: #fff; transform: scale(1.06); }
+.pv-text { flex: 1; }
+.pv-check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid #E2E8F0; color: #fff; display: grid; place-items: center; transition: background .18s, border-color .18s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-check svg { opacity: 0; transform: scale(.6); transition: opacity .16s, transform .22s cubic-bezier(.22,1.4,.4,1); }
+.pv-opt.on .pv-check { background: #0284C7; border-color: #0284C7; }
+.pv-opt.on .pv-check svg { opacity: 1; transform: scale(1); }
+
+.pv-nav { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.pv-cta { flex: 1; height: 52px; border: 0; border-radius: 14px; background: #0284C7; color: #fff; font-size: 16px; font-weight: 800; transition: transform .16s, box-shadow .2s, filter .2s; }
+.pv-cta:active { transform: scale(.985); }
+.pv-ghost { flex: none; height: 52px; padding: 0 18px; border: 0; background: transparent; color: #64748B; font-size: 15px; font-weight: 700; border-radius: 14px; }
+.pv-ghost:disabled { opacity: .35; }
+.pv-end { display: block; margin: 14px auto 0; border: 0; background: none; color: #A3ABBA; font-size: 12.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+
+/* result */
+.pv-result { animation: pvIn .4s cubic-bezier(.22,.8,.24,1) both; padding-top: 8px; }
+.pv-result:not(.with-key) { min-height: calc(100dvh - 40px); display: flex; flex-direction: column; justify-content: center; padding-bottom: 18px; }
+.pv-score-cap { margin: 0 0 10px; text-align: center; font-size: 12.5px; font-weight: 800; color: #94A3B8; }
+.pv-score { position: relative; width: 168px; height: 168px; margin: 6px auto 0; display: grid; place-items: center; color: #0284C7; }
+.pv-score-ring { position: absolute; inset: 0; }
+.pv-score-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.22,.8,.24,1); }
+.pv-score-num { position: relative; text-align: center; }
+.pv-score-num b { display: block; font-size: 58px; font-weight: 900; line-height: 1; color: #0F172A; letter-spacing: -.02em; }
+.pv-score-num span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #8A94A6; }
+.pv-score-line { text-align: center; font-size: 13px; font-weight: 700; color: #8A94A6; margin: 12px 0 0; }
+.pv-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+.pv-chip { font-size: 11.5px; font-weight: 800; padding: 7px 12px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-chip.ok { background: #E7F8EE; color: #15803D; }
+.pv-chip.bad { background: #FDECEC; color: #B91C1C; }
+.pv-chip.skip { background: #F1F5F9; color: #64748B; }
+.pv-result .pv-cta { width: 100%; flex: 0 0 auto; height: 52px; }
+.pv-result .pv-ghost { display: block; width: 100%; margin-top: 6px; flex: 0 0 auto; height: 52px; }
+
+/* answer key */
+.pv-key-wrap { margin-top: 26px; animation: pvIn .35s cubic-bezier(.22,.8,.24,1) both; }
+.pv-key-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #E9EEF4; padding-bottom: 10px; margin-bottom: 14px; }
+.pv-key-head h3 { margin: 0; font-size: 16px; font-weight: 900; }
+.pv-key-head span { font-size: 11.5px; font-weight: 700; color: #8A94A6; }
+.pv-q { border: 1px solid #EDF1F6; border-radius: 16px; padding: 14px; margin-bottom: 10px; background: #fff; }
+.pv-q.ok { box-shadow: inset 3px 0 0 #16A34A; }
+.pv-q.bad { box-shadow: inset 3px 0 0 #E11D48; }
+.pv-q.skip { box-shadow: inset 3px 0 0 #CBD5E1; }
+.pv-q-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pv-q-n { width: 24px; height: 24px; border-radius: 8px; background: #F1F5F9; color: #475569; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; }
+.pv-q-state { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #F1F5F9; color: #64748B; }
+.pv-q.ok .pv-q-state { background: #E7F8EE; color: #15803D; }
+.pv-q.bad .pv-q-state { background: #FDECEC; color: #B91C1C; }
+.pv-q-text { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; line-height: 1.8; }
+.pv-q-answers { display: grid; gap: 6px; }
+.pv-line { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 13.5px; }
+.pv-line b { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+.pv-line.ok b { background: #E7F8EE; color: #15803D; }
+.pv-line.bad b { background: #FDECEC; color: #B91C1C; }
+.pv-line span { font-weight: 700; }
+.pv-why { margin-top: 10px; background: #F8FAFC; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.9; color: #334155; }
+.pv-why b { display: block; font-size: 10.5px; font-weight: 800; color: #8A94A6; margin-bottom: 2px; }
+.pv-src { margin: 8px 0 0; font-size: 10.5px; font-weight: 600; color: #A3ABBA; }
+
+@media (min-width: 768px) {
+    .pv-map { grid-template-columns: repeat(12, 1fr); }
+    .pv-prompt { font-size: 24px; }
+    .pv-opt { padding: 17px 16px; font-size: 16.5px; }
+    .pv-panel { padding-top: 22px; }
+}
+
+/* p1: check appears only when chosen */
+.pv-p1 .pv-check { visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s, background .18s, border-color .18s; }
+.pv-p1 .pv-opt.on .pv-check { visibility: visible; opacity: 1; }
+/* ---------- standalone shell ---------- */
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+.pv-boot { max-width: 520px; margin: 18vh auto 0; padding: 0 18px; text-align: center; font-family: 'Cairo', system-ui, sans-serif; direction: rtl; color: #0F172A; }
+.pv-boot h1 { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+.pv-boot p { font-size: 14px; line-height: 1.9; color: #64748B; margin: 0 0 10px; }
+.pv-boot code { font-family: ui-monospace, monospace; background: #F1F5F9; padding: 2px 6px; border-radius: 6px; font-size: 12.5px; direction: ltr; display: inline-block; }
+.pv-boot ol { text-align: right; font-size: 13.5px; line-height: 2; color: #475569; padding-inline-start: 18px; }
+
+/* ---------- variable question counts ---------- */
+.pv-map.dense { max-height: 122px; overflow-y: auto; padding: 2px; margin: -2px; scrollbar-width: thin; }
+.pv-map.dense button { height: 32px; font-size: 11px; }
+.pv-map.dense::-webkit-scrollbar { width: 5px; }
+.pv-map.dense::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+.pv-prompt, .pv-text, .pv-q-text, .pv-line span, .pv-why, .pv-src { text-align: start; }
+@media (max-width: 359px) { .pv-map { gap: 5px; } .pv-map button { height: 32px; font-size: 11px; } }
+@media (min-width: 768px) { .pv-map.dense { max-height: 168px; } }
+
+</style>
+</head>
+<body>
+<script id="bank-data">window.__BANK__ = {"subject":"اللغة الإنجليزية","grade":"الصف الخامس الابتدائي","term":1,"durationMinutes":90,"questions":[{"id":"en5-u1-01","q":"What do small fish in the Nile eat?","options":["Birds","Crocodiles","Water weeds","Insects only"],"answer":2,"explain":"الأسماك الصغيرة بتاكل الحشائش المائية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٧ (Where Life Flows)"},{"id":"en5-u1-02","q":"Which animal is the king of the Nile?","options":["The crocodile","The lizard","The owl","The camel"],"answer":0,"explain":"التمساح أقوى كائن في سلسلة النيل.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٧ (Where Life Flows)"},{"id":"en5-u1-03","q":"What do desert snakes eat?","options":["Rats and lizards","Camels","Plants only","Water weeds"],"answer":0,"explain":"الثعابين بتاكل الفئران والبرص.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٠ (Food in the Hot Desert)"},{"id":"en5-u1-04","q":"What do camels eat?","options":["Insects","Plants","Fish","Meat"],"answer":1,"explain":"الجمال بتاكل نباتات الصحراء.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٨ (Food in the Hot Desert)"},{"id":"en5-u1-05","q":"\"Always\" means ...... of the time.","options":["0%","20%","50%","100%"],"answer":3,"explain":"always ١٠٠٪، sometimes ٥٠٪، rarely ٢٠٪، never ٠٪.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١١ (Adverbs of Frequency)"},{"id":"en5-u1-06","q":"Where does the adverb of frequency go with a main verb?","options":["Before the subject","After the main verb","Before the main verb","At the end only"],"answer":2,"explain":"مع الفعل العادي بنحط الظرف قبله.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١١ (Adverbs of Frequency)"},{"id":"en5-u1-07","q":"Lions ...... sleep at night.","options":["are usually","usual","usually","usually are"],"answer":2,"explain":"الظرف بيجي قبل الفعل العادي.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١ (Adverbs of Frequency)"},{"id":"en5-u1-08","q":"In \"The Giving Tree\", how did Tom treat the tree at first?","options":["He cut it down","He gave it to his friend","He watered it every day","He was selfish and took without caring"],"answer":3,"explain":"توم كان أناني في الأول، وبعدين بقى يهتم بالشجرة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٢ (The Giving Tree)"},{"id":"en5-u1-09","q":"What is the moral of \"The Giving Tree\"?","options":["Never share anything","Care for those who give you","Money is important","Trees are useless"],"answer":1,"explain":"الحكمة: اهتم باللي بيديك.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١ (The Giving Tree)"},{"id":"en5-u1-10","q":"What are the parts of a tree mentioned in the story?","options":["Leaves and flowers only","Crown, trunk and branches","Roots and seeds only","Fruit and thorns"],"answer":1,"explain":"من مفردات القصة: crown وtrunk وbranch.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٢ (The Giving Tree)"},{"id":"en5-u1-11","q":"A consonant cluster is ...... .","options":["two vowels together","a silent letter","a long vowel","two or more consonant sounds together"],"answer":3,"explain":"تجمع الحروف الساكنة زي str في strong.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٥ (Consonant Clusters)"},{"id":"en5-u1-12","q":"Which word has a consonant cluster?","options":["Eat","An","Strong","I"],"answer":2,"explain":"str في strong تجمع ساكن.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٠ (Consonant Clusters)"},{"id":"en5-u1-13","q":"Which ingredients are used in koshari?","options":["Rice, fish and cheese","Rice, lentils, pasta and chickpeas","Bread, eggs and milk","Meat, potatoes and rice"],"answer":1,"explain":"الكشري فيه رز وعدس ومكرونة وحمص.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٦ (Let's Make a Recipe)"},{"id":"en5-u1-14","q":"Which sequence words are used in a recipe?","options":["First, Then, After that, Finally","If, unless","Because, so, but","Was, were"],"answer":0,"explain":"كلمات الترتيب في الوصفة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٧ (Let's Make a Recipe)"},{"id":"en5-u1-15","q":"What is a flyer?","options":["A sheet of paper that gives information about something","A story","A kind of recipe","A long book"],"answer":0,"explain":"الـflyer ورقة إعلانية فيها عنوان وصورة ومعلومات.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٩ (A Flyer)"},{"id":"en5-u1-16","q":"What is the main heading of a flyer?","options":["The address","The small title","The photo","The big title"],"answer":3,"explain":"العنوان الرئيسي هو الكبير، والفرعي أصغر.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ١٩ (A Flyer)"},{"id":"en5-u1-17","q":"What is a call to action in a flyer?","options":["A photo credit","A long story","A price list","An invitation to do something"],"answer":3,"explain":"دعوة للعميل ياخد خطوة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٢١ (A Flyer)"},{"id":"en5-u1-18","q":"Birds in the Nile eat ...... .","options":["plants only","small fish and insects","camels","crocodiles"],"answer":1,"explain":"الطيور بتاكل الأسماك الصغيرة والحشرات.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ١، صفحة ٧ (Where Life Flows)"},{"id":"en5-u2-01","q":"What does football do for the body?","options":["It makes the heart strong and helps muscles grow","It makes you stressed","It makes the lungs smaller","It stops you sleeping"],"answer":0,"explain":"الكورة بتقوّي القلب والعضلات.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٥ (Fit, Fast, and Feeling Good)"},{"id":"en5-u2-02","q":"Which sport makes the lungs stronger?","options":["Swimming","Playing video games","Watching TV","Sleeping"],"answer":0,"explain":"العوم بيقوّي الرئتين.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٥ (Fit, Fast, and Feeling Good)"},{"id":"en5-u2-03","q":"What did Adam do before he changed his life?","options":["He ran every morning","He watched TV all day and ate chips and burgers","He played football every day","He ate only fruit"],"answer":1,"explain":"قبل التغيير كان بيتفرج على التلفزيون طول اليوم وياكل وجبات سريعة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Adam's Journey to a Healthier Life)"},{"id":"en5-u2-04","q":"What does Adam do now?","options":["He stopped exercising","He plays football and eats fruit and vegetables","He still watches TV all day","He eats fast food only"],"answer":1,"explain":"دلوقتي بيلعب كورة وياكل فواكه وخضار.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٦ (Adam's Journey to a Healthier Life)"},{"id":"en5-u2-05","q":"We use \"an\" before ...... .","options":["an uncountable noun","a plural noun","a singular countable noun with a vowel sound","a verb"],"answer":2,"explain":"an قبل كلمة مفرد بصوت متحرك.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Using a, an, some, any)"},{"id":"en5-u2-06","q":"I have ...... apple in my bag.","options":["some","any","an","a"],"answer":2,"explain":"apple بتبدأ بصوت متحرك.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Using a, an, some, any)"},{"id":"en5-u2-07","q":"There isn't ...... milk in the fridge.","options":["some","a","an","any"],"answer":3,"explain":"في النفي بنستخدم any.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢ (Using a, an, some, any)"},{"id":"en5-u2-08","q":"I need ...... water.","options":["an","any","some","a"],"answer":2,"explain":"في الإيجاب مع غير المعدود بنستخدم some.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٧ (Using a, an, some, any)"},{"id":"en5-u2-09","q":"What does the heart do?","options":["It pumps blood to all parts of the body","It makes oxygen","It stores food","It cleans the lungs"],"answer":0,"explain":"القلب بيضخ الدم لكل الجسم.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٠ (Heart and Blood)"},{"id":"en5-u2-10","q":"What does blood carry?","options":["Air only","Oxygen and nutrients","Only water","Only sugar"],"answer":1,"explain":"الدم بينقل الأكسجين والغذاء.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣١ (Heart and Blood)"},{"id":"en5-u2-11","q":"How big is the heart about?","options":["As big as your head","As small as a coin","About the size of your fist","As big as your arm"],"answer":2,"explain":"حجم القلب تقريبًا قد قبضة الإيد.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣١ (Heart and Blood)"},{"id":"en5-u2-12","q":"What do doctors do?","options":["They cook healthy food","They drive ambulances only","They sell medicine only","They check patients and diagnose diseases"],"answer":3,"explain":"الدكتور بيفحص ويشخّص المرض.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٣ (Healthcare Heroes)"},{"id":"en5-u2-13","q":"What do paramedics do?","options":["They teach sport","They help people in emergencies","They give medicine in a shop","They check teeth"],"answer":1,"explain":"المسعفين بيساعدوا في الطوارئ.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٤ (Healthcare Heroes)"},{"id":"en5-u2-14","q":"What do pharmacists do?","options":["They perform operations","They give the correct medicine and advice","They clean hospitals","They drive ambulances"],"answer":1,"explain":"الصيدلي بيدي الدوا الصح والنصيحة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٤ (Healthcare Heroes)"},{"id":"en5-u2-15","q":"A syllable is ...... .","options":["a consonant letter","a word part with one vowel sound","a punctuation mark","a long word"],"answer":1,"explain":"المقطع فيه صوت متحرك واحد.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٩ (Clap It Out! One-syllable words)"},{"id":"en5-u2-16","q":"What makes a good poster?","options":["Small letters","No title","Long paragraphs only","A clear title, organized steps and photos"],"answer":3,"explain":"البوستر الجيد فيه عنوان وخطوات وصور.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٣٧ (Writing and Posters)"},{"id":"en5-u2-17","q":"Which of these is good for your mental health?","options":["Exercise and rest","Eating only chips","Never moving","Staying up all night"],"answer":0,"explain":"الرياضة والراحة بيحسنوا الصحة النفسية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢، صفحة ٢٥ (Fit, Fast, and Feeling Good)"},{"id":"en5-u2-18","q":"What is a non-fiction text?","options":["A poem only","A text with true details","A made-up story","A shopping list"],"answer":1,"explain":"non-fiction بيعرض معلومات حقيقية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٢ (Writing and Posters)"},{"id":"en5-u3-01","q":"What is a flood?","options":["No rain for a long time","A very strong wind","Too much water covering dry land","A fire in the forest"],"answer":2,"explain":"الفيضان مياه زيادة تغطي أرض جافة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤١ (Extreme Weather)"},{"id":"en5-u3-02","q":"What is a drought?","options":["No rain for a long time","Heavy rain","A strong earthquake","A snow storm"],"answer":0,"explain":"الجفاف يعني مفيش مطر لفترة طويلة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣ (Extreme Weather)"},{"id":"en5-u3-03","q":"What is a sandstorm?","options":["Strong winds carrying sand","A fire in the forest","Heavy rain","A very hot day"],"answer":0,"explain":"العاصفة الرملية رياح قوية شايلة رمل.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤١ (Extreme Weather)"},{"id":"en5-u3-04","q":"What problems do floods cause?","options":["They cover streets and damage houses","They bring clean water","They stop the wind","They help farmers grow crops"],"answer":0,"explain":"الفيضان بيغطي الشوارع ويأذي البيوت.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٢ (When Nature Strikes!)"},{"id":"en5-u3-05","q":"How do droughts affect farmers?","options":["They bring more water","They help them grow more","They stop them from growing crops","They have no effect"],"answer":2,"explain":"الجفاف بيمنع الفلاحين من الزراعة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٢ (When Nature Strikes!)"},{"id":"en5-u3-06","q":"The past simple of \"flood\" is ...... .","options":["flood","floods","flooded","flooding"],"answer":2,"explain":"الفعل المنتظم بياخد ed في الماضي.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٦ (Past Simple)"},{"id":"en5-u3-07","q":"The negative of the past simple is formed with ...... .","options":["didn't + infinitive","not + past form","wasn't + verb-ing","don't + infinitive"],"answer":0,"explain":"النفي: didn't + المصدر.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٦ (Past Simple)"},{"id":"en5-u3-08","q":"They ...... have modern tools in Ancient Egypt.","options":["aren't","didn't","wasn't","don't"],"answer":1,"explain":"النفي في الماضي: didn't have.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٦ (Past Simple)"},{"id":"en5-u3-09","q":"Why did the Nile flood every year in Ancient Egypt?","options":["It destroyed all the crops","It stopped the farmers working","It made the land salty","It brought rich soil for farming"],"answer":3,"explain":"فيضان النيل كان بيجيب طمي غني للزراعة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٥ (The Weather in Ancient Egypt)"},{"id":"en5-u3-10","q":"What did Ancient Egyptians build to control water?","options":["Canals and basins","Cars and roads","Factories","Hospitals"],"answer":0,"explain":"عملوا ترع وأحواض للتحكم في المية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٥ (The Weather in Ancient Egypt)"},{"id":"en5-u3-11","q":"What happened to the frogs' pond in \"The Two Frogs\"?","options":["It froze","It became bigger","It dried up in the hot summer","It turned into a river"],"answer":2,"explain":"البركة نشفت في الصيف الحار.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٨ (The Two Frogs)"},{"id":"en5-u3-12","q":"Why did the frogs not stay in the well?","options":["The well was too small","They thought about it first and chose wisely","They could not jump","The water was salty"],"answer":1,"explain":"فكروا قبل القرار.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٩ (The Two Frogs)"},{"id":"en5-u3-13","q":"What is the moral of \"The Two Frogs\"?","options":["Frogs cannot swim","Think before you act","Always jump fast","Wells are dangerous"],"answer":1,"explain":"الحكمة: فكر قبل ما تتصرف.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٩ (The Two Frogs)"},{"id":"en5-u3-14","q":"A vowel digraph is ...... .","options":["two vowels that make one sound","a silent letter","three letters with one sound","two consonants together"],"answer":0,"explain":"حرفين متحركين بصوت واحد زي ea.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥٠ (Vowel Digraphs)"},{"id":"en5-u3-15","q":"In the word \"boat\", which letters make one sound?","options":["ot","bo","at","oa"],"answer":3,"explain":"oa بتعمل صوت o الطويل.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥٠ (Vowel Digraphs)"},{"id":"en5-u3-16","q":"A fiction story is ...... .","options":["always true","made up from the imagination","a shopping list","a news report"],"answer":1,"explain":"القصة الخيالية من خيال الكاتب.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥١ (Once Upon My Imagination)"},{"id":"en5-u3-17","q":"What are the parts of a story?","options":["Title and price","Introduction and menu","Only the ending","Beginning, middle, climax and ending"],"answer":3,"explain":"بداية وشخصيات، مشكلة، ذروة، نهاية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٥٢ (Once Upon My Imagination)"},{"id":"en5-u3-18","q":"Which of these is extreme weather?","options":["A sunny morning","A heat wave","A light wind","A cool evening"],"answer":1,"explain":"الموجة الحارة من الطقس المتطرف.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٣، صفحة ٤٠ (Extreme Weather)"},{"id":"en5-u4-01","q":"Where can you buy groceries in your community?","options":["The theme park","The supermarket","The club","The bakery only"],"answer":1,"explain":"السوبر ماركت للبقالة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٠ (Places in Our Community)"},{"id":"en5-u4-02","q":"What do people do at the club?","options":["Study medicine","Play sports and games","Watch a film only","Buy bread"],"answer":1,"explain":"النادي للرياضة والألعاب.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤ (Places in Our Community)"},{"id":"en5-u4-03","q":"What do people do at a theme park?","options":["Buy medicine","Post letters","Go on rides","Study"],"answer":2,"explain":"مدينة الملاهي للألعاب.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦١ (Places in Our Community)"},{"id":"en5-u4-04","q":"Which place is the busiest in the village?","options":["The field","The main square","The barn","The cottage"],"answer":1,"explain":"الميدان الرئيسي أكتر مكان حيوية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٢ (Egyptian Villages)"},{"id":"en5-u4-05","q":"Where do farmers keep animals in the village?","options":["In the field","In the community center","In the barn","In the square"],"answer":2,"explain":"الحيوانات في الحظيرة (barn).","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٢ (Egyptian Villages)"},{"id":"en5-u4-06","q":"We use \"at\" with ...... .","options":["months and years","clock times and mealtimes","days and dates","seasons only"],"answer":1,"explain":"at مع الساعات، in مع الشهور، on مع الأيام.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"},{"id":"en5-u4-07","q":"We meet ...... Friday.","options":["by","in","at","on"],"answer":3,"explain":"مع الأيام بنستخدم on.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"},{"id":"en5-u4-08","q":"The school starts ...... 8 o'clock.","options":["in","at","on","for"],"answer":1,"explain":"مع الساعة بنستخدم at.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"},{"id":"en5-u4-09","q":"We go to the beach ...... summer.","options":["in","on","to","at"],"answer":0,"explain":"مع الفصول بنستخدم in.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٦ (Prepositions of Time)"},{"id":"en5-u4-10","q":"A trigraph is ...... .","options":["a silent letter","two vowels with one sound","three words together","three letters that make one sound"],"answer":3,"explain":"٣ حروف بصوت واحد زي dge.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٨ (Trigraphs)"},{"id":"en5-u4-11","q":"In the word \"bridge\", which letters make the /j/ sound?","options":["ge only","dge","id","bri"],"answer":1,"explain":"dge بتنطق زي j.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٨ (Trigraphs)"},{"id":"en5-u4-12","q":"Why is Egypt building new cities?","options":["To attract tourists only","To close old cities","To reduce crowding in Cairo","To build more farms"],"answer":2,"explain":"المدن الجديدة لتقليل الزحمة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٩ (The New Administrative Capital)"},{"id":"en5-u4-13","q":"How far is the New Administrative Capital from Cairo?","options":["About 100 km south","About 45 km east","About 45 km west","About 10 km north"],"answer":1,"explain":"على بعد ٤٥ كم شرق القاهرة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٩ (The New Administrative Capital)"},{"id":"en5-u4-14","q":"What kind of city is the New Administrative Capital?","options":["An old village","An industrial port","A smart city","A desert camp"],"answer":2,"explain":"مدينة ذكية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٩ (The New Administrative Capital)"},{"id":"en5-u4-15","q":"When multiplying 32 x 4, what do you do first?","options":["Multiply the tens first","Multiply the ones: 2 x 4","Divide by 4","Add 32 and 4"],"answer":1,"explain":"نبدأ بالآحاد.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤ (Multiply It with Words!)"},{"id":"en5-u4-16","q":"A first-person narrative uses ...... .","options":["it and them","I, me and my","he, she and they","you only"],"answer":1,"explain":"الحكي بضمير المتكلم.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٠ (Writing and Research)"},{"id":"en5-u4-17","q":"What is the first step of research?","options":["Print the pages","Write the final report","Pick a topic and ask a question","Draw a picture"],"answer":2,"explain":"البحث بيبدأ بموضوع وسؤال.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤ (Writing and Research)"},{"id":"en5-u4-18","q":"Which place serves meals?","options":["The restaurant","The club","The bakery","The supermarket"],"answer":0,"explain":"المطعم بيقدم أكل.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٤، صفحة ٦٠ (Places in Our Community)"},{"id":"en5-u5-01","q":"What are natural resources?","options":["Machines","Things from nature that people use","Things made in factories only","Things you buy in shops"],"answer":1,"explain":"موارد من الطبيعة بنستخدمها.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٧ (Natural Resources)"},{"id":"en5-u5-02","q":"What is the most important water resource in Egypt?","options":["The Nile","Lake Qarun","The Mediterranean","The Red Sea"],"answer":0,"explain":"النيل أهم مورد مياه.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٦ (Treasures of Egypt)"},{"id":"en5-u5-03","q":"Which crops grow on Egypt's fertile land?","options":["Only tea","Only rice","Cotton, wheat and fruit","Only dates"],"answer":2,"explain":"قطن وقمح وفاكهة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٦ (Treasures of Egypt)"},{"id":"en5-u5-04","q":"Which metal is used for electrical wires?","options":["Iron","Copper","Gold","Diamond"],"answer":1,"explain":"النحاس للأسلاك الكهربائية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٧٧ (Metals and Minerals in Our World)"},{"id":"en5-u5-05","q":"Which material is rare and valuable?","options":["Clay","Sand","Water","Diamond"],"answer":3,"explain":"الألماس نادر وغالي.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٠ (Metals and Minerals in Our World)"},{"id":"en5-u5-06","q":"What is gold used for?","options":["Cleaning water","Coins and jewellery","Building roads","Making glass"],"answer":1,"explain":"الذهب للعملات والمجوهرات.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥ (Metals and Minerals in Our World)"},{"id":"en5-u5-07","q":"The comparative of short adjectives is formed with ...... .","options":["as + adjective","more + adjective","the + -est","-er + than"],"answer":3,"explain":"الصفة القصيرة بتاخد er + than.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"},{"id":"en5-u5-08","q":"Gold is ...... than diamond.","options":["cheap","the cheapest","cheaper","more cheap"],"answer":2,"explain":"cheap صفة قصيرة فبتاخد er.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"},{"id":"en5-u5-09","q":"The comparative of \"happy\" is ...... .","options":["happiest","happyer","happier","more happy"],"answer":2,"explain":"y بتتحول i ونضيف er.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"},{"id":"en5-u5-10","q":"With long adjectives we use ...... .","options":["less + -est","the + -est","-er","more + adjective"],"answer":3,"explain":"الصفات الطويلة بتاخد more.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٢ (Comparative Adjectives)"},{"id":"en5-u5-11","q":"What happened to the big ship in \"The Little Digger\"?","options":["It lost its cargo","It got stuck in thick mud","It sank in the sea","It broke in half"],"answer":1,"explain":"السفينة غرزت في الطين.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٣ (The Little Digger)"},{"id":"en5-u5-12","q":"Who got the big ship out of the mud?","options":["A big crane","Another ship","A small machine that kept trying","The sailors"],"answer":2,"explain":"الحفار الصغير ساعد.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٤ (The Little Digger)"},{"id":"en5-u5-13","q":"What is the moral of \"The Little Digger\"?","options":["Never help others","Big machines are useless","Size does not matter; effort does","Ships should stay in port"],"answer":2,"explain":"الحجم مش المهم، المهم الجهد.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٤ (The Little Digger)"},{"id":"en5-u5-14","q":"What does the prefix \"dis-\" mean?","options":["Two","Wrongly","Again","Not"],"answer":3,"explain":"dis- للنفي، bi- اتنين، mis- غلط.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٥ (Prefixes and Stress)"},{"id":"en5-u5-15","q":"What does the prefix \"bi-\" mean?","options":["Wrongly","Before","Not","Two"],"answer":3,"explain":"bi- معناها اتنين.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٥ (Prefixes and Stress)"},{"id":"en5-u5-16","q":"What does the prefix \"mis-\" mean?","options":["Not","After","Wrongly","Two"],"answer":2,"explain":"mis- معناها بشكل غلط.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٥ (Prefixes and Stress)"},{"id":"en5-u5-17","q":"In an object-perspective narrative, who speaks?","options":["A teacher","The object itself, using I","A narrator outside the story","A reader"],"answer":1,"explain":"الشيء نفسه بيتكلم بـI.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٧ (Who Am I? Object-Perspective Narratives)"},{"id":"en5-u5-18","q":"What should you describe in an object narrative?","options":["The school timetable","How the object feels and what it does","The weather forecast","The writer's family"],"answer":1,"explain":"بنوصف إحساس الشيء ووظيفته.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٥، صفحة ٨٧ (Who Am I? Object-Perspective Narratives)"},{"id":"en5-u6-01","q":"What does \"native\" mean?","options":["Living in a city","Born or living in a place from the beginning","Travelling a lot","Coming from another country"],"answer":1,"explain":"native = أصلي في المكان.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"},{"id":"en5-u6-02","q":"Who are the elders?","options":["The children","The teachers","The visitors","The older people in a tribe"],"answer":3,"explain":"الكبار في القبيلة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"},{"id":"en5-u6-03","q":"What did Billie Wind love?","options":["Science","Painting","Singing","Cooking"],"answer":0,"explain":"بيلي كانت بتحب العلم.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٤ (Billie Wind: the Story)"},{"id":"en5-u6-04","q":"What did Billie not believe?","options":["That science is useful","That the swamp existed","That her family loved her","That the Earth could talk"],"answer":3,"explain":"ماكانتش مصدقة إن الأرض بتتكلم.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٤ (Billie Wind: the Story)"},{"id":"en5-u6-05","q":"Where did the elders send Billie?","options":["Into the Everglades alone","To her grandmother's house","To another school","To the city"],"answer":0,"explain":"بعتوها للإيفرجليدز لوحدها.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٢ (Billie Wind: the Story)"},{"id":"en5-u6-06","q":"How did Billie feel when she first arrived in the wild?","options":["Sleepy","Bored","Afraid","Angry"],"answer":2,"explain":"كانت خايفة في الأول.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٦ (Billie Wind: the Story)"},{"id":"en5-u6-07","q":"What did Billie learn during her days in the wild?","options":["That the Earth and nature can teach us","That the swamp is empty","That science is wrong","That she should not return"],"answer":0,"explain":"اتعلمت إن الطبيعة بتعلّمنا.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٧ (Billie Wind: the Story)"},{"id":"en5-u6-08","q":"What does \"survive\" mean?","options":["To stay alive in difficult conditions","To build a shelter","To hunt animals","To leave a place quickly"],"answer":0,"explain":"survive = يفضل عايش في ظروف صعبة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"},{"id":"en5-u6-09","q":"What does \"shelter\" mean?","options":["A place that protects you","A group of birds","A path in the forest","A kind of animal"],"answer":0,"explain":"shelter = مكان بيحميك.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٠ (Story Vocabulary)"},{"id":"en5-u6-10","q":"What does \"the wild\" mean?","options":["A school garden","A city park","A natural place far from cities","A zoo"],"answer":2,"explain":"the wild = الطبيعة البعيدة عن المدن.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦ (Story Vocabulary)"},{"id":"en5-u6-11","q":"What is the setting of the story?","options":["The Everglades","A small village in Sinai","Cairo","Alexandria"],"answer":0,"explain":"مكان القصة الإيفرجليدز.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٢ (Characters and Events)"},{"id":"en5-u6-12","q":"What is the correct order of events?","options":["She went to the Everglades before meeting the elders","She told the elders she did not believe, went to the Everglades, then learned from nature","She learned from nature before leaving home","She never went to the Everglades"],"answer":1,"explain":"الترتيب: الشيوخ، الرحلة، التعلّم.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ١٠٣ (Characters and Events)"},{"id":"en5-u6-13","q":"What does \"wisdom\" mean?","options":["Good judgement from experience","Fast movement","Great strength","Loud sound"],"answer":0,"explain":"wisdom = حكمة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦ (Story Vocabulary)"},{"id":"en5-u6-14","q":"What does \"disappointed\" mean?","options":["Sad because something was not as good as hoped","Very excited","Very tired","Very angry"],"answer":0,"explain":"disappointed = محبط.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"},{"id":"en5-u6-15","q":"What does \"tribe\" mean?","options":["A kind of animal","A group of people who share a culture","A type of boat","A large city"],"answer":1,"explain":"tribe = قبيلة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٣ (Story Vocabulary)"},{"id":"en5-u6-16","q":"Why did the elders send Billie into the wild?","options":["To find gold","To punish her forever","To meet her friends","To learn that the Earth can teach her"],"answer":3,"explain":"عشان تتعلم من الأرض.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٤ (Billie Wind: the Story)"},{"id":"en5-u6-17","q":"What changed in Billie at the end of the story?","options":["She left her tribe","She began to respect the wisdom of the elders","She refused to return","She stopped loving science"],"answer":1,"explain":"بقت تحترم حكمة الشيوخ.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦، صفحة ٩٧ (Billie Wind: the Story)"},{"id":"en5-u6-18","q":"What does \"struggle\" mean?","options":["To rest quietly","To win easily","To try hard in a difficult situation","To eat quickly"],"answer":2,"explain":"struggle = يحاول بصعوبة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — الوحدة ٦ (Story Vocabulary)"},{"id":"en5-rv-01","q":"Review 1 covers Units ...... .","options":["1, 2 and 3","2 and 3","1 to 6","4, 5 and 6"],"answer":0,"explain":"مراجعة ١ للوحدات ١–٣.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٦ (Review 1: Units 1, 2 and 3)"},{"id":"en5-rv-02","q":"Which grammar point belongs to Unit 1?","options":["Prepositions of time","Finished past events","Comparative adjectives","Adverbs of frequency"],"answer":3,"explain":"الوحدة ١ = ظروف التكرار.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٣ (Review 1)"},{"id":"en5-rv-03","q":"Which grammar point belongs to Unit 2?","options":["Prefixes","Finished past events","a, an, some and any","Adverbs of frequency"],"answer":2,"explain":"الوحدة ٢ = a/an/some/any.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٣ (Review 1)"},{"id":"en5-rv-04","q":"Which grammar point belongs to Unit 3?","options":["Talking about finished past events","a and an","Comparatives","Prepositions of time"],"answer":0,"explain":"الوحدة ٣ = الماضي البسيط.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ٥٧ (Review 1)"},{"id":"en5-rv-05","q":"Review 2 covers Units ...... .","options":["4, 5 and 6","3 to 5","1 to 6","1, 2 and 3"],"answer":0,"explain":"مراجعة ٢ للوحدات ٤–٦.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٥ (Review 2: Units 4, 5 and 6)"},{"id":"en5-rv-06","q":"Which grammar point belongs to Unit 4?","options":["Adverbs of frequency","at, in and on for time","Comparatives","Prefixes"],"answer":1,"explain":"الوحدة ٤ = حروف الجر الزمنية.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٥ (Review 2)"},{"id":"en5-rv-07","q":"Which grammar point belongs to Unit 5?","options":["at, in and on","Comparing two things with -er and more","a, an and some","Finished past events"],"answer":1,"explain":"الوحدة ٥ = صفات المقارنة.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٦ (Review 2)"},{"id":"en5-rv-08","q":"What is the main idea of Unit 6?","options":["Places in the community","Healthy food","Respecting nature and the wisdom of elders","Saving energy"],"answer":2,"explain":"الوحدة ٦ عن احترام الطبيعة وحكمة الكبار.","source":"كتاب الوزارة، الصف الخامس الابتدائي — صفحة ١٠٦ (Review 2)"}]};</script>
+
+<div id="app" class="pv pv-p1">
+  <div class="pv-panel"><div class="pv-boot"><h1>بيتم تحميل الامتحان…</h1></div></div>
+</div>
+<noscript><div class="pv-boot"><h1>لازم تشغّل JavaScript</h1><p>الامتحان محتاج المتصفح يشغّل JavaScript.</p></div></noscript>
+<script>
+(function () {
+  'use strict';
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
+  var app = document.getElementById('app');
+  var bank = null, S = null, ticker = null;
+
+  function clock(s) { var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function boot(html) { app.innerHTML = '<div class="pv-panel">' + html + '</div>'; }
+
+  function loadBank() {
+    if (window.__BANK__) return Promise.resolve(window.__BANK__);
+    var name = new URLSearchParams(location.search).get('bank') || 'bank.json';
+    return fetch(name, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function normalise(raw) {
+    if (!raw || !Array.isArray(raw.questions) || !raw.questions.length) throw new Error('bank.json مفيهوش أسئلة');
+    var qs = raw.questions.map(function (q, i) {
+      return {
+        id: q.id == null ? i + 1 : q.id,
+        q: String(q.q || '').trim(),
+        options: (q.options || []).map(function (o) { return String(o); }),
+        answer: Number(q.answer),
+        explain: String(q.explain || ''),
+        source: String(q.source || '')
+      };
+    });
+    qs.forEach(function (q, i) {
+      if (!q.q) throw new Error('السؤال رقم ' + (i + 1) + ' نصه فاضي');
+      if (q.options.length !== 4) throw new Error('السؤال رقم ' + (i + 1) + ' لازم يكون ليه ٤ اختيارات');
+      if (!(q.answer >= 0 && q.answer <= 3)) throw new Error('السؤال رقم ' + (i + 1) + ': answer لازم يكون من 0 لـ 3');
+    });
+    var mins = Number(raw.durationMinutes);
+    return {
+      subject: String(raw.subject || 'امتحان'),
+      grade: String(raw.grade || ''),
+      term: String(raw.term || ''),
+      minutes: mins > 0 ? Math.round(mins) : 15,
+      questions: qs
+    };
+  }
+
+  function start(b) {
+    bank = b;
+    document.title = bank.subject + (bank.grade ? ' — ' + bank.grade : '');
+    S = { answers: bank.questions.map(function () { return null; }), index: 0, left: bank.minutes * 60, submitted: false, showKey: false, dir: 'f' };
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function answered() { return S.answers.filter(function (a) { return a !== null; }).length; }
+  function correctCount() {
+    return S.answers.reduce(function (sum, a, i) { return a === bank.questions[i].answer ? sum + 1 : sum; }, 0);
+  }
+  function used() { return bank.minutes * 60 - S.left; }
+
+  function go(i) {
+    S.dir = i >= S.index ? 'f' : 'b';
+    S.index = Math.max(0, Math.min(bank.questions.length - 1, i));
+    render();
+  }
+  function choose(oi) { S.answers[S.index] = oi; render(); }
+  function submit() {
+    if (S.submitted) return;
+    S.submitted = true;
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    render();
+  }
+  function restart() {
+    S.answers = bank.questions.map(function () { return null; });
+    S.index = 0; S.left = bank.minutes * 60; S.submitted = false; S.showKey = false;
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(function () {
+      if (!S || S.submitted) return;
+      S.left = S.left <= 1 ? 0 : S.left - 1;
+      if (S.left === 0) { submit(); return; }
+      var t = document.querySelector('.pv-timer');
+      if (t) t.textContent = clock(S.left);
+    }, 1000);
+    render();
+  }
+
+  function render() { if (S.submitted) renderResult(); else renderQuestion(); }
+
+  function renderQuestion() {
+    var q = bank.questions[S.index], total = bank.questions.length, dense = total > 30;
+    var map = bank.questions.map(function (item, i) {
+      var cls = (S.answers[i] !== null ? 'done' : '') + (i === S.index ? ' now' : '');
+      return '<button type="button" data-go="' + i + '" aria-label="سؤال ' + (i + 1) + '" class="' + cls.trim() + '">' + (i + 1) + '</button>';
+    }).join('');
+    var opts = q.options.map(function (o, oi) {
+      return '<button type="button" data-pick="' + oi + '" class="pv-opt' + (S.answers[S.index] === oi ? ' on' : '') + '">' +
+        '<span class="pv-letter">' + LETTERS[oi] + '</span>' +
+        '<span class="pv-text" dir="auto">' + esc(o) + '</span>' +
+        '<span class="pv-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>' +
+        '</button>';
+    }).join('');
+    var last = S.index === total - 1;
+    boot(
+      '<header class="pv-head">' +
+        '<div class="pv-id"><b>' + esc(bank.subject) + '</b><span>' + esc(bank.grade) + '</span></div>' +
+        '<div class="pv-timer">' + clock(S.left) + '</div>' +
+      '</header>' +
+      '<div class="pv-progress"><span style="width:' + ((answered() / total) * 100) + '%"></span></div>' +
+      '<div class="pv-map-row">' +
+        '<div class="pv-map' + (dense ? ' dense' : '') + '">' + map + '</div>' +
+        '<span class="pv-count">' + answered() + '/' + total + '</span>' +
+      '</div>' +
+      '<div class="pv-qcard ' + S.dir + '">' +
+        '<p class="pv-qnum">سؤال ' + (S.index + 1) + '</p>' +
+        '<h2 class="pv-prompt" dir="auto">' + esc(q.q) + '</h2>' +
+        '<div class="pv-opts">' + opts + '</div>' +
+      '</div>' +
+      '<div class="pv-nav">' +
+        '<button type="button" class="pv-ghost" data-go="' + (S.index - 1) + '"' + (S.index === 0 ? ' disabled' : '') + '>السابق</button>' +
+        (last
+          ? '<button type="button" class="pv-cta" data-submit="1">سلّم الامتحان</button>'
+          : '<button type="button" class="pv-cta" data-go="' + (S.index + 1) + '">التالي</button>') +
+      '</div>' +
+      (last ? '' : '<button type="button" class="pv-end" data-submit="1">إنهاء وتسليم الورقة</button>')
+    );
+    var now = document.querySelector('.pv-map button.now');
+    if (dense && now && now.scrollIntoView) now.scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderResult() {
+    var total = bank.questions.length, c = correctCount(), pct = Math.round((c / total) * 100);
+    var wrong = S.answers.filter(function (a, i) { return a !== null && a !== bank.questions[i].answer; }).length;
+    var skipped = S.answers.filter(function (a) { return a === null; }).length;
+    var size = 168, r = size / 2 - 8, circ = 2 * Math.PI * r;
+    boot(
+      '<div class="pv-result' + (S.showKey ? ' with-key' : '') + '">' +
+        '<p class="pv-score-cap">نتيجتك</p>' +
+        '<div class="pv-score">' +
+          '<svg class="pv-score-ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="9"/>' +
+            '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')" class="pv-score-arc"/>' +
+          '</svg>' +
+          '<div class="pv-score-num"><b>' + c + '</b><span>من ' + total + '</span></div>' +
+        '</div>' +
+        '<p class="pv-score-line">' + pct + '% · الوقت ' + clock(used()) + '</p>' +
+        '<div class="pv-chips">' +
+          '<span class="pv-chip ok">' + c + ' صح</span>' +
+          '<span class="pv-chip bad">' + wrong + ' غلط</span>' +
+          '<span class="pv-chip skip">' + skipped + ' مش مجاوب</span>' +
+        '</div>' +
+        '<button type="button" class="pv-cta" data-key="1">شوف الحلول</button>' +
+        '<button type="button" class="pv-ghost" data-restart="1">إعادة الامتحان</button>' +
+        (S.showKey ? '<div class="pv-key-wrap" id="key">' + keyHtml() + '</div>' : '') +
+      '</div>'
+    );
+    var arc = document.querySelector('.pv-score-arc');
+    if (arc) {
+      var finalOffset = String(circ - (circ * pct) / 100);
+      requestAnimationFrame(function () {
+        setTimeout(function () { arc.style.strokeDashoffset = finalOffset; }, 80);
+      });
+      setTimeout(function () { arc.style.transition = 'none'; arc.style.strokeDashoffset = finalOffset; }, 1400);
+    }
+    if (S.showKey) {
+      var k = document.getElementById('key');
+      if (k && k.scrollIntoView) setTimeout(function () { k.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    }
+  }
+
+  function keyHtml() {
+    var total = bank.questions.length;
+    var head = '<div class="pv-key-head"><h3>كشف الحلول</h3><span>' + correctCount() + ' صح من ' + total + '</span></div>';
+    var cards = bank.questions.map(function (q, i) {
+      var picked = S.answers[i], ok = picked === q.answer;
+      var state = ok ? 'ok' : picked === null ? 'skip' : 'bad';
+      var label = ok ? 'صحيح' : picked === null ? 'مش مجاوب' : 'غلط';
+      var mine = ok ? '' : '<p class="pv-line bad"><b>إجابتك</b><span dir="auto">' + (picked === null ? 'مفيش إجابة' : esc(q.options[picked])) + '</span></p>';
+      return '<article class="pv-q ' + state + '">' +
+        '<div class="pv-q-top"><span class="pv-q-n">' + (i + 1) + '</span><span class="pv-q-state">' + label + '</span></div>' +
+        '<p class="pv-q-text" dir="auto">' + esc(q.q) + '</p>' +
+        '<div class="pv-q-answers"><p class="pv-line ok"><b>الصح</b><span dir="auto">' + esc(q.options[q.answer]) + '</span></p>' + mine + '</div>' +
+        (q.explain ? '<div class="pv-why" dir="auto"><b>ليه؟</b>' + esc(q.explain) + '</div>' : '') +
+        (q.source ? '<p class="pv-src">' + esc(q.source) + '</p>' : '') +
+        '</article>';
+    }).join('');
+    return head + cards;
+  }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-pick],[data-submit],[data-key],[data-restart]');
+    if (!t || !S) return;
+    if (t.hasAttribute('data-go')) { go(Number(t.getAttribute('data-go'))); return; }
+    if (t.hasAttribute('data-pick')) { choose(Number(t.getAttribute('data-pick'))); return; }
+    if (t.hasAttribute('data-submit')) { submit(); return; }
+    if (t.hasAttribute('data-key')) { S.showKey = true; renderResult(); return; }
+    if (t.hasAttribute('data-restart')) { restart(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!S || S.submitted) return;
+    if (e.key === 'ArrowLeft') go(S.index + 1);
+    if (e.key === 'ArrowRight') go(S.index - 1);
+    if (['1', '2', '3', '4'].indexOf(e.key) !== -1) choose(Number(e.key) - 1);
+  });
+
+  loadBank().then(function (raw) { start(normalise(raw)); }).catch(function (err) {
+    boot('<h1>الامتحان مش قادر يقرأ bank.json</h1>' +
+      '<p>القالب بيقرأ بياناته من ملف <code>bank.json</code> جنبه. لو فتحت الملف مباشرة من الجهاز، المتصفح بيمنع القراءة لأسباب أمان.</p>' +
+      '<ol><li>شغّل <code>node build.mjs</code> وافتح الناتج <code>dist/exam.html</code> — ده ملف واحد فيه البيانات ويفتح بالدبل كليك.</li>' +
+      '<li>أو ارفع <code>exam.html</code> و<code>bank.json</code> مع بعض على أي استضافة.</li></ol>' +
+      '<p style="font-size:12px;color:#94A3B8">تفاصيل الخطأ: ' + esc(err && err.message) + '</p>');
+  });
+})();
+</script>
+</body>
+</html>

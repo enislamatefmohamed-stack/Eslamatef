@@ -18,8 +18,10 @@ cp -r web/. build/web/
 mkdir -p build/web/assets
 cp -r assets build/web/assets/
 
-# The exam players and their question banks live in the academy Drive folder. Copy them into the
-# deployment so /exams/files/<name> is a plain static file; the ids are in server/data/exams.json.
+# The exam players and their question banks are committed under web/exams/files/ (the academy Drive
+# folder they came from was deleted). Drive is asked only for a file the repo does not have, and a
+# download that fails or does not parse stops the build — an error page must never be published as
+# an exam.
 mkdir -p build/web/exams/files
 node -e '
 const rows = require("./server/data/exams.json").exams;
@@ -27,10 +29,43 @@ for (const e of rows) {
   if (e.drive && e.drive.html) console.log(e.drive.html + " " + e.file + ".html");
   if (e.drive && e.drive.json) console.log(e.drive.json + " " + e.file + ".json");
 }' | while read -r id name; do
-  curl -sSL --max-time 90 "https://drive.usercontent.google.com/download?id=$id&export=download" \
-    -o "build/web/exams/files/$name" || rm -f "build/web/exams/files/$name"
+  target="build/web/exams/files/$name"
+  if [ -s "$target" ]; then continue; fi
+  tmp="$(mktemp)"
+  if ! curl -fsSL --max-time 90 "https://drive.usercontent.google.com/download?id=$id&export=download" -o "$tmp"; then
+    rm -f "$tmp"; echo "ERROR: could not download $name from Drive"; exit 1
+  fi
+  case "$name" in
+    *.json) node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$tmp" || { rm -f "$tmp"; echo "ERROR: $name is not valid JSON"; exit 1; } ;;
+    *.html) grep -qi '<html' "$tmp" || { rm -f "$tmp"; echo "ERROR: $name is not an HTML page"; exit 1; } ;;
+  esac
+  mv "$tmp" "$target"
 done
 echo "exams copied: $(ls build/web/exams/files | wc -l)"
+
+# Nothing ships with an exam file missing or broken.
+node -e '
+const fs = require("fs");
+const ex = require("./server/exams");
+const skip = ex.NO_FILES || new Set();
+const need = ex.EXAMS.filter((e) => !skip.has(e.file));
+const missing = [], broken = [];
+for (const e of need) {
+  for (const k of ["html", "json"]) {
+    const p = "build/web/exams/files/" + e.file + "." + k;
+    if (!fs.existsSync(p) || fs.statSync(p).size < 2000) { missing.push(p); continue; }
+    const t = fs.readFileSync(p, "utf8");
+    if (k === "json") {
+      try { if (!(JSON.parse(t).questions || []).length) broken.push(p); } catch (_) { broken.push(p); }
+    } else if (!/<html/i.test(t.slice(0, 2000))) { broken.push(p); }
+  }
+}
+if (missing.length || broken.length) {
+  console.error("exam files missing:", missing, "broken:", broken);
+  process.exit(1);
+}
+console.log("exam files checked:", need.length * 2);
+'
 
 # Small WebP copies of the big card images. scripts/thumbs.js writes build/web/t/...
 node scripts/thumbs.js build/web || true
