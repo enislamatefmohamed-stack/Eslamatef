@@ -1,0 +1,33 @@
+name: live-site-check
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: wait for the deployment
+        if: github.event_name == 'push'
+        run: |
+          for i in $(seq 1 90); do
+            S=$(curl -fsS "https://eslamatef-sepia.vercel.app/deploy-info.json?cb=$i" | grep -o '"sha":"[0-9a-f]*"' | cut -d'"' -f4)
+            if [ "$S" = "$GITHUB_SHA" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "the new deployment did not go live"; exit 1
+      - run: node scripts/check-live.js --json live-report.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-report
+          path: live-report.json
