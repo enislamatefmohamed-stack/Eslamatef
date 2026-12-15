@@ -100,11 +100,8 @@ const bankOf = (list) => list.reduce((a, e) => a + (Number(e.questions) || 0), 0
 // Exams whose player and bank files are not in the repo yet (the academy Drive folder was deleted).
 // Their article stays readable; the start button is left out until the files are back, and the build
 // checks every other exam's files before it publishes.
-const NO_FILES = new Set([
-  'arabic-p3-term1', 'arabic-p4-term1', 'arabic-p5-term1', 'arabic-p6-term1',
-  'arabic-prep1-term1', 'arabic-prep2-term1', 'arabic-prep3-term1',
-  'social-studies-p6-term1', 'social-studies-prep1-term1', 'social-studies-prep2-term1', 'social-studies-prep3-term1',
-]);
+// Every exam bank and player is in the repo now, so nothing is withheld.
+const NO_FILES = new Set([]);
 
 // Only grades that actually hold an exam are listed; an empty slot is never shown.
 const GRADES_WITH_EXAMS = GRADES.filter((g) => examsOf(g.slug).length);
