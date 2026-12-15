@@ -16,12 +16,6 @@ html[data-theme=dark] .pill2.g{color:#34D399}
 .ctr{text-align:center}
 .h1{font-size:24px;font-weight:900;line-height:1.45;margin:14px 0 10px}
 .lead{max-width:660px;margin:0 auto;color:var(--mut);font-size:13.5px;line-height:1.9}
-/* the four real numbers of the section */
-.hstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px auto 0;max-width:520px}
-.hstats div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 6px;text-align:center}
-.hstats b{display:block;font-size:19px;font-weight:900;line-height:1.25}
-.hstats span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--mut)}
-@media(min-width:760px){.hstats{grid-template-columns:repeat(4,1fr);max-width:none}.hstats b{font-size:22px}}
 /* level 1: the grades */
 .gcards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
 @media(min-width:640px){.gcards{grid-template-columns:1fr 1fr}}
@@ -124,17 +118,9 @@ function indexBody() {
 <section class="wrap ctr" style="padding-bottom:0">
 <span class="pill2">اختبارات إلكترونية</span>
 <h1 class="h1">اختبارات الترم الأول — اختار صفك</h1>
-<p class="lead">اختبارات على منهج كتاب الوزارة، مقسومة صفوف ومواد. تدوس على الصف تختار المادة، والمادة بتفتح مقالها، ومن آخر المقال بتبدأ الاختبار.</p>
-<div class="hstats">
-<div><b>${fmt(GRADES_WITH_EXAMS.length)}</b><span>صفوف دراسية</span></div>
-<div><b>${fmt(Object.keys(SUBJECTS).length)}</b><span>مواد</span></div>
-<div><b>${fmt(EXAMS.length)}</b><span>اختبار جاهز</span></div>
-<div><b>${fmt(TOTAL_QUESTIONS)}</b><span>سؤال في البنوك</span></div>
-</div>
 </section>
 <div class="wrap" style="padding-top:0">
 <div class="gcards">${GRADES_WITH_EXAMS.map(gradeCard).join('')}</div>
-<div class="cta"><b>الأسئلة من كتاب الوزارة</b><p>كل سؤال مكتوب معاه مصدره في الكتاب، والتوضيح بالعربي عشان ترجع للمعلومة بسرعة. التصحيح وكشف الحلول بيظهروا أول ما تسلّم الورقة.</p></div>
 </div>`;
 }
 

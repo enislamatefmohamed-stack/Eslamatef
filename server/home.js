@@ -79,7 +79,7 @@ module.exports = async function handler(req, res) {
 #exams .hmx-b .ol2{border:1.6px solid var(--bd);color:var(--ink)}
 @media(min-width:900px){#exams .hmx{display:grid;grid-template-columns:repeat(${Math.min(EX.EXAMS.length, 3)},1fr)}}
 </style>
-${sectionHead('اختبارات إلكترونية', 'اختبر نفسك على منهج الترم الأول', 'اختبارات على منهج كتاب الوزارة، مقسومة صفوف ومواد: مؤقت، خريطة أسئلة، تصحيح تلقائي، وكشف حلول بتوضيح ومصدر لكل سؤال.')}
+<div class="tag">اختبارات إلكترونية</div><h2>اختبر نفسك على منهج الترم الأول</h2>
 <div class="hmx">${exTop}</div></section>
 ` : '';
 
