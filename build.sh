@@ -24,8 +24,10 @@ cp -r assets build/web/assets/
 # an exam.
 mkdir -p build/web/exams/files
 node -e '
-const rows = require("./server/data/exams.json").exams;
-for (const e of rows) {
+const ex = require("./server/exams");
+const skip = ex.NO_FILES || new Set();
+for (const e of ex.EXAMS) {
+  if (skip.has(e.file)) continue;
   if (e.drive && e.drive.html) console.log(e.drive.html + " " + e.file + ".html");
   if (e.drive && e.drive.json) console.log(e.drive.json + " " + e.file + ".json");
 }' | while read -r id name; do
