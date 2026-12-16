@@ -23,6 +23,15 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  function ar2(n) { return String(n == null ? 0 : n).replace(/[0-9]/g, function (x) { return ARD[+x]; }); }
+  var dfDay = new Intl.DateTimeFormat("ar-EG", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+  function fmtDay(iso) {
+    if (!iso) return "—";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if (!m) return String(iso);
+    return dfDay.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+  }
   var TZ = "Africa/Cairo";
   var df = new Intl.DateTimeFormat("ar-EG", { timeZone: TZ, day: "numeric", month: "long", year: "numeric" });
   var tf = new Intl.DateTimeFormat("ar-EG", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true });
@@ -55,8 +64,16 @@
       return { d: d.d, label: mask(d.label || ""), value: mask(d.value || ""), note: mask(d.note || ""), at: toDate(d.at) };
     });
     var occ = (data.occasions || []).map(function (o) {
-      return { t: mask(typeof o === "string" ? o : (o.t || o.title || "")), at: toDate(o && o.at), when: mask((o && o.when) || "") };
-    }).filter(function (o) { return o.t; });
+      if (typeof o === "string") return { name: mask(o) };
+      return {
+        date: o.date || "", name: mask(o.name || ""), headline: mask(o.headline || ""),
+        subline: mask(o.subline || ""), status: mask(o.status || ""), note: mask(o.note || ""),
+        audio: mask(o.reel_audio || ""), verified: o.verified_at || "",
+        img: o.images_original || 0, imgT: o.images_with_text || 0,
+        reels: o.reels_new_style || 0, reelsOld: o.reels_old_style_kept || 0
+      };
+    }).filter(function (o) { return o.name; });
+    var occMeta = data.occasionsMeta || null;
     return {
       id: id, owner: "adam",
       name: mask(data.name || a.name || id),
@@ -65,7 +82,7 @@
       dept: data.dept || a.dept || "",
       photo: data.photo || a.photo || "",
       summary: mask(data.summary || ""),
-      status: status, issues: issues, days: days, occasions: occ,
+      status: status, issues: issues, days: days, occasions: occ, occMeta: occMeta,
       drive: mask(data.drive || ""),
       links: (data.links || []).filter(function (l) { return l && l.u && l.ok === true; })
         .map(function (l) { return { t: mask(l.t || "درايف"), u: String(l.u), k: l.k || "" }; }),
@@ -104,7 +121,7 @@
     var a = byId[id] || {};
     return { id: id, owner: a.owner || "adam", name: a.name || id, label: a.label || "", role: a.role || "",
       dept: a.dept || "", photo: a.photo || "", summary: "", status: [], issues: [],
-      drive: "", links: [], days: [], occasions: [], updatedAt: null, sourceReadAt: null, hasData: false };
+      drive: "", links: [], days: [], occasions: [], occMeta: null, updatedAt: null, sourceReadAt: null, hasData: false };
   }
   function card(id) {
     var a = byId[id] || {};
@@ -230,13 +247,24 @@
     h += '<h2 style="margin-top:18px"><span class="dot ok"></span>سجل التحديث</h2><div class="log" id="log">' +
       '<div>بيتحمّل…</div></div></div>';
     h += '</div></div>';
-    h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ok"></span>المناسبات</h2>';
-    if (!(c.occasions || []).length) h += '<div class="empty">لسه مفيش مناسبات مسجلة في المستند.</div>';
-    else h += c.occasions.map(function (o) {
-      return '<div class="row"><div class="val plain">' + esc(o.t) + '</div>' +
-        (o.when ? '<div class="note">' + esc(o.when) + '</div>' : '') +
-        (o.at ? '<span class="chk">آخر تحديث: ' + dt(o.at) + '</span>' : '') + '</div>';
-    }).join("");
+    h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ok"></span>المناسبات';
+    if ((c.occasions || []).length) h += '<span class="cnt">' + ar2(c.occasions.length) + ' مناسبة</span>';
+    h += '</h2>';
+    if (!(c.occasions || []).length) {
+      h += '<div class="empty">لسه مفيش مناسبات مسجلة في المستند.</div>';
+    } else {
+      var m = c.occMeta || {};
+      h += '<div class="occmeta">' + (m.source_folder_name ? 'فولدر «' + esc(m.source_folder_name) + '» على درايف' : '') +
+        (m.verified_at ? ' · متحققة ' + esc(fmtDay(m.verified_at)) : '') +
+        (m.counts ? ' · ' + ar2(m.counts.drive_files_total || 0) + ' ملف' : '') + '</div>';
+      h += '<div class="occtable"><div class="occh"><span>التاريخ</span><span>المناسبة</span><span>الحالة</span><span>الملفات</span></div>' +
+        c.occasions.map(function (o) {
+          return '<div class="occr"><span class="d">' + esc(fmtDay(o.date)) + '</span>' +
+            '<span class="n">' + esc(o.name) + (o.headline ? '<i>' + esc(o.headline) + '</i>' : '') + '</span>' +
+            '<span class="s">' + esc(o.status || '—') + '</span>' +
+            '<span class="f">' + ar2(o.img) + ' صورة · ' + ar2(o.reels) + ' ريل</span></div>';
+        }).join('') + '</div>';
+    }
     h += '</div>';
     return h;
   }
