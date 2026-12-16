@@ -7,6 +7,7 @@
   var byId = {}; AG.forEach(function (a) { byId[a.id] = a; });
   var LIVE = { cards: {}, agentCards: {}, ready: { cards: false, agentCards: false }, err: {} };
   var CAN = false;
+  var SELD = null;
 
   /* ---------- helpers ---------- */
   var EMAIL = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
@@ -48,8 +49,14 @@
       else if (r.n) status.push({ k: "n", text: mask(r.n) });
     });
     var issues = (data.issues || []).map(function (r) {
-      return { t: mask(typeof r === "string" ? r : (r.t || r.text || "")), at: toDate(r && r.at) };
+      return { t: mask(typeof r === "string" ? r : (r.t || r.text || "")), n: mask((r && r.n) || ""), at: toDate(r && r.at) };
     }).filter(function (r) { return r.t; });
+    var days = (data.days || []).map(function (d) {
+      return { d: d.d, label: mask(d.label || ""), value: mask(d.value || ""), note: mask(d.note || ""), at: toDate(d.at) };
+    });
+    var occ = (data.occasions || []).map(function (o) {
+      return { t: mask(typeof o === "string" ? o : (o.t || o.title || "")), at: toDate(o && o.at), when: mask((o && o.when) || "") };
+    }).filter(function (o) { return o.t; });
     return {
       id: id, owner: "adam",
       name: mask(data.name || a.name || id),
@@ -58,7 +65,7 @@
       dept: data.dept || a.dept || "",
       photo: data.photo || a.photo || "",
       summary: mask(data.summary || ""),
-      status: status, issues: issues,
+      status: status, issues: issues, days: days, occasions: occ,
       drive: mask(data.drive || ""),
       links: (data.links || []).filter(function (l) { return l && l.u && l.ok === true; })
         .map(function (l) { return { t: mask(l.t || "درايف"), u: String(l.u), k: l.k || "" }; }),
@@ -86,7 +93,7 @@
       dept: data.dept || a.dept || "",
       photo: a.photo || "",
       summary: mask(data.notes || ""),
-      drive: "", links: [],
+      drive: "", links: [], days: [], occasions: [],
       status: status, issues: issues,
       updatedAt: toDate(data.lastUpdate) || toDate(data.updatedAt),
       sourceReadAt: null,
@@ -97,7 +104,7 @@
     var a = byId[id] || {};
     return { id: id, owner: a.owner || "adam", name: a.name || id, label: a.label || "", role: a.role || "",
       dept: a.dept || "", photo: a.photo || "", summary: "", status: [], issues: [],
-      drive: "", links: [], updatedAt: null, sourceReadAt: null, hasData: false };
+      drive: "", links: [], days: [], occasions: [], updatedAt: null, sourceReadAt: null, hasData: false };
   }
   function card(id) {
     var a = byId[id] || {};
@@ -160,6 +167,15 @@
   }
 
   function statusRows(c) {
+    if (SELD && c.days && c.days.length) {
+      var day = c.days.filter(function (x) { return x.d === SELD; })[0];
+      if (day) {
+        return '<div class="row"><div class="lab">' + esc(day.label) + '</div>' +
+          '<div class="val">' + esc(day.value || "—") + '</div>' +
+          (day.note ? '<div class="note">' + esc(day.note) + '</div>' : '') +
+          (day.at ? '<span class="chk">آخر تحديث: ' + dt(day.at) + '</span>' : '') + '</div>';
+      }
+    }
     if (!c.status.length) return '<div class="empty">' + (c.hasData ? 'الوكيل لسه ما كتبش بنود في كارته.' : 'لسه مفيش تحديث من الوكيل.') + '</div>';
     var h = "";
     c.status.forEach(function (r, ri) { r.__i = ri;
@@ -187,6 +203,14 @@
       (c.sourceReadAt ? 'آخر قراءة للمصدر: ' + dt(c.sourceReadAt) : (c.owner === "adam" ? "آخر قراءة للمصدر: —" : "مصدر آسر")) +
       '</div></div>';
     if (CAN) h += '<div class="ownbar"><span>إنت داخل كصاحب الصفحة — التعديلات بتتحفظ على طول.</span><button data-act="del-card">حذف الكارت بالكامل</button></div>';
+    if (c.days && c.days.length) {
+      var DAYNAMES = { sat: "السبت", sun: "الأحد", mon: "الاتنين", tue: "التلات", wed: "الأربع", thu: "الخميس", fri: "الجمعة" };
+      h += '<div class="daybar"><span class="dl">أيام الأسبوع</span>' +
+        c.days.map(function (dd) {
+          return '<button data-act="day" data-d="' + dd.d + '" class="' + (SELD === dd.d ? "on" : "") + '">' + esc(DAYNAMES[dd.d] || dd.label) + '</button>';
+        }).join("") +
+        '<button data-act="day" data-d="" class="all' + (!SELD ? " on" : "") + '">كل الأيام</button></div>';
+    }
     h += '<div class="cards2">';
     h += '<div class="panel"><h2><span class="dot ok"></span>كارت الحالة <span class="live" style="margin-inline-start:auto"><span class="pulse"></span>لايف</span>' +
       (CAN ? '<span class="ed2"><button data-act="add-status">+ صف</button><button data-act="add-head">+ عنوان</button></span>' : '') + '</h2>' +
@@ -199,12 +223,21 @@
     if (!c.issues.length) h += '<div class="empty">مفيش مشاكل مفتوحة.</div>';
     else c.issues.forEach(function (i, ii) { i.__i = ii;
       h += '<div class="iss"><span class="ic">!</span><div><div class="val plain">' + esc(i.t) + '</div>' +
+        (i.n ? '<div class="note">' + esc(i.n) + '</div>' : '') +
         (CAN ? '<span class="ed"><button data-act="ed-issue" data-i="' + i.__i + '">تعديل</button><button data-act="rm-issue" data-i="' + i.__i + '">حذف</button></span>' : '') +
         (i.at ? '<div class="chk">مفتوحة من: ' + dt(i.at) + '</div>' : '') + '</div></div>';
     });
     h += '<h2 style="margin-top:18px"><span class="dot ok"></span>سجل التحديث</h2><div class="log" id="log">' +
       '<div>بيتحمّل…</div></div></div>';
     h += '</div></div>';
+    h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ok"></span>المناسبات</h2>';
+    if (!(c.occasions || []).length) h += '<div class="empty">لسه مفيش مناسبات مسجلة في المستند.</div>';
+    else h += c.occasions.map(function (o) {
+      return '<div class="row"><div class="val plain">' + esc(o.t) + '</div>' +
+        (o.when ? '<div class="note">' + esc(o.when) + '</div>' : '') +
+        (o.at ? '<span class="chk">آخر تحديث: ' + dt(o.at) + '</span>' : '') + '</div>';
+    }).join("");
+    h += '</div>';
     return h;
   }
 
@@ -226,7 +259,16 @@
     if (!main) return;
     if (v === "home") main.innerHTML = viewHome();
     else if (v === "dept") main.innerHTML = viewDept(b.getAttribute("data-dept"));
-    else if (v === "agent") main.innerHTML = viewAgent(b.getAttribute("data-agent"));
+    else if (v === "agent") {
+      main.innerHTML = viewAgent(b.getAttribute("data-agent"));
+      var db2 = main.querySelectorAll(".daybar button");
+      for (var i = 0; i < db2.length; i++) {
+        db2[i].addEventListener("click", function (ev) {
+          SELD = this.getAttribute("data-d") || null;
+          ev.preventDefault(); render();
+        });
+      }
+    }
     else if (v === "admin") { main.innerHTML = viewAdmin(); fillAdmin(); }
     var f = document.getElementById("foot");
     if (f) {

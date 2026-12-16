@@ -143,3 +143,13 @@ pre.rules{background:#243230;color:#E8EFEC;border-radius:12px;padding:14px;font-
 #toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);
   color:#fff;font-size:12.5px;font-weight:700;padding:9px 18px;border-radius:20px;opacity:0;transition:opacity .2s;z-index:60}
 #toast.on{opacity:1}
+
+.daybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.daybar .dl{font-size:12px;font-weight:800;color:var(--ink-soft);margin-inline-end:6px}
+.daybar button{font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer}
+.daybar button:hover{background:#F2F0EA}
+.daybar button.on{background:linear-gradient(150deg,var(--brand1),var(--brand2));color:#fff;border-color:transparent}
+.daybar button.all{margin-inline-start:auto;background:#F6F5F1}
+.daybar button.all.on{background:var(--ink);color:#fff}

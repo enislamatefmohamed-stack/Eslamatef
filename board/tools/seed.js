@@ -29,14 +29,25 @@ function encRaw(v){
       else if(r.label||r.value) status.push({t:r.label||'',v:r.value||'',n:r.note||'',at:atISO});
       else if(r.note) status.push({h:r.note});
     });
+    const NO_PROB=/لا\s*يوجد\s*(مشاكل|مشكلة)|لا\s*توجد\s*(مشاكل|مشكلة)|مفيش\s*(مشاكل|مشكلة)|مفيش\s*مشاكل\s*تقنية/;
     const issues=[];
     (c.issues||[]).forEach(r=>{
       if(!r) return;
-      if(typeof r==='string') issues.push({t:r,at:atISO});
-      else issues.push({t:r.t||r.text||r.label||r.value||'',at:atISO});
+      if(typeof r==='string'){ if(!NO_PROB.test(r)) issues.push({t:r,at:atISO}); return; }
+      const title=(r.title||r.t||r.text||r.label||'').trim();
+      if(!title||NO_PROB.test(title)) return;
+      const detail=Array.isArray(r.items)? r.items.filter(Boolean).join(' · ') : (r.note||'');
+      issues.push({t:title,n:detail||'',at:atISO});
+    });
+    // أيام الأسبوع: من صفوف الحالة اللي بتبدأ باسم اليوم
+    const DAYS=[['sat','السبت'],['sun','الأحد'],['mon','الاتنين'],['tue','التلات'],['wed','الأربع'],['thu','الخميس'],['fri','الجمعة']];
+    const days=[];
+    DAYS.forEach(function(dd){
+      const row=(c.status||[]).filter(function(r){ return r && typeof r.label==='string' && r.label.indexOf(dd[1])===0; })[0];
+      if(row) days.push({d:dd[0],label:row.label,value:row.value||'',note:row.note||'',at:atISO});
     });
     const doc={name:c.name||m.name,label:m.label||'',role:m.role||'',dept:c.dept||m.dept,
-      photo:'assets/agents/'+id+'.png',summary:'',drive:driveOf(id),links:[],status,issues:issues.filter(x=>x.t),lastSourceReadAt:c.lastUpdate||''};
+      photo:'assets/agents/'+id+'.png',summary:'',drive:driveOf(id),links:[],days:days,occasions:[],status,issues,lastSourceReadAt:c.lastUpdate||''};
     const f={}; for(const k in doc) f[k]=encRaw(doc[k]); const body={fields:f};
     if(atISO) body.fields.updatedAt={timestampValue:atISO};
     const fieldPaths=Object.keys(body.fields);

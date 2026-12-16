@@ -47,21 +47,24 @@
       .forEach(function (k) { out.push({ slug: k, name: M.depts[k].name, color: COLORS[k] || "#2f6b5e" }); });
     return out;
   }
-  function renderBig(which, list) {
-    var box = document.getElementById("stats-" + which); if (!box) return null;
-    var agents = 0, probs = 0, latest = null;
-    list.forEach(function (x) {
+  function fillBlock(which, list) {
+    var box = document.getElementById("stats-" + which);
+    var lst = document.getElementById("list-" + which);
+    var agents = 0, probs = 0, latest = null, rows = "";
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
       agents += (x.agents || 0); probs += (x.probs || 0);
       if (x.iso && (!latest || x.iso > latest)) latest = x.iso;
-    });
-    box.innerHTML =
-      '<span class="pill blue"><b>' + ar(list.length) + '</b> أقسام</span>' +
-      '<span class="pill neutral"><b>' + ar(agents) + '</b> وكيل</span>' +
-      (probs ? '<span class="pill warn"><b>' + ar(probs) + '</b> مشاكل مفتوحة</span>' : '<span class="pill ok">تمام — مفيش مشاكل</span>');
-    var lst = document.getElementById("list-" + which);
-    if (lst) lst.innerHTML = list.map(function (x) {
-      return deptRow(x.name, x.color, x.agents || 0, x.probs || 0, stamp(x.iso), x.slug);
-    }).join("");
+      rows += deptRow(x.name, x.color, x.agents || 0, x.probs || 0, stamp(x.iso), x.slug);
+    }
+    if (box) {
+      box.innerHTML =
+        '<span class="pill blue"><b>' + ar(list.length) + '</b> أقسام</span>' +
+        '<span class="pill neutral"><b>' + ar(agents) + '</b> وكيل</span>' +
+        (probs === 1 ? '<span class="pill warn"><b>١</b> مشكلة مفتوحة</span>' : (probs ? '<span class="pill warn"><b>' + ar(probs) + '</b> مشاكل مفتوحة</span>'
+               : '<span class="pill ok">تمام — مفيش مشاكل</span>'));
+    }
+    if (lst) lst.innerHTML = rows;
     return { agents: agents, probs: probs, latest: latest };
   }
   function paint() {
@@ -84,10 +87,8 @@
     });
     var adamList = deptsOf("adam").map(function (d) { return Object.assign({}, d, groups.adam[d.slug]); });
     var aserList = deptsOf("aser").map(function (d) { return Object.assign({}, d, groups.aser[d.slug]); });
-    document.title = 'D1 ' + aserList.length + ' ' + adamList.length + ' ' + (!!document.getElementById('stats-asser'));
-    var s1 = null, s2 = null;
-    try { s1 = renderBig("adam", adamList); } catch (e1) { var b1 = document.getElementById("stats-adam"); if (b1) b1.textContent = "err: " + e1.message; }
-    try { s2 = renderBig("aser", aserList); } catch (e2) { var b2 = document.getElementById("stats-asser"); if (b2) b2.textContent = "err: " + e2.message; }
+    var s1 = fillBlock("adam", adamList);
+    var s2 = fillBlock("asser", aserList);
     var all = [s1, s2].filter(Boolean);
     var latest = null; all.forEach(function (s) { if (s.latest && (!latest || s.latest > latest)) latest = s.latest; });
     var tA = document.getElementById("t-agents"); if (tA) tA.textContent = ar(AG.length);
