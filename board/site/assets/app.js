@@ -254,9 +254,11 @@
       h += '<div class="empty">لسه مفيش مناسبات مسجلة في المستند.</div>';
     } else {
       var m = c.occMeta || {};
-      h += '<div class="occmeta">' + (m.source_folder_name ? 'فولدر «' + esc(m.source_folder_name) + '» على درايف' : '') +
+      h += '<div class="occmeta"><span>' + (m.source_folder_name ? 'فولدر «' + esc(m.source_folder_name) + '» على درايف' : '') +
         (m.verified_at ? ' · متحققة ' + esc(fmtDay(m.verified_at)) : '') +
-        (m.counts ? ' · ' + ar2(m.counts.drive_files_total || 0) + ' ملف' : '') + '</div>';
+        (m.counts ? ' · ' + ar2(m.counts.drive_files_total || 0) + ' ملف' : '') + '</span>' +
+        ((m.folder_url && m.folder_ok === true) ? '<a class="lbtn" href="' + esc(m.folder_url) + '" target="_blank" rel="noopener">افتح فولدر المناسبات على درايف</a>' : '') +
+        '</div>';
       h += '<div class="occtable"><div class="occh"><span>التاريخ</span><span>المناسبة</span><span>الحالة</span><span>الملفات</span></div>' +
         c.occasions.map(function (o) {
           return '<div class="occr"><span class="d">' + esc(fmtDay(o.date)) + '</span>' +
