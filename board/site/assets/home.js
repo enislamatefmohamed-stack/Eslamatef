@@ -102,7 +102,7 @@
     var open = card.classList.toggle("open");
     card.querySelector(".big-head").setAttribute("aria-expanded", open ? "true" : "false");
   }
-  ["adam", "aser"].forEach(function (id) {
+  ["adam", "asser"].forEach(function (id) {
     var card = document.getElementById("card-" + id);
     if (card) card.querySelector(".big-head").addEventListener("click", function () { toggle(id); });
   });

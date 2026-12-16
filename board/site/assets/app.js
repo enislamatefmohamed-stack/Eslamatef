@@ -32,6 +32,14 @@
     if (!m) return String(iso);
     return dfDay.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
   }
+  var URL_RE = /(https?:\/\/[^\s<>"]+)/g;
+  function linkify(text) {
+    if (!text) return "";
+    return esc(text).replace(URL_RE, function (u) {
+      var clean = u.replace(/[.,،)]+$/, "");
+      return '<a class="inl" href="' + clean + '" target="_blank" rel="noopener">افتح اللينك</a>';
+    });
+  }
   var TZ = "Africa/Cairo";
   var df = new Intl.DateTimeFormat("ar-EG", { timeZone: TZ, day: "numeric", month: "long", year: "numeric" });
   var tf = new Intl.DateTimeFormat("ar-EG", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true });
@@ -74,6 +82,22 @@
       };
     }).filter(function (o) { return o.name; });
     var occMeta = data.occasionsMeta || null;
+    var occFrom = data.occasionsFrom || null;
+    if (occFrom && LIVE.cards[occFrom]) {
+      var src = LIVE.cards[occFrom];
+      if (!occ.length && (src.occasions || []).length) {
+        occ = (src.occasions || []).map(function (o) {
+          return {
+            date: o.date || "", name: mask(o.name || ""), headline: mask(o.headline || ""),
+            subline: mask(o.subline || ""), status: mask(o.status || ""), note: mask(o.note || ""),
+            audio: mask(o.reel_audio || ""), verified: o.verified_at || "",
+            img: o.images_original || 0, imgT: o.images_with_text || 0,
+            reels: o.reels_new_style || 0, reelsOld: o.reels_old_style_kept || 0
+          };
+        }).filter(function (o) { return o.name; });
+        occMeta = src.occasionsMeta || null;
+      }
+    }
     return {
       id: id, owner: "adam",
       name: mask(data.name || a.name || id),
@@ -82,7 +106,7 @@
       dept: data.dept || a.dept || "",
       photo: data.photo || a.photo || "",
       summary: mask(data.summary || ""),
-      status: status, issues: issues, days: days, occasions: occ, occMeta: occMeta,
+      status: status, issues: issues, days: days, occasions: occ, occMeta: occMeta, occFrom: occFrom,
       drive: mask(data.drive || ""),
       links: (data.links || []).filter(function (l) { return l && l.u && l.ok === true; })
         .map(function (l) { return { t: mask(l.t || "درايف"), u: String(l.u), k: l.k || "" }; }),
@@ -121,7 +145,7 @@
     var a = byId[id] || {};
     return { id: id, owner: a.owner || "adam", name: a.name || id, label: a.label || "", role: a.role || "",
       dept: a.dept || "", photo: a.photo || "", summary: "", status: [], issues: [],
-      drive: "", links: [], days: [], occasions: [], occMeta: null, updatedAt: null, sourceReadAt: null, hasData: false };
+      drive: "", links: [], days: [], occasions: [], occMeta: null, occFrom: null, updatedAt: null, sourceReadAt: null, hasData: false };
   }
   function card(id) {
     var a = byId[id] || {};
@@ -140,7 +164,7 @@
     var p = location.pathname.replace(/\/+$/, "") || "/";
     var home = p === "/" || p === "/index.html";
     var adm = p.indexOf("admin") >= 0;
-    return '<div class="hn-top"><a class="hn-brand" href="/"><span class="hn-logo">AI</span>' +
+    return '<div class="hn-top"><a class="hn-brand" href="/"><span class="hn-logo">E</span>' +
       '<span class="hn-name">لوحة أقسام Code&amp;AI</span></a><nav class="hn-nav">' +
       '<a class="hn-btn' + (home ? " on" : "") + '" href="/">الصفحة الرئيسية</a>' +
       '<a class="hn-btn' + (adm ? " on" : "") + '" href="/admin">الإدارة</a></nav></div>';
@@ -188,8 +212,8 @@
       var day = c.days.filter(function (x) { return x.d === SELD; })[0];
       if (day) {
         return '<div class="row"><div class="lab">' + esc(day.label) + '</div>' +
-          '<div class="val">' + esc(day.value || "—") + '</div>' +
-          (day.note ? '<div class="note">' + esc(day.note) + '</div>' : '') +
+          '<div class="val">' + linkify(day.value || "—") + '</div>' +
+          (day.note ? '<div class="note">' + linkify(day.note) + '</div>' : '') +
           (day.at ? '<span class="chk">آخر تحديث: ' + dt(day.at) + '</span>' : '') + '</div>';
       }
     }
@@ -200,8 +224,8 @@
       if (r.k === "n") { h += '<div class="row"><div class="val plain">' + esc(r.text) + '</div></div>'; return; }
       h += '<div class="row">' + (CAN ? '<span class="ed"><button data-act="ed-status" data-i="' + r.__i + '">تعديل</button><button data-act="rm-status" data-i="' + r.__i + '">حذف</button></span>' : '') +
         '<div class="lab">' + esc(r.label) + '</div>' +
-        '<div class="val">' + esc(r.value || "—") + '</div>' +
-        (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') +
+        '<div class="val">' + linkify(r.value || "—") + '</div>' +
+        (r.note ? '<div class="note">' + linkify(r.note) + '</div>' : '') +
         (r.at ? '<span class="chk">آخر تحديث: ' + dt(r.at) + '</span>' : '') + '</div>';
     });
     return h;
