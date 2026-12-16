@@ -114,3 +114,32 @@ table.sch th,table.sch td{text-align:start;padding:7px 6px;border-bottom:1px das
 table.sch th{font-size:11.5px;color:var(--ink-soft)}
 pre.rules{background:#243230;color:#E8EFEC;border-radius:12px;padding:14px;font-size:11px;
   overflow:auto;direction:ltr;text-align:left;line-height:1.6;max-height:420px}
+
+.drv{margin-top:8px;font-size:12px;color:var(--ink-soft);background:#F3F7F5;border:1px solid #DDEAE4;
+  border-radius:8px;padding:4px 10px;display:inline-block}
+.drv b{color:var(--ink);font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.lbtn{font-size:12.5px;font-weight:800;background:linear-gradient(150deg,var(--brand1),var(--brand2));color:#fff;
+  border-radius:10px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px}
+.lbtn:hover{opacity:.92}
+
+.ed{display:inline-flex;gap:6px;float:left}
+.ed button,.ed2 button,.ownbar button{font-family:inherit;font-size:11px;font-weight:800;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 9px;cursor:pointer}
+.ed button:hover,.ed2 button:hover{background:#F2F0EA}
+.ed2{display:inline-flex;gap:6px;margin-inline-start:auto}
+.ownbar{display:flex;align-items:center;gap:10px;margin-top:12px;background:#EAF3EF;border:1px solid #D3E6DC;
+  border-radius:12px;padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--brand1)}
+.ownbar button{margin-inline-start:auto;background:#FBEDE6;border-color:#F0D3C5;color:#8A3D1E}
+.ov{position:fixed;inset:0;background:rgba(36,50,48,.35);display:grid;place-items:center;z-index:50}
+.modal{background:#fff;border-radius:16px;padding:18px;width:min(92vw,420px);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal h3{margin:0 0 12px;font-size:15px}
+.modal label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:10px}
+.modal input{width:100%;margin-top:5px;font-family:inherit;font-size:13px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:9px;background:#FBFBF9}
+.mb{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.mb button{font-family:inherit;font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.mb .ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+#toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);
+  color:#fff;font-size:12.5px;font-weight:700;padding:9px 18px;border-radius:20px;opacity:0;transition:opacity .2s;z-index:60}
+#toast.on{opacity:1}

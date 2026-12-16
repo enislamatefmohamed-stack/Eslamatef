@@ -6,6 +6,7 @@
   var AG = window.AGENTS || [];
   var byId = {}; AG.forEach(function (a) { byId[a.id] = a; });
   var LIVE = { cards: {}, agentCards: {}, ready: { cards: false, agentCards: false }, err: {} };
+  var CAN = false;
 
   /* ---------- helpers ---------- */
   var EMAIL = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
@@ -58,6 +59,9 @@
       photo: data.photo || a.photo || "",
       summary: mask(data.summary || ""),
       status: status, issues: issues,
+      drive: mask(data.drive || ""),
+      links: (data.links || []).filter(function (l) { return l && l.u && l.ok === true; })
+        .map(function (l) { return { t: mask(l.t || "درايف"), u: String(l.u), k: l.k || "" }; }),
       updatedAt: toDate(data.updatedAt),
       sourceReadAt: toDate(data.lastSourceReadAt),
       hasData: true
@@ -82,6 +86,7 @@
       dept: data.dept || a.dept || "",
       photo: a.photo || "",
       summary: mask(data.notes || ""),
+      drive: "", links: [],
       status: status, issues: issues,
       updatedAt: toDate(data.lastUpdate) || toDate(data.updatedAt),
       sourceReadAt: null,
@@ -92,7 +97,7 @@
     var a = byId[id] || {};
     return { id: id, owner: a.owner || "adam", name: a.name || id, label: a.label || "", role: a.role || "",
       dept: a.dept || "", photo: a.photo || "", summary: "", status: [], issues: [],
-      updatedAt: null, sourceReadAt: null, hasData: false };
+      drive: "", links: [], updatedAt: null, sourceReadAt: null, hasData: false };
   }
   function card(id) {
     var a = byId[id] || {};
@@ -157,10 +162,11 @@
   function statusRows(c) {
     if (!c.status.length) return '<div class="empty">' + (c.hasData ? 'الوكيل لسه ما كتبش بنود في كارته.' : 'لسه مفيش تحديث من الوكيل.') + '</div>';
     var h = "";
-    c.status.forEach(function (r) {
+    c.status.forEach(function (r, ri) { r.__i = ri;
       if (r.k === "h") { h += '<div class="h">' + esc(r.text) + '</div>'; return; }
       if (r.k === "n") { h += '<div class="row"><div class="val plain">' + esc(r.text) + '</div></div>'; return; }
-      h += '<div class="row"><div class="lab">' + esc(r.label) + '</div>' +
+      h += '<div class="row">' + (CAN ? '<span class="ed"><button data-act="ed-status" data-i="' + r.__i + '">تعديل</button><button data-act="rm-status" data-i="' + r.__i + '">حذف</button></span>' : '') +
+        '<div class="lab">' + esc(r.label) + '</div>' +
         '<div class="val">' + esc(r.value || "—") + '</div>' +
         (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') +
         (r.at ? '<span class="chk">آخر تحديث: ' + dt(r.at) + '</span>' : '') + '</div>';
@@ -176,17 +182,24 @@
       esc(M.depts[a.dept].name) + '</a> / ' + esc(c.name) + '</div>';
     h += '<div class="hero"><img src="' + esc(c.photo || "assets/agents/" + id + ".png") + '" alt="">' +
       '<div class="hx"><b>' + esc(c.name) + '</b>' + (c.label ? '<span class="lb">' + esc(c.label) + '</span>' : '') +
-      '<p>' + esc(c.role) + '</p></div>' +
+      '<p>' + esc(c.role) + '</p>' + (c.drive ? '<div class="drv">درايف: <b>' + esc(c.drive) + '</b></div>' : '') + '</div>' +
       '<div class="upd"><b>' + (c.updatedAt ? dt(c.updatedAt) : "لسه مفيش تحديث") + '</b>' +
       (c.sourceReadAt ? 'آخر قراءة للمصدر: ' + dt(c.sourceReadAt) : (c.owner === "adam" ? "آخر قراءة للمصدر: —" : "مصدر آسر")) +
       '</div></div>';
+    if (CAN) h += '<div class="ownbar"><span>إنت داخل كصاحب الصفحة — التعديلات بتتحفظ على طول.</span><button data-act="del-card">حذف الكارت بالكامل</button></div>';
     h += '<div class="cards2">';
-    h += '<div class="panel"><h2><span class="dot ok"></span>كارت الحالة <span class="live" style="margin-inline-start:auto"><span class="pulse"></span>لايف</span></h2>' +
-      (c.summary ? '<div class="row"><div class="val plain">' + esc(c.summary) + '</div></div>' : '') + statusRows(c) + '</div>';
-    h += '<div class="panel"><h2><span class="dot ' + (c.issues.length ? 'bad' : 'ok') + '"></span>كارت المشاكل</h2>';
+    h += '<div class="panel"><h2><span class="dot ok"></span>كارت الحالة <span class="live" style="margin-inline-start:auto"><span class="pulse"></span>لايف</span>' +
+      (CAN ? '<span class="ed2"><button data-act="add-status">+ صف</button><button data-act="add-head">+ عنوان</button></span>' : '') + '</h2>' +
+      (c.summary ? '<div class="row"><div class="val plain">' + esc(c.summary) + '</div></div>' : '') + statusRows(c) +
+      (c.links.length ? '<div class="links">' + c.links.map(function (l) {
+        return '<a class="lbtn" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + (l.k ? ' · ' + esc(l.k) : '') + '</a>';
+      }).join("") + '</div>' : '') + '</div>';
+    h += '<div class="panel"><h2><span class="dot ' + (c.issues.length ? 'bad' : 'ok') + '"></span>كارت المشاكل' +
+      (CAN ? '<span class="ed2"><button data-act="add-issue">+ مشكلة</button></span>' : '') + '</h2>';
     if (!c.issues.length) h += '<div class="empty">مفيش مشاكل مفتوحة.</div>';
-    else c.issues.forEach(function (i) {
+    else c.issues.forEach(function (i, ii) { i.__i = ii;
       h += '<div class="iss"><span class="ic">!</span><div><div class="val plain">' + esc(i.t) + '</div>' +
+        (CAN ? '<span class="ed"><button data-act="ed-issue" data-i="' + i.__i + '">تعديل</button><button data-act="rm-issue" data-i="' + i.__i + '">حذف</button></span>' : '') +
         (i.at ? '<div class="chk">مفتوحة من: ' + dt(i.at) + '</div>' : '') + '</div></div>';
     });
     h += '<h2 style="margin-top:18px"><span class="dot ok"></span>سجل التحديث</h2><div class="log" id="log">' +
@@ -273,6 +286,107 @@
       }).catch(function () { el.innerHTML = '<div>مش قادر أقرا السجل.</div>'; });
   }
 
+  /* ---------- محرر الكارت (بيظهر بس لصاحب الصفحة) ---------- */
+  var CUR = null;
+  function cardDoc(c) {
+    return {
+      name: c.name, label: c.label, role: c.role, dept: c.dept, photo: c.photo,
+      summary: c.summary || "", drive: c.drive || "",
+      links: c.links || [],
+      status: c.status.map(function (r) {
+        if (r.k === "h") return { h: r.text };
+        if (r.k === "n") return { t: r.text };
+        return { t: r.label, v: r.value, n: r.note || "", at: (r.at ? r.at.toISOString() : new Date().toISOString()) };
+      }),
+      issues: c.issues.map(function (i) { return { t: i.t, at: (i.at ? i.at.toISOString() : new Date().toISOString()) }; }),
+      lastSourceReadAt: c.sourceReadAt ? c.sourceReadAt.toISOString() : (c.hasData ? (c.lastSourceReadAt || "") : ""),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+  }
+  function saveCard(id, c, note) {
+    if (!db) return Promise.reject(new Error("no db"));
+    var ref = db.collection("cards").doc(id);
+    return ref.set(cardDoc(c), { merge: false }).then(function () {
+      return ref.collection("log").add({ note: note, by: "agent-" + id, at: firebase.firestore.FieldValue.serverTimestamp() });
+    }).then(function () { toast("اتحفظ"); })
+      .catch(function (e) { toast("مش اتحفظ: " + (e.code || e.message)); });
+  }
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) { el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); }
+    el.textContent = msg; el.className = "on";
+    clearTimeout(el._t); el._t = setTimeout(function () { el.className = ""; }, 2600);
+  }
+  function ask(title, fields) {
+    return new Promise(function (res) {
+      var ov = document.createElement("div"); ov.className = "ov";
+      var f = fields.map(function (x) {
+        return '<label>' + esc(x.label) + '<input data-k="' + x.k + '" value="' + esc(x.value || "") + '"></label>';
+      }).join("");
+      ov.innerHTML = '<div class="modal"><h3>' + esc(title) + '</h3>' + f +
+        '<div class="mb"><button class="ok">حفظ</button><button class="no">إلغاء</button></div></div>';
+      document.body.appendChild(ov);
+      var first = ov.querySelector("input"); if (first) first.focus();
+      ov.querySelector(".ok").onclick = function () {
+        var o = {}; ov.querySelectorAll("input").forEach(function (i) { o[i.getAttribute("data-k")] = i.value; });
+        ov.remove(); res(o);
+      };
+      ov.querySelector(".no").onclick = function () { ov.remove(); res(null); };
+    });
+  }
+  function onEdit(e) {
+    var b = e.target.closest ? e.target.closest("button[data-act]") : null;
+    if (!b) return;
+    var id = document.body.getAttribute("data-agent"); if (!id) return;
+    var c = card(id); var act = b.getAttribute("data-act");
+    var i = parseInt(b.getAttribute("data-i"), 10);
+    var raw = LIVE.cards[id] || {};
+    var rows = (raw.status || []).slice();
+    if (act === "add-status") {
+      ask("صف جديد", [{ k: "t", label: "العنوان" }, { k: "v", label: "القيمة" }, { k: "n", label: "ملاحظة (اختياري)" }]).then(function (o) {
+        if (!o || !o.t) return;
+        rows.push({ t: o.t, v: o.v, n: o.n, at: new Date().toISOString() });
+        saveCard(id, normAdam(id, Object.assign({}, raw, { status: rows })), "إضافة صف: " + o.t);
+      });
+    } else if (act === "add-head") {
+      ask("عنوان", [{ k: "h", label: "العنوان" }]).then(function (o) {
+        if (!o || !o.h) return;
+        rows.push({ h: o.h });
+        saveCard(id, normAdam(id, Object.assign({}, raw, { status: rows })), "إضافة عنوان: " + o.h);
+      });
+    } else if (act === "rm-status") {
+      rows.splice(i, 1);
+      saveCard(id, normAdam(id, Object.assign({}, raw, { status: rows })), "حذف صف");
+    } else if (act === "ed-status") {
+      var r0 = rows[i] || {};
+      ask("تعديل الصف", [{ k: "t", label: "العنوان", value: r0.t || "" }, { k: "v", label: "القيمة", value: r0.v || "" }, { k: "n", label: "ملاحظة", value: r0.n || "" }]).then(function (o) {
+        if (!o) return;
+        rows[i] = { t: o.t, v: o.v, n: o.n, at: new Date().toISOString() };
+        saveCard(id, normAdam(id, Object.assign({}, raw, { status: rows })), "تعديل صف: " + o.t);
+      });
+    } else if (act === "add-issue") {
+      ask("مشكلة جديدة", [{ k: "t", label: "المشكلة" }]).then(function (o) {
+        if (!o || !o.t) return;
+        var iss = (raw.issues || []).concat([{ t: o.t, at: new Date().toISOString() }]);
+        saveCard(id, normAdam(id, Object.assign({}, raw, { issues: iss })), "مشكلة جديدة: " + o.t);
+      });
+    } else if (act === "rm-issue") {
+      var iss2 = (raw.issues || []).slice(); iss2.splice(i, 1);
+      saveCard(id, normAdam(id, Object.assign({}, raw, { issues: iss2 })), "اتشالت مشكلة");
+    } else if (act === "ed-issue") {
+      var it = (raw.issues || [])[i] || {};
+      ask("تعديل المشكلة", [{ k: "t", label: "المشكلة", value: it.t || it.text || "" }]).then(function (o) {
+        if (!o) return;
+        var iss3 = (raw.issues || []).slice(); iss3[i] = { t: o.t, at: new Date().toISOString() };
+        saveCard(id, normAdam(id, Object.assign({}, raw, { issues: iss3 })), "تعديل مشكلة");
+      });
+    } else if (act === "del-card") {
+      if (!confirm("حذف كارت الوكيل بالكامل؟")) return;
+      db.collection("cards").doc(id).delete().then(function () { toast("اتحذف"); })
+        .catch(function (er) { toast("مش اتحذف: " + (er.code || er.message)); });
+    }
+  }
+
   /* ---------- firebase ---------- */
   var db = null;
   function boot() {
@@ -284,6 +398,15 @@
     }
     firebase.initializeApp({ apiKey: M.apiKey, authDomain: M.project + ".firebaseapp.com", projectId: M.project });
     db = firebase.firestore();
+    try {
+      var agId = document.body.getAttribute("data-agent");
+      if (agId && firebase.auth) {
+        firebase.auth().onAuthStateChanged(function (u) {
+          var was = CAN; CAN = !!(u && u.uid === "agent-" + agId); if (was !== CAN) render();
+        });
+      }
+    } catch (e) { console.error("auth", e); }
+    document.addEventListener("click", onEdit);
     db.collection("cards").onSnapshot(function (s) {
       LIVE.cards = {}; s.forEach(function (doc) { LIVE.cards[doc.id] = doc.data(); });
       LIVE.ready.cards = true; render();

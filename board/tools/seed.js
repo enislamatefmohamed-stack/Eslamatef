@@ -4,6 +4,8 @@ const raw=JSON.parse(fs.readFileSync('data/agentCards.json','utf8'));
 const meta=JSON.parse(fs.readFileSync('data/agents-meta.json','utf8'));
 const byId={}; meta.forEach(a=>byId[a.id]=a);
 const ADAM=meta.filter(a=>a.owner==='adam').map(a=>a.id);
+const DRIVE={site:'keranlab2'};
+const driveOf=id=>DRIVE[byId[id].dept]||'en.islam';
 function encRaw(v){
   if(v===null||v===undefined) return {nullValue:null};
   if(typeof v==='string') return {stringValue:mask(v)};
@@ -34,7 +36,7 @@ function encRaw(v){
       else issues.push({t:r.t||r.text||r.label||r.value||'',at:atISO});
     });
     const doc={name:c.name||m.name,label:m.label||'',role:m.role||'',dept:c.dept||m.dept,
-      photo:'assets/agents/'+id+'.png',summary:'',status,issues:issues.filter(x=>x.t),lastSourceReadAt:c.lastUpdate||''};
+      photo:'assets/agents/'+id+'.png',summary:'',drive:driveOf(id),links:[],status,issues:issues.filter(x=>x.t),lastSourceReadAt:c.lastUpdate||''};
     const f={}; for(const k in doc) f[k]=encRaw(doc[k]); const body={fields:f};
     if(atISO) body.fields.updatedAt={timestampValue:atISO};
     const fieldPaths=Object.keys(body.fields);
