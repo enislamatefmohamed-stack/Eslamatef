@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "public": "site",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "headers": [
+      { "source": "**", "headers": [ { "key": "Cache-Control", "value": "no-store" } ] }
+    ],
+    "redirects": [
+      { "source": "/v3", "destination": "/", "type": 301 },
+      { "source": "/reports", "destination": "/", "type": 301 },
+      { "source": "/report/**", "destination": "/", "type": 301 },
+      { "source": "/report", "destination": "/", "type": 301 }
+    ],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+  }
+}

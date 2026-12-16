@@ -1,0 +1,301 @@
+/* لوحة أقسام Code&AI — بناء جديد.
+   مصدر واحد: Firestore. مفيش بيانات ثابتة ولا fallback بأرقام قديمة.
+   قراءة لايف بـ onSnapshot على مجموعة cards (وكلاء آدم)، وقراءة فقط على agentCards (وكلاء آسر). */
+(function () {
+  var M = window.BOARD_META;
+  var AG = window.AGENTS || [];
+  var byId = {}; AG.forEach(function (a) { byId[a.id] = a; });
+  var LIVE = { cards: {}, agentCards: {}, ready: { cards: false, agentCards: false }, err: {} };
+
+  /* ---------- helpers ---------- */
+  var EMAIL = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
+  function mask(s) {
+    if (typeof s !== "string") return s;
+    return s.replace(EMAIL, function (m) {
+      var p = m.split("@"); var u = p[0]; var d = p[1];
+      return (u.length <= 3 ? u.slice(0, 1) + "…" : u.slice(0, 3) + "…") + "@" + d;
+    });
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var TZ = "Africa/Cairo";
+  var df = new Intl.DateTimeFormat("ar-EG", { timeZone: TZ, day: "numeric", month: "long", year: "numeric" });
+  var tf = new Intl.DateTimeFormat("ar-EG", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true });
+  function d(dt) { return dt ? df.format(dt) : "—"; }
+  function t(dt) { return dt ? tf.format(dt) : "—"; }
+  function dt(dt) { return dt ? d(dt) + " · " + t(dt) : "—"; }
+  function toDate(v) {
+    if (!v) return null;
+    if (v instanceof Date) return v;
+    if (typeof v.toDate === "function") return v.toDate();
+    if (typeof v === "object" && typeof v.seconds === "number") return new Date(v.seconds * 1000);
+    var x = new Date(v); return isNaN(x) ? null : x;
+  }
+
+  /* ---------- normalize ---------- */
+  function normAdam(id, data) {
+    var a = byId[id] || {};
+    var status = [];
+    (data.status || []).forEach(function (r) {
+      if (!r) return;
+      if (r.h) status.push({ k: "h", text: mask(r.h) });
+      else if (r.t && (r.v || r.n)) status.push({ k: "i", label: mask(r.t), value: mask(r.v || ""), note: mask(r.n || ""), at: toDate(r.at) });
+      else if (r.t) status.push({ k: "n", text: mask(r.t) });
+      else if (r.n) status.push({ k: "n", text: mask(r.n) });
+    });
+    var issues = (data.issues || []).map(function (r) {
+      return { t: mask(typeof r === "string" ? r : (r.t || r.text || "")), at: toDate(r && r.at) };
+    }).filter(function (r) { return r.t; });
+    return {
+      id: id, owner: "adam",
+      name: mask(data.name || a.name || id),
+      label: mask(data.label || a.label || ""),
+      role: mask(data.role || a.role || ""),
+      dept: data.dept || a.dept || "",
+      photo: data.photo || a.photo || "",
+      summary: mask(data.summary || ""),
+      status: status, issues: issues,
+      updatedAt: toDate(data.updatedAt),
+      sourceReadAt: toDate(data.lastSourceReadAt),
+      hasData: true
+    };
+  }
+  function normAser(id, data) {
+    var a = byId[id] || {};
+    var status = [];
+    (data.status || []).forEach(function (r) {
+      if (!r) return;
+      if (r.head) status.push({ k: "h", text: mask(r.head) });
+      else if (r.label || r.value) status.push({ k: "i", label: mask(r.label || ""), value: mask(r.value || ""), note: mask(r.note || ""), at: toDate(data.lastUpdate) });
+    });
+    var issues = (data.issues || []).map(function (r) {
+      return { t: mask(typeof r === "string" ? r : (r.t || r.text || r.label || "")), at: toDate(data.lastUpdate) };
+    }).filter(function (r) { return r.t; });
+    return {
+      id: id, owner: "aser",
+      name: mask(data.name || a.name || id),
+      label: mask(a.label || ""),
+      role: mask(a.role || ""),
+      dept: data.dept || a.dept || "",
+      photo: a.photo || "",
+      summary: mask(data.notes || ""),
+      status: status, issues: issues,
+      updatedAt: toDate(data.lastUpdate) || toDate(data.updatedAt),
+      sourceReadAt: null,
+      hasData: true
+    };
+  }
+  function emptyCard(id) {
+    var a = byId[id] || {};
+    return { id: id, owner: a.owner || "adam", name: a.name || id, label: a.label || "", role: a.role || "",
+      dept: a.dept || "", photo: a.photo || "", summary: "", status: [], issues: [],
+      updatedAt: null, sourceReadAt: null, hasData: false };
+  }
+  function card(id) {
+    var a = byId[id] || {};
+    if (a.owner === "aser") {
+      var raw = LIVE.agentCards[id];
+      return raw ? normAser(id, raw) : emptyCard(id);
+    }
+    var c = LIVE.cards[id];
+    return c ? normAdam(id, c) : emptyCard(id);
+  }
+  function agentsOf(dept) { return AG.filter(function (a) { return a.dept === dept; }).map(function (a) { return a.id; }); }
+  function agentsOfOwner(owner) { return AG.filter(function (a) { return a.owner === owner; }).map(function (a) { return a.id; }); }
+
+  /* ---------- header ---------- */
+  function header() {
+    var p = location.pathname.replace(/\/+$/, "") || "/";
+    var home = p === "/" || p === "/index.html";
+    var adm = p.indexOf("admin") >= 0;
+    return '<div class="hn-top"><a class="hn-brand" href="/"><span class="hn-logo">AI</span>' +
+      '<span class="hn-name">لوحة أقسام Code&amp;AI</span></a><nav class="hn-nav">' +
+      '<a class="hn-btn' + (home ? " on" : "") + '" href="/">الصفحة الرئيسية</a>' +
+      '<a class="hn-btn' + (adm ? " on" : "") + '" href="/admin">الإدارة</a></nav></div>';
+  }
+
+  /* ---------- views ---------- */
+  function viewHome() {
+    var h = '<div class="wrap"><div class="ph"><h1>لوحة أقسام Code&amp;AI</h1>' +
+      '<p>كل قسم بيفتح على وكلائه، وكل وكيل بيكتب كارته بنفسه. الأرقام بتظهر لايف من غير تحديث للصفحة.</p></div>';
+    h += '<div class="trees">';
+    ["adam", "aser"].forEach(function (o) {
+      var dir = M.directors[o];
+      h += '<div class="tree"><div class="tree-head"><img src="' + dir.photo + '" alt="' + esc(dir.name) + '">' +
+        '<div><b>' + esc(dir.name) + '</b><span>' + esc(dir.role) + '</span></div></div><div class="branches">';
+      Object.keys(M.depts).filter(function (k) { return M.depts[k].owner === o; })
+        .sort(function (a, b) { return M.depts[a].order - M.depts[b].order; }).forEach(function (k) {
+          var n = agentsOf(k).length;
+          h += '<div class="branch"><a class="bcard" href="/' + k + '"><div><div class="t">' + esc(M.depts[k].name) +
+            '</div><div class="s">' + n + ' وكيل</div></div><span class="n">فتح</span></a></div>';
+        });
+      h += '</div></div>';
+    });
+    h += '</div><div class="foot" id="foot"></div></div>';
+    return h;
+  }
+
+  function viewDept(k) {
+    var dep = M.depts[k];
+    if (!dep) return '<div class="wrap"><div class="ph"><h1>قسم غير معروف</h1></div></div>';
+    var h = '<div class="wrap"><div class="ph"><h1>' + esc(dep.name) + '</h1>' +
+      '<p>' + (dep.owner === "adam" ? "أقسام آدم" : "أقسام آسر") + ' · ' + agentsOf(k).length + ' وكيل</p>' +
+      '<div class="crumb"><a href="/">الصفحة الرئيسية</a> / ' + esc(dep.name) + '</div></div><div class="grid">';
+    agentsOf(k).forEach(function (id) {
+      var c = card(id);
+      h += '<a class="acard" href="/agent-' + id + '"><img src="' + esc(c.photo || "assets/agents/" + id + ".png") + '" alt="' + esc(c.name) + '">' +
+        '<div class="nm">' + esc(c.name) + '</div>' + (c.label ? '<div class="lb">' + esc(c.label) + '</div>' : '') +
+        '<div class="rl">' + esc(c.role) + '</div></a>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  function statusRows(c) {
+    if (!c.status.length) return '<div class="empty">' + (c.hasData ? 'الوكيل لسه ما كتبش بنود في كارته.' : 'لسه مفيش تحديث من الوكيل.') + '</div>';
+    var h = "";
+    c.status.forEach(function (r) {
+      if (r.k === "h") { h += '<div class="h">' + esc(r.text) + '</div>'; return; }
+      if (r.k === "n") { h += '<div class="row"><div class="val plain">' + esc(r.text) + '</div></div>'; return; }
+      h += '<div class="row"><div class="lab">' + esc(r.label) + '</div>' +
+        '<div class="val">' + esc(r.value || "—") + '</div>' +
+        (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') +
+        (r.at ? '<span class="chk">آخر تحديث: ' + dt(r.at) + '</span>' : '') + '</div>';
+    });
+    return h;
+  }
+
+  function viewAgent(id) {
+    var a = byId[id];
+    if (!a) return '<div class="wrap"><div class="ph"><h1>وكيل غير معروف</h1></div></div>';
+    var c = card(id);
+    var h = '<div class="wrap"><div class="crumb"><a href="/">الرئيسية</a> / <a href="/' + a.dept + '">' +
+      esc(M.depts[a.dept].name) + '</a> / ' + esc(c.name) + '</div>';
+    h += '<div class="hero"><img src="' + esc(c.photo || "assets/agents/" + id + ".png") + '" alt="">' +
+      '<div class="hx"><b>' + esc(c.name) + '</b>' + (c.label ? '<span class="lb">' + esc(c.label) + '</span>' : '') +
+      '<p>' + esc(c.role) + '</p></div>' +
+      '<div class="upd"><b>' + (c.updatedAt ? dt(c.updatedAt) : "لسه مفيش تحديث") + '</b>' +
+      (c.sourceReadAt ? 'آخر قراءة للمصدر: ' + dt(c.sourceReadAt) : (c.owner === "adam" ? "آخر قراءة للمصدر: —" : "مصدر آسر")) +
+      '</div></div>';
+    h += '<div class="cards2">';
+    h += '<div class="panel"><h2><span class="dot ok"></span>كارت الحالة <span class="live" style="margin-inline-start:auto"><span class="pulse"></span>لايف</span></h2>' +
+      (c.summary ? '<div class="row"><div class="val plain">' + esc(c.summary) + '</div></div>' : '') + statusRows(c) + '</div>';
+    h += '<div class="panel"><h2><span class="dot ' + (c.issues.length ? 'bad' : 'ok') + '"></span>كارت المشاكل</h2>';
+    if (!c.issues.length) h += '<div class="empty">مفيش مشاكل مفتوحة.</div>';
+    else c.issues.forEach(function (i) {
+      h += '<div class="iss"><span class="ic">!</span><div><div class="val plain">' + esc(i.t) + '</div>' +
+        (i.at ? '<div class="chk">مفتوحة من: ' + dt(i.at) + '</div>' : '') + '</div></div>';
+    });
+    h += '<h2 style="margin-top:18px"><span class="dot ok"></span>سجل التحديث</h2><div class="log" id="log">' +
+      '<div>بيتحمّل…</div></div></div>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function viewAdmin() {
+    var h = '<div class="wrap"><div class="ph"><h1>الإدارة</h1>' +
+      '<p>حالة كتابة الوكلاء في اللوحة الجديدة، وجدول أوقات الكتابة، وقواعد Firestore المنشورة.</p></div>';
+    h += '<div class="panel"><h2><span class="dot ok"></span>آخر كتابة لكل وكيل من الـ15</h2><table class="sch" id="adm-table"></table></div>';
+    h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ok"></span>جدول أوقات الكتابة</h2><table class="sch" id="sch-table"></table></div>';
+    h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ok"></span>قواعد Firestore</h2><pre class="rules" id="rules">بيتحمّل…</pre></div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    var b = document.body;
+    var v = b.getAttribute("data-view");
+    var main = document.getElementById("main");
+    if (!main) return;
+    if (v === "home") main.innerHTML = viewHome();
+    else if (v === "dept") main.innerHTML = viewDept(b.getAttribute("data-dept"));
+    else if (v === "agent") main.innerHTML = viewAgent(b.getAttribute("data-agent"));
+    else if (v === "admin") { main.innerHTML = viewAdmin(); fillAdmin(); }
+    var f = document.getElementById("foot");
+    if (f) {
+      var st = [];
+      if (!LIVE.ready.cards) st.push("بقرأ كروت آدم…");
+      if (!LIVE.ready.agentCards) st.push("بقرأ كروت آسر…");
+      f.textContent = st.length ? st.join(" · ") : "البيانات لايف من Firestore — كل رقم جانب تاريخه.";
+    }
+    var lg = document.getElementById("log");
+    if (lg && v === "agent") fillLog(b.getAttribute("data-agent"));
+  }
+
+  var SCHEDULE = [
+    ["bilal", "07:00"], ["fares", "07:01"], ["amr", "07:02"], ["taha", "07:03"],
+    ["omar", "07:04"], ["youssef", "07:05"], ["loay", "07:06"], ["sameh", "07:07"],
+    ["ramy", "07:08"], ["shadi", "07:09"], ["marwan", "07:10"], ["momen", "07:11"],
+    ["fady", "07:12"], ["ashraf", "07:13"], ["hesham", "07:14"]
+  ];
+  function fillAdmin() {
+    var tb = document.getElementById("adm-table");
+    if (tb) {
+      var h = '<tr><th>الوكيل</th><th>القسم</th><th>آخر كتابة</th><th>بنود</th><th>مشاكل</th><th>الحالة</th></tr>';
+      SCHEDULE.forEach(function (s) {
+        var c = card(s[0]);
+        var fresh = c.updatedAt && (Date.now() - c.updatedAt.getTime()) < 36 * 3600 * 1000;
+        h += '<tr><td><a href="/agent-' + s[0] + '"><b>' + esc(c.name) + '</b></a></td><td>' + esc(M.depts[c.dept] ? M.depts[c.dept].name : c.dept) +
+          '</td><td>' + (c.updatedAt ? dt(c.updatedAt) : "—") + '</td><td>' + c.status.length + '</td><td>' + c.issues.length +
+          '</td><td>' + (c.updatedAt ? (fresh ? "محدّث" : "متأخر") : "لسه مفيش تحديث") + '</td></tr>';
+      });
+      tb.innerHTML = h;
+    }
+    var st = document.getElementById("sch-table");
+    if (st) {
+      var h2 = '<tr><th>الوكيل</th><th>وقت الكتابة اليومي</th><th>بيتحدث كمان</th></tr>';
+      SCHEDULE.forEach(function (s) {
+        var c = card(s[0]);
+        h2 += '<tr><td>' + esc(c.name) + ' — ' + esc(c.label || "") + '</td><td>' + s[1] + ' ص (القاهرة)</td><td>فورًا مع أي تغيير حقيقي في شغله</td></tr>';
+      });
+      st.innerHTML = h2;
+    }
+    fetch("/assets/rules.txt").then(function (r) { return r.text(); }).then(function (x) {
+      var el = document.getElementById("rules"); if (el) el.textContent = x;
+    }).catch(function () { var el = document.getElementById("rules"); if (el) el.textContent = "مش متاح"; });
+  }
+  function fillLog(id) {
+    var el = document.getElementById("log"); if (!el) return;
+    if (!db) { el.innerHTML = '<div>مفيش اتصال بقاعدة البيانات.</div>'; return; }
+    var a = byId[id];
+    if (!a || a.owner !== "adam") { el.innerHTML = '<div>سجل التحديث بيتسجل للوكلاء اللي بيكتبوا في اللوحة الجديدة.</div>'; return; }
+    db.collection("cards").doc(id).collection("log").orderBy("at", "desc").limit(6).get()
+      .then(function (s) {
+        if (s.empty) { el.innerHTML = '<div>مفيش سجل لسه.</div>'; return; }
+        el.innerHTML = s.docs.map(function (x) {
+          var v = x.data();
+          return '<div><b>' + dt(toDate(v.at)) + '</b><span>' + esc(mask(v.note || "")) + '</span></div>';
+        }).join("");
+      }).catch(function () { el.innerHTML = '<div>مش قادر أقرا السجل.</div>'; });
+  }
+
+  /* ---------- firebase ---------- */
+  var db = null;
+  function boot() {
+    if (typeof firebase === "undefined" || !firebase.initializeApp) {
+      document.getElementById("main").innerHTML =
+        '<div class="wrap"><div class="ph"><h1>البيانات مش متاحة</h1>' +
+        '<p>مكتبة Firebase مش اتحملت. أعد تحميل الصفحة.</p></div></div>';
+      return;
+    }
+    firebase.initializeApp({ apiKey: M.apiKey, authDomain: M.project + ".firebaseapp.com", projectId: M.project });
+    db = firebase.firestore();
+    db.collection("cards").onSnapshot(function (s) {
+      LIVE.cards = {}; s.forEach(function (doc) { LIVE.cards[doc.id] = doc.data(); });
+      LIVE.ready.cards = true; render();
+    }, function (e) { LIVE.err.cards = e.code || "error"; LIVE.ready.cards = true; render(); });
+    db.collection("agentCards").onSnapshot(function (s) {
+      LIVE.agentCards = {}; s.forEach(function (doc) { LIVE.agentCards[doc.id] = doc.data(); });
+      LIVE.ready.agentCards = true; render();
+    }, function (e) { LIVE.err.agentCards = e.code || "error"; LIVE.ready.agentCards = true; render(); });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("hd").innerHTML = header();
+    try { boot(); } catch (e) { console.error("boot", e); }
+    try { render(); } catch (e) { console.error("render", e); }
+  });
+})();

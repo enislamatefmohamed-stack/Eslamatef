@@ -1,0 +1,305 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function member() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data;
+    }
+    function isAdmin() {
+      return signedIn() && member().role == 'admin';
+    }
+    function myDept() {
+      return signedIn() ? member().dept : null;
+    }
+    function mySub() {
+      return signedIn() ? member().get('sub', null) : null;
+    }
+    // A sub-department agent may only touch rows carrying its own sub key.
+    function subAllows(d) {
+      return isAdmin() || mySub() == null
+        || (d.keys().hasAny(['sub']) && d.sub == mySub());
+    }
+    // An admin with a "depts" list only manages those departments; without it, the whole board.
+    function fullAdmin() {
+      return isAdmin() && !member().keys().hasAny(['depts']);
+    }
+    function adminScoped(d) {
+      return isAdmin() && (!member().keys().hasAny(['depts']) || d in member().depts);
+    }
+    // The orders runner is one dedicated account. It can only touch /orders.
+    function isRunner() {
+      return signedIn() && request.auth.uid == 'byqt9K6kErX3nHfj0b6ZLEsVZ2i2';
+    }
+    // Ops: the replacement board agent. Posts approval requests, marks them relayed,
+    // runs orders. It can never decide a request (approved / rejected).
+    function isOps() {
+      return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && member().role == 'ops';
+    }
+    function setupOpen() {
+      return !exists(/databases/$(database)/documents/meta/config)
+        || get(/databases/$(database)/documents/meta/config).data.setupComplete != true;
+    }
+
+    // One-time setup flag. Readable so the setup/login pages know what to show.
+    match /meta/{docId} {
+      allow read: if true;
+      allow create, update: if (setupOpen() && signedIn() && member().role == 'admin') || fullAdmin();
+      allow delete: if fullAdmin();
+    }
+
+    // Which department each signed-in account belongs to. Written by the admin only.
+    match /members/{uid} {
+      allow read: if signedIn();
+      allow create: if fullAdmin()
+        || (setupOpen() && request.auth.uid == uid && request.resource.data.role == 'admin');
+      allow update, delete: if fullAdmin();
+    }
+
+    // Login e-mail per department (internal address only, no secret inside).
+    match /logins/{deptKey} {
+      allow read: if true;
+      allow write: if adminScoped(deptKey);
+    }
+
+    // Work items. A department may write only rows carrying its own key.
+    match /items/{itemId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && (
+        adminScoped(request.resource.data.dept)
+        || (request.resource.data.dept == myDept() && subAllows(request.resource.data))
+      );
+      // "bin" is '' (active), 'archive' or 'trash'. Only the full admin may take an item out of the trash.
+      allow update: if signedIn() && (
+        adminScoped(resource.data.dept)
+        || (resource.data.dept == myDept()
+            && request.resource.data.dept == resource.data.dept
+            && subAllows(resource.data)
+            && subAllows(request.resource.data))
+      ) && (resource.data.get('bin', '') != 'trash' || request.resource.data.get('bin', '') == 'trash' || fullAdmin())
+        && request.resource.data.get('bin', '') in ['', 'archive', 'trash'];
+      // Planning work can only be destroyed from the trash.
+      allow delete: if isAdmin() && adminScoped(resource.data.dept)
+        && (resource.data.dept != 'planning' || resource.data.get('bin', '') == 'trash');
+    }
+
+    // Agents registry. Admin reads all; an agent reads and updates only its own row
+    // (its live status and its balance are written by the agent itself, never by the board).
+    match /agents/{agentId} {
+      allow read: if signedIn();
+      allow create: if isAdmin() && adminScoped(request.resource.data.dept);
+      allow delete: if isAdmin() && adminScoped(resource.data.dept);
+      allow update: if (isAdmin() && adminScoped(resource.data.dept))
+        || (signedIn() && myDept() == resource.data.dept
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['workText', 'workSince', 'workSetBy']))
+        || (signedIn()
+            && resource.data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'balance', 'statusAt', 'lastActivity']));
+    }
+
+    // Questions to an agent and the agent's own answers.
+    match /agentChat/{msgId} {
+      allow read: if signedIn();
+      allow create: if (signedIn() && request.resource.data.role == 'admin'
+                          && request.resource.data.by == request.auth.uid
+                          && adminScoped(get(/databases/$(database)/documents/agents/$(request.resource.data.agentId)).data.dept))
+        || (signedIn() && request.resource.data.role == 'agent'
+            && request.resource.data.agentUid == request.auth.uid);
+      allow update, delete: if isAdmin()
+        && adminScoped(get(/databases/$(database)/documents/agents/$(resource.data.agentId)).data.dept);
+    }
+
+    // Requests between departments. Only the admin moves them out of "pending".
+    match /requests/{requestId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.status == 'pending'
+        && (adminScoped(request.resource.data.from) || request.resource.data.from == myDept()
+            || (isOps() && request.resource.data.get('kind', '') == 'approval'));
+      allow update: if (isAdmin() && (adminScoped(resource.data.from) || adminScoped(resource.data.to)))
+        || (isOps() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['relayed', 'agentId']));
+      allow delete: if isAdmin() && (adminScoped(resource.data.from) || adminScoped(resource.data.to));
+    }
+
+    // Manager name shown on each department page. A scoped admin sets its own departments.
+    match /deptMeta/{deptKey} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && adminScoped(deptKey);
+      allow delete: if fullAdmin();
+    }
+
+    // Reports: public pages, readable by anyone with the link. Only the admin writes.
+    match /reports/{reportId} {
+      allow read: if true;
+      // Any signed-in agent may publish a report (the daily report page).
+      allow create: if signedIn();
+      allow update: if signedIn()
+        && (myDept() == resource.data.dept || (isAdmin() && adminScoped(resource.data.dept)));
+      allow delete: if isAdmin() && adminScoped(resource.data.dept);
+    }
+
+    // Orders: what the user writes on an agent page becomes a queue row.
+    // The page only creates rows with status "جديد"; only the runner (or admin)
+    // moves them to "شغال" and "خلص" and writes the answer.
+    match /orders/{orderId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.status == 'جديد'
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.keys().hasOnly(
+             ['agentId', 'agentName', 'dept', 'text', 'by', 'byName', 'createdAt', 'status']);
+      allow update: if (isRunner() || isOps() || (isAdmin() && adminScoped(resource.data.dept)))
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'answer', 'startedAt', 'answeredAt', 'runner']);
+      allow delete: if isAdmin();
+    }
+
+    // Per-course progress card. The course agent (or an admin of courses) writes it.
+    // Which department owns each status page key.
+    function statusDept(k) {
+      return k in ['python-kids', 'ethical-hacking'] ? 'courses'
+        : k in ['arabic', 'english', 'math', 'science', 'social-studies'] ? 'lessons'
+        : k in ['youtube', 'facebook', 'telegram', 'production', 'manager'] ? 'social'
+        : k in ['articles', 'indexing', 'site-review', 'site-courses', 'classes', 'games', 'tools'] ? 'site'
+        : k in ['competitors', 'schedule', 'master-plan'] ? 'planning'
+        : k in ['films', 'series', 'animation', 'podcast', 'radio'] ? 'fun'
+        : k in ['freelance-ar', 'freelance-intl', 'freelance-portfolio'] ? 'freelance'
+        : k == 'hacker' ? 'hacker' : '-';
+    }
+    // Per-page status card (course, subject, social, site, planning, fun, hacker).
+    // The page's agent (or a scoped admin of that department) writes it.
+    match /courseStatus/{courseKey} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['sub', 'status', 'folderUrl', 'details', 'updatedBy', 'updatedAt'])
+        && (
+             (statusDept(courseKey) != '-' && (
+                (isAdmin() && adminScoped(statusDept(courseKey)))
+                || (myDept() == statusDept(courseKey) && (mySub() == null || mySub() == courseKey))
+             ))
+             ||
+             (statusDept(courseKey) == '-' && myDept() == 'courses' && (mySub() == null || mySub() == courseKey))
+           );
+      allow delete: if isAdmin() && statusDept(courseKey) != '-' && adminScoped(statusDept(courseKey));
+    }
+
+    // Course plan: the user (an admin with no depts list) decides each course.
+    // The planning account may only flip the "described" flag on an existing course.
+    match /coursePlan/{courseId} {
+      allow read: if signedIn();
+      allow create: if adminScoped('courses')
+        && request.resource.data.state in ['pending', 'approved', 'rejected'];
+      allow update: if (adminScoped('courses') && request.resource.data.state in ['pending', 'approved', 'rejected'])
+        || (signedIn() && myDept() == 'planning' && !isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['described'])
+            && request.resource.data.described is bool);
+      allow delete: if fullAdmin();
+    }
+
+    // Daily report block per department. Each department writes its own only.
+    // Daily report per agent: one document per agent, id = {deptKey}_{agentKey}.
+    match /deptReport/{reportId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && reportId.matches('^[a-zA-Z0-9._-]+_[a-zA-Z0-9._-]+$')
+        && reportId.split('_')[0] == request.resource.data.get('dept', '')
+        && request.resource.data.get('agentKey', '') == reportId.split('_')[1]
+        && (myDept() == request.resource.data.dept || (isAdmin() && adminScoped(request.resource.data.dept)))
+        && request.resource.data.keys().hasOnly(['dept', 'agentKey', 'agent', 'text', 'date', 'links', 'updatedBy', 'updatedAt']);
+      allow delete: if isAdmin() && adminScoped(reportId.split('_')[0]);
+    }
+
+    // Department cards (new course, article, page): the department writes its own.
+    match /cards/{cardId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && (myDept() == request.resource.data.dept || (isAdmin() && adminScoped(request.resource.data.dept)))
+        && (mySub() == null || mySub() == request.resource.data.get('sub', ''))
+        && request.resource.data.keys().hasOnly(['dept', 'sub', 'title', 'url', 'btn', 'updatedBy', 'updatedAt']);
+      allow update: if signedIn()
+        && (myDept() == resource.data.dept || (isAdmin() && adminScoped(resource.data.dept)))
+        && (mySub() == null || mySub() == resource.data.get('sub', ''))
+        && request.resource.data.keys().hasOnly(['dept', 'sub', 'title', 'url', 'btn', 'updatedBy', 'updatedAt']);
+      allow delete: if signedIn()
+        && (myDept() == resource.data.dept || (isAdmin() && adminScoped(resource.data.dept)));
+    }    // Aser is admin over his four departments only: public read for the board,
+    // writes gated by the short secret the admin page sends.
+    match /aserDepts/{slug} {
+    allow read: if true;
+    allow write: if slug in ['courses', 'lessons', 'marketing', 'hacker']
+    && request.resource.data.secret == '1122';
+    }
+    // Facebook 2027 page: public read for the board, writes gated by the admin page secret.
+    match /bilalPage/{doc} {
+    allow read: if true;
+    allow write: if request.resource.data.secret == '1122';
+    }
+    // Telegram page: the page reads it live, and the telegram agent (and only it)
+    // writes its own card and its own status row however it likes.
+    function telegramWriter() {
+      return request.auth != null && (
+        request.auth.uid == 'iaHey3pDTfa2NHUrtv7L8MnSHam2'
+        || (exists(/databases/$(database)/documents/members/$(request.auth.uid))
+            && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.get('sub', '') == 'telegram'));
+    }
+    match /courseStatus/telegram {
+      allow read: if true;
+      allow write: if telegramWriter();
+    }
+    match /agents/telegram-agent {
+      allow read: if true;
+      allow update: if telegramWriter();
+    }
+    // التخطيط بيعلم الكورس rejected بدل الحذف: الحقل الوحيد اللي بيتغير هو state
+    // والقيمة rejected بس. الحذف لسه لحساب إسلام الكامل.
+    match /coursePlan/{courseId} {
+      allow update: if signedIn() && myDept() == 'planning' && !isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'updatedAt', 'updatedBy'])
+        && request.resource.data.state == 'rejected';
+    }
+
+    // ===== كارت كل وكيل (agentCards) — كل وكيل يكتب كارته هو بس =====
+    function isPublisher() {
+      return signedIn() && request.auth.token.get('role', '') == 'publisher';
+    }
+    function isCardOwner() {
+      return signedIn() && resource.data.get('uid', '') == request.auth.uid;
+    }
+    function cardAgentFieldsOK() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'lastUpdate', 'notes', 'issues', 'upd', 'updatedAt'])
+        && request.resource.data.status is list && request.resource.data.status.size() <= 20
+        && request.resource.data.issues is list && request.resource.data.issues.size() <= 10
+        && request.resource.data.updatedAt == request.time;
+    }
+    function cardShapeOK() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name', 'dept', 'order', 'status', 'uid', 'updatedAt'])
+        && d.name is string && d.name.size() <= 40
+        && d.dept is string && d.dept.size() <= 24
+        && d.order is int
+        && d.status is list && d.status.size() <= 20
+        && d.updatedAt == request.time;
+    }
+    match /agentCards/{agentId} {
+      allow read: if true;
+      allow create: if (isPublisher() || fullAdmin()) && cardShapeOK();
+      allow update: if (isPublisher() || fullAdmin())
+        || (isCardOwner() && cardAgentFieldsOK()
+            && request.resource.data.name  == resource.data.name
+            && request.resource.data.dept  == resource.data.dept
+            && request.resource.data.order == resource.data.order
+            && request.resource.data.uid   == resource.data.uid);
+      allow delete: if isPublisher() || fullAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
