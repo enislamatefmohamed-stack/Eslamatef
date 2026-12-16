@@ -79,12 +79,13 @@ const dec = v => {
 };
 
 const DOCS = 'https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents/';
+const COL = 'boardCards';
 
 /* كتابة كارت + سطر سجل، بـcommit عشان serverTimestamp */
 async function writeCard(agentId, card, note, opts) {
   opts = opts || {};
   const token = opts.token || await agentToken('agent-' + agentId);
-  const docPath = 'projects/' + P + '/databases/(default)/documents/cards/' + agentId;
+  const docPath = 'projects/' + P + '/databases/(default)/documents/' + COL + '/' + agentId;
   const safe = maskDeep(card);
   const fields = enc(safe);
   const fieldPaths = Object.keys(fields);
@@ -131,4 +132,4 @@ async function listCol(path, token) {
   });
 }
 
-module.exports = { P, API_KEY, SA_PATH, saToken, agentToken, writeCard, getDoc, listCol, enc, dec, mask, maskDeep, DOCS };
+module.exports = { P, API_KEY, SA_PATH, COL, saToken, agentToken, writeCard, getDoc, listCol, enc, dec, mask, maskDeep, DOCS };

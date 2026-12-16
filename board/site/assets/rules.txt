@@ -300,16 +300,16 @@ service cloud.firestore {
 
     // ===== اللوحة الجديدة (cards): كل وكيل بيكتب كارته هو بس =====
     // مفيش uid ولا إيميل داخل البيانات: الهوية من التوكن، والقواعد بترفض أي مفتاح مش في القايمة.
-    function cardAgent(agentId) {
+    function b_cardOwner(agentId) {
       return signedIn() && request.auth.uid == agentId
         && request.auth.token.get('agent', false) == true;
     }
-    function boardAdmin() {
+    function b_admin() {
       return signedIn() && request.auth.token.get('boardAdmin', false) == true;
     }
-    function cardShapeOK() {
+    function b_shapeOK() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name','label','role','dept','photo','summary','status','issues','lastSourceReadAt','updatedAt'])
+      return d.keys().hasOnly(['name','label','role','dept','photo','summary','status','issues','lastSourceReadAt','updatedAt','drive','links'])
         && d.keys().hasAll(['name','label','dept','status','issues','updatedAt'])
         && d.name is string && d.name.size() <= 40
         && d.label is string && d.label.size() <= 40
@@ -318,13 +318,13 @@ service cloud.firestore {
         && d.issues is list && d.issues.size() <= 10
         && d.updatedAt == request.time;
     }
-    match /cards/{agentId} {
+    match /boardCards/{agentId} {
       allow read: if true;
-      allow create, update: if (cardAgent('agent-' + agentId) || boardAdmin()) && cardShapeOK();
-      allow delete: if boardAdmin();
+      allow create, update: if (b_cardOwner('agent-' + agentId) || b_admin()) && b_shapeOK();
+      allow delete: if b_cardOwner('agent-' + agentId) || b_admin();
       match /log/{entryId} {
         allow read: if true;
-        allow create: if (cardAgent('agent-' + agentId) || boardAdmin())
+        allow create: if (b_cardOwner('agent-' + agentId) || b_admin())
                       && request.resource.data.keys().hasOnly(['note','by'])
                       && request.resource.data.note is string
                       && request.resource.data.note.size() <= 400;

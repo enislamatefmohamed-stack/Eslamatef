@@ -22,7 +22,7 @@ const BLOCK = `
         && d.issues is list && d.issues.size() <= 10
         && d.updatedAt == request.time;
     }
-    match /cards/{agentId} {
+    match /boardCards/{agentId} {
       allow read: if true;
       allow create, update: if (b_cardOwner('agent-' + agentId) || b_admin()) && b_shapeOK();
       allow delete: if b_cardOwner('agent-' + agentId) || b_admin();

@@ -40,7 +40,7 @@ function encRaw(v){
     const f={}; for(const k in doc) f[k]=encRaw(doc[k]); const body={fields:f};
     if(atISO) body.fields.updatedAt={timestampValue:atISO};
     const fieldPaths=Object.keys(body.fields);
-    const base='https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/cards/'+id;
+    const base='https://firestore.googleapis.com/v1/projects/'+P+'/databases/(default)/documents/boardCards/'+id;
     let r=await fetch(base+'?updateMask.fieldPaths='+fieldPaths.join('&updateMask.fieldPaths='),
       {method:'PATCH',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(body)});
     if(!r.ok){console.log('FAIL',id,r.status,(await r.text()).slice(0,200));continue;}

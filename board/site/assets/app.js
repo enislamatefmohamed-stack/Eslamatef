@@ -276,7 +276,7 @@
     if (!db) { el.innerHTML = '<div>مفيش اتصال بقاعدة البيانات.</div>'; return; }
     var a = byId[id];
     if (!a || a.owner !== "adam") { el.innerHTML = '<div>سجل التحديث بيتسجل للوكلاء اللي بيكتبوا في اللوحة الجديدة.</div>'; return; }
-    db.collection("cards").doc(id).collection("log").orderBy("at", "desc").limit(6).get()
+    db.collection("boardCards").doc(id).collection("log").orderBy("at", "desc").limit(6).get()
       .then(function (s) {
         if (s.empty) { el.innerHTML = '<div>مفيش سجل لسه.</div>'; return; }
         el.innerHTML = s.docs.map(function (x) {
@@ -305,7 +305,7 @@
   }
   function saveCard(id, c, note) {
     if (!db) return Promise.reject(new Error("no db"));
-    var ref = db.collection("cards").doc(id);
+    var ref = db.collection("boardCards").doc(id);
     return ref.set(cardDoc(c), { merge: false }).then(function () {
       return ref.collection("log").add({ note: note, by: "agent-" + id, at: firebase.firestore.FieldValue.serverTimestamp() });
     }).then(function () { toast("اتحفظ"); })
@@ -382,7 +382,7 @@
       });
     } else if (act === "del-card") {
       if (!confirm("حذف كارت الوكيل بالكامل؟")) return;
-      db.collection("cards").doc(id).delete().then(function () { toast("اتحذف"); })
+      db.collection("boardCards").doc(id).delete().then(function () { toast("اتحذف"); })
         .catch(function (er) { toast("مش اتحذف: " + (er.code || er.message)); });
     }
   }
@@ -407,7 +407,7 @@
       }
     } catch (e) { console.error("auth", e); }
     document.addEventListener("click", onEdit);
-    db.collection("cards").onSnapshot(function (s) {
+    db.collection("boardCards").onSnapshot(function (s) {
       LIVE.cards = {}; s.forEach(function (doc) { LIVE.cards[doc.id] = doc.data(); });
       LIVE.ready.cards = true; render();
     }, function (e) { LIVE.err.cards = e.code || "error"; LIVE.ready.cards = true; render(); });
