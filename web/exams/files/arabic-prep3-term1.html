@@ -228,7 +228,7 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
   function start(b) {
     bank = b;
     bank.questions = buildPaper(bank);
-    bank.attemptMinutes = attemptMinutes(bank);
+    bank.attemptMinutes = bank.minutes;
     document.title = bank.subject + (bank.grade ? ' — ' + bank.grade : '');
     S = { answers: bank.questions.map(function () { return null; }), index: 0, left: bank.attemptMinutes * 60, submitted: false, showKey: false, dir: 'f' };
     if (ticker) clearInterval(ticker);

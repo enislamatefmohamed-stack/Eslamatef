@@ -186,12 +186,42 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
       grade: String(raw.grade || ''),
       term: String(raw.term || ''),
       minutes: mins > 0 ? Math.round(mins) : 15,
+      perExam: 25,
+      pool: qs,
       questions: qs
     };
   }
 
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ورقة محاولة واحدة: اختيار عشوائي لعدد الأسئلة المطلوب + خلط ترتيب الاختيارات
+  function buildPaper(b) {
+    var order = shuffle(b.pool.map(function (q, i) { return i; }));
+    var take = Math.min(b.perExam, order.length);
+    return order.slice(0, take).map(function (qi) {
+      var q = b.pool[qi];
+      var idx = shuffle([0, 1, 2, 3]);
+      return {
+        id: q.id,
+        q: q.q,
+        options: idx.map(function (k) { return q.options[k]; }),
+        answer: idx.indexOf(q.answer),
+        explain: q.explain
+      };
+    });
+  }
+
   function start(b) {
     bank = b;
+    bank.questions = buildPaper(bank);
     document.title = bank.subject + (bank.grade ? ' — ' + bank.grade : '');
     S = { answers: bank.questions.map(function () { return null; }), index: 0, left: bank.minutes * 60, submitted: false, showKey: false, dir: 'f' };
     if (ticker) clearInterval(ticker);
@@ -224,6 +254,7 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
     render();
   }
   function restart() {
+    bank.questions = buildPaper(bank);
     S.answers = bank.questions.map(function () { return null; });
     S.index = 0; S.left = bank.minutes * 60; S.submitted = false; S.showKey = false;
     if (ticker) clearInterval(ticker);
