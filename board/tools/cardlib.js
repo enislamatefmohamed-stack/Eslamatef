@@ -4,7 +4,7 @@
    - updatedAt و at بيتكتبوا serverTimestamp عشان القواعد تتحقق updatedAt == request.time. */
 const crypto = require('crypto'), fs = require('fs');
 const P = 'ghorfet-el-edara';
-const API_KEY = 'AIzaSyAhwX_OkrWELWZHOhxujioYsKiegaH2o';
+const API_KEY = 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o';
 const SA_PATH = process.env.SA_KEY || '/home/sandbox/.vault/ghorfet-el-edara-deploy-service-account-fcb4d6/password';
 const b64u = b => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const EMAIL = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;

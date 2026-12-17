@@ -1,6 +1,6 @@
 window.BOARD_META = {
   project: "ghorfet-el-edara",
-  apiKey: "AIzaSyAhwX_OkrWELWZHOhxujioYsKiegaH2o",
+  apiKey: "AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o",
   depts: {
     social:   {name:"السوشيال",            owner:"adam", order:1},
     planning: {name:"التخطيط والترفيه",    owner:"adam", order:2},

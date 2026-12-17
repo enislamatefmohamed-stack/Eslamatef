@@ -29,7 +29,7 @@ const BLOCK = `
       match /log/{entryId} {
         allow read: if true;
         allow create: if (b_cardOwner('agent-' + agentId) || b_admin())
-                      && request.resource.data.keys().hasOnly(['note','by'])
+                      && request.resource.data.keys().hasOnly(['note','by','at'])
                       && request.resource.data.note is string
                       && request.resource.data.note.size() <= 400;
         allow update, delete: if false;

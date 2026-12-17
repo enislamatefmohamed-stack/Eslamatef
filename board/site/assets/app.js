@@ -398,13 +398,18 @@
       }),
       issues: c.issues.map(function (i) { return { t: i.t, at: (i.at ? i.at.toISOString() : new Date().toISOString()) }; }),
       lastSourceReadAt: c.sourceReadAt ? c.sourceReadAt.toISOString() : (c.hasData ? (c.lastSourceReadAt || "") : ""),
+      days: (c.days || []).map(function (d) {
+        return { d: d.d, label: d.label, value: d.value, note: d.note || "", at: d.at ? d.at.toISOString() : null };
+      }),
+      occasions: (c.occasions || []),
+      occasionsMeta: c.occMeta || null,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
   }
   function saveCard(id, c, note) {
     if (!db) return Promise.reject(new Error("no db"));
     var ref = db.collection("boardCards").doc(id);
-    return ref.set(cardDoc(c), { merge: false }).then(function () {
+    return ref.set(cardDoc(c), { merge: true }).then(function () {
       return ref.collection("log").add({ note: note, by: "agent-" + id, at: firebase.firestore.FieldValue.serverTimestamp() });
     }).then(function () { toast("اتحفظ"); })
       .catch(function (e) { toast("مش اتحفظ: " + (e.code || e.message)); });
