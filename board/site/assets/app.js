@@ -108,6 +108,8 @@
       summary: mask(data.summary || ""),
       status: status, issues: issues, days: days, occasions: occ, occMeta: occMeta, occFrom: occFrom,
       drive: mask(data.drive || ""),
+      seoReport: data.seoReport || null,
+      seoApproval: data.seoApproval || null,
       links: (data.links || []).filter(function (l) { return l && l.u && l.ok === true; })
         .map(function (l) { return { t: mask(l.t || "درايف"), u: String(l.u), k: l.k || "" }; }),
       updatedAt: toDate(data.updatedAt),
@@ -273,6 +275,20 @@
     h += '<h2 style="margin-top:18px"><span class="dot ok"></span>سجل التحديث</h2><div class="log" id="log">' +
       '<div>بيتحمّل…</div></div></div>';
     h += '</div></div>';
+    if (id === "fady") {
+      var rep = c.seoReport || null, apr = c.seoApproval || null;
+      h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ' + ((apr && apr.state === "approved") ? "ok" : "bad") + '"></span>تقرير تحسين السيو</h2>';
+      if (rep && rep.summary) h += '<div class="row"><div class="val plain">' + esc(rep.summary) + '</div></div>';
+      if (rep && rep.url) h += '<div class="row"><a class="lbtn" href="' + esc(rep.url) + '" target="_blank" rel="noopener">افتح التقرير</a></div>';
+      else h += '<div class="empty">التقرير لسه بيتجهز — مفيش لينك متسجل.</div>';
+      if (apr && apr.state === "approved") h += '<div class="chk">اتوافق عليه: ' + dt(toDate(apr.at)) + (apr.by ? ' · ' + esc(apr.by) : '') + '</div>';
+      else if (apr && apr.state === "pending") h += '<div class="chk">مستني الموافقة</div>';
+      else h += '<div class="chk">مفيش موافقة متسجلة</div>';
+      h += '<div class="row">' + (CAN ? '<button data-act="seo-approve">موافقة</button>' : '<span class="note">الموافقة بتتكتب من إنستنتك لما تقول «موافق» — الزرار ده لصاحب الصفحة أو الأدمن بس.</span>') + '</div>';
+      h += '</div>';
+    }
+    var showOcc = (id === "bilal" || id === "fares" || (c.occasions || []).length > 0);
+    if (showOcc) {
     h += '<div class="panel" style="margin-top:16px"><h2><span class="dot ok"></span>المناسبات';
     if ((c.occasions || []).length) h += '<span class="cnt">' + ar2(c.occasions.length) + ' مناسبة</span>';
     h += '</h2>';
@@ -294,6 +310,7 @@
         }).join('') + '</div>';
     }
     h += '</div>';
+    }
     return h;
   }
 
@@ -338,9 +355,9 @@
   }
 
   var SCHEDULE = [
-    ["bilal", "07:00"], ["fares", "07:01"], ["amr", "07:02"], ["taha", "07:03"],
+    ["bilal", "07:00"], ["fares", "07:01"], ["amr", "07:02"],
     ["omar", "07:04"], ["youssef", "07:05"], ["loay", "07:06"], ["sameh", "07:07"],
-    ["ramy", "07:08"], ["shadi", "07:09"], ["marwan", "07:10"], ["momen", "07:11"],
+    ["ramy", "07:08"], ["shadi", "07:09"], ["marwan", "07:10"],
     ["fady", "07:12"], ["ashraf", "07:13"], ["hesham", "07:14"]
   ];
   function fillAdmin() {
@@ -387,7 +404,7 @@
   /* ---------- محرر الكارت (بيظهر بس لصاحب الصفحة) ---------- */
   var CUR = null;
   function cardDoc(c) {
-    return {
+    var o = {
       name: c.name, label: c.label, role: c.role, dept: c.dept, photo: c.photo,
       summary: c.summary || "", drive: c.drive || "",
       links: c.links || [],
@@ -405,6 +422,9 @@
       occasionsMeta: c.occMeta || null,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
+    if (c.seoReport) o.seoReport = c.seoReport;
+    if (c.seoApproval) o.seoApproval = c.seoApproval;
+    return o;
   }
   function saveCard(id, c, note) {
     if (!db) return Promise.reject(new Error("no db"));
@@ -483,6 +503,13 @@
         var iss3 = (raw.issues || []).slice(); iss3[i] = { t: o.t, at: new Date().toISOString() };
         saveCard(id, normAdam(id, Object.assign({}, raw, { issues: iss3 })), "تعديل مشكلة");
       });
+    } else if (act === "seo-approve") {
+      var u2 = (firebase.auth().currentUser || {});
+      db.collection("boardCards").doc(id).set({
+        seoApproval: { state: "approved", at: firebase.firestore.FieldValue.serverTimestamp(), by: u2.uid || "admin" },
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true }).then(function () { toast("اتوافق على التقرير"); })
+        .catch(function (er) { toast("مش اتحفظ: " + (er.code || er.message)); });
     } else if (act === "del-card") {
       if (!confirm("حذف كارت الوكيل بالكامل؟")) return;
       db.collection("boardCards").doc(id).delete().then(function () { toast("اتحذف"); })
