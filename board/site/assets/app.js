@@ -61,12 +61,12 @@
     (data.status || []).forEach(function (r) {
       if (!r) return;
       if (r.h) status.push({ k: "h", text: mask(r.h) });
-      else if (r.t && (r.v || r.n)) status.push({ k: "i", label: mask(r.t), value: mask(r.v || ""), note: mask(r.n || ""), at: toDate(r.at) });
+      else if (r.t && (r.v || r.n)) status.push({ k: "i", label: mask(r.t), value: mask(r.v || ""), note: mask(r.n || ""), at: toDate(r.at), mig: !!r.mig });
       else if (r.t) status.push({ k: "n", text: mask(r.t) });
       else if (r.n) status.push({ k: "n", text: mask(r.n) });
     });
     var issues = (data.issues || []).map(function (r) {
-      return { t: mask(typeof r === "string" ? r : (r.t || r.text || "")), n: mask((r && r.n) || ""), at: toDate(r && r.at) };
+      return { t: mask(typeof r === "string" ? r : (r.t || r.text || "")), n: mask((r && r.n) || ""), at: toDate(r && r.at), mig: !!(r && r.mig) };
     }).filter(function (r) { return r.t; });
     var days = (data.days || []).map(function (d) {
       return { d: d.d, label: mask(d.label || ""), value: mask(d.value || ""), note: mask(d.note || ""), at: toDate(d.at) };
@@ -226,7 +226,7 @@
         '<div class="lab">' + esc(r.label) + '</div>' +
         '<div class="val">' + linkify(r.value || "—") + '</div>' +
         (r.note ? '<div class="note">' + linkify(r.note) + '</div>' : '') +
-        (r.at ? '<span class="chk">آخر تحديث: ' + dt(r.at) + '</span>' : '') + '</div>';
+        ((r.at && !r.mig) ? '<span class="chk">آخر تحديث: ' + dt(r.at) + '</span>' : '') + '</div>';
     });
     return h;
   }
@@ -252,9 +252,11 @@
         }).join("") +
         '<button data-act="day" data-d="" class="all' + (!SELD ? " on" : "") + '">كل الأيام</button></div>';
     }
+    var anyMig = c.status.some(function (r) { return r.mig; }) || c.issues.some(function (i) { return i.mig; });
     h += '<div class="cards2">';
     h += '<div class="panel"><h2><span class="dot ok"></span>كارت الحالة <span class="live" style="margin-inline-start:auto"><span class="pulse"></span>لايف</span>' +
       (CAN ? '<span class="ed2"><button data-act="add-status">+ صف</button><button data-act="add-head">+ عنوان</button></span>' : '') + '</h2>' +
+      (anyMig ? '<div class="migbar">البنود دي منقولة من اللوحة القديمة زي ما الوكيل كتبها — تاريخ القراءة الحقيقي مذكور جوه كل بند، ومفيش طابع جديد اتحط عليها.</div>' : '') +
       (c.summary ? '<div class="row"><div class="val plain">' + esc(c.summary) + '</div></div>' : '') + statusRows(c) +
       (c.links.length ? '<div class="links">' + c.links.map(function (l) {
         return '<a class="lbtn" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + (l.k ? ' · ' + esc(l.k) : '') + '</a>';
