@@ -124,10 +124,10 @@
     (data.status || []).forEach(function (r) {
       if (!r) return;
       if (r.head) status.push({ k: "h", text: mask(r.head) });
-      else if (r.label || r.value) status.push({ k: "i", label: mask(r.label || ""), value: mask(r.value || ""), note: mask(r.note || ""), at: toDate(data.lastUpdate) });
+      else if (r.label || r.value) status.push({ k: "i", label: mask(r.label || ""), value: mask(r.value || ""), note: mask(r.note || ""), at: null });
     });
     var issues = (data.issues || []).map(function (r) {
-      return { t: mask(typeof r === "string" ? r : (r.t || r.text || r.label || "")), at: toDate(data.lastUpdate) };
+      return { t: mask(typeof r === "string" ? r : (r.t || r.text || r.label || "")), at: null };
     }).filter(function (r) { return r.t; });
     return {
       id: id, owner: "aser",
@@ -244,7 +244,7 @@
       '<div class="hx"><b>' + esc(c.name) + '</b>' + (c.label ? '<span class="lb">' + esc(c.label) + '</span>' : '') +
       '<p>' + esc(c.role) + '</p>' + (c.drive ? '<div class="drv">درايف: <b>' + esc(c.drive) + '</b></div>' : '') + '</div>' +
       '<div class="upd"><b>' + (c.updatedAt ? dt(c.updatedAt) : "لسه مفيش تحديث") + '</b>' +
-      (c.sourceReadAt ? 'آخر قراءة للمصدر: ' + dt(c.sourceReadAt) : (c.owner === "adam" ? "آخر قراءة للمصدر: —" : "مصدر آسر")) +
+      (c.sourceReadAt ? 'آخر قراءة للمصدر: ' + dt(c.sourceReadAt) : (c.owner === "adam" ? "آخر قراءة للمصدر: —" : "مصدر آسر · التاريخ فوق وقت تحديث العرض")) +
       '</div></div>';
     if (CAN) h += '<div class="ownbar"><span>إنت داخل كصاحب الصفحة — التعديلات بتتحفظ على طول.</span><button data-act="del-card">حذف الكارت بالكامل</button></div>';
     if (c.days && c.days.length) {
