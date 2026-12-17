@@ -109,6 +109,7 @@
       status: status, issues: issues, days: days, occasions: occ, occMeta: occMeta, occFrom: occFrom,
       drive: mask(data.drive || ""),
       seoReport: data.seoReport || null,
+      paused: data.paused || null,
       seoApproval: data.seoApproval || null,
       links: (data.links || []).filter(function (l) { return l && l.u && l.ok === true; })
         .map(function (l) { return { t: mask(l.t || "درايف"), u: String(l.u), k: l.k || "" }; }),
@@ -255,6 +256,7 @@
         '<button data-act="day" data-d="" class="all' + (!SELD ? " on" : "") + '">كل الأيام</button></div>';
     }
     var anyMig = c.status.some(function (r) { return r.mig; }) || c.issues.some(function (i) { return i.mig; });
+    if (c.paused) h += '<div class="migbar" style="border-color:#e0a800;background:#fff8e1;color:#7a5b00;font-weight:700">' + esc(c.paused) + '</div>';
     h += '<div class="cards2">';
     h += '<div class="panel"><h2><span class="dot ok"></span>كارت الحالة <span class="live" style="margin-inline-start:auto"><span class="pulse"></span>لايف</span>' +
       (CAN ? '<span class="ed2"><button data-act="add-status">+ صف</button><button data-act="add-head">+ عنوان</button></span>' : '') + '</h2>' +
@@ -422,6 +424,7 @@
       occasionsMeta: c.occMeta || null,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
+    if (c.paused) o.paused = c.paused;
     if (c.seoReport) o.seoReport = c.seoReport;
     if (c.seoApproval) o.seoApproval = c.seoApproval;
     return o;

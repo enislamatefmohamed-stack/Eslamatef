@@ -13,7 +13,7 @@ const BLOCK = `
     }
     function b_shapeOK() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name','label','role','dept','photo','summary','status','issues','lastSourceReadAt','updatedAt','drive','links','days','occasions','occasionsMeta','occasionsFrom','seoReport','seoApproval'])
+      return d.keys().hasOnly(['name','label','role','dept','photo','summary','status','issues','lastSourceReadAt','updatedAt','drive','links','days','occasions','occasionsMeta','occasionsFrom','seoReport','seoApproval','paused'])
         && d.keys().hasAll(['name','label','dept','status','issues','updatedAt'])
         && d.name is string && d.name.size() <= 40
         && d.label is string && d.label.size() <= 40
