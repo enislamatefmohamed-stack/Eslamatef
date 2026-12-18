@@ -47,10 +47,6 @@
       "dest": "/api/site.js?p=courses&course=$1&lesson=$2&clean=1"
     },
     {
-      "src": "^/admin/(articles|courses|tools|games|agents|education)/?$",
-      "dest": "/api/admin.js"
-    },
-    {
       "src": "^/admin/?$",
       "dest": "/api/admin.js"
     },
