@@ -335,7 +335,7 @@ body{background:#F4F7FB}
 /* stat cards */
 .sts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 @media(min-width:720px){.sts{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1180px){.sts{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1180px){.sts{grid-template-columns:repeat(6,1fr)}}
 .st{background:#fff;border:1px solid #EFF3F8;border-radius:18px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
 .st .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px}
 .st .ic svg{width:21px;height:21px}
@@ -378,6 +378,36 @@ body{background:#F4F7FB}
 .chip{display:inline-block;border-radius:8px;padding:3px 9px;font-size:10.5px;font-weight:900}
 .chip.g{background:#ECFDF5;color:#047857}.chip.o{background:#FFF7ED;color:#C2410C}
 .note{font-size:11px;color:#94A3B8;margin-top:10px;line-height:1.6}
+/* logout + users */
+.lo{display:inline-flex;align-items:center;gap:6px;border:1px solid #E9EFF6;background:#fff;color:#475569;border-radius:11px;padding:9px 13px;font-size:12.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+.lo:hover{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.utw{display:none;overflow-x:auto;margin-top:12px}
+@media(min-width:900px){.utw{display:block}.ulist{display:none}}
+.utbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.utbl th{text-align:right;color:#94A3B8;font-size:11px;font-weight:800;padding:8px 6px;white-space:nowrap;border-bottom:1px solid #EFF3F8}
+.utbl td{padding:10px 6px;border-bottom:1px solid #F4F7FB;font-weight:700;vertical-align:middle}
+.utbl tr.ud{display:none}
+.utbl tr.ud.open{display:table-row}
+.utbl tr.ud td{background:#F8FBFF;padding:0 6px 12px}
+.uph{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#E0F2FE;display:grid;place-items:center;font-weight:900;font-size:12px;color:#0369A1;flex:none}
+.uwho{display:flex;align-items:center;gap:9px;min-width:150px}
+.uwho b{display:block;font-size:12.5px;font-weight:900;line-height:1.3}
+.uwho small{display:block;font-size:10.5px;color:#94A3B8;font-weight:700;direction:ltr;text-align:right}
+.ulist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ucd{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.ucd .top{display:flex;align-items:center;gap:10px}
+.ucd .top .nm2{flex:1;min-width:0}
+.ucd .top .nm2 b{display:block;font-size:13.5px;font-weight:900}
+.ucd .top .nm2 small{display:block;font-size:11px;color:#94A3B8;font-weight:700;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.ucd .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ucd .kv span{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;color:#475569}
+.ub{display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;background:#fff;color:#0369A1;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.udg{display:grid;grid-template-columns:1fr;gap:6px 14px;padding:10px 0 2px}
+@media(min-width:640px){.udg{grid-template-columns:1fr 1fr}}
+.udg .f{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:5px 8px;background:#fff;border:1px solid #EEF3F8;border-radius:9px}
+.udg .f i{color:#94A3B8;font-style:normal;font-weight:800}
+.udg .f b{font-weight:900;color:#0F172A;word-break:break-word;text-align:left}
+.uerr{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;margin-top:10px}
 </style>`;
 
 const SI = {
@@ -434,12 +464,172 @@ function donut(pct) {
   <text x="65" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#94A3B8">معدل الإنجاز</text></svg>`;
 }
 
+
+// Shared chrome: sidebar + top bar. active = the nav label to highlight.
+function shell(active, inner) {
+  const items = [
+    ['الرئيسية', SI.home, '/admin'],
+    ['المقالات', SI.doc, ''],
+    ['الكورسات', SI.course, ''],
+    ['الألعاب', SI.game, ''],
+    ['الأدوات', SI.tool, ''],
+    ['الاختبارات', SI.exam, ''],
+    ['التعليم', SI.edu, ''],
+    ['المستخدمون', SI.users, '/admin/users'],
+    ['الإعدادات', SI.gear, ''],
+  ];
+  const nav = items.map(([l, ic, href]) => {
+    const cls = 'it' + (l === active ? ' on' : '');
+    return href ? `<a class="${cls}" href="${href}">${ic}${esc(l)}</a>` : `<span class="${cls}">${ic}${esc(l)}</span>`;
+  }).join('');
+  return `<div class="wrap">
+  <div class="scrim" onclick="document.body.classList.remove('nav')"></div>
+  <aside class="sb">
+    <div class="brand"><img src="/t/assets/images/logo.webp" alt="" onerror="this.style.display='none'"><b>Code&amp;AI</b></div>
+    ${nav}
+  </aside>
+  <div>
+    <div class="tb">
+      <button class="burger" onclick="document.body.classList.toggle('nav')" aria-label="القائمة">☰</button>
+      <div class="who2">
+        <span class="av">EA</span>
+        <span class="nm"><b>Eslam Atef</b><small>مدير النظام</small></span>
+        <a class="lo" href="/admin/logout">خروج</a>
+      </div>
+      <div class="srch">${SI.search}<input placeholder="ابحث في المنصة..."></div>
+    </div>
+    <div class="mn">${inner}</div>
+  </div></div>`;
+}
+
+// Reads `users` straight from Firestore with the signed-in admin's own ID token, so the
+// Firestore rules (admin-only read) decide who sees it. Nothing is cached or faked: if the
+// read fails the page says so and shows no numbers.
+const USERS_JS = `
+var KEY=${JSON.stringify(KEY)}, PROJ=${JSON.stringify(PROJECT)};
+function uesc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function uval(f){if(!f)return null;
+ if(f.stringValue!==undefined)return f.stringValue;
+ if(f.integerValue!==undefined)return Number(f.integerValue);
+ if(f.doubleValue!==undefined)return f.doubleValue;
+ if(f.booleanValue!==undefined)return f.booleanValue;
+ if(f.timestampValue!==undefined)return f.timestampValue;
+ if(f.arrayValue!==undefined)return (f.arrayValue.values||[]).map(uval);
+ if(f.mapValue!==undefined){var o={},m=f.mapValue.fields||{};for(var k in m)o[k]=uval(m[k]);return o;}
+ return null;}
+function uflat(F){var o={};for(var k in (F||{}))o[k]=uval(F[k]);return o;}
+function uday(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';return d.toISOString().slice(0,10);}
+function udt(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';return d.toISOString().slice(0,16).replace('T',' ');}
+function ufield(k,v){return '<div class="f"><i>'+uesc(k)+'</i><b>'+uesc(v===''||v==null?'—':(typeof v==='object'?JSON.stringify(v):String(v)))+'</b></div>';}
+function ufields(f,id){
+ var known={name:1,displayName:1,email:1,role:1,createdAt:1,lastLogin:1,country:1,phone:1,whatsapp:1,quizzesCount:1,challengesCount:1,lastActive:1,updatedAt:1,uid:1,photoUrl:1};
+ var out=[['الدولة',f.country],['الهاتف',f.phone],['واتساب',f.whatsapp],['عدد الاختبارات',f.quizzesCount],['عدد التحديات',f.challengesCount],['آخر نشاط',udt(f.lastActive)],['آخر تحديث للمستند',udt(f.updatedAt)],['معرّف المستخدم',f.uid||id]];
+ for(var k in f){ if(!known[k]) out.push([k,f[k]]); }
+ return '<div class="udg">'+out.map(function(p){return ufield(p[0],p[1]);}).join('')+'</div>';
+}
+function uavatar(f,name){
+ if(f.photoUrl) return '<img class="uph" src="'+uesc(f.photoUrl)+'" alt="">';
+ return '<span class="uph">'+uesc(String(name||'?').trim().slice(0,1))+'</span>';
+}
+function allUsers(token){var out=[],tok='',n=0;
+ function step(){
+  var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/users?pageSize=300&key='+KEY+(tok?'&pageToken='+encodeURIComponent(tok):'');
+  return fetch(url,{headers:{Authorization:'Bearer '+token}}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(j){
+    (j.documents||[]).forEach(function(d){ out.push({id:d.name.split('/').pop(),f:uflat(d.fields)}); });
+    tok=j.nextPageToken; n++;
+    if(tok&&n<20) return step();
+    return out;
+  });
+ }
+ return step();
+}
+function uSort(a,b){
+ var x=Date.parse(a.f.createdAt)||0, y=Date.parse(b.f.createdAt)||0;
+ return y-x;
+}
+function uCount(docs){
+ var n=document.getElementById('uCount'); if(n) n.textContent=String(docs.length);
+ var sub=document.getElementById('uCountSub'); if(sub) sub.textContent='قراءة '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC';
+}
+function uMeta(t){var m=document.getElementById('uMeta');if(m)m.textContent=t;}
+function uFail(msg){
+ uMeta('القراءة من فايربيز فشلت — مفيش أرقام معروضة.');
+ var b=document.getElementById('uBody'), c=document.getElementById('uCards');
+ var html='<div class="uerr">'+uesc(msg)+'</div>';
+ if(b){var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=6;td.innerHTML=html;tr.appendChild(td);b.appendChild(tr);}
+ if(c) c.innerHTML=html;
+ var n=document.getElementById('uCount'); if(n) n.textContent='—';
+ var sub=document.getElementById('uCountSub'); if(sub) sub.textContent='القراءة فشلت';
+}
+function uRender(docs){
+ docs.sort(uSort);
+ uCount(docs);
+ uMeta('القراءة: '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC · '+docs.length+' حساب مسجّل في مجموعة users.');
+ var tb=document.getElementById('uBody');
+ if(tb){
+  tb.innerHTML=docs.map(function(u,i){
+    var f=u.f, name=f.name||f.displayName||'(بدون اسم)';
+    return '<tr><td><div class="uwho">'+uavatar(f,name)+'<span><b>'+uesc(name)+'</b><small>'+uesc(f.email||'')+'</small></span></div></td>'+
+      '<td>'+uesc(f.role||'—')+'</td>'+
+      '<td>'+uesc(uday(f.createdAt)||'—')+'</td>'+
+      '<td>'+uesc(uday(f.lastLogin)||'—')+'</td>'+
+      '<td>'+uesc(f.country||'—')+'</td>'+
+      '<td><button class="ub" type="button" data-ud="ud'+i+'">بياناته</button></td></tr>'+
+      '<tr class="ud" id="ud'+i+'"><td colspan="6">'+ufields(f,u.id)+'</td></tr>';
+  }).join('');
+ }
+ var cl=document.getElementById('uCards');
+ if(cl){
+  cl.innerHTML=docs.map(function(u){
+   var f=u.f, name=f.name||f.displayName||'(بدون اسم)';
+   return '<div class="ucd"><div class="top">'+uavatar(f,name)+'<div class="nm2"><b>'+uesc(name)+'</b><small>'+uesc(f.email||'')+'</small></div>'+
+     '<button class="ub" type="button" data-uc="'+uesc(u.id)+'">بياناته</button></div>'+
+     '<div class="kv"><span>'+uesc(f.role||'—')+'</span><span>سجّل: '+uesc(uday(f.createdAt)||'—')+'</span><span>آخر دخول: '+uesc(uday(f.lastLogin)||'—')+'</span></div>'+
+     '<div class="ud" id="uc-'+uesc(u.id)+'">'+ufields(f,u.id)+'</div></div>';
+  }).join('');
+ }
+}
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(!t||!t.closest) return;
+ var b=t.closest('[data-ud]');
+ if(b){var r=document.getElementById(b.getAttribute('data-ud')); if(r) r.classList.toggle('open'); return;}
+ var c=t.closest('[data-uc]');
+ if(c){var d=document.getElementById('uc-'+c.getAttribute('data-uc')); if(d) d.classList.toggle('open');}
+});
+(function(){
+ if(typeof firebase==='undefined'){ uFail('مكتبة فايربيز مش محمّلة في الصفحة.'); return; }
+ if(!firebase.apps.length) firebase.initializeApp({apiKey:KEY,authDomain:PROJ+'.firebaseapp.com',projectId:PROJ});
+ firebase.auth().onAuthStateChanged(function(u){
+  if(!u){ uFail('مفيش جلسة فايربيز في المتصفح. اعمل خروج وادخل بجوجل تاني.'); return; }
+  u.getIdToken().then(function(t){ return allUsers(t); })
+   .then(function(docs){ uRender(docs); })
+   .catch(function(err){ uFail('تعذر قراءة مجموعة users: '+err.message); });
+ });
+})();
+`;
+const USERS_SDK = SDK + `<script>${USERS_JS}</script>`;
+
+function usersPage(host, who) {
+  const inner = `<div class="cd">
+    <h2>${SI.users} المستخدمون المسجلون</h2>
+    <div class="note" id="uMeta">بنقرأ قايمة المستخدمين من فايربيز بجلسة الأدمن…</div>
+    <div class="utw"><table class="utbl"><thead><tr>
+      <th>المستخدم</th><th>الصلاحية</th><th>التسجيل</th><th>آخر دخول</th><th>الدولة</th><th></th>
+    </tr></thead><tbody id="uBody"></tbody></table></div>
+    <div class="ulist" id="uCards"></div>
+  </div>`;
+  return adminDoc({ title: 'المستخدمون · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('المستخدمون', inner), scripts: USERS_SDK });
+}
+
 async function homePage(host, who, variant, days) {
   const [articles, courses] = await Promise.all([
     list('articles', ['title', 'status', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
     list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
   ]);
-  const notifs = await list('notifications', ['title'], { live: true }).catch(() => []);
   const play = playData();
   const edu = eduData();
 
@@ -470,6 +660,8 @@ async function homePage(host, who, variant, days) {
     stat(SI.tool, '#7C3AED', '#F2EBFE', play.tools.length, 'الأدوات', 'أدوات جاهزة داخل المتصفح'),
     stat(SI.course, '#0D9488', '#E7F8F5', courses.length, 'الكورسات', `${visCourses.length} ظاهر · ${courses.length - visCourses.length} مخفي`),
     stat(SI.doc, '#0284C7', '#EAF6FE', articles.length, 'المقالات', `${pub.length} منشور · ${drafts} مسودة`),
+    `<div class="st"><div class="ic" style="background:#FEF3C7;color:#B45309">${SI.users}</div>
+      <div class="n" id="uCount">—</div><div class="l">المستخدمون</div><div class="s" id="uCountSub">قراءة حية من فايربيز</div></div>`,
   ].join('');
 
   const feed = articles.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 4).map((a) => {
@@ -492,29 +684,7 @@ async function homePage(host, who, variant, days) {
 
   const pb = (l, v) => `<div class="pb"><div class="rw"><span>${esc(l)}</span><span>${v}%</span></div><div class="tr"><div class="fl" style="width:${v}%"></div></div></div>`;
 
-  const nav = [['الرئيسية', SI.home, true], ['المقالات', SI.doc], ['الكورسات', SI.course], ['الألعاب', SI.game], ['الأدوات', SI.tool], ['الاختبارات', SI.exam], ['التعليم', SI.edu], ['المستخدمون', SI.users], ['الإعدادات', SI.gear]]
-    .map(([l, ic, on]) => (on ? `<span class="it on">${ic}${esc(l)}</span>` : `<span class="it">${ic}${esc(l)}</span>`)).join('');
-
-  const body = `<div class="wrap">
-  <div class="scrim" onclick="document.body.classList.remove('nav')"></div>
-  <aside class="sb">
-    <div class="brand"><img src="/t/assets/images/logo.webp" alt="" onerror="this.style.display='none'"><b>Code&amp;AI</b></div>
-    ${nav}
-  </aside>
-  <div>
-    <div class="tb">
-      <button class="burger" onclick="document.body.classList.toggle('nav')" aria-label="القائمة">☰</button>
-      <div class="who2">
-        <span class="av">EA</span>
-        <span class="nm"><b>Eslam Atef</b><small>مدير النظام</small></span>
-        <span class="ib2">${SI.bell}${notifs.length ? `<span class="bdg">${notifs.length}</span>` : ''}</span>
-        <span class="ib2">${SI.gear}</span>
-        <span class="ib2">${SI.expand}</span>
-      </div>
-      <div class="srch">${SI.search}<input placeholder="ابحث في المنصة..."></div>
-    </div>
-    <div class="mn">
-      <div class="banner">
+  const body = shell('الرئيسية', `<div class="banner">
         <span class="deco">🤖</span>
         <div style="position:relative;z-index:1"><h1>مرحبًا بك في Code&amp;AI 👋</h1>
           <p>لوحة التحكم الخاصة بإدارة جميع محتويات المنصة ومتابعة الأداء.</p></div>
@@ -536,14 +706,12 @@ async function homePage(host, who, variant, days) {
       </div>
       <div class="grid3">
         <div class="cd"><h2>${SI.bolt} المهام السريعة</h2>
-          <div class="qa"><a class="q1" href="#">+ إضافة مقال</a><a class="q2" href="#">+ إضافة كورس</a><a class="q3" href="#">إدارة المستخدمين</a></div></div>
+          <div class="qa"><a class="q1" href="#">+ إضافة مقال</a><a class="q2" href="#">+ إضافة كورس</a><a class="q3" href="/admin/users">إدارة المستخدمين</a></div></div>
         <div class="cd"><h2>${SI.act} آخر النشاطات</h2><div class="feed">${feed || '<div class="note">مفيش نشاط مسجّل.</div>'}</div></div>
         <div class="cd"><h2>${SI.grid} الأقسام والمحتوى</h2>
           <table class="tbl"><thead><tr><th>القسم</th><th>النسبة</th><th>العدد</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></div>
-      </div>
-    </div>
-  </div></div>`;
-  return adminDoc({ title: 'لوحة التحكم', email: '', css: PANEL_CSS, body: body });
+      </div>`);
+  return adminDoc({ title: 'لوحة التحكم', email: '', css: PANEL_CSS, body: body, scripts: USERS_SDK });
 }
 
 async function readJson(req) {
@@ -591,6 +759,7 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (!who) return res.end(signInPage(host));
   const seg = String(path || '').split('/').filter(Boolean)[1] || '';
+  if (seg === 'users') return res.end(usersPage(host, who));
   if (seg) { res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end('<h1>404</h1>'); }
   const q = String(req.url || '').split('?')[1] || '';
   const days = (q.match(/days=(\d+)/) || [])[1] || '30';
