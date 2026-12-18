@@ -345,7 +345,15 @@ function gamesPage(host, who) {
 }
 
 function bullets(items) {
-  const arr = (items || []).map((x) => (typeof x === 'string' ? x : (x && (x.title || x.text || x.name)) || '')).filter(Boolean);
+  const arr = (items || []).map((x) => {
+    if (typeof x === 'string') return x;
+    if (!x) return '';
+    if (x.title) return String(x.title) + (Array.isArray(x.items) && x.items.length ? ': ' + x.items.join(' · ') : '');
+    if (x.label) return String(x.label) + (x.value ? ': ' + String(x.value) : '');
+    if (x.text) return String(x.text);
+    if (x.name) return String(x.name);
+    return '';
+  }).filter(Boolean);
   if (!arr.length) return '<div class="none">مفيش</div>';
   return `<ul>${arr.slice(0, 8).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
 }
