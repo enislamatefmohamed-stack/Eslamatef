@@ -1075,10 +1075,25 @@ async function codePage(kind, id, host, who) {
 }
 
 // Articles and courses: the same list + edit + delete + add, read from the snapshot.
+// Only what the site actually serves is listed and counted: the same rules the public pages use.
+// A course counts as on the site only when it has at least one live lesson with a video, exactly
+// like /courses decides it.
+function siteLive(x, kind) {
+  if (!x) return false;
+  if (x.isPublished === false) return false;
+  if (String(x.status || '') === 'مسودة') return false;
+  if (x.scheduledPublishDate && new Date(x.scheduledPublishDate) > new Date()) return false;
+  if (kind === 'courses') {
+    const hasVideo = (l) => String(l && (l.youtubeUrl || l.videoUrl) || '').trim().length > 0;
+    return (x.lessons || []).some((l) => l && l.id && siteLive(l) && hasVideo(l));
+  }
+  return true;
+}
+
 function contentPage(kind, host, who) {
   const snap = eduSnap();
   const isArt = kind === 'articles';
-  const list = (Array.isArray(snap[kind]) ? snap[kind] : []).slice()
+  const list = (Array.isArray(snap[kind]) ? snap[kind] : []).filter((x) => siteLive(x, kind)).slice()
     .sort((a, b) => String(b.createdAt || b.updatedAt || '').localeCompare(String(a.createdAt || a.updatedAt || '')));
   const form = (it) => {
     const id = it._id || '';
@@ -1103,7 +1118,7 @@ function contentPage(kind, host, who) {
   const blank = isArt ? { title: '', category: '', image: '', isPublished: true, content: '' } : { title: '', titleEn: '', category: '', badge: '', duration: '', image: '', isPublished: true, desc: '' };
   const inner = `<div class="cd">
     <h2>${isArt ? SI.doc + ' المقالات' : SI.course + ' الكورسات'}</h2>
-    <div class="note">${list.length} ${isArt ? 'مقال' : 'كورس'} — التعديل والحذف والإضافة من هنا، والظهور على الموقع بعد تحديث السنابشوت.</div>
+    <div class="note">${list.length} ${isArt ? 'مقال' : 'كورس'} منشور على الموقع — التعديل والحذف والإضافة من هنا، والظهور على الموقع بعد تحديث السنابشوت. غير المنشور مش بيتعرض هنا عشان ميبقاش فيه عدد مش موجود على الموقع.</div>
     <details class="ed"><summary><span>+ إضافة ${isArt ? 'مقال' : 'كورس'} جديد</span><i>فتح</i></summary>${form(blank)}</details>
     ${rows || '<div class="note">مفيش حاجة مسجّلة.</div>'}
   </div>`;
