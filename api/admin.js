@@ -112,21 +112,25 @@ function finish(t){
     busy(false); show('تعذر الدخول: '+((j&&j.error)||'الحساب مش مصرح له'));
   }).catch(function(){busy(false); show('تعذر الاتصال بالخادم. جرّب تاني.');});
 }
+function alt(on){
+  var a=document.getElementById('g2');
+  if(a) a.style.display=on?'inline-block':'none';
+}
 function toRedirect(){
   show('بنحوّلك لصفحة جوجل…');
   return auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(function(e){
-    busy(false); show('تعذر الدخول: '+code(e));
+    busy(false); show('تعذر الدخول: '+code(e)); alt(true);
   });
 }
 function go(){
-  show(''); busy(true);
-  if(mobile()){ toRedirect(); return; }
+  show(''); alt(false); busy(true);
   var settled=false;
   var guard=setTimeout(function(){
     if(settled) return;
     settled=true;
-    show('المتصفح منع نافذة الدخول — بنحوّلك لصفحة جوجل…');
-    toRedirect();
+    busy(false);
+    show('النافذة مفتحتش أو اتقفلت. جرّب تاني، أو استخدم «الدخول بطريقة تانية».');
+    alt(true);
   },9000);
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
     .then(function(r){ settled=true; clearTimeout(guard); return r.user.getIdToken(); })
@@ -134,16 +138,22 @@ function go(){
     .catch(function(e){
       settled=true; clearTimeout(guard);
       var c=code(e);
-      if(c==='auth/popup-blocked'||c==='auth/popup-closed-by-user'||c==='auth/operation-not-supported-in-this-environment'||c==='auth/cancelled-popup-request'){
-        toRedirect();
+      busy(false);
+      if(c==='auth/popup-blocked'||c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/operation-not-supported-in-this-environment'){
+        show('المتصفح منع نافذة جوجل أو إنك قفلتها. جرّب تاني، أو استخدم «الدخول بطريقة تانية».');
       } else if(c==='auth/unauthorized-domain'){
-        busy(false); show('النطاق ده مش مصرح له في إعدادات Firebase. راسل الإدارة.');
+        show('النطاق ده مش مصرح له في إعدادات Firebase. راسل الإدارة.');
       } else {
-        busy(false); show('تعذر الدخول: '+c);
+        show('تعذر الدخول: '+c);
       }
+      alt(true);
     });
 }
-document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#g')) go(); });
+document.addEventListener('click',function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest('#g')) go();
+  else if(e.target.closest('#g2')) toRedirect();
+});
 auth.getRedirectResult().then(function(r){
   if(r&&r.user){ busy(true); return r.user.getIdToken().then(finish); }
 }).catch(function(e){
@@ -161,6 +171,7 @@ function signInPage(host, error) {
     <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v7.8h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.6-10.1 6.6-16.9z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.4 2.4-6.3 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
     الدخول بحساب جوجل
   </button>
+  <button id="g2" type="button" style="display:none;margin-top:10px;background:none;border:0;color:#0284C7;font-family:inherit;font-weight:800;font-size:13px;text-decoration:underline;cursor:pointer">الدخول بطريقة تانية</button>
   <div class="err" id="err">${esc(error || '')}</div>
   </div></div>`;
   return page({ host, path: '/admin', title: 'لوحة التحكم', description: 'لوحة تحكم الموقع', body, current: '', extraJs: FIREBASE + `var _st=document.createElement('style');_st.textContent=${JSON.stringify(CSS2)};document.head.appendChild(_st);`, noFab: true });
