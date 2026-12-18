@@ -818,7 +818,7 @@ async function homePage(host, who, variant, days) {
         <div class="cd"><h2>${SI.chart} نشاط المنصة</h2>
           <div class="tabs"><a class="${span === 7 ? 'on' : ''}" href="/admin?days=7">7 أيام</a><a class="${span === 30 ? 'on' : ''}" href="/admin?days=30">30 يومًا</a><a class="${span === 90 ? 'on' : ''}" href="/admin?days=90">90 يومًا</a></div>
           ${lineChart(span, buckets)}
-          <div class="note">الرسم من تواريخ نشر المقالات الحقيقية: ${inSpan} مقال خلال آخر ${span} يومًا (إجمالي ${articles.length}).</div></div>
+          <div class="note">الرسم من تواريخ إنشاء المقالات في فايربيز (كل المقالات، منشورة ومسودات): ${inSpan} مقال خلال آخر ${span} يومًا من إجمالي ${articles.length}.</div></div>
         <div class="cd"><h2>${SI.chart} أداء المنصة</h2>
           <div class="don">${donut(pct)}<div style="flex:1;min-width:150px">
             ${pb('المحتوى المنشور', articles.length ? Math.round((pub.length / articles.length) * 100) : 0)}
