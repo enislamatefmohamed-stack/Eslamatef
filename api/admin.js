@@ -709,6 +709,7 @@ document.addEventListener('submit',function(e){
  }).catch(function(err){ if(msg) msg.textContent='فشل: '+err.message; if(btn) btn.disabled=false; });
 });
 document.addEventListener('click',function(e){
+ var t=e.target;
  if(!t||!t.closest) return;
  var b=t.closest('[data-ud]');
  if(b){var r=document.getElementById(b.getAttribute('data-ud')); if(r) r.classList.toggle('open'); return;}
