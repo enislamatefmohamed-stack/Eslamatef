@@ -51,6 +51,3 @@ scratch/
 اللاعاب والادوات/
 node_modules/
 package-lock.json
-
-# server-only secrets: the admin password hash lives in Firestore, never in the repo
-server/adminAuth.json

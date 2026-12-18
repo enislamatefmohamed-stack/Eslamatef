@@ -10,62 +10,6 @@ const COOKIE = 'adm';
 const SECRET = process.env.ADMIN_COOKIE_SECRET || '';
 const SESSION_TTL = 60 * 60 * 12; // 12 hours
 const enabled = () => SECRET.length >= 32;
-// The password never lives in code or in the environment. Only a salted scrypt hash does,
-// in the server-only Firestore document settings/adminAuth (read with the Admin SDK).
-// ADMIN_PASSWORD in the environment is kept as a last-resort fallback.
-const PASSWORD = process.env.ADMIN_PASSWORD || '';
-let _adminMod = null;
-function adminSdk() {
-  if (_adminMod !== null) return _adminMod;
-  try {
-    const admin = require('firebase-admin');
-    if (!admin.apps.length) {
-      const raw = process.env.FIREBASE_SERVICE_ACCOUNT_KEY || process.env.FIREBASE_SERVICE_ACCOUNT || '';
-      if (!raw) { _adminMod = false; return _adminMod; }
-      let sa = null;
-      try { sa = JSON.parse(raw); } catch (e) { try { sa = JSON.parse(Buffer.from(raw, 'base64').toString('utf8')); } catch (e2) { sa = null; } }
-      if (!sa) { _adminMod = false; return _adminMod; }
-      if (sa.private_key && sa.private_key.indexOf('\\n') >= 0) sa.private_key = sa.private_key.replace(/\\n/g, '\n');
-      admin.initializeApp({ credential: admin.credential.cert(sa), projectId: PROJECT });
-    }
-    _adminMod = admin;
-  } catch (e) { _adminMod = false; }
-  return _adminMod;
-}
-async function hashDoc() {
-  const admin = adminSdk();
-  if (!admin) return null;
-  try {
-    const snap = await admin.firestore().doc('settings/adminAuth').get();
-    if (!snap.exists) return null;
-    const d = snap.data() || {};
-    if (!d.hash || !d.salt) return null;
-    return { hash: String(d.hash), salt: String(d.salt), N: Number(d.N) || 16384, r: Number(d.r) || 8, p: Number(d.p) || 1, len: Number(d.len) || 64 };
-  } catch (e) { return null; }
-}
-const pwEnabled = () => true;
-const TRIES = new Map();
-const LIMIT = 5, WINDOW_MS = 15 * 60 * 1000;
-function tooMany(ip) {
-  const now = Date.now();
-  const r = TRIES.get(ip);
-  if (!r || r.until < now) { TRIES.set(ip, { n: 0, until: now + WINDOW_MS }); return false; }
-  return r.n >= LIMIT;
-}
-function countTry(ip) {
-  const now = Date.now();
-  const r = TRIES.get(ip);
-  if (!r || r.until < now) { TRIES.set(ip, { n: 1, until: now + WINDOW_MS }); return; }
-  r.n += 1;
-}
-function pwOK(given, doc) {
-  if (!doc) return false;
-  const got = crypto.scryptSync(String(given || ''), Buffer.from(doc.salt, 'hex'), doc.len, { N: doc.N, r: doc.r, p: doc.p });
-  const want = Buffer.from(doc.hash, 'hex');
-  if (got.length !== want.length) return false;
-  return crypto.timingSafeEqual(got, want);
-}
-
 const sign = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
 function setCookie(res, uid, email, token) {
   const ts = Math.floor(Date.now() / 1000);
@@ -157,26 +101,12 @@ function view(which){
   el('notadmin').style.display = which==='notadmin' ? 'block' : 'none';
 }
 function busy(on){
-  var b=el('pwgo'); if(b){b.disabled=!!on; b.style.opacity=on?'.65':'1';}
   var g=el('g'); if(g){g.disabled=!!on; g.style.opacity=on?'.6':'1';}
 }
 function code(e){return (e&&e.code)?String(e.code):((e&&e.message)?String(e.message):'unknown');}
 function signIn(idToken){
   return fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:idToken})})
     .then(function(r){ return r.json().then(function(j){ return {status:r.status,body:j}; }); });
-}
-function pwGo(){
-  var i=el('pw'); var v=i?i.value:'';
-  if(!v){ show('اكتب كلمة السر الأول.'); return; }
-  show(''); busy(true);
-  fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})})
-    .then(function(r){ return r.json().then(function(j){ return {status:r.status,body:j}; }); })
-    .then(function(x){
-      if(x.body&&x.body.ok){ location.reload(); return; }
-      busy(false); show((x.body&&x.body.error)||'كلمة السر غلط');
-      if(i&&x.status===401){ i.value=''; i.focus(); }
-    })
-    .catch(function(){ busy(false); show('تعذر الاتصال بالخادم. جرّب تاني.'); });
 }
 function gGo(){
   show(''); busy(true);
@@ -194,7 +124,7 @@ function gGo(){
       settled=true; clearTimeout(guard); busy(false);
       var c=code(e);
       if(c==='auth/unauthorized-domain'){ show('النطاق ده مش مصرح له في إعدادات Firebase. راسل الإدارة.'); }
-      else if(c==='auth/popup-blocked'||c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){ show('المتصفح منع نافذة جوجل أو إنك قفلتها. جرّب تاني أو استخدم كلمة السر.'); }
+      else if(c==='auth/popup-blocked'||c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){ show('المتصفح منع نافذة جوجل أو إنك قفلتها. جرّب تاني.'); }
       else { show('تعذر الدخول بجوجل: '+c); }
     });
 }
@@ -213,7 +143,6 @@ function autoOpen(u){
       });
   }).catch(function(){ view('signin'); });
 }
-document.addEventListener('submit',function(e){ if(e.target&&e.target.id==='pwf'){ e.preventDefault(); pwGo(); } });
 document.addEventListener('click',function(e){
   if(!e.target.closest) return;
   if(e.target.closest('#g')) gGo();
@@ -232,17 +161,10 @@ function signInPage(host, error) {
   <p>سجّل الدخول بحساب جوجل الخاص بالإدارة.</p>
   <div id="boot">بنشوف حالة الدخول…</div>
   <div id="signin" style="display:none">
-  <form id="pwf" autocomplete="off" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
-    <input id="pw" type="password" name="password" placeholder="كلمة السر" autocomplete="current-password"
-      style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #E2E8F0;border-radius:12px;font-family:inherit;font-size:15px;text-align:center;direction:ltr">
-    <button id="pwgo" type="submit" class="gbtn" style="justify-content:center">دخول</button>
-  </form>
-  <div style="margin:16px 0 10px;color:#94A3B8;font-size:12px;font-weight:700">أو</div>
-  <button class="gbtn" id="g" type="button" style="background:#fff;color:#334155;border:1.5px solid #E2E8F0">
+  <button class="gbtn" id="g" type="button">
     <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v7.8h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.6-10.1 6.6-16.9z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.4 2.4-6.3 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
     الدخول بحساب جوجل
   </button>
-  </div>
   <div id="notadmin" style="display:none">
     <p style="font-weight:800;color:#DC2626;margin:6px 0 2px">الحساب ده مش إدارة</p>
     <p style="font-size:12px;color:#64748B;direction:ltr" id="who"></p>
@@ -340,68 +262,10 @@ module.exports = async function handler(req, res) {
     return res.end();
   }
 
-  if (path.endsWith('/admin/set-password')) {
-    res.setHeader('Content-Type', 'application/json');
-    const body = await readJson(req);
-    if (req.method !== 'POST') { res.statusCode = 405; return res.end(JSON.stringify({ ok: false, error: 'method' })); }
-    const pw = String(body.password || '');
-    const given = body && body.salt && body.hash ? {
-      salt: String(body.salt), hash: String(body.hash),
-      N: Number(body.N) || 16384, r: Number(body.r) || 8, p: Number(body.p) || 1, len: Number(body.len) || 64
-    } : null;
-    if (!given && pw.length < 12) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر قصيرة (١٢ حرف على الأقل)' })); }
-    const admin = adminSdk();
-    if (!admin) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'خدمة السيرفر مش مضبوطة (Service Account)' })); }
-    let who = null;
-    try { who = await admin.auth().verifyIdToken(String(body.idToken || '')); } catch (e) { who = null; }
-    if (!who) { res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'جلسة غير صالحة' })); }
-    const email = String(who.email || '').toLowerCase();
-    const allow = (process.env.ADMIN_EMAILS || DEFAULT_ALLOW.join(',')).split(',').map(function (v) { return v.trim().toLowerCase(); });
-    if (allow.indexOf(email) < 0) { res.statusCode = 403; return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش إدارة' })); }
-    let saltHex, hashHex, N, r, pp, len;
-    if (given) {
-      saltHex = given.salt; hashHex = given.hash; N = given.N; r = given.r; pp = given.p; len = given.len;
-      if (!/^[0-9a-f]+$/i.test(saltHex) || !/^[0-9a-f]+$/i.test(hashHex) || hashHex.length !== len * 2) {
-        res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'هاش غير صالح' }));
-      }
-    } else {
-      const salt = crypto.randomBytes(16);
-      N = 16384; r = 8; pp = 1; len = 64;
-      saltHex = salt.toString('hex');
-      hashHex = crypto.scryptSync(pw, salt, len, { N: N, r: r, p: pp }).toString('hex');
-    }
-    try {
-      await admin.firestore().doc('settings/adminAuth').set({
-        alg: 'scrypt', salt: saltHex, hash: hashHex,
-        N: N, r: r, p: pp, len: len,
-        updatedAt: new Date().toISOString(), updatedBy: email
-      });
-    } catch (e) {
-      res.statusCode = 500; return res.end(JSON.stringify({ ok: false, error: 'تعذر حفظ الهاش: ' + (e && e.message ? e.message : 'unknown') }));
-    }
-    return res.end(JSON.stringify({ ok: true }));
-  }
-
   if (path.endsWith('/admin/login')) {
     const body = await readJson(req);
     res.setHeader('Content-Type', 'application/json');
     if (!enabled()) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'ADMIN_COOKIE_SECRET مش مضبوط على الخادم' })); }
-    if (typeof body.password === 'string') {
-      const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean);
-      const ip = String(req.headers['x-real-ip'] || (xff.length ? xff[xff.length - 1] : '') || 'unknown').trim();
-      if (tooMany(ip)) { res.statusCode = 429; return res.end(JSON.stringify({ ok: false, error: 'محاولات دخول كتير. استنى ١٥ دقيقة وجرّب تاني.' })); }
-      const doc = await hashDoc();
-      if (!doc && PASSWORD.length >= 12) {
-        const x = crypto.createHash('sha256').update(String(body.password || '')).digest();
-        const y = crypto.createHash('sha256').update(PASSWORD).digest();
-        if (x.length === y.length && crypto.timingSafeEqual(x, y)) { TRIES.delete(ip); setCookie(res, 'pw-admin', 'admin', ''); return res.end(JSON.stringify({ ok: true })); }
-        countTry(ip); res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر غلط' })); }
-      if (!doc) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'الدخول بكلمة السر مش مضبوط على الخادم' })); }
-      if (!pwOK(body.password, doc)) { countTry(ip); res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر غلط' })); }
-      TRIES.delete(ip);
-      setCookie(res, 'pw-admin', 'admin', '');
-      return res.end(JSON.stringify({ ok: true }));
-    }
     const idToken = body.idToken;
     if (!idToken) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'missing token' })); }
     let j;

@@ -51,7 +51,7 @@
       "dest": "/api/admin.js"
     },
     {
-      "src": "^/admin/(login|logout|set-password)/?$",
+      "src": "^/admin/(login|logout)/?$",
       "dest": "/api/admin.js"
     },
     {
