@@ -55,6 +55,10 @@
       "dest": "/api/admin.js"
     },
     {
+      "src": "^/admin/users/?$",
+      "dest": "/api/admin.js"
+    },
+    {
       "src": "^/lessons/?$",
       "dest": "/api/site.js?p=pages&page=lessons"
     },
