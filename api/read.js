@@ -45,7 +45,12 @@ function val(f) {
 }
 function obj(fields) { const o = {}; for (const k in fields) o[k] = val(fields[k]); return o; }
 
+// The build snapshot already holds every article, course and lesson, so these pages read the file
+// and never touch Firestore: /read stays full even when the database quota is spent.
+const SNAP = (() => { try { return require('../server/data/snapshot.json'); } catch (e) { return {}; } })();
 async function list(col) {
+  const rows = Array.isArray(SNAP[col]) ? SNAP[col] : null;
+  if (rows) return rows.map((d) => ({ ...d }));
   const out = []; let token = '';
   for (let i = 0; i < 20; i++) {
     const url = `${BASE}/${col}?pageSize=100&key=${KEY}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`;

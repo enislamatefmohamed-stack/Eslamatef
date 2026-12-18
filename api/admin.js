@@ -1122,6 +1122,7 @@ async function homePage(host, who, variant, days, vrange) {
 
   const statCards = [
     stat(SI.edu, '#16A34A', '#E9F9EE', 'تعليم', '/admin/education'),
+    stat(SI.users, '#0EA5E9', '#E0F2FE', 'الوكلاء', 'https://ghorfet-el-edara.web.app'),
     stat(SI.game, '#EA580C', '#FFF1E7', 'الألعاب'),
     stat(SI.tool, '#7C3AED', '#F2EBFE', 'الأدوات'),
     stat(SI.users, '#B45309', '#FEF3C7', 'المستخدمون'),
