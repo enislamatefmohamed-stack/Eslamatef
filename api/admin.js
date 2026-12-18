@@ -340,6 +340,35 @@ module.exports = async function handler(req, res) {
     return res.end();
   }
 
+  if (path.endsWith('/admin/set-password')) {
+    res.setHeader('Content-Type', 'application/json');
+    const body = await readJson(req);
+    if (req.method !== 'POST') { res.statusCode = 405; return res.end(JSON.stringify({ ok: false, error: 'method' })); }
+    const pw = String(body.password || '');
+    if (pw.length < 12) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر قصيرة (١٢ حرف على الأقل)' })); }
+    const admin = adminSdk();
+    if (!admin) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'خدمة السيرفر مش مضبوطة (Service Account)' })); }
+    let who = null;
+    try { who = await admin.auth().verifyIdToken(String(body.idToken || '')); } catch (e) { who = null; }
+    if (!who) { res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'جلسة غير صالحة' })); }
+    const email = String(who.email || '').toLowerCase();
+    const allow = (process.env.ADMIN_EMAILS || DEFAULT_ALLOW.join(',')).split(',').map(function (v) { return v.trim().toLowerCase(); });
+    if (allow.indexOf(email) < 0) { res.statusCode = 403; return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش إدارة' })); }
+    const salt = crypto.randomBytes(16);
+    const N = 16384, r = 8, pp = 1, len = 64;
+    const hash = crypto.scryptSync(pw, salt, len, { N: N, r: r, p: pp });
+    try {
+      await admin.firestore().doc('settings/adminAuth').set({
+        alg: 'scrypt', salt: salt.toString('hex'), hash: hash.toString('hex'),
+        N: N, r: r, p: pp, len: len,
+        updatedAt: new Date().toISOString(), updatedBy: email
+      });
+    } catch (e) {
+      res.statusCode = 500; return res.end(JSON.stringify({ ok: false, error: 'تعذر حفظ الهاش: ' + (e && e.message ? e.message : 'unknown') }));
+    }
+    return res.end(JSON.stringify({ ok: true }));
+  }
+
   if (path.endsWith('/admin/login')) {
     const body = await readJson(req);
     res.setHeader('Content-Type', 'application/json');
