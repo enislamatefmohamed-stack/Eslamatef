@@ -291,12 +291,14 @@ async function homePage(host, who) {
     boardList('agentCards', ['name']),
   ]);
   const play = playData();
+  const edu = eduData();
   const cards = [
     ['/admin/articles', articles.length, 'المقالات', 'كل المقالات وحالتها'],
     ['/admin/tools', play.tools.length, 'الأدوات', 'أدوات الموقع الجاهزة'],
     ['/admin/games', play.games.length, 'الألعاب', 'مكتبة الألعاب'],
     ['/admin/courses', courses.length, 'الكورسات', 'الكورسات ومحاضراتها'],
     ['/admin/agents', agents.length, 'الوكلاء', 'حالة كل وكيل ومشاكله'],
+    ['/admin/education', edu.exams.length, 'التعليم', 'الاختبارات والمراجعات'],
   ].map(([h, n, l, sub]) => `<a class="kc" href="${h}"><div class="n">${n}</div><div class="l">${esc(l)}</div><div class="h">${esc(sub)}</div></a>`).join('');
   return shell(host, who, 'لوحة التحكم', `<div class="kg">${cards}</div>`);
 }
@@ -373,7 +375,39 @@ async function agentsPage(host, who) {
   return shell(host, who, 'الوكلاء', `${sectionHead('الوكلاء (' + cards.length + ')')}${rows || '<div class="ac none">تعذر قراءة بيانات الوكلاء</div>'}`);
 }
 
-const SECTIONS = { articles: articlesPage, courses: coursesPage, tools: toolsPage, games: gamesPage, agents: agentsPage };
+function eduData() {
+  try {
+    const fs = require('fs'), pathMod = require('path');
+    const ex = JSON.parse(fs.readFileSync(pathMod.join(process.cwd(), 'server', 'data', 'exams.json'), 'utf8'));
+    let reviews = [];
+    try { reviews = JSON.parse(fs.readFileSync(pathMod.join(process.cwd(), 'api', '_lib', 'reviews.json'), 'utf8')); } catch (e) { reviews = []; }
+    return { grades: ex.grades || [], subjects: ex.subjects || {}, exams: ex.exams || [], reviews: Array.isArray(reviews) ? reviews : [] };
+  } catch (e) { return { grades: [], subjects: {}, exams: [], reviews: [] }; }
+}
+
+function educationPage(host, who) {
+  const d = eduData();
+  const gName = {}; d.grades.forEach((g) => { gName[g.slug] = g.name; });
+  const gOrder = {}; d.grades.forEach((g, i) => { gOrder[g.slug] = i; });
+  const subName = (k) => (d.subjects[k] && d.subjects[k].name) || k;
+  const rows = d.exams.slice().sort((a, b) => (gOrder[a.grade] - gOrder[b.grade]) || String(a.subject).localeCompare(String(b.subject)) || (a.term - b.term)).map((e) => {
+    return `<tr><td class="t">${esc(gName[e.grade] || e.grade)}</td><td>${esc(subName(e.subject))}</td>
+    <td>${esc(String(e.term || ''))}</td><td>${esc(String(e.questions || ''))}</td><td>${esc(String(e.minutes || ''))}</td>
+    <td><a href="/exams/${esc(e.grade)}" target="_blank" rel="noopener">فتح</a></td></tr>`;
+  }).join('');
+  const chips = `<div class="ac"><div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut)">
+    <span class="bdg b">${d.exams.length} اختبار</span><span class="bdg b">${d.exams.length * 2} ملف اختبار</span>
+    <span class="bdg b">${d.grades.length} صفوف</span><span class="bdg b">${d.reviews.length} تقييم مشتركين</span></div></div>`;
+  const revs = d.reviews.length ? `<div class="ac"><h2>تقييمات المشتركين</h2><table class="tb">
+    <thead><tr><th>الاسم</th><th>التقييم</th><th>مقتطف</th></tr></thead><tbody>${d.reviews.map((r) => `<tr><td class="t">${esc(r.name || '-')}</td>
+    <td>${'★'.repeat(Number(r.stars) || 0)}</td><td>${esc(String(r.text || '').slice(0, 90))}…</td></tr>`).join('')}</tbody></table></div>` : '';
+  return shell(host, who, 'التعليم', `${sectionHead('التعليم')}${chips}<div class="ac">
+  <h2>الاختبارات</h2>
+  <table class="tb"><thead><tr><th>الصف</th><th>المادة</th><th>الترم</th><th>أسئلة</th><th>دقائق</th><th>الرابط</th></tr></thead>
+  <tbody>${rows || '<tr><td colspan="6" class="none">مفيش اختبارات</td></tr>'}</tbody></table></div>${revs}`);
+}
+
+const SECTIONS = { articles: articlesPage, courses: coursesPage, tools: toolsPage, games: gamesPage, agents: agentsPage, education: educationPage };
 
 async function readJson(req) {
   const chunks = [];
