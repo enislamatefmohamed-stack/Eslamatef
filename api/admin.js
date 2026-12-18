@@ -798,7 +798,7 @@ document.addEventListener('click',function(e){
   if(!u){ uFail('مفيش جلسة فايربيز في المتصفح. اعمل خروج وادخل بجوجل تاني.'); return; }
   u.getIdToken().then(function(t){ return allUsers(t); })
    .then(function(docs){ uRender(docs); })
-   .catch(function(err){ uFail('تعذر قراءة مجموعة users: '+err.message); });
+   .catch(function(err){ uFail(err.message.indexOf('429') >= 0 ? 'قراءة المستخدمين متوقفة مؤقتًا (حصة فايربيز اليومية خلصت) — هتشتغل تلقائيًا بعد تجديد الحصة.' : 'تعذر قراءة مجموعة users: '+err.message); });
  });
 })();
 `;
@@ -931,6 +931,18 @@ document.addEventListener('submit', function(e){
   }
   _imAct(col, id, id ? 'edit' : 'add', data, f.querySelector('.im'));
 });
+document.addEventListener('toggle', function(e){
+  var det = e.target;
+  if (!det || !det.open || !det.querySelector) return;
+  var ta = det.querySelector('textarea[data-body]');
+  if (!ta || ta.value || ta.getAttribute('data-loaded')) return;
+  var id = ta.getAttribute('data-body');
+  ta.setAttribute('data-loaded', '1');
+  ta.value = 'بنحمّل النص…';
+  fetch('/admin/articles/body?id=' + encodeURIComponent(id)).then(function(r){ return r.json(); })
+    .then(function(j){ ta.value = (j && j.content) || ''; })
+    .catch(function(){ ta.value = ''; ta.setAttribute('data-loaded', ''); });
+}, true);
 document.addEventListener('click', function(e){
   var d = e.target.closest('[data-del]');
   if (!d) return;
@@ -1108,7 +1120,7 @@ function contentPage(kind, host, who) {
            <label>المدة<input name="duration" value="${esc(it.duration || '')}"></label>
            <label>الصورة<input name="image" value="${esc(it.image || '')}"></label>
            <label>منشور؟<input type="checkbox" name="isPublished"${it.isPublished !== false ? ' checked' : ''} style="width:auto"></label>`}
-      <label class="wide">${isArt ? 'النص / HTML' : 'الوصف'}<textarea name="${isArt ? 'content' : 'desc'}" style="min-height:160px">${esc(isArt ? (it.content || it.htmlCode || '') : (it.desc || ''))}</textarea></label>
+      <label class="wide">${isArt ? 'النص / HTML' : 'الوصف'}<textarea name="${isArt ? 'content' : 'desc'}" data-body="${isArt && id ? esc(id) : ''}" style="min-height:160px">${esc(isArt ? '' : (it.desc || ''))}</textarea></label>
       <div class="row"><button class="btn3 cy" type="submit">حفظ</button>
         ${id ? `<button class="btn3 rd" type="button" data-del="${kind}" data-id="${esc(id)}">حذف</button>` : ''}
         <span class="im"></span></div>
@@ -1485,6 +1497,14 @@ module.exports = async function handler(req, res) {
   const parts = String(path || '').split('/').filter(Boolean);
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
+  if (seg === 'articles' && parts[2] === 'body') {
+    const id = String((String(req.url || '').split('?')[1] || '').match(/id=([^&]+)/) || [])[1] || '';
+    const snap = eduSnap();
+    const it = (Array.isArray(snap.articles) ? snap.articles : []).find((a) => String(a._id || '') === decodeURIComponent(id));
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.end(JSON.stringify({ ok: !!it, content: it ? (it.content || it.htmlCode || '') : '' }));
+  }
   if (seg === 'articles') return res.end(contentPage('articles', host, who));
   if (seg === 'courses') return res.end(contentPage('courses', host, who));
   if (seg === 'games') {
