@@ -1116,13 +1116,13 @@ async function codePage(kind, id, host, who) {
 // الوكلاء: the six main departments Islam laid out and their sub-departments. Nothing is assigned
 // and no agent is created here; a sub-department has no status yet, so it says so instead of a number.
 const AGENT_TREE = [
-  ['social', 'السوشيال', ['يوتيوب', 'فيسبوك', 'تليجرام']],
-  ['freelance', 'الفريلانسر', ['كفيل', 'خمسات', 'أمازون', 'الهكر']],
-  ['site', 'الموقع', ['المقالات', 'البرمجة', 'SEO']],
-  ['odk', 'ع د ك', ['الألعاب', 'الأدوات', 'الكورسات']],
-  ['edu', 'التعليم', ['اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الدراسات']],
-  ['content', 'منشئ المحتوى', ['الكورسات', 'البودكاست', 'البرامج التعليمية', 'القصص', 'الأفلام']],
-  ['it', 'IT & Informatics', ['وكيل تطبيقات', 'وكيل مواقع', 'وكيل برامج']],
+  ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
+  ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['خمسات', 'عمرو'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
+  ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
+  ['odk', 'ع د ك', [['الألعاب', 'طه'], ['الأدوات', 'أحمد'], ['الكورسات', 'مينا']]],
+  ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
+  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
+  ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
 ];
 
 function agentsPage() {
@@ -1130,8 +1130,8 @@ function agentsPage() {
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<div class="dblk">
       <div class="dbh"><span>${esc(name)}</span></div>
-      ${subs.map((sub) => `<div class="arow"><span class="aav">${esc(sub.slice(0, 2))}</span>
-        <span class="anm"><b>${esc(sub)}</b><i>قسم فرعي</i></span>
+      ${subs.map(([sub, person]) => `<div class="arow"><span class="aav">${esc(String(person || '؟').slice(0, 1))}</span>
+        <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
         <span class="ach">لسه</span></div>`).join('')}
     </div>`).join('');
