@@ -1227,7 +1227,7 @@ async function homePage(host, who, variant, days, vrange) {
 
   const statCards = [
     stat(SI.edu, '#16A34A', '#E9F9EE', 'تعليم', '/admin/education'),
-    stat(SI.users, '#0EA5E9', '#E0F2FE', 'الوكلاء', 'https://ghorfet-el-edara.web.app'),
+    stat(SI.users, '#0EA5E9', '#E0F2FE', 'الوكلاء', '/admin/agents'),
     stat(SI.game, '#EA580C', '#FFF1E7', 'الألعاب'),
     stat(SI.tool, '#7C3AED', '#F2EBFE', 'الأدوات'),
     stat(SI.users, '#B45309', '#FEF3C7', 'المستخدمون'),
@@ -1497,6 +1497,11 @@ module.exports = async function handler(req, res) {
   const parts = String(path || '').split('/').filter(Boolean);
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
+  // الوكلاء: a blank page for now. The layout is his to decide, so nothing is rendered here yet.
+  if (seg === 'agents') {
+    const inner = '<div class="cd" style="min-height:60vh"></div>';
+    return res.end(adminDoc({ title: 'الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner) }));
+  }
   if (seg === 'articles' && parts[2] === 'body') {
     const id = String((String(req.url || '').split('?')[1] || '').match(/id=([^&]+)/) || [])[1] || '';
     const snap = eduSnap();
