@@ -478,6 +478,10 @@ body{background:#F4F7FB}
 .perf2{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:1000px){.perf2{grid-template-columns:1fr 1fr}}
 .perf2 .cd{box-shadow:none;border:1px solid #EFF3F8}
+.perf2 .cd h2 svg,.cd h2 svg{width:17px;height:17px;flex:none}
+.perf2 .vtabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.perf2 .vtabs a{text-align:center}
+@media(min-width:520px){.perf2 .vtabs{grid-template-columns:repeat(4,1fr)}}
 .vtabs{flex-wrap:wrap}
 .vchart{display:flex;align-items:flex-end;gap:2px;height:64px;margin:8px 0 4px;padding-top:4px}
 .vchart i{display:block;background:linear-gradient(180deg,#38BDF8,#0284C7);border-radius:2px;opacity:.85}
