@@ -1111,66 +1111,38 @@ async function codePage(kind, id, host, who) {
   return adminDoc({ title: 'كود ' + name + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell(isGame ? 'الألعاب' : 'الأدوات', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
 }
 
-// الوكلاء: our own 24 agents and their eight departments. Every number here is a count of rows
-// that exist in server/data/agents.json; anything the panel has no data for says «مش محدد» instead
-// of a made-up number, and an agent with no status yet says «لسه مفيش تحديث» instead of a 0% bar.
-function agentRegistry() {
-  try { return require('../server/data/agents.json'); } catch (e) { return []; }
-}
-const DEPT_NAMES = {
-  social: 'السوشيال ميديا', site: 'الموقع', planning: 'التخطيط والترفيه', freelance: 'الفريلانس',
-  courses: 'الكورسات', lessons: 'الدروس والمراجعات', marketing: 'التسويق', hacker: 'البج باونتي',
-};
-const OWNER_NAMES = { adam: 'آدم', aser: 'آسر' };
+// الوكلاء: the six main departments Islam laid out and their sub-departments. Nothing is assigned
+// and no agent is created here; a sub-department has no status yet, so it says so instead of a number.
+const AGENT_TREE = [
+  ['social', 'السوشيال', ['يوتيوب', 'فيسبوك', 'تليجرام']],
+  ['freelance', 'الفريلانسر', ['كفيل', 'خمسات', 'أمازون', 'الهكر']],
+  ['site', 'الموقع', ['المقالات', 'البرمجة', 'SEO']],
+  ['odk', 'ع د ك', ['الألعاب', 'الأدوات', 'الكورسات']],
+  ['edu', 'التعليم', ['اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الدراسات']],
+  ['content', 'منشئ المحتوى', ['الكورسات', 'البودكاست', 'البرامج التعليمية', 'القصص', 'الأفلام']],
+];
 
 function agentsPage() {
-  const list = agentRegistry();
-  const depts = [];
-  list.forEach((a) => { if (depts.indexOf(a.dept) < 0) depts.push(a.dept); });
   const card = (label, value, sub, color, bg, ic) => `<div class="k4c"><div class="k4i" style="background:${bg};color:${color}">${ic}</div>
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
-  const blocks = depts.map((d) => {
-    const rows = list.filter((a) => a.dept === d).map((a) => `<a class="arow" href="/admin/agents/${encodeURIComponent(a.id)}">
-      <span class="aav">${esc(String(a.name || '؟').slice(0, 2))}</span>
-      <span class="anm"><b>${esc(a.name)}</b><i>${esc(a.role || a.label || '')}</i></span>
-      <span class="ach">لسه مفيش تحديث</span>
-    </a>`).join('');
-    return `<div class="dblk"><div class="dbh"><span>${esc(DEPT_NAMES[d] || d)}</span><i>${list.filter((a) => a.dept === d).length} وكلاء</i></div>${rows}</div>`;
-  }).join('');
+  const blocks = AGENT_TREE.map(([id, name, subs]) => `<div class="dblk">
+      <div class="dbh"><span>${esc(name)}</span><i>${subs.length} أقسام فرعية</i></div>
+      ${subs.map((sub) => `<div class="arow"><span class="aav">${esc(sub.slice(0, 2))}</span>
+        <span class="anm"><b>${esc(sub)}</b><i>قسم فرعي</i></span>
+        <span class="ach">لسه مفيش تحديث</span></div>`).join('')}
+    </div>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
-      <p class="note" style="margin:6px 0 0">تابع فريق العمل والوكلاء ومهامهم وتقاريرهم من مكان واحد</p></div>
-      <button class="btn3 cy" id="agAdd" type="button">+ إضافة وكيل</button></div>
+      <p class="note" style="margin:6px 0 0">الأقسام الرئيسية والأقسام الفرعية — التقسيم اللي إسلام حدده، من غير تعيين وكلاء.</p></div></div>
     <div class="k4">
-      ${card('إجمالي الوكلاء', String(list.length), 'من سجل الوكلاء', '#0284C7', '#E0F2FE', SI.users)}
-      ${card('وكلاء نشطين', 'مش محدد', 'مفيش بيانات حالة موصولة', '#059669', '#E9F9EE', SI.users)}
-      ${card('مهام قيد التنفيذ', 'مش محدد', 'مفيش مهام مسجّلة', '#7C3AED', '#F3E8FF', SI.doc)}
-      ${card('تحتاج مراجعة', 'مش محدد', 'مفيش مراجعات مسجّلة', '#D97706', '#FEF3C7', SI.doc)}
+      ${card('الأقسام الرئيسية', String(AGENT_TREE.length), 'من التقسيم الحالي', '#0284C7', '#E0F2FE', SI.users)}
+      ${card('الأقسام الفرعية', String(AGENT_TREE.reduce((n, t) => n + t[2].length, 0)), 'مجموع الأقسام الفرعية', '#0D9488', '#E7F8F5', SI.doc)}
+      ${card('وكلاء نشطين', 'مش محدد', 'مفيش وكلاء متعيّنين لسه', '#059669', '#E9F9EE', SI.users)}
+      ${card('تحتاج مراجعة', 'مش محدد', 'مفيش بيانات مراجعة', '#D97706', '#FEF3C7', SI.doc)}
     </div>
     <div class="dgrid">${blocks}</div>
-    <div class="cd2">
-      <div class="h2r"><h2>آخر تقارير الوكلاء</h2></div>
-      <div class="note">مفيش تقارير مسجّلة لسه — أول ما وكيل يكتب كارته هتظهر هنا.</div>
-    </div>
-    <div class="cd2">
-      <div class="h2r"><h2>جدول التقارير اليومية</h2></div>
-      <div class="note">الوكلاء بيحدّثوا كروتهم كل يوم الساعة 6:00 صباحًا.</div>
-    </div>
   </div>`;
-  return adminDoc({ title: 'الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner), scripts: `<script>document.getElementById('agAdd').addEventListener('click',function(){this.textContent='الإضافة لسه مش موصولة';this.disabled=true})</script>` });
-}
-
-function agentPage(id) {
-  const a = agentRegistry().find((x) => x.id === id);
-  if (!a) return null;
-  const inner = `<div class="cd">
-    <div class="bk"><a href="/admin/agents">← الوكلاء</a></div>
-    <h2>${esc(a.name)} · ${esc(DEPT_NAMES[a.dept] || a.dept)}</h2>
-    <div class="note">${esc(a.role || '')}${a.owner ? ' · تابع ' + esc(OWNER_NAMES[a.owner] || a.owner) : ''}</div>
-    <div class="cd2"><div class="h2r"><h2>كارت الحالة</h2></div><div class="note">لسه مفيش تحديث من الوكيل.</div></div>
-    <div class="cd2"><div class="h2r"><h2>كارت المشاكل</h2></div><div class="note">لسه مفيش مشاكل مسجّلة.</div></div>
-  </div>`;
-  return adminDoc({ title: a.name + ' · الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner) });
+  return adminDoc({ title: 'الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner) });
 }
 
 // Articles and courses: the same list + edit + delete + add, read from the snapshot.
@@ -1315,11 +1287,11 @@ async function homePage(host, who, variant, days, vrange) {
   const statCards = [
     stat(SI.edu, '#16A34A', '#E9F9EE', 'تعليم', '/admin/education'),
     stat(SI.users, '#0EA5E9', '#E0F2FE', 'الوكلاء', '/admin/agents'),
-    stat(SI.game, '#EA580C', '#FFF1E7', 'الألعاب'),
-    stat(SI.tool, '#7C3AED', '#F2EBFE', 'الأدوات'),
-    stat(SI.users, '#B45309', '#FEF3C7', 'المستخدمون'),
-    stat(SI.doc, '#0284C7', '#EAF6FE', 'المقالات'),
-    stat(SI.course, '#0D9488', '#E7F8F5', 'الكورسات'),
+    stat(SI.game, '#EA580C', '#FFF1E7', 'الألعاب', '/admin/games'),
+    stat(SI.tool, '#7C3AED', '#F2EBFE', 'الأدوات', '/admin/tools'),
+    stat(SI.users, '#B45309', '#FEF3C7', 'المستخدمون', '/admin/users'),
+    stat(SI.doc, '#0284C7', '#EAF6FE', 'المقالات', '/admin/articles'),
+    stat(SI.course, '#0D9488', '#E7F8F5', 'الكورسات', '/admin/courses'),
   ].join('');
 
   const feed = articles.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 4).map((a) => {
@@ -1585,13 +1557,6 @@ module.exports = async function handler(req, res) {
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
   if (seg === 'agents') {
-    const aid = parts[2] || '';
-    if (aid) {
-      const html = agentPage(aid);
-      if (html) return res.end(html);
-      res.statusCode = 404;
-      return res.end('<h1>404</h1>');
-    }
     return res.end(agentsPage());
   }
   if (seg === 'articles' && parts[2] === 'body') {
