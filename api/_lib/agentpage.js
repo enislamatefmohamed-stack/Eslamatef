@@ -316,9 +316,16 @@ el('lookGo').onclick=function(){
   });
 };
 
+el('logout').onclick=function(e){
+  if(!ME) return;
+  e.preventDefault();
+  auth.signOut().then(function(){location.reload();});
+};
+
 auth.onAuthStateChanged(function(u){
   ME=u;
   if(!u){
+    if(MODE) return;
     el('panel').style.display='none'; el('deny').style.display='none'; el('roline').style.display='none'; el('logout').style.display='none';
     var hasAcc=!!OWNER_EMAIL;
     el('login').style.display=(hasAcc&&!ADMIN_COOKIE)?'block':'none';
