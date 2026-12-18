@@ -475,6 +475,13 @@ body{background:#F4F7FB}
 .vrow b{font-size:14px;color:#0F172A}
 .vrow{flex-wrap:wrap;gap:2px 10px}
 .vmini{font-size:10.5px;color:#94A3B8;font-weight:800;flex-basis:100%}
+.perf2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:1000px){.perf2{grid-template-columns:1fr 1fr}}
+.perf2 .cd{box-shadow:none;border:1px solid #EFF3F8}
+.vtabs{flex-wrap:wrap}
+.vchart{display:flex;align-items:flex-end;gap:2px;height:64px;margin:8px 0 4px;padding-top:4px}
+.vchart i{display:block;background:linear-gradient(180deg,#38BDF8,#0284C7);border-radius:2px;opacity:.85}
+.ga0{background:#F8FBFF;border:1px dashed #DBE7F3;border-radius:12px;padding:12px;font-size:12px;font-weight:800;color:#64748B;line-height:1.7}
 .vgrp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 .vgt{font-size:10.5px;font-weight:900;color:#94A3B8;flex-basis:100%}
 .vcc{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:900;color:#475569}
@@ -769,7 +776,7 @@ function usersPage(host, who) {
   return adminDoc({ title: 'المستخدمون · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('المستخدمون', inner), scripts: USERS_SDK });
 }
 
-async function homePage(host, who, variant, days) {
+async function homePage(host, who, variant, days, vrange) {
   const [articles, courses] = await Promise.all([
     list('articles', ['title', 'status', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
     list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
@@ -829,6 +836,11 @@ async function homePage(host, who, variant, days) {
   const pb = (l, v) => `<div class="pb"><div class="rw"><span>${esc(l)}</span><span>${v}%</span></div><div class="tr"><div class="fl" style="width:${v}%"></div></div></div>`;
   // Visits: one counter per Cairo day in Firestore, written by /api/track on every page load.
   const visitDocs = await FSTORE.list('visits');
+  const VR = { 1: 'آخر ٢٤ ساعة', 7: 'آخر ٧ أيام', 30: 'آخر ٣٠ يوم', 365: 'آخر سنة' };
+  const vdays = VR[Number(vrange)] ? Number(vrange) : 7;
+  const GA = require('./_lib/ga');
+  const gaRange = vdays === 1 ? 'yesterday' : vdays === 7 ? '7daysAgo' : vdays === 30 ? '30daysAgo' : '365daysAgo';
+  const ga = await GA.report(gaRange).catch(() => ({ ok: false, error: 'x' }));
   const dayKey = (d) => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } };
   const vToday = dayKey(new Date());
   const vSum = (n) => {
@@ -845,6 +857,7 @@ async function homePage(host, who, variant, days) {
     return out;
   };
   const v1 = vSum(1), v7 = vSum(7), v30 = vSum(30), vAll = vSum(3650);
+  const vSel = vSum(vdays);
   const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const n = (x) => Number(x || 0).toLocaleString('en-US');
   const vline = (label, v) => `<div class="vrow"><span>${esc(label)}</span><b>${n(v.total)}</b>
@@ -867,16 +880,44 @@ async function homePage(host, who, variant, days) {
     if (!keys.length) return '';
     return `<div class="vgrp"><span class="vgt">${esc(title)}</span>${keys.map((k) => `<span class="vcc"><i>${esc((LBL[field] && LBL[field][k]) || k)}</i>${n(t[k])}</span>`).join('')}</div>`;
   };
-  const visitsCard = `<div class="cd"><h2>${SI.chart} زيارات الموقع</h2>
-    <div class="vt"><b>${n(v1.total)}</b><span>زيارة النهاردة (${esc(vToday)})</span></div>
+  const vTabs = [1, 7, 30, 365].map((d) => `<a class="${vdays === d ? 'on' : ''}" href="/admin?v=${d}">${VR[d]}</a>`).join('');
+  const visitBars = (() => {
+    const out = [];
+    for (let i = vdays - 1; i >= 0; i--) {
+      const k = dayKey(new Date(Date.now() - i * 86400000));
+      const d = visitDocs.find((x) => x._id === k);
+      out.push({ k, v: d ? Number(d.total) || 0 : 0 });
+    }
+    const max = Math.max(1, ...out.map((o) => o.v));
+    const w = out.length > 60 ? 2 : out.length > 30 ? 4 : 10;
+    return `<div class="vchart">${out.map((o) => `<i style="height:${Math.max(2, Math.round((o.v / max) * 100))}%;width:${w}px" title="${o.k}: ${o.v}"></i>`).join('')}</div>`;
+  })();
+  const gaCard = `<div class="cd gacd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg> Google Analytics</h2>
+    ${ga.ok ? `<div class="vt"><b>${n((ga.totals || [])[0])}</b><span>جلسة · ${esc(VR[vdays])}</span></div>
+    <div class="vsplit">
+      <div class="vsp"><i class="vm"></i><span>مستخدمون</span><b>${n((ga.totals || [])[1])}</b></div>
+      <div class="vsp"><i class="vg"></i><span>مشاهدات صفحات</span><b>${n((ga.totals || [])[2])}</b></div>
+    </div>
+    ${(ga.days || []).length ? `<div class="vchart">${(() => { const mx = Math.max(1, ...ga.days.map((d) => d.value)); return ga.days.map((d) => `<i style="height:${Math.max(2, Math.round((d.value / mx) * 100))}%;width:${ga.days.length > 60 ? 2 : ga.days.length > 30 ? 4 : 10}px" title="${d.label}: ${d.value}"></i>`).join(''); })()}</div>` : ''}
+    ${(ga.countries || []).length ? `<div class="vgrp"><span class="vgt">البلد</span>${ga.countries.map((c) => `<span class="vcc"><i>${esc(c.label)}</i>${n(c.value)}</span>`).join('')}</div>` : ''}
+    ${(ga.devices || []).length ? `<div class="vgrp"><span class="vgt">الجهاز</span>${ga.devices.map((c) => `<span class="vcc"><i>${esc(c.label)}</i>${n(c.value)}</span>`).join('')}</div>` : ''}
+    <div class="note">من خاصية GA4 «eslam-atef-code-ai» (G-XXCBZ6JMDH) عبر Analytics Data API — نفس المدة المختارة فوق.</div>`
+      : `<div class="ga0">${ga.error === 'not-configured'
+        ? 'لسه مش متوصل: مفتاح خدمة جوجل محتاج يتضاف على فيرسل (GA_SA_JSON) عشان اللوحة تقرا من GA.'
+        : 'القراءة من Google Analytics فشلت دلوقتي — العدّاد بتاعنا فوق شغال عادي.'}</div>`}</div>`;
+  const visitsCard = `<div class="cd">${SI.chart} زيارات الموقع</h2>
+    <div class="tabs vtabs">${vTabs}</div>
+    <div class="vt"><b>${n(vSel.total)}</b><span>زيارة · ${esc(VR[vdays])}</span></div>
+    ${visitBars}
     <div class="vsplit">
       <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${n(v1.members)}</b></div>
       <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${n(v1.guests)}</b></div>
     </div>
-    ${pb('نسبة الزيارات من الأعضاء (النهاردة)', pctOf(v1.members, v1.total))}
-    ${vline('آخر ٧ أيام', v7)}
-    ${vline('آخر ٣٠ يوم', v30)}
-    ${vline('من أول ما العدّاد اشتغل', vAll)}
+    <div class="vsplit">
+      <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${n(vSel.members)}</b></div>
+      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${n(vSel.guests)}</b></div>
+    </div>
+    ${pb('نسبة الزيارات من الأعضاء', pctOf(vSel.members, vSel.total))}
     <div class="vgrp"><span class="vgt">البلد</span>${topCountries.length
       ? topCountries.map((c) => `<span class="vcc"><i>${esc(c)}</i>${n(countries[c])}</span>`).join('')
       : '<span class="vcc vc0">مفيش بلد مسجّل لسه</span>'}</div>
@@ -897,7 +938,12 @@ async function homePage(host, who, variant, days) {
           <div class="tabs"><a class="${span === 7 ? 'on' : ''}" href="/admin?days=7">7 أيام</a><a class="${span === 30 ? 'on' : ''}" href="/admin?days=30">30 يومًا</a><a class="${span === 90 ? 'on' : ''}" href="/admin?days=90">90 يومًا</a></div>
           ${lineChart(span, buckets)}
           <div class="note">الرسم من تواريخ إنشاء المقالات في فايربيز (كل المقالات، منشورة ومسودات): ${inSpan} مقال خلال آخر ${span} يومًا من إجمالي ${articles.length}.</div></div>
-        ${visitsCard}
+        <div class="cd"><h2>${SI.chart} أداء المنصة</h2>
+          <div class="perf2">
+            ${visitsCard}
+            ${gaCard}
+          </div>
+        </div>
       </div>
       <div class="grid3">
         <div class="cd"><h2>${SI.bolt} المهام السريعة</h2>
@@ -1017,6 +1063,7 @@ module.exports = async function handler(req, res) {
   if (seg) { res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end('<h1>404</h1>'); }
   const q = String(req.url || '').split('?')[1] || '';
   const days = (q.match(/days=(\d+)/) || [])[1] || '30';
-  const html = await homePage(host, who, 'a', days);
+  const vrange = (q.match(/v=(\d+)/) || [])[1] || '7';
+  const html = await homePage(host, who, 'a', days, vrange);
   res.end(html);
 };
