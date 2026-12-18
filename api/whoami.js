@@ -41,6 +41,10 @@ module.exports = async function handler(req, res) {
   const byEmail = !!u.email && allow.includes(String(u.email).toLowerCase());
   const role = byEmail ? '' : await roleOf(u.localId, idToken).catch(() => '');
   const admin = byEmail || ADMIN_ROLES.includes(role);
+  // edu: may this visitor paste content into the «تعليم» sections? Admins always may; anyone else
+  // needs users/{uid}.perms.exams.add (or edit). The same answer gates the save endpoint.
+  let edu = admin;
+  if (!edu) { try { const w = await require('./_lib/edu').canWrite(idToken); edu = !!(w && w.can); } catch (e) { edu = false; } }
   res.statusCode = 200;
-  return res.end(JSON.stringify({ admin: admin }));
+  return res.end(JSON.stringify({ admin: admin, edu: edu }));
 };

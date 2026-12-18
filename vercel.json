@@ -87,8 +87,20 @@
       "dest": "/api/site.js?p=exams&grade=$1"
     },
     {
+      "src": "^/exams/([^/]+)/([^/]+)/add/?$",
+      "dest": "/api/site.js?p=exams&grade=$1&section=$2&add=1"
+    },
+    {
+      "src": "^/exams/([^/]+)/([^/]+)/([^/]+)/?$",
+      "dest": "/api/site.js?p=exams&grade=$1&section=$2&subject=$3"
+    },
+    {
       "src": "^/exams/([^/]+)/([^/]+)/?$",
-      "dest": "/api/site.js?p=exams&grade=$1&subject=$2"
+      "dest": "/api/site.js?p=exams&grade=$1&section=$2"
+    },
+    {
+      "src": "^/api/edu-save/?$",
+      "dest": "/api/site.js?p=eduSave"
     },
     {
       "src": "/read/?(.*)",

@@ -830,14 +830,16 @@ async function eduItems(slug, gradeName, sec) {
       href: '/exams/' + slug + '/' + e.subject,
     }));
   }
-  const docs = await FSTORE.list(sec);
+  // Every section but exams reads the one eduContent collection: one doc per piece, tagged with
+  // its grade and its section, exactly what the add form on the site writes.
+  const docs = await FSTORE.list('eduContent');
   return docs.filter((d) => {
-    const g = String(d.grade || d.gradeSlug || d.stage || d.gradeName || '').trim();
-    return g === slug || g === gradeName;
+    const g = String(d.grade || '').trim();
+    return (g === slug || g === gradeName) && String(d.section || '') === sec;
   }).map((d) => ({
-    title: d.name || d.title || d.subject || '(بدون عنوان)',
-    sub: d.desc || d.sub || d.book || '',
-    href: d.url || d.link || '',
+    title: d.title || '(بدون عنوان)',
+    sub: String(d.html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90),
+    href: '',
   }));
 }
 
@@ -879,6 +881,7 @@ async function eduSectionPage(host, slug, sec) {
   const inner = `<div class="cd">
     ${eduBack(eduHref(slug), g.name)}
     <h2>${SI.edu} ${esc(g.name)} · ${esc(s[1])}</h2>
+    <div class="bk"><a href="/exams/${slug}/${sec}/add" target="_blank" rel="noopener">+ إضافة محتوى (بكود HTML)</a></div>
     ${body}
   </div>`;
   return adminDoc({ title: g.name + ' · ' + s[1] + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner) });

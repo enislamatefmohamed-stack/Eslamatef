@@ -123,6 +123,23 @@ service cloud.firestore {
       allow delete: if isAdmin() || hasPerm('exams', 'delete');
     }
 
+    // 2b-2. «تعليم» content pasted from the site: one doc per piece, tagged with its grade and its
+    // section. Everyone reads it (the site renders it); writing needs an admin or the same
+    // perms.exams grid the panel shows, and the shape of the document is checked here too.
+    match /eduContent/{docId} {
+      function validPiece() {
+        return request.resource.data.grade in ['p3', 'p4', 'p5', 'p6', 'prep1', 'prep2', 'prep3'] &&
+          request.resource.data.section in ['lessons', 'reviews', 'books', 'exams', 'ratings'] &&
+          request.resource.data.html is string &&
+          request.resource.data.html.size() > 0 &&
+          request.resource.data.html.size() <= 200000;
+      }
+      allow read: if true;
+      allow create: if (isAdmin() || hasPerm('exams', 'add')) && validPiece();
+      allow update: if (isAdmin() || hasPerm('exams', 'edit')) && validPiece();
+      allow delete: if isAdmin() || hasPerm('exams', 'delete');
+    }
+
     // 2c. Site visits: one counter per Cairo day, written only by /api/track.
     // A write may add exactly one visit, so the public counter cannot be set to a made-up number.
     match /visits/{day} {

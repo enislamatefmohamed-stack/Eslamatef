@@ -1,10 +1,12 @@
-// server/exams.js — the «اختبارات» section, three levels and nothing skipped:
-//   /exams                    → the grades only
-//   /exams/<grade>            → the subjects of that grade
-//   /exams/<grade>/<subject>  → the article, with «ابدأ الاختبار» at its end
-// The players are plain files under web/exams/files/ (copied from the academy folder), and the list
-// of exams plus their articles lives in server/data/exams.json, so this page needs no Firestore.
+// server/exams.js — the public «تعليم» section: the same four levels as the admin panel.
+//   /exams                          → the seven grades
+//   /exams/<grade>                  → that grade's five sections
+//   /exams/<grade>/<section>        → what the grade has inside that section
+//   /exams/<grade>/exams/<subject>  → the exam article, with «ابدأ الاختبار» at its end
+// Everything shown comes from Firestore: the exams collection, and eduContent for the pieces
+// pasted from the site. server/data/exams.json is only the grade/subject structure now.
 const { esc, page, send, CACHE } = require('../api/_lib/site');
+const { sanitizeHtml, textOf } = require('../api/_lib/sanitize');
 const DATA = require('./data/exams.json');
 
 const CSS = `
@@ -71,13 +73,23 @@ html[data-theme=light] .cta{background:linear-gradient(135deg,#E0F2FE,#fff);colo
 .xl i{font-style:normal;font-size:12px;font-weight:800;color:var(--p);flex:none}
 ul.tips{margin:0;padding-inline-start:18px;color:var(--mut2);font-size:13.5px;line-height:1.9}
 @media(min-width:900px){.h1{font-size:32px}.wrap{padding-top:30px}}
+.edus{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+.edu{background:var(--card);border:1.2px solid var(--bd);border-radius:18px;padding:18px;box-shadow:0 6px 14px rgba(15,23,42,.05)}
+.edu .h2{margin:0 0 10px}
+.edub{font-size:14px;line-height:1.9;color:var(--ink)}
+.edub img{max-width:100%;height:auto;border-radius:12px}
+.edub a{color:var(--p);font-weight:700}
+.edub table{width:100%;border-collapse:collapse;font-size:13px}
+.edub td,.edub th{border:1px solid var(--bd);padding:8px;text-align:right}
+.edub ul,.edub ol{padding-inline-start:20px}
+.btn2[hidden]{display:none}
 `;
 
 const GRADES = DATA.grades;
 const SUBJECTS = DATA.subjects;
-// Exams live in Firestore (one doc per exam, the full object in `json`); the file above is the
-// fallback, so the exams pages keep working if Firestore is unreachable or not seeded yet.
-let EXAMS = DATA.exams;
+// Exams live in Firestore only (one doc per exam, the full object in `json`), so nothing here
+// needs a code change when a test is added or removed.
+let EXAMS = [];
 const FS = require('../api/_lib/fstore');
 async function refreshExams() {
   const docs = await FS.list('exams');
@@ -115,14 +127,37 @@ const bankOf = (list) => list.reduce((a, e) => a + (Number(e.questions) || 0), 0
 // Every exam bank and player is in the repo now, so nothing is withheld.
 const NO_FILES = new Set([]);
 
-// Only grades that actually hold an exam are listed; an empty slot is never shown.
-const GRADES_WITH_EXAMS = GRADES.filter((g) => examsOf(g.slug).length);
 const TOTAL_QUESTIONS = bankOf(EXAMS);
+
+// The five sections, in the order they are shown, exactly like the admin panel.
+const SECTIONS = [
+  ['lessons', 'الدروس'],
+  ['reviews', 'المراجعات'],
+  ['books', 'الكتب'],
+  ['exams', 'الاختبارات الإلكترونية'],
+  ['ratings', 'التقييمات'],
+];
+const sectionLabel = (k) => (SECTIONS.find(([s]) => s === k) || ['', ''])[1];
+const isSection = (k) => SECTIONS.some(([s]) => s === k);
+
+// The pieces pasted from the site for one grade and one section, newest last.
+let EDU = [];
+async function refreshEdu() {
+  const docs = await FS.list('eduContent');
+  EDU = docs
+    .filter((d) => d && d.html)
+    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+}
+const eduOf = (slug, sec) => EDU.filter((d) => String(d.grade || '') === slug && String(d.section || '') === sec);
 
 // Level 1 card: a grade, nothing inside it.
 function gradeCard(g, i) {
-  const list = examsOf(g.slug);
-  return `<a class="gc" href="/exams/${g.slug}"><span class="gcn">${i + 1}</span><span class="gct"><b>${esc(g.name)}</b><i>${list.length} ${list.length === 1 ? 'مادة' : 'مواد'} · ${fmt(bankOf(list))} سؤال في البنوك</i></span><span class="gca">المواد ←</span></a>`;
+  return `<a class="gc" href="/exams/${g.slug}"><span class="gcn">${i + 1}</span><span class="gct"><b>${esc(g.name)}</b><i>${esc(sectionLabel('exams'))} · ${esc(sectionLabel('lessons'))} · ${esc(sectionLabel('books'))}</i></span><span class="gca">افتح ←</span></a>`;
+}
+
+// Level 2: the grade's five sections and nothing else.
+function sectionCard(g, sec, label, count) {
+  return `<a class="sc" style="--c:var(--p);--soft:var(--hov)" href="/exams/${g.slug}/${sec}"><span class="scm">›</span><span class="sct"><b>${esc(label)}</b>${count ? `<i>${count}</i>` : ''}</span><span class="sca">افتح ←</span></a>`;
 }
 
 // Level 2 card: one subject of the grade; it opens the article, not the exam.
@@ -134,27 +169,103 @@ function subjectCard(e) {
 function indexBody() {
   return `<style>${CSS}</style>
 <section class="wrap ctr" style="padding-bottom:0">
-<span class="pill2">اختبارات إلكترونية</span>
-<h1 class="h1">اختبارات الترم الأول — اختار صفك</h1>
+<span class="pill2">تعليم</span>
+<h1 class="h1">تعليم — اختار صفك</h1>
 </section>
 <div class="wrap" style="padding-top:0">
-<div class="gcards">${GRADES_WITH_EXAMS.map(gradeCard).join('')}</div>
+<div class="gcards">${GRADES.map(gradeCard).join('')}</div>
 </div>`;
 }
 
 function gradeBody(g) {
-  const list = examsOf(g.slug);
   return `<style>${CSS}</style><div class="wrap">
-<div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">الاختبارات</a><span>›</span><span>${esc(g.name)}</span></div>
+<div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">تعليم</a><span>›</span><span>${esc(g.name)}</span></div>
 <div class="ctr sect" style="margin-top:16px">
 <span class="pill2">${esc(g.name)}</span>
-<h1 class="h1">مواد ${esc(g.name)}</h1>
-<p class="lead">${list.length} ${list.length === 1 ? 'مادة' : 'مواد'} من منهج الترم الأول، و${fmt(bankOf(list))} سؤال في البنوك. اختار المادة، واقرأ مقالها اللي بيشرح اللي بيغطيه وإزاي تحله، ومن آخر المقال تبدأ الاختبار.</p>
+<h1 class="h1">${esc(g.name)}</h1>
 </div>
-<div class="scs">${list.map(subjectCard).join('')}</div>
+<div class="scs">${SECTIONS.map(([k, l]) => sectionCard(g, k, l, 0)).join('')}</div>
 <div class="sect btns"><a class="btn2 ol" href="/exams">كل الصفوف</a></div>
 </div>`;
 }
+
+// One piece pasted from the site: its title, then its own HTML.
+function eduCard(d) {
+  const title = String(d.title || '').trim();
+  return `<article class="edu">${title ? `<h2 class="h2">${esc(title)}</h2>` : ''}<div class="edub">${sanitizeHtml(d.html)}</div></article>`;
+}
+
+function sectionBody(g, sec) {
+  const label = sectionLabel(sec);
+  const exams = sec === 'exams' ? examsOf(g.slug) : [];
+  const items = eduOf(g.slug, sec);
+  const empty = !exams.length && !items.length;
+  const addBtn = `<a class="btn2 cy add" id="eduAdd" href="/exams/${g.slug}/${sec}/add" hidden>+ إضافة</a>`;
+  return `<style>${CSS}</style><div class="wrap">
+<div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">تعليم</a><span>›</span><a href="/exams/${g.slug}">${esc(g.name)}</a><span>›</span><span>${esc(label)}</span></div>
+<div class="sect" style="margin-top:16px">
+<span class="pill2">${esc(g.name)} · ${esc(label)}</span>
+<h1 class="h1">${esc(label)} — ${esc(g.name)}</h1>
+</div>
+${exams.length ? `<div class="scs">${exams.map(subjectCard).join('')}</div>` : ''}
+${items.length ? `<div class="edus">${items.map(eduCard).join('')}</div>` : ''}
+${empty ? '<div class="crd"><p class="lead" style="margin:0">مفيش محتوى بعد.</p></div>' : ''}
+<div class="sect btns">${addBtn}<a class="btn2 ol" href="/exams/${g.slug}">رجوع ل${esc(g.name)}</a></div>
+</div>`;
+}
+
+// The add form: paste HTML, it is scrubbed on the server and stored in Firestore.
+function addBody(g, sec) {
+  const label = sectionLabel(sec);
+  return `<style>${CSS}
+.frm{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.frm label{font-size:13px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.frm input,.frm textarea{font-family:inherit;font-size:13.5px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.frm textarea{min-height:240px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;line-height:1.6}
+.frm .msg{font-size:13px;font-weight:800;min-height:18px}
+</style><div class="wrap">
+<div class="crumb"><a href="/exams">تعليم</a><span>›</span><a href="/exams/${g.slug}">${esc(g.name)}</a><span>›</span><a href="/exams/${g.slug}/${sec}">${esc(label)}</a><span>›</span><span>إضافة</span></div>
+<div class="sect" style="margin-top:16px">
+<span class="pill2">إضافة · ${esc(g.name)} · ${esc(label)}</span>
+<h1 class="h1">إضافة محتوى</h1>
+</div>
+<form class="frm" id="eduForm" data-grade="${g.slug}" data-section="${sec}">
+<label>العنوان (اختياري)<input id="eduTitle" maxlength="200" placeholder="عنوان القطعة"></label>
+<label>كود HTML<textarea id="eduHtml" placeholder="<p>...</p>" required></textarea></label>
+<div class="btns"><button class="btn2 cy" type="submit">حفظ ونشر</button><a class="btn2 ol" href="/exams/${g.slug}/${sec}">إلغاء</a></div>
+<div class="msg" id="eduMsg"></div>
+</form>
+</div>`;
+}
+
+const EDU_JS = `(function(){
+var f=document.getElementById('eduForm');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var msg=document.getElementById('eduMsg'),btn=f.querySelector('button');
+var html=document.getElementById('eduHtml').value,title=document.getElementById('eduTitle').value;
+if(!html.trim()){msg.textContent='اكتب HTML الأول';msg.style.color='#DC2626';return}
+msg.textContent='بنحفظ…';msg.style.color='';
+var u=(window.EA_AUTH&&window.EA_AUTH.user&&window.EA_AUTH.user())||(window.firebase&&firebase.auth&&firebase.auth().currentUser);
+if(!u){msg.textContent='لازم تكون داخل بحساب إدارة';msg.style.color='#DC2626';return}
+btn.disabled=true;
+u.getIdToken().then(function(t){return fetch('/api/edu-save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t,grade:f.getAttribute('data-grade'),section:f.getAttribute('data-section'),title:title,html:html})})})
+.then(function(r){return r.json()}).then(function(j){
+if(j&&j.ok){msg.textContent='اتحفظ ✓';msg.style.color='#059669';setTimeout(function(){location.href='/exams/'+f.getAttribute('data-grade')+'/'+f.getAttribute('data-section')},700)}
+else{msg.textContent=(j&&j.error)||'فشل الحفظ';msg.style.color='#DC2626';btn.disabled=false}
+}).catch(function(err){msg.textContent='فشل: '+err.message;msg.style.color='#DC2626';btn.disabled=false});});
+})();`;
+
+// The add button exists only after the server says this signed-in visitor may write this section.
+const ADD_JS = `(function(){
+var b=document.getElementById('eduAdd');if(!b)return;
+function ask(u){
+if(!u||typeof u.getIdToken!=='function')return;
+u.getIdToken().then(function(t){return fetch('/api/whoami',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})})})
+.then(function(r){return r.json()}).then(function(j){if(j&&j.edu===true)b.hidden=false}).catch(function(){});
+}
+if(window.EA_AUTH&&window.EA_AUTH.ready){window.EA_AUTH.ready(function(){ask(window.EA_AUTH.user())})}
+else{var n=0,tm=setInterval(function(){n++;var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;if(u){clearInterval(tm);ask(u)}else if(n>20)clearInterval(tm)},400)}
+})();`;
 
 function articleBody(e) {
   const g = findGrade(e.grade);
@@ -204,42 +315,66 @@ module.exports = async function handler(req, res) {
   const q = (k) => String((req.query && req.query[k]) || u.searchParams.get(k) || '').toLowerCase();
   const gradeSlug = q('grade');
   const subjectSlug = q('subject');
+  const sectionSlug = q('section');
+  const addFlag = q('add') === '1';
   await refreshExams();
+  await refreshEdu();
 
   if (!gradeSlug) {
     return send(res, 200, page({
       host, path: '/exams', current: '/exams',
-      title: 'اختبارات إلكترونية على منهج الترم الأول — صفوف ومواد | Eslam Atef',
-      description: 'اختبارات إلكترونية على منهج كتاب الوزارة للترم الأول، مقسومة صفوف ومواد: مؤقت، تصحيح تلقائي، وكشف حلول بتوضيح ومصدر لكل سؤال.',
+      title: 'تعليم — الدروس والمراجعات والكتب والاختبارات الإلكترونية والتقييمات | Eslam Atef',
+      description: 'قسم تعليم: اختار صفك، وبعدها الدروس أو المراجعات أو الكتب أو الاختبارات الإلكترونية أو التقييمات.',
       body: indexBody(),
     }), CACHE);
   }
 
   const g = findGrade(gradeSlug);
   if (!g) return notFound(res, host, u.pathname);
-  if (!subjectSlug) {
+
+  // /exams/<grade>/exams/<subject> and the old /exams/<grade>/<subject> both land on the article.
+  const asExam = subjectSlug && (sectionSlug === 'exams' || !isSection(sectionSlug)) ? examAt(g.slug, subjectSlug) : null;
+  if (asExam) {
+    const e = asExam;
+    return send(res, 200, page({
+      host, path: examPath(e), current: '/exams',
+      title: `${e.article.title} | Eslam Atef`,
+      description: e.article.lead.slice(0, 300),
+      ld: {
+        '@context': 'https://schema.org', '@type': 'Quiz',
+        name: `${label(e)} — الترم الأول`, educationalLevel: g.name,
+        numberOfQuestions: e.questions, timeRequired: `PT${e.minutes}M`,
+        inLanguage: 'ar', url: `https://${host}${examPath(e)}`,
+      },
+      body: articleBody(e),
+    }), CACHE);
+  }
+
+  if (!sectionSlug && subjectSlug) return notFound(res, host, u.pathname);
+
+  if (!sectionSlug) {
     return send(res, 200, page({
       host, path: `/exams/${g.slug}`, current: '/exams',
-      title: `اختبارات ${g.name} — الترم الأول | Eslam Atef`,
-      description: `اختبارات إلكترونية على منهج الترم الأول ل${g.name}: اختار المادة، اقرأ مقالها، وابدأ الاختبار بمؤقته، وشوف الحلول والتوضيح والمصدر لكل سؤال.`,
+      title: `${g.name} — تعليم | Eslam Atef`,
+      description: `${g.name}: الدروس والمراجعات والكتب والاختبارات الإلكترونية والتقييمات.`,
       body: gradeBody(g),
     }), CACHE);
   }
 
-  const e = examAt(g.slug, subjectSlug);
-  if (!e) return notFound(res, host, u.pathname);
+  if (addFlag) {
+    return send(res, 200, page({
+      host, path: `/exams/${g.slug}/${sectionSlug}/add`, current: '/exams',
+      title: `إضافة محتوى — ${g.name} · ${sectionLabel(sectionSlug)}`, description: '',
+      body: addBody(g, sectionSlug), extraJs: EDU_JS, noFab: true,
+    }), 'no-store');
+  }
+
   return send(res, 200, page({
-    host, path: examPath(e), current: '/exams',
-    title: `${e.article.title} | Eslam Atef`,
-    description: e.article.lead.slice(0, 300),
-    ld: {
-      '@context': 'https://schema.org', '@type': 'Quiz',
-      name: `${label(e)} — الترم الأول`, educationalLevel: g.name,
-      numberOfQuestions: e.questions, timeRequired: `PT${e.minutes}M`,
-      inLanguage: 'ar', url: `https://${host}${examPath(e)}`,
-    },
-    body: articleBody(e),
-  }), CACHE);
+    host, path: `/exams/${g.slug}/${sectionSlug}`, current: '/exams',
+    title: `${sectionLabel(sectionSlug)} — ${g.name} | Eslam Atef`,
+    description: `${sectionLabel(sectionSlug)} ل${g.name} على منصة Eslam Atef | Code & AI.`,
+    body: sectionBody(g, sectionSlug), extraJs: ADD_JS,
+  }), 'no-store');
 };
 
 // The home page builds its exams block from the same data, so there is one source for it.
