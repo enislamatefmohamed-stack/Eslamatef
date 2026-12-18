@@ -240,18 +240,19 @@ service cloud.firestore {
     }
 
     // ---- Agent cards (كروت الوكلاء) ----
-    // Each agent has exactly one card document, and only the account that owns it may write it.
-    // A card that does not exist yet reads as empty, so its owner can create it on first save.
+    // One card document per agent. Each agent account is bound to its own card slug by uid, so a
+    // signed-in agent can only ever create or write the single card that is his.
+    function agentSlug() {
+      return request.auth != null && request.auth.uid == 'DHmrsjVdg4eJwSzyndyAwnMVer13' ? 'kareem' : '';
+    }
+
     match /agentCards/{slug} {
       allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid);
-      allow create: if isSignedIn()
+      allow create, update: if isSignedIn()
+        && agentSlug() == slug
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.slug == slug;
-      allow update: if isSignedIn()
-        && request.auth.uid == resource.data.ownerUid
-        && request.resource.data.ownerUid == resource.data.ownerUid
-        && request.resource.data.slug == resource.data.slug;
-      allow delete: if false;
+      allow delete: if isAdmin() || (isSignedIn() && agentSlug() == slug);
     }
 
     // Deny everything else by default
