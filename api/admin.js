@@ -93,15 +93,63 @@ const SDK = `<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 const FIREBASE = `
 var cfg={apiKey:${JSON.stringify(KEY)},authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')},projectId:${JSON.stringify(PROJECT)}};
 firebase.initializeApp(cfg);
-function go(){
-  var p=new firebase.auth.GoogleAuthProvider();
-  firebase.auth().signInWithPopup(p).then(function(r){return r.user.getIdToken()}).then(function(t){
-    return fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})});
-  }).then(function(r){return r.json()}).then(function(j){
-    if(j.ok){location.reload()}else{document.getElementById('err').textContent=j.error||'تعذر الدخول'}
-  }).catch(function(e){document.getElementById('err').textContent='تعذر الدخول: '+(e&&e.code?e.code:'')});
+var auth=firebase.auth();
+function show(m){var e=document.getElementById('err'); if(e){e.textContent=m||''; e.style.display=m?'block':'none';}}
+function busy(on){var b=document.getElementById('g'); if(b){b.disabled=!!on; b.style.opacity=on?'.65':'1';}}
+function code(e){return (e&&e.code)?String(e.code):((e&&e.message)?String(e.message):'unknown');}
+function mobile(){
+  var ua=String(navigator.userAgent||'');
+  return /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|Opera Mini/i.test(ua);
 }
-document.addEventListener('click',function(e){if(e.target.closest('#g'))go()});
+function post(t){
+  return fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})})
+    .then(function(r){return r.json()});
+}
+function finish(t){
+  show('جاري التحقق من الحساب…');
+  post(t).then(function(j){
+    if(j&&j.ok){location.reload();return;}
+    busy(false); show('تعذر الدخول: '+((j&&j.error)||'الحساب مش مصرح له'));
+  }).catch(function(){busy(false); show('تعذر الاتصال بالخادم. جرّب تاني.');});
+}
+function toRedirect(){
+  show('بنحوّلك لصفحة جوجل…');
+  return auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(function(e){
+    busy(false); show('تعذر الدخول: '+code(e));
+  });
+}
+function go(){
+  show(''); busy(true);
+  if(mobile()){ toRedirect(); return; }
+  var settled=false;
+  var guard=setTimeout(function(){
+    if(settled) return;
+    settled=true;
+    show('المتصفح منع نافذة الدخول — بنحوّلك لصفحة جوجل…');
+    toRedirect();
+  },9000);
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+    .then(function(r){ settled=true; clearTimeout(guard); return r.user.getIdToken(); })
+    .then(function(t){ if(t) finish(t); })
+    .catch(function(e){
+      settled=true; clearTimeout(guard);
+      var c=code(e);
+      if(c==='auth/popup-blocked'||c==='auth/popup-closed-by-user'||c==='auth/operation-not-supported-in-this-environment'||c==='auth/cancelled-popup-request'){
+        toRedirect();
+      } else if(c==='auth/unauthorized-domain'){
+        busy(false); show('النطاق ده مش مصرح له في إعدادات Firebase. راسل الإدارة.');
+      } else {
+        busy(false); show('تعذر الدخول: '+c);
+      }
+    });
+}
+document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#g')) go(); });
+auth.getRedirectResult().then(function(r){
+  if(r&&r.user){ busy(true); return r.user.getIdToken().then(finish); }
+}).catch(function(e){
+  var c=code(e);
+  if(c && c!=='auth/no-auth-event'){ busy(false); show('تعذر الدخول: '+c); }
+});
 `;
 
 function signInPage(host, error) {
