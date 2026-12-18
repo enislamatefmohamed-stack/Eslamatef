@@ -30,11 +30,32 @@ module.exports = async function handler(req, res) {
       member = !!(j && j.users && j.users[0]);
     } catch (e) { member = false; }
   }
+  // Vercel fills x-vercel-ip-country on every request, free: the ISO country of the visitor.
+  const cc = String(req.headers['x-vercel-ip-country'] || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
   const doc = `projects/${PROJECT}/databases/(default)/documents/visits/${cairoDay()}`;
   const fieldTransforms = [
     { fieldPath: 'total', increment: { integerValue: '1' } },
     { fieldPath: member ? 'members' : 'guests', increment: { integerValue: '1' } },
   ];
+  if (cc) fieldTransforms.push({ fieldPath: `countries.${cc}`, increment: { integerValue: '1' } });
+
+  // Device, OS and browser come from the User-Agent of the same request: no extra script, no cookie.
+  const ua = String(req.headers['user-agent'] || '');
+  const device = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua) ? 'tablet'
+    : /Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua) ? 'phone' : 'desktop';
+  const os = /iPhone|iPad|iPod/i.test(ua) ? 'ios'
+    : /Android/i.test(ua) ? 'android'
+    : /Windows/i.test(ua) ? 'windows'
+    : /Macintosh|Mac OS X/i.test(ua) ? 'macos'
+    : /Linux|X11/i.test(ua) ? 'linux' : 'other';
+  const browser = /Edg\//i.test(ua) ? 'edge'
+    : /OPR\/|Opera/i.test(ua) ? 'opera'
+    : /Firefox\//i.test(ua) ? 'firefox'
+    : /Chrome\//i.test(ua) && !/Chromium/i.test(ua) ? 'chrome'
+    : /Safari\//i.test(ua) ? 'safari' : 'other';
+  fieldTransforms.push({ fieldPath: `devices.${device}`, increment: { integerValue: '1' } });
+  fieldTransforms.push({ fieldPath: `os.${os}`, increment: { integerValue: '1' } });
+  fieldTransforms.push({ fieldPath: `browsers.${browser}`, increment: { integerValue: '1' } });
   try {
     await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents:commit?key=${KEY}`, {
       method: 'POST',

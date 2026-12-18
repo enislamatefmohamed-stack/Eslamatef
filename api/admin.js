@@ -473,6 +473,13 @@ body{background:#F4F7FB}
 .vsp b{display:block;font-size:19px;font-weight:900;margin-top:3px}
 .vrow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F1F5F9;padding:8px 0 0;margin-top:8px;font-size:12.5px;font-weight:800;color:#475569}
 .vrow b{font-size:14px;color:#0F172A}
+.vrow{flex-wrap:wrap;gap:2px 10px}
+.vmini{font-size:10.5px;color:#94A3B8;font-weight:800;flex-basis:100%}
+.vgrp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.vgt{font-size:10.5px;font-weight:900;color:#94A3B8;flex-basis:100%}
+.vcc{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:900;color:#475569}
+.vcc i{font-style:normal;color:#94A3B8;margin-inline-end:5px}
+.vc0{color:#94A3B8}
 .udh{font-size:11px;font-weight:900;color:#94A3B8;margin:12px 0 2px}
 .ucd .ud{display:none}
 .ucd .ud.open{display:block}
@@ -583,6 +590,7 @@ function shell(active, inner) {
       <div class="who2">
         <span class="av">EA</span>
         <span class="nm"><b>Eslam Atef</b><small>مدير النظام</small></span>
+        <a class="lo" href="https://eslamatef-sepia.vercel.app" target="_blank" rel="noopener">الموقع</a>
         <a class="lo" href="/admin/logout">خروج</a>
       </div>
       <div class="srch">${SI.search}<input placeholder="ابحث في المنصة..."></div>
@@ -836,24 +844,52 @@ async function homePage(host, who, variant, days) {
     });
     return out;
   };
-  const v1 = vSum(1), v7 = vSum(7), v30 = vSum(30);
+  const v1 = vSum(1), v7 = vSum(7), v30 = vSum(30), vAll = vSum(3650);
   const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const n = (x) => Number(x || 0).toLocaleString('en-US');
+  const vline = (label, v) => `<div class="vrow"><span>${esc(label)}</span><b>${n(v.total)}</b>
+    <span class="vmini">أعضاء ${n(v.members)} · زوار ${n(v.guests)}</span></div>`;
+  const tally = (field) => {
+    const out = {};
+    visitDocs.forEach((v) => { const m = v[field] || {}; for (const k in m) out[k] = (out[k] || 0) + (Number(m[k]) || 0); });
+    return out;
+  };
+  const countries = tally('countries');
+  const topCountries = Object.keys(countries).sort((a, b) => countries[b] - countries[a]).slice(0, 6);
+  const LBL = {
+    devices: { phone: 'موبايل', tablet: 'تابلت', desktop: 'كمبيوتر' },
+    os: { android: 'أندرويد', ios: 'iOS', windows: 'ويندوز', macos: 'ماك', linux: 'لينكس', other: 'غير معروف' },
+    browsers: { chrome: 'كروم', safari: 'سفاري', firefox: 'فايرفوكس', edge: 'إيدج', opera: 'أوبرا', other: 'غير معروف' },
+  };
+  const chipRow = (title, field) => {
+    const t = tally(field);
+    const keys = Object.keys(t).sort((a, b) => t[b] - t[a]);
+    if (!keys.length) return '';
+    return `<div class="vgrp"><span class="vgt">${esc(title)}</span>${keys.map((k) => `<span class="vcc"><i>${esc((LBL[field] && LBL[field][k]) || k)}</i>${n(t[k])}</span>`).join('')}</div>`;
+  };
   const visitsCard = `<div class="cd"><h2>${SI.chart} زيارات الموقع</h2>
-    <div class="vt"><b>${v1.total.toLocaleString('en-US')}</b><span>زيارة النهاردة (${esc(vToday)})</span></div>
+    <div class="vt"><b>${n(v1.total)}</b><span>زيارة النهاردة (${esc(vToday)})</span></div>
     <div class="vsplit">
-      <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${v1.members.toLocaleString('en-US')}</b></div>
-      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${v1.guests.toLocaleString('en-US')}</b></div>
+      <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${n(v1.members)}</b></div>
+      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${n(v1.guests)}</b></div>
     </div>
-    ${pb('نسبة الزيارات من الأعضاء', pctOf(v1.members, v1.total))}
-    <div class="vrow"><span>آخر ٧ أيام</span><b>${v7.total.toLocaleString('en-US')}</b></div>
-    <div class="vrow"><span>آخر ٣٠ يوم</span><b>${v30.total.toLocaleString('en-US')}</b></div>
-    <div class="note">كل فتح لصفحة من صفحات الموقع = زيارة واحدة، تتسجل في فايربيز على يوم القاهرة. الزيارة بتتحسب عضو لو فيه جلسة دخول، وغير كده زائر. العدد ده بيبدأ من أول ما العدّاد اشتغل.</div></div>`;
+    ${pb('نسبة الزيارات من الأعضاء (النهاردة)', pctOf(v1.members, v1.total))}
+    ${vline('آخر ٧ أيام', v7)}
+    ${vline('آخر ٣٠ يوم', v30)}
+    ${vline('من أول ما العدّاد اشتغل', vAll)}
+    <div class="vgrp"><span class="vgt">البلد</span>${topCountries.length
+      ? topCountries.map((c) => `<span class="vcc"><i>${esc(c)}</i>${n(countries[c])}</span>`).join('')
+      : '<span class="vcc vc0">مفيش بلد مسجّل لسه</span>'}</div>
+    ${chipRow('الجهاز', 'devices')}
+    ${chipRow('نظام التشغيل', 'os')}
+    ${chipRow('المتصفح', 'browsers')}
+    <div class="note">كل فتح لصفحة من صفحات الموقع = زيارة واحدة، بتتسجل في فايربيز على يوم القاهرة. الزيارة عضو لو فيه جلسة دخول، وغير كده زائر. البلد من هيدر Vercel المجاني (x-vercel-ip-country). مفيش نوع ولا سن — مش موجودين في بيانات المنصة ومش مخترعين. الأرقام من أول ما العدّاد اشتغل النهاردة، مفيش أرقام قديمة.</div></div>`;
 
   const body = shell('الرئيسية', `<div class="banner">
         <span class="deco">🤖</span>
         <div style="position:relative;z-index:1"><h1>مرحبًا بك في Code&amp;AI 👋</h1>
           <p>لوحة التحكم الخاصة بإدارة جميع محتويات المنصة ومتابعة الأداء.</p></div>
-        <div class="acts"><span class="selp">آخر ${span} يومًا</span><button class="btnp" type="button">+ إضافة محتوى</button></div>
+
       </div>
       <div class="sts">${statCards}</div>
       <div class="grid2">
