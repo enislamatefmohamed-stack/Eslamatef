@@ -87,7 +87,8 @@ const CSS2 = `
 // page() puts everything passed as extraJs inside one <script> tag, so the SDK files load from
 // the body and only the inline code goes to extraJs.
 const SDK = `<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>`;
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>`;
 
 const FIREBASE = `
 var cfg={apiKey:${JSON.stringify(KEY)},authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')},projectId:${JSON.stringify(PROJECT)}};
@@ -612,8 +613,8 @@ function donut(pct) {
 function shell(active, inner) {
   const items = [
     ['الرئيسية', SI.home, '/admin'],
-    ['المقالات', SI.doc, ''],
-    ['الكورسات', SI.course, ''],
+    ['المقالات', SI.doc, '/admin/articles'],
+    ['الكورسات', SI.course, '/admin/courses'],
     ['الألعاب', SI.game, '/admin/games'],
     ['الأدوات', SI.tool, '/admin/tools'],
     ['تعليم', SI.edu, '/admin/education'],
@@ -897,6 +898,27 @@ document.addEventListener('submit', function(e){
     else if (el.type === 'number') data[k] = Number(el.value) || 0;
     else data[k] = el.value;
   });
+  var codeEl = f.querySelector('[name=code]');
+  if (codeEl) {
+    var code = codeEl.value, msg = f.querySelector('.im');
+    if (msg) msg.textContent = 'بنرفع الكود…';
+    _imUser(function(u){
+      if (!u) { if (msg) msg.textContent = 'محتاج تسجيل دخول بجوجل في اللوحة'; return; }
+      var finish = function(url){
+        var payload = url ? {codeUrl: url} : {code: code};
+        _imAct(col, id, id ? 'edit' : 'add', payload, msg);
+      };
+      try {
+        if (!firebase.storage) { finish(''); return; }
+        var ref = firebase.storage().ref('play/' + col + '/' + id + '.html');
+        ref.putString(code, 'raw', {contentType: 'text/html; charset=utf-8'})
+          .then(function(snap){ return snap.ref.getDownloadURL(); })
+          .then(function(url){ finish(url); })
+          .catch(function(){ finish(''); });
+      } catch (e) { finish(''); }
+    });
+    return;
+  }
   var steps = f.querySelector('[name=steps]'), tips = f.querySelector('[name=tips]'), ch = f.querySelector('[name=chapters]');
   if (steps || tips || ch) {
     var art = { title: (f.querySelector('[name=atitle]')||{}).value || '', lead: (f.querySelector('[name=alead]')||{}).value || '' };
@@ -1017,19 +1039,30 @@ function examFileExists(file, hasFile) {
 }
 
 // The code editor: the tool's or game's own HTML/JS, edited here and stored with its document.
-function codePage(kind, id, host, who) {
+async function codePage(kind, id, host, who) {
+  // The editor always shows the live document, read straight from Firestore: one read each time an
+  // admin opens it, so the panel is never behind a stale snapshot.
   const snap = eduSnap();
   const fallback = filePlay();
   const list = Array.isArray(snap[kind]) && snap[kind].length ? snap[kind] : (fallback[kind] || []);
-  const it = list.find((x) => String(x._id || x.id || '') === id);
+  let it = list.find((x) => String(x._id || x.id || '') === id);
   if (!it) return null;
+  try {
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${kind}/${encodeURIComponent(id)}?key=${KEY}`);
+    if (r.ok) {
+      const j = await r.json();
+      const f = j.fields || {};
+      const get = (k) => (f[k] && (f[k].stringValue !== undefined ? f[k].stringValue : (f[k].booleanValue !== undefined ? f[k].booleanValue : undefined)));
+      it = Object.assign({}, it, { code: get('code') || it.code || '', codeUrl: get('codeUrl') || it.codeUrl || '' });
+    }
+  } catch (e) { /* keep the snapshot copy */ }
   const isGame = kind === 'games';
   const name = (isGame ? it.name : it.title) || id;
   const code = it.code || '';
   const inner = `<div class="cd">
     <div class="bk"><a href="/admin/${kind}">← ${isGame ? 'الألعاب' : 'الأدوات'}</a></div>
     <h2>${isGame ? SI.game : SI.tool} كود ${esc(name)}</h2>
-    <div class="note">${code ? 'ده كود الأداة المحفوظ. أي حفظ هنا بيظهر على الموقع بعد تحديث السنابشوت.' : 'كود الأداة لسه مش متخزّن في فايربيز — الملف الحالي في الريبو. الصق الكود هنا واحفظه عشان يبقى قابل للتعديل من اللوحة.'}</div>
+    <div class="note">${it.codeUrl ? 'الكود محفوظ على Firebase Storage: <a href="' + esc(it.codeUrl) + '" target="_blank" rel="noopener">اللينك</a>. أي حفظ هنا بيرفع نسخة جديدة ويظهر على الموقع بعد تحديث السنابشوت.' : (code ? 'ده الكود المحفوظ في فايربيز. الحفظ بيرفعه على Firebase Storage ويظهر على الموقع بعد تحديث السنابشوت.' : 'مفيش كود محفوظ لسه — الملف الحالي في الريبو. الصق الكود هنا واحفظه عشان يبقى قابل للتعديل من اللوحة.')}</div>
     <form class="itm edf" data-col="${kind}" data-id="${esc(id)}">
       <label class="wide">كود ${isGame ? 'اللعبة' : 'الأداة'} (HTML / JS / CSS)
         <textarea name="code" style="min-height:420px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(code)}</textarea>
@@ -1039,6 +1072,42 @@ function codePage(kind, id, host, who) {
     ${isGame ? '' : `<div class="bk"><a href="/tools/${esc(it.file || '')}" target="_blank" rel="noopener">افتح الأداة الحالية</a></div>`}
   </div>`;
   return adminDoc({ title: 'كود ' + name + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell(isGame ? 'الألعاب' : 'الأدوات', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
+}
+
+// Articles and courses: the same list + edit + delete + add, read from the snapshot.
+function contentPage(kind, host, who) {
+  const snap = eduSnap();
+  const isArt = kind === 'articles';
+  const list = (Array.isArray(snap[kind]) ? snap[kind] : []).slice()
+    .sort((a, b) => String(b.createdAt || b.updatedAt || '').localeCompare(String(a.createdAt || a.updatedAt || '')));
+  const form = (it) => {
+    const id = it._id || '';
+    return `<form class="itm edf" data-col="${kind}" data-id="${esc(id)}">
+      <label class="wide">العنوان<input name="title" value="${esc(it.title || '')}"></label>
+      <label>التصنيف<input name="category" value="${esc(it.category || '')}"></label>
+      ${isArt
+        ? `<label>الرابط الصورة<input name="image" value="${esc(it.image || it.imageUrl || '')}"></label>
+           <label>منشور؟<input type="checkbox" name="isPublished"${it.isPublished !== false ? ' checked' : ''} style="width:auto"></label>`
+        : `<label>الاسم بالإنجليزي<input name="titleEn" value="${esc(it.titleEn || '')}"></label>
+           <label>الشارة<input name="badge" value="${esc(it.badge || '')}"></label>
+           <label>المدة<input name="duration" value="${esc(it.duration || '')}"></label>
+           <label>الصورة<input name="image" value="${esc(it.image || '')}"></label>
+           <label>منشور؟<input type="checkbox" name="isPublished"${it.isPublished !== false ? ' checked' : ''} style="width:auto"></label>`}
+      <label class="wide">${isArt ? 'النص / HTML' : 'الوصف'}<textarea name="${isArt ? 'content' : 'desc'}" style="min-height:160px">${esc(isArt ? (it.content || it.htmlCode || '') : (it.desc || ''))}</textarea></label>
+      <div class="row"><button class="btn3 cy" type="submit">حفظ</button>
+        ${id ? `<button class="btn3 rd" type="button" data-del="${kind}" data-id="${esc(id)}">حذف</button>` : ''}
+        <span class="im"></span></div>
+    </form>`;
+  };
+  const rows = list.map((it) => `<details class="ed"><summary><span>${esc(it.title || it._id || '')}${it.category ? ' · ' + esc(it.category) : ''}</span><i>تعديل</i></summary>${form(it)}</details>`).join('');
+  const blank = isArt ? { title: '', category: '', image: '', isPublished: true, content: '' } : { title: '', titleEn: '', category: '', badge: '', duration: '', image: '', isPublished: true, desc: '' };
+  const inner = `<div class="cd">
+    <h2>${isArt ? SI.doc + ' المقالات' : SI.course + ' الكورسات'}</h2>
+    <div class="note">${list.length} ${isArt ? 'مقال' : 'كورس'} — التعديل والحذف والإضافة من هنا، والظهور على الموقع بعد تحديث السنابشوت.</div>
+    <details class="ed"><summary><span>+ إضافة ${isArt ? 'مقال' : 'كورس'} جديد</span><i>فتح</i></summary>${form(blank)}</details>
+    ${rows || '<div class="note">مفيش حاجة مسجّلة.</div>'}
+  </div>`;
+  return adminDoc({ title: (isArt ? 'المقالات' : 'الكورسات') + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell(isArt ? 'المقالات' : 'الكورسات', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
 }
 
 // Games and tools: the panel lists what the site serves, with edit, delete and add.
@@ -1401,14 +1470,16 @@ module.exports = async function handler(req, res) {
   const parts = String(path || '').split('/').filter(Boolean);
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
+  if (seg === 'articles') return res.end(contentPage('articles', host, who));
+  if (seg === 'courses') return res.end(contentPage('courses', host, who));
   if (seg === 'games') {
     const gid = parts[2] || '';
-    if (gid) { const html = codePage('games', gid, host, who); if (html) return res.end(html); res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    if (gid) { const html = await codePage('games', gid, host, who); if (html) return res.end(html); res.statusCode = 404; return res.end('<h1>404</h1>'); }
     return res.end(itemsPage('games', host, who));
   }
   if (seg === 'tools') {
     const tid = parts[2] || '';
-    if (tid) { const html = codePage('tools', tid, host, who); if (html) return res.end(html); res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    if (tid) { const html = await codePage('tools', tid, host, who); if (html) return res.end(html); res.statusCode = 404; return res.end('<h1>404</h1>'); }
     return res.end(itemsPage('tools', host, who));
   }
   if (seg === 'education') {

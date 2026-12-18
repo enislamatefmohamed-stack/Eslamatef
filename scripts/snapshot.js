@@ -58,6 +58,10 @@ async function fetchAll(col) {
     try {
       const docs = await fetchAll(c);
       snap[c] = docs.map((d) => ({ ...obj(d.fields || {}), _id: d.name.split('/').pop(), _updated: d.updateTime }));
+      if (c === 'games' || c === 'tools') {
+        // The code itself lives in Firebase Storage; the snapshot carries the link, not the body.
+        snap[c].forEach((it) => { if (it.code) { it.hasCode = true; delete it.code; } });
+      }
       if (c === 'exams') {
         // An exam is only served when its player and bank files are in the repo. A new one stays
         // in the panel as «قيد الإعداد» until they are committed.
