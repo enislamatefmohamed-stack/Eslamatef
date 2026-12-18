@@ -320,8 +320,8 @@ module.exports = async function handler(req, res) {
   const gradeSlug = q('grade');
   const subjectSlug = q('subject');
   const sectionSlug = q('section');
-  // The old /exams/<grade>/<subject> links still work: a known subject in the section slot is the
-  // exam article, not a section name.
+  // The old /exams/<grade>/<subject> links are indexed in Google, so they answer with a permanent
+  // redirect to the article under the exams section instead of a second copy of the page.
   const legacySubject = !subjectSlug && SUBJECTS[sectionSlug] ? sectionSlug : '';
   const addFlag = q('add') === '1';
   await refreshExams();
@@ -339,8 +339,14 @@ module.exports = async function handler(req, res) {
   const g = findGrade(gradeSlug);
   if (!g) return notFound(res, host, u.pathname);
 
-  // /exams/<grade>/exams/<subject> and the old /exams/<grade>/<subject> both land on the article.
-  const asExam = subjectSlug && (sectionSlug === 'exams' || !isSection(sectionSlug)) ? examAt(g.slug, subjectSlug) : (legacySubject ? examAt(g.slug, legacySubject) : null);
+  if (legacySubject && examAt(g.slug, legacySubject)) {
+    res.statusCode = 301;
+    res.setHeader('Location', `/exams/${g.slug}/exams/${legacySubject}`);
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400');
+    return res.end();
+  }
+
+  const asExam = subjectSlug && (sectionSlug === 'exams' || !isSection(sectionSlug)) ? examAt(g.slug, subjectSlug) : null;
   if (asExam) {
     const e = asExam;
     return send(res, 200, page({
