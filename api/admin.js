@@ -345,7 +345,11 @@ module.exports = async function handler(req, res) {
     const body = await readJson(req);
     if (req.method !== 'POST') { res.statusCode = 405; return res.end(JSON.stringify({ ok: false, error: 'method' })); }
     const pw = String(body.password || '');
-    if (pw.length < 12) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر قصيرة (١٢ حرف على الأقل)' })); }
+    const given = body && body.salt && body.hash ? {
+      salt: String(body.salt), hash: String(body.hash),
+      N: Number(body.N) || 16384, r: Number(body.r) || 8, p: Number(body.p) || 1, len: Number(body.len) || 64
+    } : null;
+    if (!given && pw.length < 12) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر قصيرة (١٢ حرف على الأقل)' })); }
     const admin = adminSdk();
     if (!admin) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'خدمة السيرفر مش مضبوطة (Service Account)' })); }
     let who = null;
@@ -354,12 +358,21 @@ module.exports = async function handler(req, res) {
     const email = String(who.email || '').toLowerCase();
     const allow = (process.env.ADMIN_EMAILS || DEFAULT_ALLOW.join(',')).split(',').map(function (v) { return v.trim().toLowerCase(); });
     if (allow.indexOf(email) < 0) { res.statusCode = 403; return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش إدارة' })); }
-    const salt = crypto.randomBytes(16);
-    const N = 16384, r = 8, pp = 1, len = 64;
-    const hash = crypto.scryptSync(pw, salt, len, { N: N, r: r, p: pp });
+    let saltHex, hashHex, N, r, pp, len;
+    if (given) {
+      saltHex = given.salt; hashHex = given.hash; N = given.N; r = given.r; pp = given.p; len = given.len;
+      if (!/^[0-9a-f]+$/i.test(saltHex) || !/^[0-9a-f]+$/i.test(hashHex) || hashHex.length !== len * 2) {
+        res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'هاش غير صالح' }));
+      }
+    } else {
+      const salt = crypto.randomBytes(16);
+      N = 16384; r = 8; pp = 1; len = 64;
+      saltHex = salt.toString('hex');
+      hashHex = crypto.scryptSync(pw, salt, len, { N: N, r: r, p: pp }).toString('hex');
+    }
     try {
       await admin.firestore().doc('settings/adminAuth').set({
-        alg: 'scrypt', salt: salt.toString('hex'), hash: hash.toString('hex'),
+        alg: 'scrypt', salt: saltHex, hash: hashHex,
         N: N, r: r, p: pp, len: len,
         updatedAt: new Date().toISOString(), updatedBy: email
       });
