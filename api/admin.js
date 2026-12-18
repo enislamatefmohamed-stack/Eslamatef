@@ -203,49 +203,169 @@ async function listAs(col, fields, token) {
   });
 }
 
-async function dashboard(host, who) {
-  const [articles, courses, usersOrNull, notifs] = await Promise.all([
-    list('articles', ['title', 'status', 'category', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
-    list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
-    listAs('users', ['name', 'fullName', 'role', 'email', 'createdAt'], null).catch(() => null),
-    list('notifications', ['title', 'createdAt'], { live: true }).catch(() => []),
+const BOARD = { project: 'ghorfet-el-edara', key: 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o' };
+function valOf(f) {
+  if (!f) return '';
+  if (f.stringValue !== undefined) return f.stringValue;
+  if (f.booleanValue !== undefined) return f.booleanValue;
+  if (f.integerValue !== undefined) return Number(f.integerValue);
+  if (f.timestampValue !== undefined) return f.timestampValue;
+  if (f.arrayValue) return (f.arrayValue.values || []).map(valOf);
+  if (f.mapValue) { const o = {}; const m = f.mapValue.fields || {}; for (const k in m) o[k] = valOf(m[k]); return o; }
+  return '';
+}
+async function boardList(col, fields) {
+  const mask = (fields || []).map((f) => `&mask.fieldPaths=${encodeURIComponent(f)}`).join('');
+  const url = `https://firestore.googleapis.com/v1/projects/${BOARD.project}/databases/(default)/documents/${col}?pageSize=300&key=${BOARD.key}${mask}`;
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.documents || []).map((d) => {
+      const o = {}; const F = d.fields || {};
+      for (const k in F) o[k] = valOf(F[k]);
+      o._id = d.name.split('/').pop();
+      return o;
+    });
+  } catch (e) { return []; }
+}
+function playData() {
+  try {
+    const fs = require('fs'), pathMod = require('path');
+    const src = fs.readFileSync(pathMod.join(process.cwd(), 'server', 'play.js'), 'utf8');
+    const m = src.match(/const DATA = (\{[\s\S]*?\});\nconst CATS/);
+    return m ? JSON.parse(m[1]) : { games: [], tools: [] };
+  } catch (e) { return { games: [], tools: [] }; }
+}
+
+const A_CSS = `<style>
+.aw{max-width:980px;margin:0 auto;padding:16px 12px 40px}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.who form{margin:0}.who button{border:1px solid var(--bd);background:#fff;color:var(--ink);border-radius:10px;padding:7px 14px;font:inherit;font-weight:800;font-size:12px}
+.kg{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.kg{grid-template-columns:1fr 1fr}}
+.kc{display:block;text-decoration:none;background:var(--card);border:1.4px solid var(--bd);border-radius:20px;padding:20px 18px;box-shadow:0 6px 16px rgba(15,23,42,.05);transition:.15s}
+.kc:hover{transform:translateY(-2px);border-color:var(--cy)}
+.kc .n{font-size:34px;font-weight:900;color:var(--cy);line-height:1}
+.kc .l{font-size:17px;font-weight:900;color:var(--ink);margin-top:6px}
+.kc .h{font-size:12px;color:var(--mut);margin-top:4px}
+.top2{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.top2 a{text-decoration:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;font-weight:800;font-size:13px;color:var(--ink)}
+.top2 h1{font-size:20px;font-weight:900;margin:0;color:var(--ink)}
+.ac{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:14px}
+.ac h2{margin:0 0 10px;font-size:16px;font-weight:900}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:right;color:var(--mut);font-weight:800;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--bd)}
+.tb td{padding:9px 6px;border-bottom:1px solid var(--bd);color:var(--ink);vertical-align:top}
+.tb td.t{font-weight:700}
+.bdg{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:800}
+.bdg.g{background:#ECFDF5;color:#047857}.bdg.o{background:#FFF7ED;color:#C2410C}.bdg.b{background:#EFF6FF;color:#1D4ED8}
+.ag{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.ag .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ag .hd b{font-size:16px;font-weight:900}
+.ag .hd span{font-size:11px;color:var(--mut)}
+.ag .two{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.ag .two{grid-template-columns:1fr 1fr}}
+.ag .bx2{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.ag .bx2 h4{margin:0 0 6px;font-size:12px;font-weight:900;color:var(--mut)}
+.ag ul{margin:0;padding-inline-start:16px;font-size:12.5px;line-height:1.7;color:var(--ink)}
+.ag .none{font-size:12px;color:var(--mut)}
+</style>`;
+
+function shell(host, who, title, inner) {
+  const body = `<div class="aw">
+  <div class="who"><span>مسجّل الدخول: ${esc(who.email)}</span>
+    <form method="POST" action="/admin/logout"><button type="submit">خروج</button></form></div>
+  ${inner}</div>${A_CSS}`;
+  return page({ host, path: '/admin', title: title, description: 'لوحة تحكم الموقع', body, current: '', noFab: true });
+}
+
+function sectionHead(title) {
+  return `<div class="top2"><a href="/admin">→ رجوع</a><h1>${esc(title)}</h1></div>`;
+}
+
+async function homePage(host, who) {
+  const [articles, courses, agents] = await Promise.all([
+    list('articles', ['title', 'status', 'isPublished', 'updatedAt'], { live: true }).catch(() => []),
+    list('courses', ['title', 'isPublished', 'lessons'], { live: true }).catch(() => []),
+    boardList('agentCards', ['name']),
   ]);
-  const users = usersOrNull || [];
-  const pub = articles.filter((a) => a.isPublished !== false && a.status !== 'مسودة');
-  const drafts = articles.length - pub.length;
-  const lessonCount = courses.reduce((n, c) => n + (Array.isArray(c.lessons) ? c.lessons.length : 0), 0);
+  const play = playData();
+  const cards = [
+    ['/admin/articles', articles.length, 'المقالات', 'كل المقالات وحالتها'],
+    ['/admin/tools', play.tools.length, 'الأدوات', 'أدوات الموقع الجاهزة'],
+    ['/admin/games', play.games.length, 'الألعاب', 'مكتبة الألعاب'],
+    ['/admin/courses', courses.length, 'الكورسات', 'الكورسات ومحاضراتها'],
+    ['/admin/agents', agents.length, 'الوكلاء', 'حالة كل وكيل ومشاكله'],
+  ].map(([h, n, l, sub]) => `<a class="kc" href="${h}"><div class="n">${n}</div><div class="l">${esc(l)}</div><div class="h">${esc(sub)}</div></a>`).join('');
+  return shell(host, who, 'لوحة التحكم', `<div class="kg">${cards}</div>`);
+}
 
-  const stat = (n, l) => `<div class="stt"><b>${n}</b><span>${l}</span></div>`;
-  const artRows = articles.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
-    .slice(0, 25).map((a) => {
-      const live = a.isPublished !== false && a.status !== 'مسودة';
-      return `<tr><td class="t">${esc(a.title || '(بدون عنوان)')}</td><td>${esc(a.category || '-')}</td>
-      <td><span class="bdg ${live ? 'g' : 'o'}">${live ? 'منشور' : 'مسودة'}</span></td><td>${esc(fmt(a.updatedAt || a.createdAt))}</td></tr>`;
-    }).join('');
+async function articlesPage(host, who) {
+  const articles = await list('articles', ['title', 'status', 'category', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []);
+  const rows = articles.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).map((a) => {
+    const live = a.isPublished !== false && a.status !== 'مسودة';
+    return `<tr><td class="t">${esc(a.title || '(بدون عنوان)')}</td><td>${esc(a.category || '-')}</td>
+    <td><span class="bdg ${live ? 'g' : 'o'}">${live ? 'منشور' : 'مسودة'}</span></td><td>${esc(fmt(a.updatedAt || a.createdAt))}</td></tr>`;
+  }).join('');
+  return shell(host, who, 'المقالات', `${sectionHead('المقالات')}<div class="ac">
+  <table class="tb"><thead><tr><th>العنوان</th><th>التصنيف</th><th>الحالة</th><th>آخر تحديث</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="none">مفيش مقالات</td></tr>'}</tbody></table></div>`);
+}
 
-  const courseRows = courses.map((c) => {
+async function coursesPage(host, who) {
+  const courses = await list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []);
+  const rows = courses.map((c) => {
     const hidden = c.isHidden === true || c.hidden === true || c.isPublished === false;
     const n = Array.isArray(c.lessons) ? c.lessons.length : 0;
     return `<tr><td class="t">${esc(c.title || '(بدون عنوان)')}</td><td>${n}</td>
     <td><span class="bdg ${hidden ? 'o' : 'g'}">${hidden ? 'مخفي' : 'ظاهر'}</span></td></tr>`;
   }).join('');
-
-  const memberRows = users.slice(0, 20).map((u) => `<tr><td class="t">${esc(u.name || u.fullName || '(بدون اسم)')}</td>
-  <td><span class="bdg b">${esc(u.role || 'عضو عادي')}</span></td><td>${esc(fmt(u.createdAt))}</td></tr>`).join('');
-
-  const body = `<div class="aw">
-  <div class="who"><span>مسجّل الدخول: ${esc(who.email)}</span>
-    <form method="POST" action="/admin/logout"><button type="submit">خروج</button></form></div>
-  <div class="stats">${stat(articles.length, 'مقال')}${stat(pub.length, 'منشور')}${stat(drafts, 'مسودة')}${stat(courses.length, 'كورس')}${stat(lessonCount, 'محاضرة')}${stat(users.length, 'عضو')}${stat(notifs.length, 'إشعار')}</div>
-  <div class="ac"><h2>المقالات</h2><table class="tb"><thead><tr><th>العنوان</th><th>التصنيف</th><th>الحالة</th><th>آخر تحديث</th></tr></thead><tbody>${artRows}</tbody></table></div>
-  <div class="ac"><h2>الكورسات</h2><table class="tb"><thead><tr><th>الكورس</th><th>محاضرات</th><th>الحالة</th></tr></thead><tbody>${courseRows}</tbody></table></div>
-  <div class="ac"><h2>الأعضاء${usersOrNull ? ' (أول 20)' : ''}</h2>${usersOrNull
-    ? `<table class="tb"><thead><tr><th>الاسم</th><th>الدور</th><th>التسجيل</th></tr></thead><tbody>${memberRows}</tbody></table>`
-    : `<p style="color:var(--mut);font-size:13px;margin:0">قائمة الأعضاء محتاجة صلاحية إدارة في Firestore (القواعد الحالية بترفض القراءة). باقي الأقسام شغالة عادي.</p>`}</div>
-  <div class="ac" style="color:var(--mut);font-size:13px">هذه النسخة للعرض فقط. الإضافة والتعديل لسه في لوحة Flutter.</div>
-  </div><style>${CSS2}</style>`;
-  return page({ host, path: '/admin', title: 'لوحة التحكم', description: 'لوحة تحكم الموقع', body, current: '', noFab: true });
+  return shell(host, who, 'الكورسات', `${sectionHead('الكورسات')}<div class="ac">
+  <table class="tb"><thead><tr><th>الكورس</th><th>محاضرات</th><th>الحالة</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="none">مفيش كورسات</td></tr>'}</tbody></table></div>`);
 }
+
+function listPage(host, who, title, rows) {
+  return shell(host, who, title, `${sectionHead(title)}<div class="ac"><table class="tb">
+  <thead><tr><th>الاسم</th><th>التصنيف</th><th>الرابط</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+}
+
+function toolsPage(host, who) {
+  const play = playData();
+  const rows = play.tools.map((t) => `<tr><td class="t">${esc(t.title)}</td><td>${esc(t.cat || '-')}</td>
+  <td><a href="/tools/${esc(t.file)}" target="_blank" rel="noopener">فتح</a></td></tr>`).join('');
+  return listPage(host, who, 'الأدوات', rows || '<tr><td colspan="3" class="none">مفيش أدوات</td></tr>');
+}
+
+function gamesPage(host, who) {
+  const play = playData();
+  const cats = {}; (play.cats || []).forEach((c) => { cats[c.id] = c.name; });
+  const rows = play.games.map((g) => `<tr><td class="t">${esc(g.name)}</td><td>${esc(cats[g.cat] || '-')}</td>
+  <td><a href="/games?game=${encodeURIComponent(g.id)}" target="_blank" rel="noopener">فتح</a></td></tr>`).join('');
+  return listPage(host, who, 'الألعاب', rows || '<tr><td colspan="3" class="none">مفيش ألعاب</td></tr>');
+}
+
+function bullets(items) {
+  const arr = (items || []).map((x) => (typeof x === 'string' ? x : (x && (x.title || x.text || x.name)) || '')).filter(Boolean);
+  if (!arr.length) return '<div class="none">مفيش</div>';
+  return `<ul>${arr.slice(0, 8).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+}
+
+async function agentsPage(host, who) {
+  const cards = await boardList('agentCards', ['name', 'dept', 'role', 'status', 'issues', 'lastUpdate']);
+  const rows = cards.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ar')).map((a) => {
+    const st = Array.isArray(a.status) ? a.status : [];
+    const is = Array.isArray(a.issues) ? a.issues : [];
+    return `<div class="ag">
+      <div class="hd"><b>${esc(a.name || a._id)}</b><span>${esc(a.dept || '')}${a.lastUpdate ? ' · آخر تحديث ' + esc(fmt(a.lastUpdate)) : ''}</span></div>
+      <div class="two">
+        <div class="bx2"><h4>كارت الحالة</h4>${bullets(st)}</div>
+        <div class="bx2"><h4>كارت المشاكل</h4>${bullets(is)}</div>
+      </div></div>`;
+  }).join('');
+  return shell(host, who, 'الوكلاء', `${sectionHead('الوكلاء (' + cards.length + ')')}${rows || '<div class="ac none">تعذر قراءة بيانات الوكلاء</div>'}`);
+}
+
+const SECTIONS = { articles: articlesPage, courses: coursesPage, tools: toolsPage, games: gamesPage, agents: agentsPage };
 
 async function readJson(req) {
   const chunks = [];
@@ -291,6 +411,8 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   if (!who) return res.end(signInPage(host));
-  const html = await dashboard(host, who);
+  const seg = String(path || '').split('/').filter(Boolean)[1] || '';
+  const fn = SECTIONS[seg];
+  const html = fn ? await fn(host, who) : await homePage(host, who);
   res.end(html);
 };
