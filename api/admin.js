@@ -866,8 +866,12 @@ async function eduItems(slug, gradeName, sec) {
 
 // One script for every panel edit form: save, edit and delete all go through /api/item-save.
 const ITEM_JS = `
+function _imApp(){
+  try { if (window.firebase && !firebase.apps.length) firebase.initializeApp({apiKey:${JSON.stringify(KEY)}, authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')}, projectId:${JSON.stringify(PROJECT)}}); } catch (e) {}
+  try { return firebase.auth().currentUser; } catch (e) { return null; }
+}
 function _imAct(col, id, action, data, msgEl){
-  var u = window.firebase && firebase.auth && firebase.auth().currentUser;
+  var u = _imApp();
   if (!u) { if (msgEl) msgEl.textContent = 'محتاج جلسة فايربيز'; return; }
   if (msgEl) msgEl.textContent = 'بنحفظ…';
   u.getIdToken().then(function(t){
