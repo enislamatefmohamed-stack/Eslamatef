@@ -46,7 +46,7 @@ function session(req) {
 // The account must be a signed-in Google user whose Firestore role is admin / مدير.
 const ADMIN_ROLES = ['admin', 'مدير'];
 // His own Google accounts, used when the Firestore `users` doc cannot be read (the live rules deny it).
-const DEFAULT_ALLOW = ['en.islam.atef.mohamed@gmail.com', 'islam.atef.sec@gmail.com'];
+const DEFAULT_ALLOW = ['en.islam.atef.mohamed@gmail.com', 'islam.atef.sec@gmail.com', 'islamatef01016834012@gmail.com'];
 async function roleOf(uid, token) {
   const url = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}?key=${KEY}`;
   let r = await fetch(url, token ? { headers: { Authorization: 'Bearer ' + token } } : {});

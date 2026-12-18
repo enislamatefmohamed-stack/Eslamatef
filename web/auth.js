@@ -10,6 +10,7 @@
   var KEY = 'AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var USER_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+  var ADMIN_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>';
   var OUT_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>';
 
   var CSS = [
@@ -83,6 +84,7 @@
       box.innerHTML = '<button type="button" class="ea-acct" id="ea-acct-btn" aria-haspopup="true" aria-expanded="false">' +
         avatar(u) + '<span class="ea-nm">' + esc(firstName(u)) + '</span></button>';
       document.getElementById('ea-acct-btn').onclick = openMenu;
+    checkAdmin();
     } else {
       box.innerHTML = '<a class="ea-login" href="/profile">' + USER_ICON + '<span>تسجيل الدخول</span></a>';
     }
@@ -103,6 +105,32 @@
   function outside(e) {
     var p = document.getElementById('ea-pop');
     if (p && !p.contains(e.target) && e.target.id !== 'ea-acct-btn') closeMenu();
+  }
+
+  // The admin link is added to the DOM only after the server confirms the signed-in user is an
+  // admin. For everyone else it never exists in the DOM — not hidden, absent.
+  var adminState = null; // null = not asked yet, true/false = answer from /api/whoami
+  function adminLink() {
+    if (adminState !== true) return;
+    var p = document.getElementById('ea-pop');
+    if (!p || document.getElementById('ea-admin-link')) return;
+    var a = document.createElement('a');
+    a.id = 'ea-admin-link';
+    a.href = '/admin';
+    a.innerHTML = ADMIN_ICON + ' لوحة الإدارة';
+    var out = document.getElementById('ea-out');
+    if (out) p.insertBefore(a, out); else p.appendChild(a);
+  }
+  function checkAdmin() {
+    var u = state.user;
+    if (!u || adminState !== null) return;
+    if (typeof u.getIdToken !== 'function') { adminState = false; return; }
+    u.getIdToken().then(function (t) {
+      return fetch('/api/whoami', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: t }) });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      adminState = !!(j && j.admin === true);
+      if (adminState) adminLink();
+    }).catch(function () { adminState = false; });
   }
 
   function openMenu() {
@@ -131,6 +159,7 @@
     p.style.left = left + 'px';
     btn.setAttribute('aria-expanded', 'true');
     document.getElementById('ea-out').onclick = signOut;
+    adminLink();
     setTimeout(function () { document.addEventListener('click', outside, true); }, 0);
   }
 
