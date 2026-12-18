@@ -27,7 +27,7 @@ module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   let arts = [], courses = [];
   try {
-    [arts, courses] = await Promise.all([list('articles', A_FIELDS), list('courses', C_FIELDS)]);
+    [arts, courses] = await Promise.all([list('articles', A_FIELDS), list('courses', C_FIELDS), EX.refreshExams()]);
   } catch (e) { /* render the page with the built-in lists */ }
 
   const A = arts.filter(live).sort((a, b) => {

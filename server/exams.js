@@ -378,6 +378,7 @@ module.exports = async function handler(req, res) {
 };
 
 // The home page builds its exams block from the same data, so there is one source for it.
+module.exports.refreshExams = refreshExams;
 module.exports.EXAMS = EXAMS;
 module.exports.NO_FILES = NO_FILES;
 module.exports.GRADES = GRADES;
