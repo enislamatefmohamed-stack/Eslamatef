@@ -464,6 +464,20 @@ body{background:#F4F7FB}
 @media(min-width:560px){.grd{grid-template-columns:repeat(3,1fr)}}
 .gcard{background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:18px 14px;text-align:center;font-size:14px;font-weight:900;color:#0F172A}
 a.st{text-decoration:none;color:inherit}
+a.gcard{text-decoration:none;color:#0F172A}
+a.gcard:hover{border-color:#BFDBFE;background:#F8FBFF}
+.sect{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
+@media(min-width:560px){.sect{grid-template-columns:repeat(2,1fr)}}
+.sbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:16px 14px;font-size:14px;font-weight:900;color:#0F172A;text-decoration:none}
+.sbtn:hover{border-color:#BFDBFE;background:#F8FBFF}
+.sba{color:#2563EB;font-weight:900}
+.bk{margin-bottom:12px;font-size:13px;font-weight:800}
+.bk a{color:#2563EB;text-decoration:none}
+.elist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.elist{grid-template-columns:repeat(2,1fr)}}
+.eitem{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:14px;text-decoration:none;color:#0F172A}
+.eitem b{font-size:14px;font-weight:900}
+.eitem small{font-size:12px;color:#64748B}
 .stn{align-items:flex-start}
 .stn .l{margin-top:10px;font-size:13px;color:#0F172A}
 .vt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
@@ -781,14 +795,93 @@ function eduGrades() {
   } catch (e) { return []; }
 }
 
-// تعليم: the grades, and nothing else on the page.
+// تعليم: the grades, then one page per grade with five sections, then the section itself.
+const EDU_SECTIONS = [
+  ['lessons', 'الدروس'],
+  ['reviews', 'المراجعات'],
+  ['books', 'الكتب'],
+  ['exams', 'الاختبارات الإلكترونية'],
+  ['ratings', 'التقييمات'],
+];
+const EDU_TERM = { 1: 'الترم الأول', 2: 'الترم الثاني' };
+const eduHref = (slug) => '/admin/education/' + slug;
+const eduSecHref = (slug, sec) => eduHref(slug) + '/' + sec;
+function eduSubjects() {
+  try {
+    const fs = require('fs'), pathMod = require('path');
+    const ex = JSON.parse(fs.readFileSync(pathMod.join(process.cwd(), 'server', 'data', 'exams.json'), 'utf8'));
+    return ex.subjects || {};
+  } catch (e) { return {}; }
+}
+function eduBack(href, label) {
+  return `<div class="bk"><a href="${href}">← ${esc(label)}</a></div>`;
+}
+
+// What one grade really holds inside one section. The exams come from the same data the site
+// serves; the other four read their own collection. An empty list means the section has nothing
+// yet, and the page says that instead of showing a number.
+async function eduItems(slug, gradeName, sec) {
+  if (sec === 'exams') {
+    const { exams } = await eduData();
+    const subj = eduSubjects();
+    return (exams || []).filter((e) => String(e.grade || '') === slug).map((e) => ({
+      title: (subj[e.subject] && subj[e.subject].name) || e.subject || 'اختبار',
+      sub: [EDU_TERM[e.term] || '', e.questions ? e.questions + ' سؤال' : ''].filter(Boolean).join(' · '),
+      href: '/exams/' + slug + '/' + e.subject,
+    }));
+  }
+  const docs = await FSTORE.list(sec);
+  return docs.filter((d) => {
+    const g = String(d.grade || d.gradeSlug || d.stage || d.gradeName || '').trim();
+    return g === slug || g === gradeName;
+  }).map((d) => ({
+    title: d.name || d.title || d.subject || '(بدون عنوان)',
+    sub: d.desc || d.sub || d.book || '',
+    href: d.url || d.link || '',
+  }));
+}
+
 function educationPage(host, who) {
   const grades = eduGrades();
   const inner = `<div class="cd">
     <h2>${SI.edu} تعليم</h2>
-    <div class="grd">${grades.map((g) => `<div class="gcard">${esc(g.name)}</div>`).join('') || '<div class="note">مفيش صفوف مسجّلة.</div>'}</div>
+    <div class="grd">${grades.map((g) => `<a class="gcard" href="${eduHref(g.slug)}">${esc(g.name)}</a>`).join('') || '<div class="note">مفيش صفوف مسجّلة.</div>'}</div>
   </div>`;
   return adminDoc({ title: 'تعليم · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner) });
+}
+
+// One grade: its name and the five sections, nothing else.
+function eduGradePage(host, slug) {
+  const g = eduGrades().find((x) => x.slug === slug);
+  if (!g) return null;
+  const inner = `<div class="cd">
+    ${eduBack('/admin/education', 'تعليم')}
+    <h2>${SI.edu} ${esc(g.name)}</h2>
+    <div class="sect">${EDU_SECTIONS.map(([k, l]) => `<a class="sbtn" href="${eduSecHref(slug, k)}"><span>${esc(l)}</span><span class="sba">←</span></a>`).join('')}</div>
+  </div>`;
+  return adminDoc({ title: g.name + ' · تعليم · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner) });
+}
+
+// One section of one grade: what is in it, or a clean empty state.
+async function eduSectionPage(host, slug, sec) {
+  const g = eduGrades().find((x) => x.slug === slug);
+  const s = EDU_SECTIONS.find(([k]) => k === sec);
+  if (!g || !s) return null;
+  const items = await eduItems(slug, g.name, sec);
+  const body = items.length
+    ? `<div class="elist">${items.map((it) => {
+      const inner2 = `<b>${esc(it.title)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}`;
+      return it.href
+        ? `<a class="eitem" href="${esc(it.href)}" target="_blank" rel="noopener">${inner2}</a>`
+        : `<div class="eitem">${inner2}</div>`;
+    }).join('')}</div>`
+    : '<div class="note">مفيش محتوى بعد.</div>';
+  const inner = `<div class="cd">
+    ${eduBack(eduHref(slug), g.name)}
+    <h2>${SI.edu} ${esc(g.name)} · ${esc(s[1])}</h2>
+    ${body}
+  </div>`;
+  return adminDoc({ title: g.name + ' · ' + s[1] + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner) });
 }
 
 function usersPage(host, who) {
@@ -1109,9 +1202,17 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   if (!who) return res.end(signInPage(host));
-  const seg = String(path || '').split('/').filter(Boolean)[1] || '';
+  const parts = String(path || '').split('/').filter(Boolean);
+  const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
-  if (seg === 'education') return res.end(educationPage(host, who));
+  if (seg === 'education') {
+    const gslug = parts[2] || '', gsec = parts[3] || '';
+    if (!gslug) return res.end(educationPage(host, who));
+    const html = gsec ? await eduSectionPage(host, gslug, gsec) : eduGradePage(host, gslug);
+    if (html) return res.end(html);
+    res.statusCode = 404;
+    return res.end('<h1>404</h1>');
+  }
   if (seg) { res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end('<h1>404</h1>'); }
   const q = String(req.url || '').split('?')[1] || '';
   const days = (q.match(/days=(\d+)/) || [])[1] || '30';
