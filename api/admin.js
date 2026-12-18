@@ -466,6 +466,30 @@ body{background:#F4F7FB}
 .gcard{background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:18px 14px;text-align:center;font-size:14px;font-weight:900;color:#0F172A}
 a.st{text-decoration:none;color:inherit}
 a.gcard{text-decoration:none;color:#0F172A}
+.abn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#E0F2FE,#F8FBFF);border:1px solid #DBEAFE;border-radius:18px;padding:16px;margin-bottom:14px}
+.abn h2{font-size:18px;font-weight:900;color:#0F172A}
+.k4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(min-width:760px){.k4{grid-template-columns:repeat(4,1fr)}}
+.k4c{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.k4c b{font-size:22px;font-weight:900;color:#0F172A;line-height:1.2}
+.k4c span{font-size:12.5px;font-weight:800;color:#334155}
+.k4c small{font-size:11px;color:#94A3B8;font-weight:700}
+.k4i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:6px}
+.dgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.dgrid{grid-template-columns:1fr 1fr}}
+.dblk{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:12px}
+.dbh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px;border-bottom:1px solid #F1F5F9;margin-bottom:6px}
+.dbh span{font-size:14px;font-weight:900;color:#0F172A}
+.dbh i{font-style:normal;font-size:11.5px;font-weight:800;color:#64748B}
+.arow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-radius:10px;text-decoration:none;color:inherit}
+.arow:hover{background:#F8FBFF}
+.aav{flex:none;width:30px;height:30px;border-radius:50%;background:#E0F2FE;color:#0369A1;display:grid;place-items:center;font-size:11px;font-weight:900}
+.anm{flex:1;min-width:0}
+.anm b{display:block;font-size:13.5px;font-weight:900;color:#0F172A}
+.anm i{display:block;font-style:normal;font-size:11px;color:#64748B;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ach{flex:none;font-size:10.5px;font-weight:900;border-radius:99px;padding:3px 8px;background:#F1F5F9;color:#64748B}
+.cd2{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:14px;margin-top:12px}
+.h2r h2{font-size:15px;font-weight:900;margin:0 0 8px;color:#0F172A}
 .ed{border:1px solid #EFF3F8;border-radius:14px;background:#fff;padding:0;margin-bottom:10px}
 .ed>summary{cursor:pointer;padding:14px;font-size:14px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
 .ed>summary::-webkit-details-marker{display:none}
@@ -619,6 +643,7 @@ function shell(active, inner) {
     ['الأدوات', SI.tool, '/admin/tools'],
     ['تعليم', SI.edu, '/admin/education'],
     ['المستخدمون', SI.users, '/admin/users'],
+    ['الوكلاء', SI.users, '/admin/agents'],
     ['الإعدادات', SI.gear, ''],
   ];
   const nav = items.map(([l, ic, href]) => {
@@ -1086,6 +1111,68 @@ async function codePage(kind, id, host, who) {
   return adminDoc({ title: 'كود ' + name + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell(isGame ? 'الألعاب' : 'الأدوات', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
 }
 
+// الوكلاء: our own 24 agents and their eight departments. Every number here is a count of rows
+// that exist in server/data/agents.json; anything the panel has no data for says «مش محدد» instead
+// of a made-up number, and an agent with no status yet says «لسه مفيش تحديث» instead of a 0% bar.
+function agentRegistry() {
+  try { return require('../server/data/agents.json'); } catch (e) { return []; }
+}
+const DEPT_NAMES = {
+  social: 'السوشيال ميديا', site: 'الموقع', planning: 'التخطيط والترفيه', freelance: 'الفريلانس',
+  courses: 'الكورسات', lessons: 'الدروس والمراجعات', marketing: 'التسويق', hacker: 'البج باونتي',
+};
+const OWNER_NAMES = { adam: 'آدم', aser: 'آسر' };
+
+function agentsPage() {
+  const list = agentRegistry();
+  const depts = [];
+  list.forEach((a) => { if (depts.indexOf(a.dept) < 0) depts.push(a.dept); });
+  const card = (label, value, sub, color, bg, ic) => `<div class="k4c"><div class="k4i" style="background:${bg};color:${color}">${ic}</div>
+    <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  const blocks = depts.map((d) => {
+    const rows = list.filter((a) => a.dept === d).map((a) => `<a class="arow" href="/admin/agents/${encodeURIComponent(a.id)}">
+      <span class="aav">${esc(String(a.name || '؟').slice(0, 2))}</span>
+      <span class="anm"><b>${esc(a.name)}</b><i>${esc(a.role || a.label || '')}</i></span>
+      <span class="ach">لسه مفيش تحديث</span>
+    </a>`).join('');
+    return `<div class="dblk"><div class="dbh"><span>${esc(DEPT_NAMES[d] || d)}</span><i>${list.filter((a) => a.dept === d).length} وكلاء</i></div>${rows}</div>`;
+  }).join('');
+  const inner = `<div class="cd">
+    <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
+      <p class="note" style="margin:6px 0 0">تابع فريق العمل والوكلاء ومهامهم وتقاريرهم من مكان واحد</p></div>
+      <button class="btn3 cy" id="agAdd" type="button">+ إضافة وكيل</button></div>
+    <div class="k4">
+      ${card('إجمالي الوكلاء', String(list.length), 'من سجل الوكلاء', '#0284C7', '#E0F2FE', SI.users)}
+      ${card('وكلاء نشطين', 'مش محدد', 'مفيش بيانات حالة موصولة', '#059669', '#E9F9EE', SI.users)}
+      ${card('مهام قيد التنفيذ', 'مش محدد', 'مفيش مهام مسجّلة', '#7C3AED', '#F3E8FF', SI.doc)}
+      ${card('تحتاج مراجعة', 'مش محدد', 'مفيش مراجعات مسجّلة', '#D97706', '#FEF3C7', SI.doc)}
+    </div>
+    <div class="dgrid">${blocks}</div>
+    <div class="cd2">
+      <div class="h2r"><h2>آخر تقارير الوكلاء</h2></div>
+      <div class="note">مفيش تقارير مسجّلة لسه — أول ما وكيل يكتب كارته هتظهر هنا.</div>
+    </div>
+    <div class="cd2">
+      <div class="h2r"><h2>جدول التقارير اليومية</h2></div>
+      <div class="note">الوكلاء بيحدّثوا كروتهم كل يوم الساعة 6:00 صباحًا.</div>
+    </div>
+  </div>`;
+  return adminDoc({ title: 'الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner), scripts: `<script>document.getElementById('agAdd').addEventListener('click',function(){this.textContent='الإضافة لسه مش موصولة';this.disabled=true})</script>` });
+}
+
+function agentPage(id) {
+  const a = agentRegistry().find((x) => x.id === id);
+  if (!a) return null;
+  const inner = `<div class="cd">
+    <div class="bk"><a href="/admin/agents">← الوكلاء</a></div>
+    <h2>${esc(a.name)} · ${esc(DEPT_NAMES[a.dept] || a.dept)}</h2>
+    <div class="note">${esc(a.role || '')}${a.owner ? ' · تابع ' + esc(OWNER_NAMES[a.owner] || a.owner) : ''}</div>
+    <div class="cd2"><div class="h2r"><h2>كارت الحالة</h2></div><div class="note">لسه مفيش تحديث من الوكيل.</div></div>
+    <div class="cd2"><div class="h2r"><h2>كارت المشاكل</h2></div><div class="note">لسه مفيش مشاكل مسجّلة.</div></div>
+  </div>`;
+  return adminDoc({ title: a.name + ' · الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner) });
+}
+
 // Articles and courses: the same list + edit + delete + add, read from the snapshot.
 // Only what the site actually serves is listed and counted: the same rules the public pages use.
 // A course counts as on the site only when it has at least one live lesson with a video, exactly
@@ -1497,10 +1584,15 @@ module.exports = async function handler(req, res) {
   const parts = String(path || '').split('/').filter(Boolean);
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
-  // الوكلاء: a blank page for now. The layout is his to decide, so nothing is rendered here yet.
   if (seg === 'agents') {
-    const inner = '<div class="cd" style="min-height:60vh"></div>';
-    return res.end(adminDoc({ title: 'الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner) }));
+    const aid = parts[2] || '';
+    if (aid) {
+      const html = agentPage(aid);
+      if (html) return res.end(html);
+      res.statusCode = 404;
+      return res.end('<h1>404</h1>');
+    }
+    return res.end(agentsPage());
   }
   if (seg === 'articles' && parts[2] === 'body') {
     const id = String((String(req.url || '').split('?')[1] || '').match(/id=([^&]+)/) || [])[1] || '';
