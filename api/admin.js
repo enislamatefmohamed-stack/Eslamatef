@@ -465,6 +465,22 @@ body{background:#F4F7FB}
 .gcard{background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:18px 14px;text-align:center;font-size:14px;font-weight:900;color:#0F172A}
 a.st{text-decoration:none;color:inherit}
 a.gcard{text-decoration:none;color:#0F172A}
+.ed{border:1px solid #EFF3F8;border-radius:14px;background:#fff;padding:0;margin-bottom:10px}
+.ed>summary{cursor:pointer;padding:14px;font-size:14px;font-weight:900;color:#0F172A;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+.ed>summary::-webkit-details-marker{display:none}
+.ed>summary i{font-style:normal;font-size:12px;color:#64748B;font-weight:700}
+.edf{display:grid;grid-template-columns:1fr;gap:10px;padding:0 14px 14px}
+@media(min-width:640px){.edf{grid-template-columns:1fr 1fr}}
+.edf label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:#334155}
+.edf input,.edf select,.edf textarea{font-family:inherit;font-size:13px;padding:9px 10px;border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;color:#0F172A;width:100%}
+.edf textarea{min-height:80px;line-height:1.6}
+.edf .wide{grid-column:1/-1}
+.edf .row{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn3{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.btn3.cy{background:#06B6D4;color:#04222B}
+.btn3.rd{background:#FEE2E2;color:#B91C1C}
+.im{font-size:12px;font-weight:800;color:#059669}
+.stt{display:inline-block;font-size:11px;font-weight:900;border-radius:99px;padding:2px 9px;background:#FEF3C7;color:#92400E}
 a.gcard:hover{border-color:#BFDBFE;background:#F8FBFF}
 .sect{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
 @media(min-width:560px){.sect{grid-template-columns:repeat(2,1fr)}}
@@ -598,8 +614,8 @@ function shell(active, inner) {
     ['الرئيسية', SI.home, '/admin'],
     ['المقالات', SI.doc, ''],
     ['الكورسات', SI.course, ''],
-    ['الألعاب', SI.game, ''],
-    ['الأدوات', SI.tool, ''],
+    ['الألعاب', SI.game, '/admin/games'],
+    ['الأدوات', SI.tool, '/admin/tools'],
     ['تعليم', SI.edu, '/admin/education'],
     ['المستخدمون', SI.users, '/admin/users'],
     ['الإعدادات', SI.gear, ''],
@@ -848,6 +864,50 @@ async function eduItems(slug, gradeName, sec) {
   }));
 }
 
+// One script for every panel edit form: save, edit and delete all go through /api/item-save.
+const ITEM_JS = `
+function _imAct(col, id, action, data, msgEl){
+  var u = window.firebase && firebase.auth && firebase.auth().currentUser;
+  if (!u) { if (msgEl) msgEl.textContent = 'محتاج جلسة فايربيز'; return; }
+  if (msgEl) msgEl.textContent = 'بنحفظ…';
+  u.getIdToken().then(function(t){
+    return fetch('/api/item-save', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({idToken:t, col:col, id:id||'', action:action, data:data||{}})});
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.ok) { if (msgEl) msgEl.textContent = j.refresh === 'queued' ? 'اتحفظ ✓ وبنتحدث الموقع' : 'اتحفظ ✓ (هيظهر مع أول نشر)'; setTimeout(function(){location.reload()}, 900); }
+    else if (msgEl) msgEl.textContent = (j && j.error) || 'فشل';
+  }).catch(function(e){ if (msgEl) msgEl.textContent = 'فشل: ' + e.message; });
+}
+document.addEventListener('submit', function(e){
+  var f = e.target.closest('form.itm'); if (!f) return;
+  e.preventDefault();
+  var col = f.getAttribute('data-col'), id = f.getAttribute('data-id') || '', data = {};
+  Array.prototype.forEach.call(f.querySelectorAll('[name]'), function(el){
+    var k = el.getAttribute('name');
+    if (el.type === 'checkbox') data[k] = el.checked;
+    else if (el.type === 'number') data[k] = Number(el.value) || 0;
+    else data[k] = el.value;
+  });
+  var steps = f.querySelector('[name=steps]'), tips = f.querySelector('[name=tips]'), ch = f.querySelector('[name=chapters]');
+  if (steps || tips || ch) {
+    var art = { title: (f.querySelector('[name=atitle]')||{}).value || '', lead: (f.querySelector('[name=alead]')||{}).value || '' };
+    art.steps = String((steps||{}).value || '').split('\n').map(function(l){ var p = l.split('|'); return p.length > 1 ? [p[0].trim(), p.slice(1).join('|').trim()] : null; }).filter(Boolean);
+    art.tips = String((tips||{}).value || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+    data.article = art;
+    var chapters = String((ch||{}).value || '').split('\n').map(function(l){ var p = l.split('|'); return p.length > 1 ? [p[0].trim(), Number(p[1]) || 0] : null; }).filter(Boolean);
+    data.chapters = chapters;
+    delete data.steps; delete data.tips; delete data.chapters; delete data.atitle; delete data.alead;
+  }
+  _imAct(col, id, id ? 'edit' : 'add', data, f.querySelector('.im'));
+});
+document.addEventListener('click', function(e){
+  var d = e.target.closest('[data-del]');
+  if (!d) return;
+  if (!confirm('متأكد من الحذف؟')) return;
+  _imAct(d.getAttribute('data-del'), d.getAttribute('data-id'), 'delete', {}, d.parentNode.querySelector('.im'));
+});
+`;
+
 function educationPage(host, who) {
   const grades = eduGrades();
   const inner = `<div class="cd">
@@ -870,26 +930,118 @@ function eduGradePage(host, slug) {
 }
 
 // One section of one grade: what is in it, or a clean empty state.
+// The panel's own exam editor: every field of an exam, the article text included.
+function examForm(e, slug) {
+  const a = e.article || {};
+  const steps = (a.steps || []).map((p) => p[0] + ' | ' + (p[1] || '')).join('\n');
+  const tips = (a.tips || []).join('\n');
+  const chapters = (e.chapters || []).map((p) => p[0] + ' | ' + (p[1] || '')).join('\n');
+  const subj = eduSubjects();
+  const opts = Object.keys(subj).map((k) => `<option value="${k}"${e.subject === k ? ' selected' : ''}>${esc(subj[k].name)}</option>`).join('');
+  const gopts = eduGrades().map((g) => `<option value="${g.slug}"${(e.grade || slug) === g.slug ? ' selected' : ''}>${esc(g.name)}</option>`).join('');
+  return `<form class="itm edf" data-col="exams" data-id="${esc(e._id || '')}">
+    <label>الصف<select name="grade">${gopts}</select></label>
+    <label>المادة<select name="subject">${opts}</select></label>
+    <label>الترم<input type="number" name="term" value="${Number(e.term) || 1}" min="1" max="3"></label>
+    <label>عدد الأسئلة في البنك<input type="number" name="questions" value="${Number(e.questions) || 0}"></label>
+    <label>مدة الاختبار (دقيقة)<input type="number" name="minutes" value="${Number(e.minutes) || 0}"></label>
+    <label>أسئلة كل محاولة<input type="number" name="perAttempt" value="${Number(e.perAttempt) || 0}"></label>
+    <label>الكتاب<input name="book" value="${esc(e.book || '')}"></label>
+    <label>ملف الأسئلة/المشغّل<input name="file" value="${esc(e.file || '')}" placeholder="english-p3-term1"></label>
+    <label class="wide">عنوان المقال<input name="atitle" value="${esc(a.title || '')}"></label>
+    <label class="wide">مقدمة المقال<textarea name="alead">${esc(a.lead || '')}</textarea></label>
+    <label class="wide">خطوات الحل (كل سطر: العنوان | الشرح)<textarea name="steps">${esc(steps)}</textarea></label>
+    <label class="wide">نصايح (كل سطر نصيحة)<textarea name="tips">${esc(tips)}</textarea></label>
+    <label class="wide">الفصول (كل سطر: الاسم | عدد الأسئلة)<textarea name="chapters">${esc(chapters)}</textarea></label>
+    <div class="row"><button class="btn3 cy" type="submit">حفظ</button>
+      <button class="btn3 rd" type="button" data-del="exams" data-id="${esc(e._id || '')}">حذف</button>
+      <span class="im"></span></div>
+  </form>`;
+}
+
+function examBlock(e, slug) {
+  const live = examFileExists(e.file, e.hasFile);
+  return `<details class="ed"><summary><span>${esc(e.subject ? ((eduSubjects()[e.subject] || {}).name || e.subject) : 'اختبار')} · ${esc((e.article || {}).title || 'بدون عنوان')} ${live ? '' : '<span class="stt">قيد الإعداد — مش ظاهر على الموقع</span>'}</span><i>تعديل</i></summary>${examForm(e, slug)}</details>`;
+}
+
 async function eduSectionPage(host, slug, sec) {
   const g = eduGrades().find((x) => x.slug === slug);
   const s = EDU_SECTIONS.find(([k]) => k === sec);
   if (!g || !s) return null;
-  const items = await eduItems(slug, g.name, sec);
-  const body = items.length
-    ? `<div class="elist">${items.map((it) => {
-      const inner2 = `<b>${esc(it.title)}</b>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}`;
-      return it.href
-        ? `<a class="eitem" href="${esc(it.href)}" target="_blank" rel="noopener">${inner2}</a>`
-        : `<div class="eitem">${inner2}</div>`;
-    }).join('')}</div>`
-    : '<div class="note">مفيش محتوى بعد.</div>';
+  const snap = eduSnap();
+  let body = '';
+  if (sec === 'exams') {
+    const all = (Array.isArray(snap.exams) && snap.exams.length ? snap.exams : fileEdu().exams) || [];
+    const mine = all.filter((e) => String(e.grade || '') === slug);
+    const blank = { grade: slug, term: 1, questions: 0, minutes: 0, perAttempt: 0, article: { title: '', lead: '', steps: [], tips: [] }, chapters: [] };
+    body = `${mine.map((e) => examBlock(e, slug)).join('') || '<div class="note">مفيش اختبارات للصف ده.</div>'}
+      <details class="ed"><summary><span>+ إضافة اختبار جديد</span><i>فتح</i></summary>${examForm(blank, slug)}</details>`;
+  } else {
+    const items = await eduItems(slug, g.name, sec);
+    const docs = (Array.isArray(snap.eduContent) ? snap.eduContent : []).filter((d) => String(d.grade || '') === slug && String(d.section || '') === sec);
+    body = docs.length
+      ? docs.map((d) => `<details class="ed"><summary><span>${esc(d.title || 'بدون عنوان')}</span><i>تعديل</i></summary>
+          <form class="itm edf" data-col="eduContent" data-id="${esc(d._id || '')}">
+            <label class="wide">العنوان<input name="title" value="${esc(d.title || '')}"></label>
+            <label class="wide">كود HTML<textarea name="html" style="min-height:200px;direction:ltr;text-align:left">${esc(d.html || '')}</textarea></label>
+            <input type="hidden" name="grade" value="${slug}"><input type="hidden" name="section" value="${sec}">
+            <div class="row"><button class="btn3 cy" type="submit">حفظ</button>
+              <button class="btn3 rd" type="button" data-del="eduContent" data-id="${esc(d._id || '')}">حذف</button>
+              <span class="im"></span></div>
+          </form></details>`).join('')
+      : `<div class="note">${items.length ? '' : 'مفيش محتوى بعد.'}</div>`;
+    body += `<div class="bk" style="margin-top:12px"><a href="/exams/${slug}/${sec}/add" target="_blank" rel="noopener">+ إضافة قطعة جديدة (بكود HTML)</a></div>`;
+  }
   const inner = `<div class="cd">
     ${eduBack(eduHref(slug), g.name)}
     <h2>${SI.edu} ${esc(g.name)} · ${esc(s[1])}</h2>
-    <div class="bk"><a href="/exams/${slug}/${sec}/add" target="_blank" rel="noopener">+ إضافة محتوى (بكود HTML)</a></div>
     ${body}
   </div>`;
-  return adminDoc({ title: g.name + ' · ' + s[1] + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner) });
+  return adminDoc({ title: g.name + ' · ' + s[1] + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
+}
+
+// Does this exam have its player/bank files in the repo? A new exam without files stays in the
+// panel as «قيد الإعداد» and is never shown on the site.
+function examFileExists(file, hasFile) {
+  if (typeof hasFile === 'boolean') return hasFile;
+  return !!file;
+}
+
+// Games and tools: the panel lists what the site serves, with edit, delete and add.
+function itemsPage(kind, host, who) {
+  const snap = eduSnap();
+  const fallback = filePlay();
+  const list = (Array.isArray(snap[kind]) && snap[kind].length ? snap[kind] : (fallback[kind] || []))
+    .slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+  const isGame = kind === 'games';
+  const form = (it) => {
+    const id = it._id || '';
+    return `<form class="itm edf" data-col="${kind}" data-id="${esc(id)}">
+      <label>${isGame ? 'الاسم' : 'العنوان'}<input name="${isGame ? 'name' : 'title'}" value="${esc((isGame ? it.name : it.title) || '')}"></label>
+      <label>التصنيف<input name="cat" value="${esc(it.cat || '')}"></label>
+      ${isGame
+        ? `<label class="wide">وصف قصير<input name="sub" value="${esc(it.sub || '')}"></label>
+           <label class="wide">الرابط<input name="url" value="${esc(it.url || '')}" placeholder="/games/xxx.html"></label>
+           <label>جديد؟<input type="checkbox" name="isNew"${it.isNew ? ' checked' : ''} style="width:auto"></label>
+           <label>الترتيب<input type="number" name="order" value="${Number(it.order) || 0}"></label>`
+        : `<label class="wide">الوصف<textarea name="desc">${esc(it.desc || '')}</textarea></label>
+           <label>ملف الأداة<input name="file" value="${esc(it.file || '')}" placeholder="codeai-xxx.html"></label>
+           <label>اللون<input name="color" value="${esc(it.color || '')}" placeholder="#EF4444"></label>
+           <label>الترتيب<input type="number" name="order" value="${Number(it.order) || 0}"></label>`}
+      <div class="row"><button class="btn3 cy" type="submit">حفظ</button>
+        ${id ? `<button class="btn3 rd" type="button" data-del="${kind}" data-id="${esc(id)}">حذف</button>` : ''}
+        <span class="im"></span></div>
+    </form>`;
+  };
+  const rows = list.map((it) => `<details class="ed"><summary><span>${esc((isGame ? it.name : it.title) || it._id || '')}${it.cat ? ' · ' + esc(it.cat) : ''}</span><i>تعديل</i></summary>${form(it)}</details>`).join('');
+  const blank = isGame ? { name: '', cat: '', sub: '', url: '', isNew: false, order: list.length } : { title: '', cat: '', desc: '', file: '', color: '', order: list.length };
+  const inner = `<div class="cd">
+    <h2>${isGame ? SI.game + ' الألعاب' : SI.tool + ' الأدوات'}</h2>
+    <div class="note">${list.length} ${isGame ? 'لعبة' : 'أداة'} — كل واحدة بتتعدل وتتحذف من هنا، وأي تغيير بيظهر على الموقع بعد تحديث السنابشوت.</div>
+    <details class="ed"><summary><span>+ إضافة ${isGame ? 'لعبة' : 'أداة'} جديدة</span><i>فتح</i></summary>${form(blank)}</details>
+    ${rows || '<div class="note">مفيش حاجة مسجّلة.</div>'}
+  </div>`;
+  return adminDoc({ title: (isGame ? 'الألعاب' : 'الأدوات') + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell(isGame ? 'الألعاب' : 'الأدوات', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
 }
 
 function usersPage(host, who) {
@@ -1213,6 +1365,8 @@ module.exports = async function handler(req, res) {
   const parts = String(path || '').split('/').filter(Boolean);
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
+  if (seg === 'games') return res.end(itemsPage('games', host, who));
+  if (seg === 'tools') return res.end(itemsPage('tools', host, who));
   if (seg === 'education') {
     const gslug = parts[2] || '', gsec = parts[3] || '';
     if (!gslug) return res.end(educationPage(host, who));

@@ -7,13 +7,16 @@ const DATA = {"cats": [{"id": "all", "name": "الكل", "color": "#0284C7", "de
 const CATS = DATA.cats;
 // Content lives in Firestore now; the built-in DATA above stays as the fallback so a Firestore
 // hiccup can never take the games or tools pages down.
-let GAMES = DATA.games, TOOLS = DATA.tools;
-const FS = require('../api/_lib/fstore');
-async function refreshContent() {
-  const [g, t] = await Promise.all([FS.list('games'), FS.list('tools')]);
-  if (g.length) GAMES = g.sort((a, b) => (a.order || 0) - (b.order || 0));
-  if (t.length) TOOLS = t.sort((a, b) => (a.order || 0) - (b.order || 0));
-}
+// The lists come from the build snapshot (scripts/snapshot.js copies games and tools out of
+// Firestore), so a page view costs no Firestore reads. The file copy answers only if the
+// snapshot has nothing yet.
+const SNAP = (() => { try { return require('./data/snapshot.json'); } catch (e) { return {}; } })();
+const snapList = (k, fallback) => {
+  const v = Array.isArray(SNAP[k]) && SNAP[k].length ? SNAP[k].slice() : fallback;
+  return v.sort((a, b) => (a.order || 0) - (b.order || 0));
+};
+let GAMES = snapList('games', DATA.games), TOOLS = snapList('tools', DATA.tools);
+async function refreshContent() {}
 
 const CSS = `
 .ph{max-width:1200px;margin:22px auto 0;padding:0 14px}

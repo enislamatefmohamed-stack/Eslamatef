@@ -108,8 +108,10 @@ const subStyle = (s) => SUB_STYLE[s] || ['•', 'var(--p)', 'var(--hov)'];
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 
 const findGrade = (slug) => GRADES.find((g) => g.slug === slug) || null;
-const examsOf = (slug) => EXAMS.filter((e) => e.grade === slug);
-const examAt = (grade, subject) => EXAMS.find((e) => e.grade === grade && e.subject === subject) || null;
+// An exam without its files in the repo is not served (the panel shows it as «قيد الإعداد»).
+const serveOk = (e) => e.hasFile !== false;
+const examsOf = (slug) => EXAMS.filter((e) => e.grade === slug && serveOk(e));
+const examAt = (grade, subject) => EXAMS.find((e) => e.grade === grade && e.subject === subject && serveOk(e)) || null;
 const examPath = (e) => `/exams/${e.grade}/exams/${e.subject}`;
 const playUrl = (e) => `/exams/files/${e.file}.html?bank=${e.file}.json`;
 const label = (e) => `${SUBJECTS[e.subject].name} — ${findGrade(e.grade).name}`;

@@ -54,10 +54,18 @@ async function fetchAll(col) {
   const SNAP_PATH = path.join(root, 'server/data/snapshot.json');
   let prev = {};
   try { prev = JSON.parse(fs.readFileSync(SNAP_PATH, 'utf8')); } catch (e) { prev = {}; }
-  for (const c of ['exams', 'eduContent']) {
+  for (const c of ['exams', 'eduContent', 'games', 'tools']) {
     try {
       const docs = await fetchAll(c);
       snap[c] = docs.map((d) => ({ ...obj(d.fields || {}), _id: d.name.split('/').pop(), _updated: d.updateTime }));
+      if (c === 'exams') {
+        // An exam is only served when its player and bank files are in the repo. A new one stays
+        // in the panel as «قيد الإعداد» until they are committed.
+        const dir = path.join(root, 'web/exams/files');
+        snap.exams.forEach((e) => {
+          e.hasFile = !!(e.file && fs.existsSync(path.join(dir, String(e.file) + '.html')));
+        });
+      }
     } catch (e) {
       snap[c] = Array.isArray(prev[c]) ? prev[c] : [];
       console.log('kept previous ' + c + ':', e.message);

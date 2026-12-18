@@ -15,6 +15,7 @@ module.exports = async function handler(req, res) {
   const key = String((req.query && req.query.p) || 'home').toLowerCase();
   // The add form on the «تعليم» pages posts here; it is a write, so it never falls through to a page.
   if (key === 'edusave') return require('./_lib/edu').save(req, res);
+  if (key === 'itemsave') return require('./_lib/edu').saveItem(req, res);
   const fn = handlers[key];
   if (!fn) {
     res.statusCode = 404;

@@ -28,7 +28,7 @@ async function userOf(idToken) {
   } catch (e) { return null; }
 }
 
-async function userDoc(uid, idToken) {
+async function userDoc(uid, idToken, section) {
   const url = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}?key=${KEY}`;
   let r = await fetch(url, { headers: { Authorization: 'Bearer ' + idToken } });
   if (!r.ok) r = await fetch(url);
@@ -36,32 +36,40 @@ async function userDoc(uid, idToken) {
   const j = await r.json();
   const f = j.fields || {};
   const perms = (f.perms && f.perms.mapValue && f.perms.mapValue.fields) || {};
-  const edu = (perms.exams && perms.exams.mapValue && perms.exams.mapValue.fields) || {};
-  const on = (k) => !!(edu[k] && edu[k].booleanValue === true);
+  const row = (perms[section || 'exams'] && perms[section || 'exams'].mapValue && perms[section || 'exams'].mapValue.fields) || {};
+  const on = (k) => !!(row[k] && row[k].booleanValue === true);
   return {
     role: String((f.role && f.role.stringValue) || '').trim(),
     canAdd: on('add') || on('edit'),
+    can: { add: on('add') || on('edit'), edit: on('edit'), delete: on('delete') },
   };
 }
 
-// {ok:true, can:true|false} for the button, and the same answer gates the save below.
-async function canWrite(idToken) {
+// {ok:true, can:true|false} for the button, and the same answer gates every save below.
+// section is the perms row (exams / games / tools), action is add / edit / delete.
+async function canWrite(idToken, section, action) {
+  const sec = section || 'exams';
+  const act = action || 'add';
   const u = await userOf(idToken);
   if (!u) return { ok: false, status: 401, error: 'جلسة غير صالحة' };
   const allow = DEFAULT_ALLOW.concat((process.env.ADMIN_EMAILS || '').split(',')).map((x) => x.trim().toLowerCase()).filter(Boolean);
   if (u.email && allow.includes(String(u.email).toLowerCase())) return { ok: true, can: true, uid: u.localId, email: u.email };
-  const doc = await userDoc(u.localId, idToken).catch(() => null);
+  const doc = await userDoc(u.localId, idToken, sec).catch(() => null);
   const admin = !!doc && ADMIN_ROLES.includes(doc.role);
-  return { ok: true, can: admin || (!!doc && doc.canAdd), uid: u.localId, email: u.email || '' };
+  return { ok: true, can: admin || (!!doc && doc.can[act]), uid: u.localId, email: u.email || '' };
 }
 
+function encVal(v) {
+  if (v === null || v === undefined) return { nullValue: null };
+  if (typeof v === 'boolean') return { booleanValue: v };
+  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(encVal) } };
+  if (typeof v === 'object') { const f = {}; for (const k in v) f[k] = encVal(v[k]); return { mapValue: { fields: f } }; }
+  return { stringValue: String(v) };
+}
 function fields(o) {
   const f = {};
-  for (const k in o) {
-    const v = o[k];
-    if (typeof v === 'number') f[k] = { integerValue: String(v) };
-    else f[k] = { stringValue: String(v == null ? '' : v) };
-  }
+  for (const k in o) f[k] = encVal(o[k]);
   return f;
 }
 
@@ -114,4 +122,62 @@ async function save(req, res) {
   return res.end(JSON.stringify({ ok: true, id: String(j.name || '').split('/').pop(), refresh: refresh }));
 }
 
-module.exports = { save, canWrite, readJson, SECTIONS };
+// One endpoint for every panel edit: exams, games, tools and the pasted pieces. The section's own
+// perms row decides who may add / edit / delete, the Firestore rules check it again, and the site's
+// snapshot is rebuilt afterwards.
+const ALLOWED_COLS = ['exams', 'games', 'tools', 'eduContent'];
+const SECTION_OF = { exams: 'exams', games: 'games', tools: 'tools', eduContent: 'exams' };
+async function saveItem(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  const body = await readJson(req);
+  const idToken = body.idToken;
+  const col = String(body.col || '');
+  const action = String(body.action || 'add');
+  const id = String(body.id || '');
+  let data = body.data && typeof body.data === 'object' ? body.data : {};
+  if (!idToken) { res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'مفيش جلسة' })); }
+  if (ALLOWED_COLS.indexOf(col) < 0) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'قسم غير معروف' })); }
+  if (['add', 'edit', 'delete'].indexOf(action) < 0) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'عملية غير معروفة' })); }
+  if (action !== 'delete' && (!data || typeof data !== 'object')) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'مفيش بيانات' })); }
+  if (action !== 'add' && !id) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'مفيش معرّف' })); }
+
+  const who = await canWrite(idToken, SECTION_OF[col], action);
+  if (!who.ok) { res.statusCode = who.status || 401; return res.end(JSON.stringify({ ok: false, error: who.error })); }
+  if (!who.can) { res.statusCode = 403; return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش مسموح له هنا' })); }
+
+  if (col === 'eduContent' && typeof data.html === 'string') {
+    const clean = sanitizeHtml(data.html);
+    if (!clean.trim()) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'مفيش HTML صالح بعد التنقية' })); }
+    data = Object.assign({}, data, { html: clean });
+  }
+  data.updatedAt = new Date().toISOString();
+  data.updatedBy = who.email || who.uid || '';
+
+  const base = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/${col}`;
+  const url = action === 'add' ? `${base}?key=${KEY}` : `${base}/${encodeURIComponent(id)}?key=${KEY}`;
+  const opts = { headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken } };
+  if (action === 'delete') { opts.method = 'DELETE'; }
+  else if (action === 'add') { opts.method = 'POST'; opts.body = JSON.stringify({ fields: fields(data) }); }
+  else { opts.method = 'PATCH'; opts.body = JSON.stringify({ fields: fields(data) }); }
+
+  const r = await fetch(url, opts);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const denied = (j && j.error && j.error.status) === 'PERMISSION_DENIED';
+    res.statusCode = 502;
+    return res.end(JSON.stringify({ ok: false, error: denied ? 'القواعد رفضت العملية' : 'فشل الحفظ' }));
+  }
+
+  // Rebuild the site's snapshot so the change shows up on the site.
+  let refresh = 'none';
+  const hook = process.env.SNAPSHOT_HOOK || '';
+  if (hook) {
+    try { const h = await fetch(hook, { method: 'POST' }); refresh = h.ok ? 'queued' : 'failed'; }
+    catch (e) { refresh = 'failed'; }
+  }
+  res.statusCode = 200;
+  return res.end(JSON.stringify({ ok: true, id: action === 'add' ? String(j.name || '').split('/').pop() : id, refresh: refresh }));
+}
+
+module.exports = { save, saveItem, canWrite, readJson, SECTIONS };

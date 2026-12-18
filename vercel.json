@@ -103,6 +103,10 @@
       "dest": "/api/site.js?p=eduSave"
     },
     {
+      "src": "^/api/item-save/?$",
+      "dest": "/api/site.js?p=itemSave"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },
