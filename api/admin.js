@@ -460,6 +460,19 @@ body{background:#F4F7FB}
 .ucd .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ucd .kv span{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;color:#475569}
 .ub{display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;background:#fff;color:#0369A1;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.stn{align-items:flex-start}
+.stn .l{margin-top:10px;font-size:13px;color:#0F172A}
+.vt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.vt b{font-size:34px;font-weight:900;line-height:1;letter-spacing:-1px}
+.vt span{font-size:11.5px;color:#94A3B8;font-weight:800}
+.vsplit{display:flex;gap:10px;margin-bottom:4px}
+.vsp{flex:1;background:#F8FBFF;border:1px solid #EEF3F8;border-radius:12px;padding:9px 11px}
+.vsp i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:6px}
+.vsp i.vm{background:#0284C7}.vsp i.vg{background:#94A3B8}
+.vsp span{font-size:11px;color:#64748B;font-weight:800}
+.vsp b{display:block;font-size:19px;font-weight:900;margin-top:3px}
+.vrow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F1F5F9;padding:8px 0 0;margin-top:8px;font-size:12.5px;font-weight:800;color:#475569}
+.vrow b{font-size:14px;color:#0F172A}
 .udh{font-size:11px;font-weight:900;color:#94A3B8;margin:12px 0 2px}
 .ucd .ud{display:none}
 .ucd .ud.open{display:block}
@@ -774,17 +787,17 @@ async function homePage(host, who, variant, days) {
   });
   const inSpan = buckets.reduce((a, b) => a + b, 0);
 
-  const stat = (ic, color, bg, n, l, s) => `<div class="st"><div class="ic" style="background:${bg};color:${color}">${ic}</div>
-    <div class="n">${n}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
+  // Names only: he asked for the six cards to carry no numbers at all.
+  const stat = (ic, color, bg, l) => `<div class="st stn"><div class="ic" style="background:${bg};color:${color}">${ic}</div>
+    <div class="l">${esc(l)}</div></div>`;
 
   const statCards = [
-    stat(SI.exam, '#16A34A', '#E9F9EE', edu.exams.length, 'الاختبارات', `${edu.exams.length * 2} ملف · 7 صفوف`),
-    stat(SI.game, '#EA580C', '#FFF1E7', play.games.length, 'الألعاب', 'مكتبة الألعاب التفاعلية'),
-    stat(SI.tool, '#7C3AED', '#F2EBFE', play.tools.length, 'الأدوات', 'أدوات جاهزة داخل المتصفح'),
-    stat(SI.course, '#0D9488', '#E7F8F5', courses.length, 'الكورسات', `${visCourses.length} ظاهر · ${courses.length - visCourses.length} مخفي`),
-    stat(SI.doc, '#0284C7', '#EAF6FE', articles.length, 'المقالات', `${pub.length} منشور · ${drafts} مسودة`),
-    `<div class="st"><div class="ic" style="background:#FEF3C7;color:#B45309">${SI.users}</div>
-      <div class="n" id="uCount">—</div><div class="l">المستخدمون</div><div class="s" id="uCountSub">قراءة حية من فايربيز</div></div>`,
+    stat(SI.exam, '#16A34A', '#E9F9EE', 'الاختبارات'),
+    stat(SI.game, '#EA580C', '#FFF1E7', 'الألعاب'),
+    stat(SI.tool, '#7C3AED', '#F2EBFE', 'الأدوات'),
+    stat(SI.users, '#B45309', '#FEF3C7', 'المستخدمون'),
+    stat(SI.doc, '#0284C7', '#EAF6FE', 'المقالات'),
+    stat(SI.course, '#0D9488', '#E7F8F5', 'الكورسات'),
   ].join('');
 
   const feed = articles.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 4).map((a) => {
@@ -794,8 +807,8 @@ async function homePage(host, who, variant, days) {
   }).join('');
 
   const rows = [
-    ['المقالات', articles.length, articles.length],
-    ['الكورسات', courses.length, courses.length],
+    ['المقالات', pub.length, articles.length],
+    ['الكورسات', visCourses.length, visCourses.length],
     ['الألعاب', play.games.length, play.games.length],
     ['الأدوات', play.tools.length, play.tools.length],
     ['الاختبارات', edu.exams.length, edu.exams.length],
@@ -806,6 +819,35 @@ async function homePage(host, who, variant, days) {
   }).join('');
 
   const pb = (l, v) => `<div class="pb"><div class="rw"><span>${esc(l)}</span><span>${v}%</span></div><div class="tr"><div class="fl" style="width:${v}%"></div></div></div>`;
+  // Visits: one counter per Cairo day in Firestore, written by /api/track on every page load.
+  const visitDocs = await FSTORE.list('visits');
+  const dayKey = (d) => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } };
+  const vToday = dayKey(new Date());
+  const vSum = (n) => {
+    const out = { total: 0, members: 0, guests: 0, days: 0 };
+    const from = new Date(Date.now() - (n - 1) * 86400000);
+    const fromKey = dayKey(from);
+    visitDocs.forEach((v) => {
+      if (!v._id || v._id < fromKey || v._id > vToday) return;
+      out.total += Number(v.total) || 0;
+      out.members += Number(v.members) || 0;
+      out.guests += Number(v.guests) || 0;
+      out.days += 1;
+    });
+    return out;
+  };
+  const v1 = vSum(1), v7 = vSum(7), v30 = vSum(30);
+  const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const visitsCard = `<div class="cd"><h2>${SI.chart} زيارات الموقع</h2>
+    <div class="vt"><b>${v1.total.toLocaleString('en-US')}</b><span>زيارة النهاردة (${esc(vToday)})</span></div>
+    <div class="vsplit">
+      <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${v1.members.toLocaleString('en-US')}</b></div>
+      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${v1.guests.toLocaleString('en-US')}</b></div>
+    </div>
+    ${pb('نسبة الزيارات من الأعضاء', pctOf(v1.members, v1.total))}
+    <div class="vrow"><span>آخر ٧ أيام</span><b>${v7.total.toLocaleString('en-US')}</b></div>
+    <div class="vrow"><span>آخر ٣٠ يوم</span><b>${v30.total.toLocaleString('en-US')}</b></div>
+    <div class="note">كل فتح لصفحة من صفحات الموقع = زيارة واحدة، تتسجل في فايربيز على يوم القاهرة. الزيارة بتتحسب عضو لو فيه جلسة دخول، وغير كده زائر. العدد ده بيبدأ من أول ما العدّاد اشتغل.</div></div>`;
 
   const body = shell('الرئيسية', `<div class="banner">
         <span class="deco">🤖</span>
@@ -819,13 +861,7 @@ async function homePage(host, who, variant, days) {
           <div class="tabs"><a class="${span === 7 ? 'on' : ''}" href="/admin?days=7">7 أيام</a><a class="${span === 30 ? 'on' : ''}" href="/admin?days=30">30 يومًا</a><a class="${span === 90 ? 'on' : ''}" href="/admin?days=90">90 يومًا</a></div>
           ${lineChart(span, buckets)}
           <div class="note">الرسم من تواريخ إنشاء المقالات في فايربيز (كل المقالات، منشورة ومسودات): ${inSpan} مقال خلال آخر ${span} يومًا من إجمالي ${articles.length}.</div></div>
-        <div class="cd"><h2>${SI.chart} أداء المنصة</h2>
-          <div class="don">${donut(pct)}<div style="flex:1;min-width:150px">
-            ${pb('المحتوى المنشور', articles.length ? Math.round((pub.length / articles.length) * 100) : 0)}
-            ${pb('الكورسات الظاهرة', courses.length ? Math.round((visCourses.length / courses.length) * 100) : 0)}
-            ${pb('الاختبارات الجاهزة', edu.exams.length ? Math.round((examsWithFile.length / edu.exams.length) * 100) : 0)}
-          </div></div>
-          <div class="note">المعادلة: (مقالات منشورة ${pub.length} + كورسات ظاهرة ${visCourses.length} + اختبارات لها ملف ${examsWithFile.length}) ÷ (${articles.length} + ${courses.length} + ${edu.exams.length}) = ${pct}%.</div></div>
+        ${visitsCard}
       </div>
       <div class="grid3">
         <div class="cd"><h2>${SI.bolt} المهام السريعة</h2>

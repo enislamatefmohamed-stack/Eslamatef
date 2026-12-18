@@ -225,14 +225,33 @@
           state.ready = true;
           render(state.user);
           flush();
+          countVisit(state.user);
         }, function () {
           state.ready = true;
           render(state.user);
           flush();
+          countVisit(null);
         });
       };
       if (p && p.then) p.then(watch, watch); else watch();
     });
+  }
+
+  // One visit per page load, counted in Firestore through /api/track: a signed-in member's
+  // page load is a member visit, everyone else is a guest visit.
+  var counted = false;
+  function countVisit(u) {
+    if (counted) return;
+    counted = true;
+    var body = { path: location.pathname };
+    var send = function (idToken) {
+      if (idToken) body.idToken = idToken;
+      try {
+        fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () { });
+      } catch (e) { }
+    };
+    try { if (u && u.getIdToken) { u.getIdToken().then(send, function () { send(); }); return; } } catch (e) { }
+    send();
   }
 
   window.EA_AUTH = {
