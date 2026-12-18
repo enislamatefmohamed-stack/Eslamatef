@@ -1007,6 +1007,30 @@ function examFileExists(file, hasFile) {
   return !!file;
 }
 
+// The code editor: the tool's or game's own HTML/JS, edited here and stored with its document.
+function codePage(kind, id, host, who) {
+  const snap = eduSnap();
+  const list = (Array.isArray(snap[kind]) ? snap[kind] : []);
+  const it = list.find((x) => String(x._id || x.id || '') === id);
+  if (!it) return null;
+  const isGame = kind === 'games';
+  const name = (isGame ? it.name : it.title) || id;
+  const code = it.code || '';
+  const inner = `<div class="cd">
+    <div class="bk"><a href="/admin/${kind}">← ${isGame ? 'الألعاب' : 'الأدوات'}</a></div>
+    <h2>${isGame ? SI.game : SI.tool} كود ${esc(name)}</h2>
+    <div class="note">${code ? 'ده كود الأداة المحفوظ. أي حفظ هنا بيظهر على الموقع بعد تحديث السنابشوت.' : 'كود الأداة لسه مش متخزّن في فايربيز — الملف الحالي في الريبو. الصق الكود هنا واحفظه عشان يبقى قابل للتعديل من اللوحة.'}</div>
+    <form class="itm edf" data-col="${kind}" data-id="${esc(id)}">
+      <label class="wide">كود ${isGame ? 'اللعبة' : 'الأداة'} (HTML / JS / CSS)
+        <textarea name="code" style="min-height:420px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(code)}</textarea>
+      </label>
+      <div class="row"><button class="btn3 cy" type="submit">حفظ الكود</button><span class="im"></span></div>
+    </form>
+    ${isGame ? '' : `<div class="bk"><a href="/tools/${esc(it.file || '')}" target="_blank" rel="noopener">افتح الأداة الحالية</a></div>`}
+  </div>`;
+  return adminDoc({ title: 'كود ' + name + ' · لوحة التحكم', email: '', css: PANEL_CSS, body: shell(isGame ? 'الألعاب' : 'الأدوات', inner), scripts: SDK + `<script>${ITEM_JS}</script>` });
+}
+
 // Games and tools: the panel lists what the site serves, with edit, delete and add.
 function itemsPage(kind, host, who) {
   const snap = eduSnap();
@@ -1033,7 +1057,8 @@ function itemsPage(kind, host, who) {
         <span class="im"></span></div>
     </form>`;
   };
-  const rows = list.map((it) => `<details class="ed"><summary><span>${esc((isGame ? it.name : it.title) || it._id || '')}${it.cat ? ' · ' + esc(it.cat) : ''}</span><i>تعديل</i></summary>${form(it)}</details>`).join('');
+  const rows = list.map((it) => `<details class="ed"><summary><span>${esc((isGame ? it.name : it.title) || it._id || '')}${it.cat ? ' · ' + esc(it.cat) : ''}</span><i>تعديل</i></summary>${form(it)}
+    <div class="bk" style="padding:0 14px 14px"><a href="/admin/${kind}/${encodeURIComponent(it._id || it.id || '')}">تحرير كود ${isGame ? 'اللعبة' : 'الأداة'} ←</a></div></details>`).join('');
   const blank = isGame ? { name: '', cat: '', sub: '', url: '', isNew: false, order: list.length } : { title: '', cat: '', desc: '', file: '', color: '', order: list.length };
   const inner = `<div class="cd">
     <h2>${isGame ? SI.game + ' الألعاب' : SI.tool + ' الأدوات'}</h2>
@@ -1365,8 +1390,16 @@ module.exports = async function handler(req, res) {
   const parts = String(path || '').split('/').filter(Boolean);
   const seg = parts[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
-  if (seg === 'games') return res.end(itemsPage('games', host, who));
-  if (seg === 'tools') return res.end(itemsPage('tools', host, who));
+  if (seg === 'games') {
+    const gid = parts[2] || '';
+    if (gid) { const html = codePage('games', gid, host, who); if (html) return res.end(html); res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    return res.end(itemsPage('games', host, who));
+  }
+  if (seg === 'tools') {
+    const tid = parts[2] || '';
+    if (tid) { const html = codePage('tools', tid, host, who); if (html) return res.end(html); res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    return res.end(itemsPage('tools', host, who));
+  }
   if (seg === 'education') {
     const gslug = parts[2] || '', gsec = parts[3] || '';
     if (!gslug) return res.end(educationPage(host, who));

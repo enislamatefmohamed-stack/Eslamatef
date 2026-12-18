@@ -107,6 +107,10 @@
       "dest": "/api/site.js?p=itemSave"
     },
     {
+      "src": "^/api/play/?$",
+      "dest": "/api/site.js?p=playCode"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },

@@ -58,6 +58,21 @@ const gameUrl = (g) => g.url || `/games/index.html?game=${encodeURIComponent(g.i
 const notFound = (res, host, cur) => send(res, 404, page({ host, path: cur, current: cur, title: 'غير موجود', description: '',
   body: `<style>${CSS}</style><div class="emp"><h2>الصفحة غير موجودة</h2><p><a class="btn cy" href="${cur}">رجوع</a></p></div>` }), 'no-store');
 
+// The code stored from the panel is served here, so an edit reaches the site without a repo file.
+function playCode(req, res) {
+  const u = new URL(req.url || '/', 'https://x');
+  const col = String(u.searchParams.get('col') || 'tools');
+  const id = String(u.searchParams.get('id') || '');
+  const list = col === 'games' ? GAMES : TOOLS;
+  const it = list.find((x) => (x._id || x.id) === id);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+  if (!it || !it.code) { res.statusCode = 404; return res.end('<!doctype html><meta charset="utf-8"><p style="font:16px Cairo,sans-serif;padding:24px">الكود ده لسه مش متخزّن.</p>'); }
+  return res.end(it.code);
+}
+
+module.exports.playCode = playCode;
+
 module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   const u = new URL(req.url, 'http://x');
@@ -70,7 +85,8 @@ module.exports = async function handler(req, res) {
       if (id) {
         const t = TOOLS.find((x) => x.id === id || x.file.replace(/\.html$/, '') === id);
         if (!t) return notFound(res, host, '/tools');
-        const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(t.title)}</h1><a href="/tools/${esc(t.file)}" target="_blank" rel="noopener">فتح في نافذة كاملة ↗</a><a href="/tools">→ كل الأدوات</a></div><iframe id="tf" class="lf" src="/tools/${esc(t.file)}" title="${esc(t.title)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads allow-modals" allow="microphone; clipboard-write"></iframe></main>`;
+        const src = t.code ? `/api/play?col=tools&id=${encodeURIComponent(t._id || t.id)}` : `/tools/${esc(t.file)}`;
+        const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(t.title)}</h1><a href="${src}" target="_blank" rel="noopener">فتح في نافذة كاملة ↗</a><a href="/tools">→ كل الأدوات</a></div><iframe id="tf" class="lf" src="${src}" title="${esc(t.title)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads allow-modals" allow="microphone; clipboard-write"></iframe></main>`;
         return send(res, 200, page({ host, path: `/tools/${esc(t.file)}`, current: '/tools', body, title: `${t.title} | الأدوات الذكية | منصة إسلام عاطف`, description: t.desc.slice(0, 155), extraJs: FIT_JS, noFab: true }), CACHE);
       }
       const cats = [...new Set(TOOLS.map((t) => t.cat))];
