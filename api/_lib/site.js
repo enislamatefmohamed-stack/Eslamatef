@@ -354,6 +354,7 @@ function page({ host, path, title, description, body, current, ld, image, preloa
 ${preload || ''}
 ${admin ? '' : '<script src="/auth.js"></script>'}
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+${admin ? '' : '<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXCBZ6JMDH"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-XXCBZ6JMDH\');</script>'}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <style>${CSS}</style></head><body${noFab ? ' class="nofab"' : ''}>
 ${header(current, admin)}
