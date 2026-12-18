@@ -6,8 +6,10 @@ const { esc, page, send, CACHE, PROJECT, KEY, list } = require('./_lib/site');
 
 const AUTH = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${KEY}`;
 const COOKIE = 'adm';
-const SECRET = process.env.ADMIN_COOKIE_SECRET || 'ea-' + KEY.slice(-12);
-const WEEK = 60 * 60 * 24 * 7;
+// No fallback: without a real secret the panel refuses every sign-in and every session.
+const SECRET = process.env.ADMIN_COOKIE_SECRET || '';
+const SESSION_TTL = 60 * 60 * 12; // 12 hours
+const enabled = () => SECRET.length >= 32;
 
 const sign = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
 function setCookie(res, uid, email, token) {
@@ -15,8 +17,8 @@ function setCookie(res, uid, email, token) {
   const body = `${uid}.${Buffer.from(email || '').toString('base64url')}.${ts}`;
   const v = `${body}.${sign(body)}`;
   res.setHeader('Set-Cookie', [
-    `${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${WEEK}`,
-    `admt=${token || ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3000`,
+    `${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL}`,
+    `admt=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
   ]);
 }
 function clearCookie(res) {
@@ -30,14 +32,15 @@ function cookie(req, name) {
   return raw ? raw.slice(name.length + 1) : '';
 }
 function session(req) {
+  if (!enabled()) return null;
   const v = cookie(req, COOKIE);
   if (!v) return null;
   const i = v.lastIndexOf('.');
   const body = v.slice(0, i), sig = v.slice(i + 1);
   if (!body || sign(body) !== sig) return null;
   const [uid, em, ts] = body.split('.');
-  if (Math.floor(Date.now() / 1000) - Number(ts) > WEEK) return null;
-  return { uid, email: Buffer.from(em, 'base64url').toString(), token: cookie(req, 'admt') };
+  if (Math.floor(Date.now() / 1000) - Number(ts) > SESSION_TTL) return null;
+  return { uid, email: Buffer.from(em, 'base64url').toString() };
 }
 
 // The account must be a signed-in Google user whose Firestore role is admin / مدير.
@@ -146,7 +149,7 @@ async function dashboard(host, who) {
   const [articles, courses, usersOrNull, notifs] = await Promise.all([
     list('articles', ['title', 'status', 'category', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
     list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
-    listAs('users', ['name', 'fullName', 'role', 'email', 'createdAt'], who.token).catch(() => null),
+    listAs('users', ['name', 'fullName', 'role', 'email', 'createdAt'], null).catch(() => null),
     list('notifications', ['title', 'createdAt'], { live: true }).catch(() => []),
   ]);
   const users = usersOrNull || [];
@@ -205,6 +208,7 @@ module.exports = async function handler(req, res) {
   if (path.endsWith('/admin/login')) {
     const { idToken } = await readJson(req);
     res.setHeader('Content-Type', 'application/json');
+    if (!enabled()) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'ADMIN_COOKIE_SECRET مش مضبوط على الخادم' })); }
     if (!idToken) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'missing token' })); }
     let j;
     try {
