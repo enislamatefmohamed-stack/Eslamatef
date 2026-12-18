@@ -466,6 +466,9 @@ body{background:#F4F7FB}
 .gcard{background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:18px 14px;text-align:center;font-size:14px;font-weight:900;color:#0F172A}
 a.st{text-decoration:none;color:inherit}
 a.gcard{text-decoration:none;color:#0F172A}
+body{background:#F2F7FD}
+.mn{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),transparent 72%),radial-gradient(900px 220px at 12% -80px,rgba(129,140,248,.22),transparent 72%),linear-gradient(180deg,#EAF4FF 0,#F5FAFF 300px,#F8FBFF 100%);background-repeat:no-repeat}
+.st{background:linear-gradient(160deg,#fff 50%,var(--wash,#F4F9FF) 100%)}
 .abn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#E0F2FE,#F8FBFF);border:1px solid #DBEAFE;border-radius:18px;padding:16px;margin-bottom:14px}
 .abn h2{font-size:18px;font-weight:900;color:#0F172A}
 .k4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
@@ -477,10 +480,17 @@ a.gcard{text-decoration:none;color:#0F172A}
 .k4i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:6px}
 .dgrid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.dgrid{grid-template-columns:1fr 1fr}}
-.dblk{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:12px}
-.dbh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px;border-bottom:1px solid #F1F5F9;margin-bottom:6px}
-.dbh span{font-size:14px;font-weight:900;color:#0F172A}
-.dbh i{font-style:normal;font-size:11.5px;font-weight:800;color:#64748B}
+.dblk{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:0;overflow:hidden;border-inline-start:4px solid var(--c,#0284C7)}
+.dblk>summary{list-style:none;cursor:pointer}
+.dblk>summary::-webkit-details-marker{display:none}
+.dbh{display:flex;align-items:center;gap:10px;padding:14px 12px}
+.dbi{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--c,#0284C7);color:#fff;font-size:14px;font-weight:900}
+.dbt{flex:1;min-width:0;font-size:14.5px;font-weight:900;color:#0F172A}
+.dbh i{font-style:normal;font-size:12px;font-weight:900;color:var(--c,#0284C7)}
+.cv{flex:none;font-size:13px;color:#94A3B8}
+.dblk[open] .cv{transform:rotate(180deg)}
+.dblk .arow{margin:0 12px}
+.dblk .arow:last-child{margin-bottom:10px}
 .arow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-radius:10px;text-decoration:none;color:inherit}
 .arow:hover{background:#F8FBFF}
 .aav{flex:none;width:30px;height:30px;border-radius:50%;background:#E0F2FE;color:#0369A1;display:grid;place-items:center;font-size:11px;font-weight:900}
@@ -1115,6 +1125,10 @@ async function codePage(kind, id, host, who) {
 
 // الوكلاء: the six main departments Islam laid out and their sub-departments. Nothing is assigned
 // and no agent is created here; a sub-department has no status yet, so it says so instead of a number.
+const DEPT_COLORS = {
+  social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
+  edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
+};
 const AGENT_TREE = [
   ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['خمسات', 'عمرو'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
@@ -1128,13 +1142,13 @@ const AGENT_TREE = [
 function agentsPage() {
   const card = (label, value, sub, color, bg, ic) => `<div class="k4c"><div class="k4i" style="background:${bg};color:${color}">${ic}</div>
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
-  const blocks = AGENT_TREE.map(([id, name, subs]) => `<div class="dblk">
-      <div class="dbh"><span>${esc(name)}</span></div>
-      ${subs.map(([sub, person]) => `<div class="arow"><span class="aav">${esc(String(person || '؟').slice(0, 1))}</span>
+  const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" style="--c:${DEPT_COLORS[id] || '#0284C7'}">
+      <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
+      ${subs.map(([sub, person]) => `<div class="arow"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${esc(String(person || '؟').slice(0, 1))}</span>
         <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
-        <span class="ach">لسه</span></div>`).join('')}
-    </div>`).join('');
+        <span class="ach" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">لسه</span></div>`).join('')}
+    </details>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
       <p class="note" style="margin:6px 0 0">الأقسام الرئيسية والأقسام الفرعية — المنظر والهيكل بس، من غير تعيين وكلاء ولا بيانات.</p></div></div>
@@ -1285,7 +1299,8 @@ async function homePage(host, who, variant, days, vrange) {
   // Names only: he asked for the six cards to carry no numbers at all.
   const stat = (ic, color, bg, l, href) => {
     const inner = `<div class="ic" style="background:${bg};color:${color}">${ic}</div><div class="l">${esc(l)}</div>`;
-    return href ? `<a class="st stn" href="${href}">${inner}</a>` : `<div class="st stn">${inner}</div>`;
+    const attrs = `class="st stn" style="--wash:${bg}"`;
+    return href ? `<a ${attrs} href="${href}">${inner}</a>` : `<div ${attrs}>${inner}</div>`;
   };
 
   const statCards = [
