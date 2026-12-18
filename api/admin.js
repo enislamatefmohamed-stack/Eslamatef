@@ -915,7 +915,7 @@ async function homePage(host, who, variant, days, vrange) {
       : `<div class="ga0">${ga.error === 'not-configured'
         ? 'لسه مش متوصل: مفتاح خدمة جوجل محتاج يتضاف على فيرسل (GA_SA_JSON) عشان اللوحة تقرا من GA.'
         : 'القراءة من Google Analytics فشلت دلوقتي — العدّاد بتاعنا فوق شغال عادي.'}</div>`}</div>`;
-  const visitsCard = `<div class="cd">${SI.chart} زيارات الموقع</h2>
+  const visitsCard = `<div class="cd"><h2>${SI.chart} زيارات الموقع</h2>
     <div class="tabs vtabs">${vTabs}</div>
     <div class="vt"><b>${n(vSel.total)}</b><span>زيارة · ${esc(VR[vdays])}</span></div>
     ${visitBars}
