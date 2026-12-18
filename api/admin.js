@@ -493,7 +493,8 @@ body{background:#F2F7FD}
 .dblk .arow:last-child{margin-bottom:10px}
 .arow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-radius:10px;text-decoration:none;color:inherit}
 .arow:hover{background:#F8FBFF}
-.aav{flex:none;width:30px;height:30px;border-radius:50%;background:#E0F2FE;color:#0369A1;display:grid;place-items:center;font-size:11px;font-weight:900}
+.aav{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#E0F2FE;color:#0369A1;display:grid;place-items:center;font-size:11px;font-weight:900}
+.aav img{width:100%;height:100%;object-fit:cover;display:block}
 .anm{flex:1;min-width:0}
 .anm b{display:block;font-size:13.5px;font-weight:900;color:#0F172A}
 .anm i{display:block;font-style:normal;font-size:11px;color:#64748B;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1125,6 +1126,14 @@ async function codePage(kind, id, host, who) {
 
 // الوكلاء: the six main departments Islam laid out and their sub-departments. Nothing is assigned
 // and no agent is created here; a sub-department has no status yet, so it says so instead of a number.
+// Photo of each agent, matched on the first name. The files are 400px WebP copies under web/agents/.
+const AGENT_IMG = {
+  'كريم': 'kareem', 'بلال': 'belal', 'مصطفى': 'mostafa', 'محمود': 'mahmoud', 'سارة': 'sara',
+  'عمرو': 'amr', 'هشام': 'hesham', 'زياد': 'ziad', 'عمر': 'omar', 'ياسين': 'yassin',
+  'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
+  'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
+  'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
+};
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
   edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
@@ -1144,7 +1153,7 @@ function agentsPage() {
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" style="--c:${DEPT_COLORS[id] || '#0284C7'}">
       <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
-      ${subs.map(([sub, person]) => `<div class="arow"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${esc(String(person || '؟').slice(0, 1))}</span>
+      ${subs.map(([sub, person]) => `<div class="arow"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
         <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
         <span class="ach" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">لسه</span></div>`).join('')}
