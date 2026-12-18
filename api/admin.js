@@ -633,7 +633,7 @@ function uval(f){if(!f)return null;
 function uflat(F){var o={};for(var k in (F||{}))o[k]=uval(F[k]);return o;}
 function uday(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';return d.toISOString().slice(0,10);}
 function udt(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';return d.toISOString().slice(0,16).replace('T',' ');}
-var SECTIONS=[['articles','المقالات'],['courses','الكورسات'],['games','الألعاب'],['tools','الأدوات'],['exams','الاختبارات']];
+var SECTIONS=[['articles','المقالات'],['courses','الكورسات'],['games','الألعاب'],['tools','الأدوات'],['exams','تعليم']];
 function uEdit(f,id){
  var name=f.name||f.displayName||'', perms=f.perms||{};
  var rows=SECTIONS.map(function(sec){
@@ -861,7 +861,7 @@ async function homePage(host, who, variant, days, vrange) {
     ['الكورسات', visCourses.length, visCourses.length],
     ['الألعاب', play.games.length, play.games.length],
     ['الأدوات', play.tools.length, play.tools.length],
-    ['الاختبارات', edu.exams.length, edu.exams.length],
+    ['تعليم', edu.exams.length, edu.exams.length],
   ].map(([l, n, mx]) => {
     const w = mx ? Math.round((n / mx) * 100) : 0;
     return `<tr><td>${esc(l)}</td><td style="width:34%"><div class="bar"><i style="width:${w}%"></i></div></td>
