@@ -1010,7 +1010,8 @@ function examFileExists(file, hasFile) {
 // The code editor: the tool's or game's own HTML/JS, edited here and stored with its document.
 function codePage(kind, id, host, who) {
   const snap = eduSnap();
-  const list = (Array.isArray(snap[kind]) ? snap[kind] : []);
+  const fallback = filePlay();
+  const list = Array.isArray(snap[kind]) && snap[kind].length ? snap[kind] : (fallback[kind] || []);
   const it = list.find((x) => String(x._id || x.id || '') === id);
   if (!it) return null;
   const isGame = kind === 'games';
