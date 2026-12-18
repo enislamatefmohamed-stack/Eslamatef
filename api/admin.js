@@ -866,13 +866,17 @@ async function eduItems(slug, gradeName, sec) {
 
 // One script for every panel edit form: save, edit and delete all go through /api/item-save.
 const ITEM_JS = `
-function _imApp(){
+function _imUser(cb){
   try { if (window.firebase && !firebase.apps.length) firebase.initializeApp({apiKey:${JSON.stringify(KEY)}, authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')}, projectId:${JSON.stringify(PROJECT)}}); } catch (e) {}
-  try { return firebase.auth().currentUser; } catch (e) { return null; }
+  var done = false;
+  function fin(u) { if (done) return; done = true; cb(u || null); }
+  try { firebase.auth().onAuthStateChanged(function(u){ fin(u); }); } catch (e) { fin(null); }
+  setTimeout(function(){ try { fin(firebase.auth().currentUser); } catch (e) { fin(null); } }, 5000);
 }
 function _imAct(col, id, action, data, msgEl){
-  var u = _imApp();
-  if (!u) { if (msgEl) msgEl.textContent = 'محتاج جلسة فايربيز'; return; }
+  if (msgEl) msgEl.textContent = 'بنتأكد من الجلسة…';
+  _imUser(function(u){
+  if (!u) { if (msgEl) msgEl.textContent = 'محتاج تسجيل دخول بجوجل في اللوحة'; return; }
   if (msgEl) msgEl.textContent = 'بنحفظ…';
   u.getIdToken().then(function(t){
     return fetch('/api/item-save', {method:'POST', headers:{'Content-Type':'application/json'},
@@ -881,6 +885,7 @@ function _imAct(col, id, action, data, msgEl){
     if (j && j.ok) { if (msgEl) msgEl.textContent = j.refresh === 'queued' ? 'اتحفظ ✓ وبنتحدث الموقع' : 'اتحفظ ✓ (هيظهر مع أول نشر)'; setTimeout(function(){location.reload()}, 900); }
     else if (msgEl) msgEl.textContent = (j && j.error) || 'فشل';
   }).catch(function(e){ if (msgEl) msgEl.textContent = 'فشل: ' + e.message; });
+  });
 }
 document.addEventListener('submit', function(e){
   var f = e.target.closest('form.itm'); if (!f) return;
