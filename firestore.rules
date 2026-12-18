@@ -241,17 +241,23 @@ service cloud.firestore {
 
     // ---- Agent cards (كروت الوكلاء) ----
     // One card document per agent. Each agent account is bound to its own card slug by uid, so a
-    // signed-in agent can only ever create or write the single card that is his.
+    // signed-in agent can only ever create or write the single card that is his. An admin may open
+    // and edit any card, but can never change which account owns it.
     function agentSlug() {
       return request.auth != null && request.auth.uid == 'DHmrsjVdg4eJwSzyndyAwnMVer13' ? 'kareem' : '';
+    }
+    function agentUid(slug) {
+      return slug == 'kareem' ? 'DHmrsjVdg4eJwSzyndyAwnMVer13' : '';
     }
 
     match /agentCards/{slug} {
       allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid);
       allow create, update: if isSignedIn()
-        && agentSlug() == slug
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.slug == slug;
+        && request.resource.data.slug == slug
+        && (
+          (agentSlug() == slug && request.resource.data.ownerUid == request.auth.uid)
+          || (isAdmin() && request.resource.data.ownerUid == (resource == null ? agentUid(slug) : resource.data.ownerUid))
+        );
       allow delete: if isAdmin() || (isSignedIn() && agentSlug() == slug);
     }
 

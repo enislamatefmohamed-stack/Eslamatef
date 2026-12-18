@@ -46,6 +46,12 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .msg{font-size:12px;font-weight:800;margin-top:9px;min-height:15px;color:#059669}
 .msg.bad{color:#DC2626}
 .empty{font-size:12.5px;font-weight:800;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:14px;text-align:center;margin-bottom:10px}
+.adm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #BFDBFE;border-radius:16px;padding:12px 14px;margin-top:12px}
+.adm b{font-size:13px;font-weight:900;color:#0F172A;display:block}
+.adm span{font-size:12px;font-weight:700;color:#64748B}
+.adm button{margin-inline-start:auto;border:0;border-radius:11px;padding:9px 13px;font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;background:#0284C7}
+.deny{background:#fff;border:1px solid #FECACA;border-radius:16px;padding:16px 14px;margin-top:12px;font-size:13px;font-weight:800;color:#B91C1C;text-align:center}
+.note{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 11px;margin-bottom:10px}
 .warn{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:9px 11px;margin:12px 0 0}
 </style>`;
 
@@ -56,8 +62,17 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
 
+  <div class="adm" id="adm" style="display:none">
+    <div><b>أنت داخل كأدمن</b><span>تقدر تفتح كارت __NAME__ وتعدله من هنا.</span></div>
+    <button id="admGo">فتح بجلسة الأدمن</button>
+    <div class="err" id="admErr"></div>
+  </div>
+
+  <div class="deny" id="deny" style="display:none"></div>
+
   <div class="lg" id="login">
     <h2>دخول __NAME__</h2>
+    <div class="note" id="lgNote" style="display:none">الحساب لسه مش متعمل. الأدمن بس اللي يقدر يفتح الكارت دلوقتي.</div>
     <label>الإيميل<input id="em" type="email" autocomplete="username" dir="ltr"></label>
     <label>كلمة السر<input id="pw" type="password" autocomplete="current-password" dir="ltr"></label>
     <button id="go">دخول</button>
@@ -114,7 +129,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 </div>`;
 
   const JS = `<script>
-var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__';
+var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__', OWNER_UID='__OWNERUID__', ADMIN_COOKIE=__ADMIN__;
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
 var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, READERR='';
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -202,21 +217,36 @@ function paint(){
   if(!(c.scheduled||[]).length){el('rowsC').innerHTML='<div class="empty">لسه مفيش مناسبات متجدولة</div>';}
 }
 
+function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})}).then(function(r){return r.json();}).catch(function(){return {admin:false};});}
+// Who may open this card: its own agent account, or an admin.
+function gate(u){
+  var owner=(DATA&&DATA.ownerUid)?DATA.ownerUid:(OWNER_UID||'');
+  if(owner&&owner===u.uid)return Promise.resolve(true);
+  if(OWNER_EMAIL&&u.email&&u.email.toLowerCase()===OWNER_EMAIL.toLowerCase())return Promise.resolve(true);
+  if(!owner&&!OWNER_EMAIL)return Promise.resolve(true);
+  return u.getIdToken().then(whoami).then(function(j){return !!(j&&j.admin);});
+}
 function load(){
+  el('login').style.display='none'; el('deny').style.display='none';
   return db.collection('agentCards').doc(SLUG).get().then(function(d){
     READERR=''; DATA=d.exists?d.data():null;
-    if(DATA&&DATA.ownerUid&&DATA.ownerUid!==ME.uid){el('panel').style.display='none';el('login').style.display='block';el('lerr').textContent='الحساب ده مش لكارت '+NAME+'.';return;}
-    el('login').style.display='none'; el('panel').style.display='block'; el('warn').innerHTML=''; paint();
-  }).catch(function(e){
-    READERR=(e&&e.code)||'error';
-    el('login').style.display='none'; el('panel').style.display='block'; DATA=DATA||null;
-    el('warn').innerHTML='<div class="warn">مش قادر أقرأ بيانات الكارت من فايربيز دلوقتي ('+esc2(READERR)+'). اللي مكتوب تحت ممكن يكون قديم.</div>';
+  }).catch(function(e){ READERR=(e&&e.code)||'error'; DATA=null; })
+  .then(function(){ return gate(ME); })
+  .then(function(ok){
+    if(!ok){
+      el('panel').style.display='none'; el('adm').style.display='none';
+      el('deny').style.display='block';
+      el('deny').textContent='الحساب ده ('+(ME.email||'')+') مش لكارت '+NAME+' ومش إدارة.';
+      return;
+    }
+    el('deny').style.display='none'; el('adm').style.display='none'; el('panel').style.display='block';
+    el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ بيانات الكارت من فايربيز دلوقتي ('+esc2(READERR)+'). اللي تحت ممكن يكون قديم.</div>':'';
     paint();
   });
 }
 
 function save(kind,payload,msgId){
-  payload.ownerUid=ME.uid; payload.slug=SLUG; payload.name=NAME;
+  payload.ownerUid=(DATA&&DATA.ownerUid)||OWNER_UID||''; payload.slug=SLUG; payload.name=NAME;
   var st={}; st[kind]={at:firebase.firestore.FieldValue.serverTimestamp(),by:ME.uid,byName:NAME};
   payload.stamps=st;
   var m=el(msgId); m.className='msg'; m.textContent='بنحفظ…';
@@ -239,9 +269,22 @@ el('svA').onclick=function(){
 el('svB').onclick=function(){save('reels',{reels:{count:el('bcount').value.trim(),until:el('buntil').value,scheduled:readPairs(el('rowsB')),problems:el('bprob').value.trim()}},'msgB');};
 el('svC').onclick=function(){save('events',{events:{scheduled:readPairs(el('rowsC')),missing:el('cmiss').value.trim(),needed:el('cneed').value.trim()}},'msgC');};
 
+el('admGo').onclick=function(){
+  el('admErr').textContent='';
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){
+    el('admErr').textContent='تعذر الدخول: '+((e&&e.code)||'');
+  });
+};
+
 auth.onAuthStateChanged(function(u){
   ME=u;
-  if(!u){el('login').style.display='block';el('panel').style.display='none';el('logout').style.display='none';return;}
+  if(!u){
+    el('panel').style.display='none'; el('deny').style.display='none'; el('logout').style.display='none';
+    el('adm').style.display=ADMIN_COOKIE?'flex':'none';
+    el('lgNote').style.display=OWNER_EMAIL?'none':'block';
+    el('login').style.display=OWNER_EMAIL?'block':'none';
+    return;
+  }
   el('logout').style.display='inline-block';
   load();
 });
@@ -256,7 +299,9 @@ auth.onAuthStateChanged(function(u){
     const js = JS
       .split('__SLUG__').join(slug)
       .split('__NAME__').join(cfg.name.replace(/\\/g, '').replace(/'/g, "\\'"))
-      .split('__EMAIL__').join(cfg.email)
+      .split('__EMAIL__').join(cfg.email || '')
+      .split('__OWNERUID__').join(cfg.ownerUid || '')
+      .split('__ADMIN__').join(cfg.admin ? 'true' : 'false')
       .split('__KEY__').join(cfg.key)
       .split('__PROJECT__').join(cfg.project);
     return adminDoc({

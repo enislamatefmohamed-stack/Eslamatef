@@ -344,9 +344,25 @@ ${ADMIN_BASE}${o.css || ''}
 
 // One page per agent account: /admin/a/<slug>. Each agent writes on his own cards only; the
 // Firestore rules on agentCards/{slug} are what stop him from touching anyone else's card.
-const AGENT_PAGES = {
-  kareem: { name: 'كريم', dept: 'السوشيال', sub: 'يوتيوب', email: 'kareem.youtube@agents.codeandai.app' },
+// The accounts that exist. An agent without one still has a card page the admin can open.
+const AGENT_ACCOUNTS = {
+  kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
 };
+let AGENT_PAGES = null;
+function agentPages() {
+  if (AGENT_PAGES) return AGENT_PAGES;
+  const out = {};
+  AGENT_TREE.forEach(([deptId, deptName, subs]) => {
+    subs.forEach(([sub, person]) => {
+      const slug = AGENT_IMG[person];
+      if (!slug) return;
+      const acc = AGENT_ACCOUNTS[slug] || {};
+      out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '' };
+    });
+  });
+  AGENT_PAGES = out;
+  return out;
+}
 const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
 
 const PANEL_CSS = `<style>
@@ -1161,10 +1177,10 @@ function agentsPage() {
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" style="--c:${DEPT_COLORS[id] || '#0284C7'}">
       <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
-      ${subs.map(([sub, person]) => `<div class="arow"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
+      ${subs.map(([sub, person]) => `<a class="arow" href="/admin/a/${AGENT_IMG[person] || ''}"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
         <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
-        <span class="ach" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">لسه</span></div>`).join('')}
+        <span class="ach" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${(DEPT_COLORS[id] || '#0284C7')}">لسه</span><span class="cv" style="font-size:11px">‹</span></a>`).join('')}
     </details>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
@@ -1589,9 +1605,11 @@ module.exports = async function handler(req, res) {
   if (ap[0] === 'admin' && ap[1] === 'a' && ap[2]) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
-    const cfg = AGENT_PAGES[String(ap[2])];
+    const slug = String(ap[2]);
+    const cfg = agentPages()[slug];
     if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
-    return res.end(renderAgentPage(String(ap[2]), Object.assign({ key: KEY, project: PROJECT, sdk: SDK }, cfg)));
+    const isAdm = !!session(req);
+    return res.end(renderAgentPage(slug, Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg)));
   }
 
   const who = session(req);
