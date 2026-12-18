@@ -820,19 +820,24 @@ function eduBack(href, label) {
 // What one grade really holds inside one section. The exams come from the same data the site
 // serves; the other four read their own collection. An empty list means the section has nothing
 // yet, and the page says that instead of showing a number.
+// The panel reads the same build snapshot the public pages read, so opening it costs no reads.
+function eduSnap() {
+  try { return require('../server/data/snapshot.json'); } catch (e) { return {}; }
+}
 async function eduItems(slug, gradeName, sec) {
+  const snap = eduSnap();
   if (sec === 'exams') {
-    const { exams } = await eduData();
+    const list = Array.isArray(snap.exams) && snap.exams.length ? snap.exams : fileEdu().exams;
     const subj = eduSubjects();
-    return (exams || []).filter((e) => String(e.grade || '') === slug).map((e) => ({
+    return (list || []).filter((e) => String(e.grade || '') === slug).map((e) => ({
       title: (subj[e.subject] && subj[e.subject].name) || e.subject || 'اختبار',
       sub: [EDU_TERM[e.term] || '', e.questions ? e.questions + ' سؤال' : ''].filter(Boolean).join(' · '),
-      href: '/exams/' + slug + '/' + e.subject,
+      href: '/exams/' + slug + '/exams/' + e.subject,
     }));
   }
-  // Every section but exams reads the one eduContent collection: one doc per piece, tagged with
-  // its grade and its section, exactly what the add form on the site writes.
-  const docs = await FSTORE.list('eduContent');
+  // Every section but exams reads the snapshot's eduContent: one doc per piece, tagged with its
+  // grade and its section, exactly what the add form on the site writes.
+  const docs = Array.isArray(snap.eduContent) ? snap.eduContent : [];
   return docs.filter((d) => {
     const g = String(d.grade || '').trim();
     return (g === slug || g === gradeName) && String(d.section || '') === sec;

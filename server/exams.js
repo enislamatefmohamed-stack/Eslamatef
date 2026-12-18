@@ -89,21 +89,12 @@ ul.tips{margin:0;padding-inline-start:18px;color:var(--mut2);font-size:13.5px;li
 
 const GRADES = DATA.grades;
 const SUBJECTS = DATA.subjects;
-// Exams live in Firestore only (one doc per exam, the full object in `json`), so nothing here
-// needs a code change when a test is added or removed.
-// The file copy is the safety net for a page Firestore cannot answer for, the same way the
-// articles and courses pages keep their built-in lists; Firestore wins whenever it answers.
-let EXAMS = DATA.exams;
-const FS = require('../api/_lib/fstore');
-async function refreshExams() {
-  const docs = await FS.list('exams');
-  if (!docs.length) return;
-  const parsed = [];
-  for (const d of docs.sort((a, b) => (a.order || 0) - (b.order || 0))) {
-    try { parsed.push(d.json ? JSON.parse(d.json) : d); } catch (e) { /* skip a broken doc */ }
-  }
-  if (parsed.length) EXAMS = parsed;
-}
+// The section reads the build snapshot, never Firestore: scripts/snapshot.js copies the exams and
+// the pasted pieces out of Firestore at build time, so a page view costs zero reads. The file copy
+// answers only when the snapshot has no exams yet.
+const SNAP = (() => { try { return require('./data/snapshot.json'); } catch (e) { return {}; } })();
+let EXAMS = Array.isArray(SNAP.exams) && SNAP.exams.length ? SNAP.exams : DATA.exams;
+const refreshExams = async () => {};
 
 // A subject's own colour and two-letter monogram, so a card is recognisable without a photo.
 const SUB_STYLE = {
@@ -145,13 +136,9 @@ const sectionLabel = (k) => (SECTIONS.find(([s]) => s === k) || ['', ''])[1];
 const isSection = (k) => SECTIONS.some(([s]) => s === k);
 
 // The pieces pasted from the site for one grade and one section, newest last.
-let EDU = [];
-async function refreshEdu() {
-  const docs = await FS.list('eduContent');
-  EDU = docs
-    .filter((d) => d && d.html)
-    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
-}
+const EDU = (Array.isArray(SNAP.eduContent) ? SNAP.eduContent : [])
+  .filter((d) => d && d.html)
+  .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
 const eduOf = (slug, sec) => EDU.filter((d) => String(d.grade || '') === slug && String(d.section || '') === sec);
 
 // Level 1 card: a grade, nothing inside it.
@@ -324,8 +311,6 @@ module.exports = async function handler(req, res) {
   // redirect to the article under the exams section instead of a second copy of the page.
   const legacySubject = !subjectSlug && SUBJECTS[sectionSlug] ? sectionSlug : '';
   const addFlag = q('add') === '1';
-  await refreshExams();
-  await refreshEdu();
 
   if (!gradeSlug) {
     return send(res, 200, page({

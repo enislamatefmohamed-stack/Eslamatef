@@ -49,6 +49,20 @@ async function fetchAll(col) {
   if (!raw.articles.length || !raw.courses.length) throw new Error('articles or courses came back empty, keeping the old snapshot');
   const snap = { generatedAt: new Date().toISOString() };
   for (const c of cols) snap[c] = raw[c].map((d) => ({ ...obj(d.fields || {}), _id: d.name.split('/').pop(), _updated: d.updateTime }));
+  // تعليم: the exams and the pieces pasted from the site. A read that fails keeps the copy the
+  // previous snapshot already has, so one bad minute never empties the section.
+  const SNAP_PATH = path.join(root, 'server/data/snapshot.json');
+  let prev = {};
+  try { prev = JSON.parse(fs.readFileSync(SNAP_PATH, 'utf8')); } catch (e) { prev = {}; }
+  for (const c of ['exams', 'eduContent']) {
+    try {
+      const docs = await fetchAll(c);
+      snap[c] = docs.map((d) => ({ ...obj(d.fields || {}), _id: d.name.split('/').pop(), _updated: d.updateTime }));
+    } catch (e) {
+      snap[c] = Array.isArray(prev[c]) ? prev[c] : [];
+      console.log('kept previous ' + c + ':', e.message);
+    }
+  }
   const rawSlim = {};
   for (const c of ['articles', 'courses', 'lessons']) rawSlim[c] = slim(raw[c]);
   const w = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o)); };

@@ -100,8 +100,18 @@ async function save(req, res) {
     res.statusCode = 502;
     return res.end(JSON.stringify({ ok: false, error: msg }));
   }
+  // The site reads a build snapshot, not Firestore, so ask Vercel to rebuild it now. A failed call
+  // never loses the save: the piece is already stored and appears with the next build.
+  let refresh = 'none';
+  const hook = process.env.SNAPSHOT_HOOK || '';
+  if (hook) {
+    try {
+      const h = await fetch(hook, { method: 'POST' });
+      refresh = h.ok ? 'queued' : 'failed';
+    } catch (e) { refresh = 'failed'; }
+  }
   res.statusCode = 200;
-  return res.end(JSON.stringify({ ok: true, id: String(j.name || '').split('/').pop() }));
+  return res.end(JSON.stringify({ ok: true, id: String(j.name || '').split('/').pop(), refresh: refresh }));
 }
 
 module.exports = { save, canWrite, readJson, SECTIONS };
