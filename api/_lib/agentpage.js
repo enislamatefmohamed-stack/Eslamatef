@@ -13,6 +13,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .top b{display:block;font-size:15.5px;font-weight:900}
 .top small{display:block;font-size:12px;color:#64748B;font-weight:700;margin-top:1px}
 .top .lo{margin-inline-start:auto;font-size:12px;font-weight:800;color:#0F172A;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:10px;padding:7px 11px;text-decoration:none}
+.drv{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid #BFDBFE;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:13px;font-weight:900;color:#0369A1;text-decoration:none}
 .ro{margin-top:10px;font-size:12px;font-weight:800;color:#475569;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:11px;padding:8px 11px;text-align:center}
 .lg{background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:16px 14px;margin-top:12px;max-width:420px}
 .lg h2{font-size:16px;font-weight:900;margin:0 0 12px}
@@ -67,6 +68,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
 
+  <a class="drv" id="drv" href="#" target="_blank" rel="noopener" style="display:none">فولدر الدرايف</a>
+
   <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
 
   <div class="deny" id="deny" style="display:none"></div>
@@ -109,7 +112,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
   // The editors, kept in their own template so the read-only view never renders them at all.
   const EDIT = {
-    A: '<div class="todayline" id="todayA" style="display:none"></div>'
+    A: '<label class="f">لينك فولدر الدرايف<input id="drvlink" dir="ltr"></label>'
+      + '<div class="todayline" id="todayA" style="display:none"></div>'
       + '<label class="ck"><input type="checkbox" id="nochange"> تم الدخول النهاردة ومفيش أي تعديلات</label>'
       + '<div class="sub">الكورسات المرفوعة</div><div id="rowsA"></div>'
       + '<button class="add" id="addA">+ إضافة كورس</button><button class="sv" id="svA">حفظ كارت الحالة</button><div class="msg" id="msgA"></div>',
@@ -197,6 +201,7 @@ function paintEdit(){
   var s=(DATA&&DATA.status)||{}, b=(DATA&&DATA.reels)||{}, c=(DATA&&DATA.events)||{}, st=(DATA&&DATA.stamps)||{};
   el('bdA').innerHTML=EDIT_HTML.A; el('bdB').innerHTML=EDIT_HTML.B; el('bdC').innerHTML=EDIT_HTML.C;
   stamp('stA',st.status); stamp('stB',st.reels); stamp('stC',st.events);
+  el('drvlink').value=(DATA&&DATA.driveFolder)||'';
   var tA=el('todayA');
   if(s.noteAt){tA.style.display='block';tA.textContent='تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.';}else{tA.style.display='none';}
   el('nochange').checked=!!s.nochange;
@@ -212,7 +217,7 @@ function paintEdit(){
   el('addB').onclick=function(){var e0=el('rowsB').querySelector('.empty'); if(e0)e0.remove(); el('rowsB').appendChild(pairRow({},'ريلز'));};
   el('addC').onclick=function(){var e0=el('rowsC').querySelector('.empty'); if(e0)e0.remove(); el('rowsC').appendChild(pairRow({},'مناسبة'));};
   el('svA').onclick=function(){var now=new Date();
-    save('status',{status:{courses:readCourses(),nochange:el('nochange').checked,noteAt:el('nochange').checked?firebase.firestore.Timestamp.fromDate(now):null}},'msgA');};
+    save('status',{status:{courses:readCourses(),nochange:el('nochange').checked,noteAt:el('nochange').checked?firebase.firestore.Timestamp.fromDate(now):null},driveFolder:(el('drvlink').value||'').trim()},'msgA');};
   el('svB').onclick=function(){save('reels',{reels:{count:el('bcount').value.trim(),until:el('buntil').value,scheduled:readPairs(el('rowsB')),problems:el('bprob').value.trim()}},'msgB');};
   el('svC').onclick=function(){save('events',{events:{scheduled:readPairs(el('rowsC')),missing:el('cmiss').value.trim(),needed:el('cneed').value.trim()}},'msgC');};
 }
@@ -256,7 +261,12 @@ function paintView(){
   el('bdC').innerHTML=C;
 }
 
-function paint(){ if(MODE==='edit'){paintEdit();} else {paintView();} }
+function paintDrv(){
+  var u=(DATA&&DATA.driveFolder)||'';
+  var a=el('drv');
+  if(u){a.href=u;a.style.display='flex';}else{a.style.display='none';}
+}
+function paint(){ paintDrv(); if(MODE==='edit'){paintEdit();} else {paintView();} }
 
 function save(kind,payload,msgId){
   payload.ownerUid=(DATA&&DATA.ownerUid)||OWNER_UID||''; payload.slug=SLUG; payload.name=NAME;
