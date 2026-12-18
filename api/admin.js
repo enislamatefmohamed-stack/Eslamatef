@@ -10,8 +10,49 @@ const COOKIE = 'adm';
 const SECRET = process.env.ADMIN_COOKIE_SECRET || '';
 const SESSION_TTL = 60 * 60 * 12; // 12 hours
 const enabled = () => SECRET.length >= 32;
+// The password itself never lives in code or in the environment: only its SHA-256 hash does.
+// Order: Firestore settings/adminAuth (server-side read with the service account, if present),
+// then the committed hash file, then ADMIN_PASSWORD from the environment as a last fallback.
 const PASSWORD = process.env.ADMIN_PASSWORD || '';
-const pwEnabled = () => PASSWORD.length >= 12;
+const fs = require('fs'), pathMod = require('path');
+function fileHash() {
+  try {
+    const j = JSON.parse(fs.readFileSync(pathMod.join(process.cwd(), 'server', 'adminAuth.json'), 'utf8'));
+    return String(j && j.hash || '').trim();
+  } catch (e) { return ''; }
+}
+let _adminMod = null;
+function adminSdk() {
+  if (_adminMod !== null) return _adminMod;
+  try {
+    const admin = require('firebase-admin');
+    if (!admin.apps.length) {
+      const raw = process.env.FIREBASE_SERVICE_ACCOUNT_KEY || process.env.FIREBASE_SERVICE_ACCOUNT || '';
+      if (!raw) { _adminMod = false; return _adminMod; }
+      let sa = null;
+      try { sa = JSON.parse(raw); } catch (e) { try { sa = JSON.parse(Buffer.from(raw, 'base64').toString('utf8')); } catch (e2) { sa = null; } }
+      if (!sa) { _adminMod = false; return _adminMod; }
+      if (sa.private_key && sa.private_key.indexOf('\\n') >= 0) sa.private_key = sa.private_key.replace(/\\n/g, '\n');
+      admin.initializeApp({ credential: admin.credential.cert(sa), projectId: PROJECT });
+    }
+    _adminMod = admin;
+  } catch (e) { _adminMod = false; }
+  return _adminMod;
+}
+async function hashOf() {
+  const admin = adminSdk();
+  if (admin) {
+    try {
+      const snap = await admin.firestore().doc('settings/adminAuth').get();
+      const h = snap.exists ? String((snap.data() || {}).hash || '').trim() : '';
+      if (h) return h;
+    } catch (e) { /* fall through */ }
+  }
+  const f = fileHash();
+  if (f) return f;
+  return PASSWORD ? crypto.createHash('sha256').update(PASSWORD).digest('hex') : '';
+}
+const pwEnabled = () => !!(fileHash() || PASSWORD.length >= 12 || adminSdk());
 const TRIES = new Map();
 const LIMIT = 5, WINDOW_MS = 15 * 60 * 1000;
 function tooMany(ip) {
@@ -26,10 +67,11 @@ function countTry(ip) {
   if (!r || r.until < now) { TRIES.set(ip, { n: 1, until: now + WINDOW_MS }); return; }
   r.n += 1;
 }
-function pwOK(given) {
+function pwOK(given, hashHex) {
   const x = crypto.createHash('sha256').update(String(given || '')).digest();
-  const y = crypto.createHash('sha256').update(PASSWORD).digest();
-  return x.length === y.length && crypto.timingSafeEqual(x, y);
+  const y = Buffer.from(String(hashHex || ''), 'hex');
+  if (!y || y.length !== x.length) return false;
+  return crypto.timingSafeEqual(x, y);
 }
 
 const sign = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
@@ -278,8 +320,9 @@ module.exports = async function handler(req, res) {
     if (typeof body.password === 'string') {
       const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim() || 'unknown';
       if (tooMany(ip)) { res.statusCode = 429; return res.end(JSON.stringify({ ok: false, error: 'محاولات دخول كتير. استنى ١٥ دقيقة وجرّب تاني.' })); }
-      if (!pwEnabled()) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'الدخول بكلمة السر مش مضبوط على الخادم' })); }
-      if (!pwOK(body.password)) { countTry(ip); res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر غلط' })); }
+      const h = await hashOf();
+      if (!h) { res.statusCode = 503; return res.end(JSON.stringify({ ok: false, error: 'الدخول بكلمة السر مش مضبوط على الخادم' })); }
+      if (!pwOK(body.password, h)) { countTry(ip); res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'كلمة السر غلط' })); }
       TRIES.delete(ip);
       setCookie(res, 'pw-admin', 'admin', '');
       return res.end(JSON.stringify({ ok: true }));
