@@ -460,6 +460,7 @@ body{background:#F4F7FB}
 .ucd .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ucd .kv span{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;color:#475569}
 .ub{display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;background:#fff;color:#0369A1;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.udh{font-size:11px;font-weight:900;color:#94A3B8;margin:12px 0 2px}
 .ucd .ud{display:none}
 .ucd .ud.open{display:block}
 .udg{display:grid;grid-template-columns:1fr;gap:6px 14px;padding:10px 0 2px}
@@ -618,10 +619,16 @@ function uEdit(f,id){
 }
 function ufield(k,v){return '<div class="f"><i>'+uesc(k)+'</i><b>'+uesc(v===''||v==null?'—':(typeof v==='object'?JSON.stringify(v):String(v)))+'</b></div>';}
 function ufields(f,id){
- var known={name:1,displayName:1,email:1,role:1,createdAt:1,lastLogin:1,country:1,phone:1,whatsapp:1,quizzesCount:1,challengesCount:1,lastActive:1,updatedAt:1,uid:1,photoUrl:1};
+ // perms is shown as the readable section table inside the form, never as raw JSON.
+ var known={name:1,displayName:1,email:1,role:1,createdAt:1,lastLogin:1,country:1,phone:1,whatsapp:1,quizzesCount:1,challengesCount:1,lastActive:1,updatedAt:1,uid:1,photoUrl:1,perms:1};
  var out=[['الدولة',f.country],['الهاتف',f.phone],['واتساب',f.whatsapp],['عدد الاختبارات',f.quizzesCount],['عدد التحديات',f.challengesCount],['آخر نشاط',udt(f.lastActive)],['آخر تحديث للمستند',udt(f.updatedAt)],['معرّف المستخدم',f.uid||id]];
- for(var k in f){ if(!known[k]) out.push([k,f[k]]); }
- return '<div class="udg">'+out.map(function(p){return ufield(p[0],p[1]);}).join('')+'</div>'+uEdit(f,id);
+ for(var k in f){
+  if(known[k]) continue;
+  var v=f[k];
+  if(v&&typeof v==='object') continue; // internal structures (perms and the like) stay out of the page
+  out.push([k,v]);
+ }
+ return uEdit(f,id)+'<div class="udh">بيانات أخرى (للقراءة)</div><div class="udg">'+out.map(function(p){return ufield(p[0],p[1]);}).join('')+'</div>';
 }
 function uavatar(f,name){
  if(f.photoUrl) return '<img class="uph" src="'+uesc(f.photoUrl)+'" alt="">';
