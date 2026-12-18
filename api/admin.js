@@ -157,42 +157,46 @@ const FIREBASE = `
 var cfg={apiKey:${JSON.stringify(KEY)},authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')},projectId:${JSON.stringify(PROJECT)}};
 firebase.initializeApp(cfg);
 var auth=firebase.auth();
-function show(m){var e=document.getElementById('err'); if(e){e.textContent=m||'';}}
+function el(id){return document.getElementById(id);}
+function show(m){var e=el('err'); if(e){e.textContent=m||'';}}
+function view(which){
+  el('boot').style.display = which==='boot' ? 'block' : 'none';
+  el('signin').style.display = which==='signin' ? 'block' : 'none';
+  el('notadmin').style.display = which==='notadmin' ? 'block' : 'none';
+}
 function busy(on){
-  var b=document.getElementById('pwgo'); if(b){b.disabled=!!on; b.style.opacity=on?'.65':'1';}
-  var g=document.getElementById('g'); if(g){g.disabled=!!on; g.style.opacity=on?'.6':'1';}
+  var b=el('pwgo'); if(b){b.disabled=!!on; b.style.opacity=on?'.65':'1';}
+  var g=el('g'); if(g){g.disabled=!!on; g.style.opacity=on?'.6':'1';}
 }
 function code(e){return (e&&e.code)?String(e.code):((e&&e.message)?String(e.message):'unknown');}
+function signIn(idToken){
+  return fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:idToken})})
+    .then(function(r){ return r.json().then(function(j){ return {status:r.status,body:j}; }); });
+}
 function pwGo(){
-  var el=document.getElementById('pw'); var v=el?el.value:'';
+  var i=el('pw'); var v=i?i.value:'';
   if(!v){ show('اكتب كلمة السر الأول.'); return; }
   show(''); busy(true);
   fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})})
     .then(function(r){ return r.json().then(function(j){ return {status:r.status,body:j}; }); })
     .then(function(x){
       if(x.body&&x.body.ok){ location.reload(); return; }
-      busy(false);
-      show((x.body&&x.body.error)||'كلمة السر غلط');
-      var i=document.getElementById('pw'); if(i&&x.status===401){ i.value=''; i.focus(); }
+      busy(false); show((x.body&&x.body.error)||'كلمة السر غلط');
+      if(i&&x.status===401){ i.value=''; i.focus(); }
     })
     .catch(function(){ busy(false); show('تعذر الاتصال بالخادم. جرّب تاني.'); });
 }
 function gGo(){
   show(''); busy(true);
   var settled=false;
-  var guard=setTimeout(function(){
-    if(settled) return; settled=true; busy(false);
-    show('النافذة مفتحتش أو اتقفلت. جرّب تاني.');
-  },9000);
+  var guard=setTimeout(function(){ if(settled) return; settled=true; busy(false); show('النافذة مفتحتش أو اتقفلت. جرّب تاني.'); },9000);
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
     .then(function(r){ settled=true; clearTimeout(guard); return r.user.getIdToken(); })
-    .then(function(t){
-      return fetch('/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})})
-        .then(function(r){ return r.json(); });
-    })
-    .then(function(j){
-      if(j&&j.ok){ location.reload(); return; }
-      busy(false); show((j&&j.error)||'الحساب مش مصرح له');
+    .then(function(t){ return signIn(t); })
+    .then(function(x){
+      if(x.body&&x.body.ok){ location.reload(); return; }
+      busy(false);
+      if(x.status===403){ show('الحساب ده مش إدارة.'); } else { show((x.body&&x.body.error)||'تعذر الدخول'); }
     })
     .catch(function(e){
       settled=true; clearTimeout(guard); busy(false);
@@ -202,8 +206,31 @@ function gGo(){
       else { show('تعذر الدخول بجوجل: '+c); }
     });
 }
+function autoOpen(u){
+  view('boot'); el('boot').textContent='بنتأكد من صلاحيتك…';
+  return u.getIdToken().then(function(t){
+    return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!j || j.admin !== true){ view('notadmin'); el('who').textContent=u.email||''; return; }
+        el('boot').textContent='بنفتح اللوحة…';
+        return signIn(t).then(function(x){
+          if(x.body&&x.body.ok){ location.reload(); return; }
+          view('signin'); show((x.body&&x.body.error)||'تعذر فتح اللوحة');
+        });
+      });
+  }).catch(function(){ view('signin'); });
+}
 document.addEventListener('submit',function(e){ if(e.target&&e.target.id==='pwf'){ e.preventDefault(); pwGo(); } });
-document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#g')) gGo(); });
+document.addEventListener('click',function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest('#g')) gGo();
+  else if(e.target.closest('#out')){ auth.signOut().then(function(){ location.reload(); }); }
+});
+auth.onAuthStateChanged(function(u){
+  if(!u){ view('signin'); return; }
+  autoOpen(u);
+});
 `;
 
 function signInPage(host, error) {
@@ -211,6 +238,8 @@ function signInPage(host, error) {
   <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor" style="margin:0 auto;color:#0284C7"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1zm-3 0h-4V7a2 2 0 0 1 4 0v2z"/></svg>
   <h1>لوحة التحكم</h1>
   <p>سجّل الدخول بحساب جوجل الخاص بالإدارة.</p>
+  <div id="boot">بنشوف حالة الدخول…</div>
+  <div id="signin" style="display:none">
   <form id="pwf" autocomplete="off" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
     <input id="pw" type="password" name="password" placeholder="كلمة السر" autocomplete="current-password"
       style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #E2E8F0;border-radius:12px;font-family:inherit;font-size:15px;text-align:center;direction:ltr">
@@ -221,6 +250,12 @@ function signInPage(host, error) {
     <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v7.8h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.4-4.1 6.6-10.1 6.6-16.9z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.4 2.4-6.3 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
     الدخول بحساب جوجل
   </button>
+  </div>
+  <div id="notadmin" style="display:none">
+    <p style="font-weight:800;color:#DC2626;margin:6px 0 2px">الحساب ده مش إدارة</p>
+    <p style="font-size:12px;color:#64748B;direction:ltr" id="who"></p>
+    <button class="gbtn" id="out" type="button" style="background:#fff;color:#334155;border:1.5px solid #E2E8F0;justify-content:center">تسجيل خروج</button>
+  </div>
   <div class="err" id="err">${esc(error || '')}</div>
   </div></div>`;
   return page({ host, path: '/admin', title: 'لوحة التحكم', description: 'لوحة تحكم الموقع', body, current: '', extraJs: FIREBASE + `var _st=document.createElement('style');_st.textContent=${JSON.stringify(CSS2)};document.head.appendChild(_st);`, noFab: true });
