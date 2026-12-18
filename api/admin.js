@@ -409,6 +409,21 @@ body{background:#F4F7FB}
 .udg .f{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:5px 8px;background:#fff;border:1px solid #EEF3F8;border-radius:9px}
 .udg .f i{color:#94A3B8;font-style:normal;font-weight:800}
 .udg .f b{font-weight:900;color:#0F172A;word-break:break-word;text-align:left}
+.ue{margin-top:10px;border-top:1px dashed #E2E8F0;padding-top:12px}
+.uer{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:760px){.uer{grid-template-columns:repeat(5,1fr)}}
+.uer label{display:block;font-size:11px;font-weight:800;color:#64748B}
+.uer input,.uer select{width:100%;margin-top:4px;border:1px solid #E2E8F0;border-radius:9px;padding:7px 9px;font:inherit;font-size:12.5px;font-weight:700;background:#fff;color:#0F172A}
+.pm{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px}
+.pm th{text-align:center;color:#94A3B8;font-size:10.5px;font-weight:800;padding:5px}
+.pm th:first-child{text-align:right}
+.pm td{padding:4px 5px;border-top:1px solid #F1F5F9;font-weight:800;text-align:center}
+.pm td:first-child{text-align:right;color:#475569}
+.pm input{width:16px;height:16px;accent-color:#0284C7}
+.ueb{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ubs{border:0;background:#0284C7;color:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.ubs:disabled{opacity:.6}
+.umsg{font-size:11.5px;font-weight:800;color:#0369A1}
 .uerr{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;margin-top:10px}
 </style>`;
 
@@ -522,12 +537,33 @@ function uval(f){if(!f)return null;
 function uflat(F){var o={};for(var k in (F||{}))o[k]=uval(F[k]);return o;}
 function uday(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';return d.toISOString().slice(0,10);}
 function udt(v){if(!v)return '';var d=new Date(v);if(isNaN(d))return '';return d.toISOString().slice(0,16).replace('T',' ');}
+var SECTIONS=[['articles','المقالات'],['courses','الكورسات'],['games','الألعاب'],['tools','الأدوات'],['exams','الاختبارات']];
+function uEdit(f,id){
+ var name=f.name||f.displayName||'', perms=f.perms||{};
+ var rows=SECTIONS.map(function(sec){
+  var p=(perms&&perms[sec[0]])||{};
+  return '<tr><td>'+uesc(sec[1])+'</td>'+['add','edit','delete'].map(function(a){
+   return '<td><input type="checkbox" name="p_'+sec[0]+'_'+a+'"'+(p[a]?' checked':'')+'></td>';
+  }).join('')+'</tr>';
+ }).join('');
+ return '<form class="ue" data-uid="'+uesc(id)+'">'+
+  '<div class="uer">'+
+  '<label>الاسم<input name="name" value="'+uesc(name)+'"></label>'+
+  '<label>الهاتف<input name="phone" value="'+uesc(f.phone||'')+'"></label>'+
+  '<label>واتساب<input name="whatsapp" value="'+uesc(f.whatsapp||'')+'"></label>'+
+  '<label>الدولة<input name="country" value="'+uesc(f.country||'')+'"></label>'+
+  '<label>الصلاحية<select name="role"><option value="student"'+(f.role==='admin'?'':' selected')+'>طالب</option><option value="admin"'+(f.role==='admin'?' selected':'')+'>أدمن كامل</option></select></label>'+
+  '</div>'+
+  '<table class="pm"><thead><tr><th>القسم</th><th>إضافة</th><th>تعديل</th><th>حذف</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<div class="ueb"><button class="ubs" type="submit">حفظ التعديلات</button><span class="umsg"></span></div>'+
+ '</form>';
+}
 function ufield(k,v){return '<div class="f"><i>'+uesc(k)+'</i><b>'+uesc(v===''||v==null?'—':(typeof v==='object'?JSON.stringify(v):String(v)))+'</b></div>';}
 function ufields(f,id){
  var known={name:1,displayName:1,email:1,role:1,createdAt:1,lastLogin:1,country:1,phone:1,whatsapp:1,quizzesCount:1,challengesCount:1,lastActive:1,updatedAt:1,uid:1,photoUrl:1};
  var out=[['الدولة',f.country],['الهاتف',f.phone],['واتساب',f.whatsapp],['عدد الاختبارات',f.quizzesCount],['عدد التحديات',f.challengesCount],['آخر نشاط',udt(f.lastActive)],['آخر تحديث للمستند',udt(f.updatedAt)],['معرّف المستخدم',f.uid||id]];
  for(var k in f){ if(!known[k]) out.push([k,f[k]]); }
- return '<div class="udg">'+out.map(function(p){return ufield(p[0],p[1]);}).join('')+'</div>';
+ return '<div class="udg">'+out.map(function(p){return ufield(p[0],p[1]);}).join('')+'</div>'+uEdit(f,id);
 }
 function uavatar(f,name){
  if(f.photoUrl) return '<img class="uph" src="'+uesc(f.photoUrl)+'" alt="">';
@@ -594,8 +630,27 @@ function uRender(docs){
   }).join('');
  }
 }
+document.addEventListener('submit',function(e){
+ var frm=e.target&&e.target.closest?e.target.closest('form.ue'):null;
+ if(!frm) return;
+ e.preventDefault();
+ var uid=frm.getAttribute('data-uid');
+ var g=function(n){var x=frm.querySelector('[name="'+n+'"]');return x?x.value:'';};
+ var perms={};
+ SECTIONS.forEach(function(sec){
+  var q=function(a){var x=frm.querySelector('[name="p_'+sec[0]+'_'+a+'"]');return !!(x&&x.checked);};
+  perms[sec[0]]={add:q('add'),edit:q('edit'),delete:q('delete')};
+ });
+ var msg=frm.querySelector('.umsg'); if(msg) msg.textContent='بنحفظ…';
+ var btn=frm.querySelector('.ubs'); if(btn) btn.disabled=true;
+ firebase.auth().currentUser.getIdToken().then(function(t){
+  return fetch('/admin/users/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t,uid:uid,fields:{name:g('name'),phone:g('phone'),whatsapp:g('whatsapp'),country:g('country'),role:g('role'),perms:perms}})});
+ }).then(function(r){return r.json();}).then(function(j){
+  if(j&&j.ok){ if(msg) msg.textContent='اتحفظ ✓'; setTimeout(function(){location.reload();},800); }
+  else { if(msg) msg.textContent=(j&&j.error)||'فشل الحفظ'; if(btn) btn.disabled=false; }
+ }).catch(function(err){ if(msg) msg.textContent='فشل: '+err.message; if(btn) btn.disabled=false; });
+});
 document.addEventListener('click',function(e){
- var t=e.target;
  if(!t||!t.closest) return;
  var b=t.closest('[data-ud]');
  if(b){var r=document.getElementById(b.getAttribute('data-ud')); if(r) r.classList.toggle('open'); return;}
@@ -716,6 +771,62 @@ async function homePage(host, who, variant, days) {
   return adminDoc({ title: 'لوحة التحكم', email: '', css: PANEL_CSS, body: body, scripts: USERS_SDK });
 }
 
+// Sections an editor can be given permissions on, and the three actions per section.
+const SECTIONS = ['articles', 'courses', 'games', 'tools', 'exams'];
+const ACTIONS = ['add', 'edit', 'delete'];
+const json = (res, code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(obj)); };
+
+// Saves an edit to another account: profile fields, full-admin role, and per-section permissions.
+// The write is made with the caller's own ID token, so the Firestore rules decide whether it lands;
+// this route only adds the check that the caller is an admin before anything is sent.
+async function saveUser(req, res) {
+  const body = await readJson(req);
+  const idToken = body.idToken;
+  if (!idToken) return json(res, 400, { ok: false, error: 'missing token' });
+  let u = null;
+  try {
+    const r = await fetch(AUTH, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) });
+    const j = await r.json();
+    u = (j && j.users && j.users[0]) || null;
+  } catch (e) { u = null; }
+  if (!u) return json(res, 401, { ok: false, error: 'جلسة غير صالحة' });
+  const allow = DEFAULT_ALLOW.concat((process.env.ADMIN_EMAILS || '').split(',')).map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const byEmail = !!u.email && allow.includes(String(u.email).toLowerCase());
+  const role = byEmail ? 'admin' : await roleOf(u.localId, idToken).catch(() => '');
+  if (!byEmail && !ADMIN_ROLES.includes(String(role || '').trim())) return json(res, 403, { ok: false, error: 'الحساب ده مش إدارة' });
+
+  const uid = String(body.uid || '');
+  if (!/^[A-Za-z0-9_-]{6,64}$/.test(uid)) return json(res, 400, { ok: false, error: 'uid غير صالح' });
+  const f = body.fields || {};
+  const out = {};
+  ['name', 'phone', 'whatsapp', 'country'].forEach((k) => {
+    if (typeof f[k] === 'string') out[k] = { stringValue: f[k].slice(0, 120) };
+  });
+  if (f.role !== undefined) {
+    if (f.role !== 'student' && f.role !== 'admin') return json(res, 400, { ok: false, error: 'صلاحية غير معروفة' });
+    out.role = { stringValue: f.role };
+  }
+  if (f.perms !== undefined) {
+    const m = {};
+    SECTIONS.forEach((sec) => {
+      const p = (f.perms && f.perms[sec]) || {};
+      const mm = {};
+      ACTIONS.forEach((a) => { mm[a] = { booleanValue: p[a] === true }; });
+      m[sec] = { mapValue: { fields: mm } };
+    });
+    out.perms = { mapValue: { fields: m } };
+  }
+  const keys = Object.keys(out);
+  if (!keys.length) return json(res, 400, { ok: false, error: 'مفيش حقول' });
+  out.updatedAt = { timestampValue: new Date().toISOString() };
+  keys.push('updatedAt');
+  const mask = keys.map((k) => 'updateMask.fieldPaths=' + k).join('&');
+  const url = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/users/${uid}?${mask}&key=${KEY}`;
+  const w = await fetch(url, { method: 'PATCH', headers: { Authorization: 'Bearer ' + idToken, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: out }) });
+  if (!w.ok) { const t = await w.text(); return json(res, w.status, { ok: false, error: 'فايربيز رفض التعديل (' + w.status + ')', detail: t.slice(0, 200) }); }
+  return json(res, 200, { ok: true });
+}
+
 async function readJson(req) {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -755,6 +866,8 @@ module.exports = async function handler(req, res) {
     setCookie(res, u.localId, u.email || '', idToken);
     return res.end(JSON.stringify({ ok: true }));
   }
+
+  if (path.endsWith('/admin/users/save')) return saveUser(req, res);
 
   const who = session(req);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
