@@ -111,6 +111,10 @@
       "dest": "/api/site.js?p=playCode"
     },
     {
+      "src": "^/api/item-bulk/?$",
+      "dest": "/api/site.js?p=itemsBulk"
+    },
+    {
       "src": "/read/?(.*)",
       "dest": "/api/read.js?p=$1"
     },

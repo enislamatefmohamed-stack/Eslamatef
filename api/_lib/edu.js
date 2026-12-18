@@ -180,4 +180,46 @@ async function saveItem(req, res) {
   return res.end(JSON.stringify({ ok: true, id: action === 'add' ? String(j.name || '').split('/').pop() : id, refresh: refresh }));
 }
 
-module.exports = { save, saveItem, canWrite, readJson, SECTIONS };
+// Bulk save: one commit for many documents (used to move the tools' code out of the repo).
+// Same permission check, one snapshot refresh at the end instead of one per document.
+async function saveBulk(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  const body = await readJson(req);
+  const idToken = body.idToken;
+  const items = Array.isArray(body.items) ? body.items : [];
+  if (!idToken) { res.statusCode = 401; return res.end(JSON.stringify({ ok: false, error: 'مفيش جلسة' })); }
+  if (!items.length) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'مفيش عناصر' })); }
+  if (items.length > 400) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'عدد كبير في مرة واحدة' })); }
+  const who = await canWrite(idToken, 'tools', 'edit');
+  if (!who.ok) { res.statusCode = who.status || 401; return res.end(JSON.stringify({ ok: false, error: who.error })); }
+  if (!who.can) { res.statusCode = 403; return res.end(JSON.stringify({ ok: false, error: 'الحساب ده مش مسموح له' })); }
+
+  const writes = [];
+  for (const it of items) {
+    const col = String(it.col || '');
+    const id = String(it.id || '');
+    if (ALLOWED_COLS.indexOf(col) < 0 || !id) continue;
+    const data = Object.assign({}, it.data || {}, { updatedAt: new Date().toISOString(), updatedBy: who.email || who.uid || '' });
+    writes.push({ update: { name: `projects/${PROJECT}/databases/(default)/documents/${col}/${id}`, fields: fields(data) } });
+  }
+  if (!writes.length) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'مفيش عناصر صالحة' })); }
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents:commit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken },
+    body: JSON.stringify({ writes }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const denied = (j && j.error && j.error.status) === 'PERMISSION_DENIED';
+    res.statusCode = 502;
+    return res.end(JSON.stringify({ ok: false, error: denied ? 'القواعد رفضت العملية' : 'فشل الحفظ', detail: JSON.stringify(j).slice(0, 200) }));
+  }
+  let refresh = 'none';
+  const hook = process.env.SNAPSHOT_HOOK || '';
+  if (hook) { try { const h = await fetch(hook, { method: 'POST' }); refresh = h.ok ? 'queued' : 'failed'; } catch (e) { refresh = 'failed'; } }
+  res.statusCode = 200;
+  return res.end(JSON.stringify({ ok: true, saved: writes.length, refresh: refresh }));
+}
+
+module.exports = { save, saveItem, saveBulk, canWrite, readJson, SECTIONS };

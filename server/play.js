@@ -82,7 +82,14 @@ async function playCode(req, res) {
       }
     } catch (e) { code = ''; }
   }
-  if (!code) { res.statusCode = 404; return res.end('<!doctype html><meta charset="utf-8"><p style="font:16px Cairo,sans-serif;padding:24px">الكود ده لسه مش متخزّن.</p>'); }
+  if (!code) {
+    res.statusCode = 200;
+    return res.end('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+      + '<body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#F8FAFC;font-family:Cairo,system-ui,sans-serif">'
+      + '<div style="text-align:center;padding:24px"><div style="font-size:34px">🛠️</div>'
+      + '<p style="font-weight:900;font-size:17px;color:#0F172A;margin:10px 0 4px">الأداة قيد التجهيز</p>'
+      + '<p style="font-size:13px;color:#64748B;margin:0">هترجع تشتغل قريب.</p></div></body></html>');
+  }
   return res.end(code);
 }
 

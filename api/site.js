@@ -16,6 +16,7 @@ module.exports = async function handler(req, res) {
   // The add form on the «تعليم» pages posts here; it is a write, so it never falls through to a page.
   if (key === 'edusave') return require('./_lib/edu').save(req, res);
   if (key === 'itemsave') return require('./_lib/edu').saveItem(req, res);
+  if (key === 'itemsbulk') return require('./_lib/edu').saveBulk(req, res);
   if (key === 'playcode') return require('../server/play').playCode(req, res);
   const fn = handlers[key];
   if (!fn) {
