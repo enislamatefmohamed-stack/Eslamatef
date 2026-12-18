@@ -88,7 +88,8 @@ const CSS2 = `
 // the body and only the inline code goes to extraJs.
 const SDK = `<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>`;
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>`;
 
 const FIREBASE = `
 var cfg={apiKey:${JSON.stringify(KEY)},authDomain:${JSON.stringify(PROJECT + '.firebaseapp.com')},projectId:${JSON.stringify(PROJECT)}};
@@ -340,6 +341,13 @@ function adminDoc(opts) {
 ${ADMIN_BASE}${o.css || ''}
 </head><body>${o.body || ''}${o.scripts || ''}</body></html>`;
 }
+
+// One page per agent account: /admin/a/<slug>. Each agent writes on his own cards only; the
+// Firestore rules on agentCards/{slug} are what stop him from touching anyone else's card.
+const AGENT_PAGES = {
+  kareem: { name: 'كريم', dept: 'السوشيال', sub: 'يوتيوب', email: 'kareem.youtube@agents.codeandai.app' },
+};
+const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1576,6 +1584,15 @@ module.exports = async function handler(req, res) {
 
   if (path.endsWith('/admin/users/save')) return saveUser(req, res);
   if (path.endsWith('/admin/seed')) return seedContent(req, res);
+
+  const ap = String(path || '').split('/').filter(Boolean);
+  if (ap[0] === 'admin' && ap[1] === 'a' && ap[2]) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    const cfg = AGENT_PAGES[String(ap[2])];
+    if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    return res.end(renderAgentPage(String(ap[2]), Object.assign({ key: KEY, project: PROJECT, sdk: SDK }, cfg)));
+  }
 
   const who = session(req);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
