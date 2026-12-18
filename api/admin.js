@@ -488,6 +488,8 @@ a.gcard{text-decoration:none;color:#0F172A}
 .anm b{display:block;font-size:13.5px;font-weight:900;color:#0F172A}
 .anm i{display:block;font-style:normal;font-size:11px;color:#64748B;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ach{flex:none;font-size:10.5px;font-weight:900;border-radius:99px;padding:3px 8px;background:#F1F5F9;color:#64748B}
+.abar{flex:none;width:64px;height:6px;border-radius:99px;background:#F1F5F9;overflow:hidden}
+.abar i{display:block;height:100%;background:#BFDBFE}
 .cd2{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:14px;margin-top:12px}
 .h2r h2{font-size:15px;font-weight:900;margin:0 0 8px;color:#0F172A}
 .ed{border:1px solid #EFF3F8;border-radius:14px;background:#fff;padding:0;margin-bottom:10px}
@@ -1126,19 +1128,20 @@ function agentsPage() {
   const card = (label, value, sub, color, bg, ic) => `<div class="k4c"><div class="k4i" style="background:${bg};color:${color}">${ic}</div>
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<div class="dblk">
-      <div class="dbh"><span>${esc(name)}</span><i>${subs.length} أقسام فرعية</i></div>
+      <div class="dbh"><span>${esc(name)}</span></div>
       ${subs.map((sub) => `<div class="arow"><span class="aav">${esc(sub.slice(0, 2))}</span>
         <span class="anm"><b>${esc(sub)}</b><i>قسم فرعي</i></span>
-        <span class="ach">لسه مفيش تحديث</span></div>`).join('')}
+        <span class="abar"><i style="width:0%"></i></span>
+        <span class="ach">لسه</span></div>`).join('')}
     </div>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
-      <p class="note" style="margin:6px 0 0">الأقسام الرئيسية والأقسام الفرعية — التقسيم اللي إسلام حدده، من غير تعيين وكلاء.</p></div></div>
+      <p class="note" style="margin:6px 0 0">الأقسام الرئيسية والأقسام الفرعية — المنظر والهيكل بس، من غير تعيين وكلاء ولا بيانات.</p></div></div>
     <div class="k4">
-      ${card('الأقسام الرئيسية', String(AGENT_TREE.length), 'من التقسيم الحالي', '#0284C7', '#E0F2FE', SI.users)}
-      ${card('الأقسام الفرعية', String(AGENT_TREE.reduce((n, t) => n + t[2].length, 0)), 'مجموع الأقسام الفرعية', '#0D9488', '#E7F8F5', SI.doc)}
-      ${card('وكلاء نشطين', 'مش محدد', 'مفيش وكلاء متعيّنين لسه', '#059669', '#E9F9EE', SI.users)}
-      ${card('تحتاج مراجعة', 'مش محدد', 'مفيش بيانات مراجعة', '#D97706', '#FEF3C7', SI.doc)}
+      ${card('إجمالي الوكلاء', '0', '', '#0284C7', '#E0F2FE', SI.users)}
+      ${card('وكلاء نشطين', '0', '', '#059669', '#E9F9EE', SI.users)}
+      ${card('مهام قيد التنفيذ', '0', '', '#7C3AED', '#F3E8FF', SI.doc)}
+      ${card('تحتاج مراجعة', '0', '', '#D97706', '#FEF3C7', SI.doc)}
     </div>
     <div class="dgrid">${blocks}</div>
   </div>`;
