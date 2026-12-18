@@ -128,10 +128,10 @@ service cloud.firestore {
     match /visits/{day} {
       allow read: if true;
       allow create: if request.resource.data.total == 1 &&
-        request.resource.data.members + request.resource.data.guests == 1;
+        request.resource.data.get('members', 0) + request.resource.data.get('guests', 0) == 1;
       allow update: if request.resource.data.total == resource.data.total + 1 &&
-        request.resource.data.members + request.resource.data.guests ==
-          resource.data.members + resource.data.guests + 1;
+        request.resource.data.get('members', 0) + request.resource.data.get('guests', 0) ==
+          resource.data.get('members', 0) + resource.data.get('guests', 0) + 1;
       allow delete: if isAdmin();
     }
 

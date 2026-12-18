@@ -4,6 +4,9 @@
 // count, and the write is an atomic increment so concurrent visits never lose a number.
 const { PROJECT, KEY } = require('./_lib/site');
 const AUTH = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${KEY}`;
+// Admin and staff visits are not traffic: the same allow-list the panel uses, plus role=admin.
+const ADMIN_EMAILS = ['en.islam.atef.mohamed@gmail.com', 'islam.atef.sec@gmail.com', 'islamatef01016834012@gmail.com'];
+const ADMIN_ROLES = ['admin', 'مدير'];
 
 function readJson(req) {
   return new Promise((resolve) => {
@@ -27,7 +30,20 @@ module.exports = async function handler(req, res) {
     try {
       const r = await fetch(AUTH, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: body.idToken }) });
       const j = await r.json();
-      member = !!(j && j.users && j.users[0]);
+      const u = j && j.users && j.users[0];
+      member = !!u;
+      if (u) {
+        const email = String(u.email || '').toLowerCase();
+        if (ADMIN_EMAILS.includes(email)) { res.statusCode = 204; return res.end(); }
+        try {
+          const doc = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/users/${u.localId}?key=${KEY}`, { headers: { Authorization: 'Bearer ' + body.idToken } });
+          if (doc.ok) {
+            const d = await doc.json();
+            const role = String((d.fields && d.fields.role && d.fields.role.stringValue) || '').trim();
+            if (ADMIN_ROLES.includes(role)) { res.statusCode = 204; return res.end(); }
+          }
+        } catch (e) { /* if the role lookup fails we still count the visit as a member */ }
+      }
     } catch (e) { member = false; }
   }
   // Vercel fills x-vercel-ip-country on every request, free: the ISO country of the visitor.

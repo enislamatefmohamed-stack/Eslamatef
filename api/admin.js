@@ -484,7 +484,9 @@ body{background:#F4F7FB}
 @media(min-width:520px){.perf2 .vtabs{grid-template-columns:repeat(4,1fr)}}
 .vtabs{flex-wrap:wrap}
 .vchart{display:flex;align-items:flex-end;gap:2px;height:64px;margin:8px 0 4px;padding-top:4px}
-.vchart i{display:block;background:linear-gradient(180deg,#38BDF8,#0284C7);border-radius:2px;opacity:.85}
+.vchart i{display:block;flex:1;max-width:16px;background:linear-gradient(180deg,#38BDF8,#0284C7);border-radius:3px;opacity:.85}
+.vchart.few{gap:8px}
+.vempty{background:#F8FBFF;border:1px dashed #DBE7F3;border-radius:10px;padding:14px;text-align:center;font-size:11.5px;font-weight:800;color:#94A3B8;margin:8px 0 4px}
 .ga0{background:#F8FBFF;border:1px dashed #DBE7F3;border-radius:12px;padding:12px;font-size:12px;font-weight:800;color:#64748B;line-height:1.7}
 .vgrp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 .vgt{font-size:10.5px;font-weight:900;color:#94A3B8;flex-basis:100%}
@@ -868,6 +870,8 @@ async function homePage(host, who, variant, days, vrange) {
   };
   const v1 = vSum(1), v7 = vSum(7), v30 = vSum(30), vAll = vSum(3650);
   const vSel = vSum(vdays);
+  const vDays = visitDocs.map((x) => String(x._id || '')).filter(Boolean).sort();
+  const vStart = vDays.length ? `${vDays[0]} (أول يوم فيه بيانات)` : 'لسه مفيش بيانات';
   const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const n = (x) => Number(x || 0).toLocaleString('en-US');
   const vline = (label, v) => `<div class="vrow"><span>${esc(label)}</span><b>${n(v.total)}</b>
@@ -891,16 +895,30 @@ async function homePage(host, who, variant, days, vrange) {
     return `<div class="vgrp"><span class="vgt">${esc(title)}</span>${keys.map((k) => `<span class="vcc"><i>${esc((LBL[field] && LBL[field][k]) || k)}</i>${n(t[k])}</span>`).join('')}</div>`;
   };
   const vTabs = [1, 7, 30, 365].map((d) => `<a class="${vdays === d ? 'on' : ''}" href="/admin?v=${d}">${VR[d]}</a>`).join('');
+  // The chart follows the chosen range: a single day has no bars, a year is summed per month,
+  // everything else is one bar per day. No range ever draws hundreds of hairlines.
   const visitBars = (() => {
-    const out = [];
-    for (let i = vdays - 1; i >= 0; i--) {
-      const k = dayKey(new Date(Date.now() - i * 86400000));
-      const d = visitDocs.find((x) => x._id === k);
-      out.push({ k, v: d ? Number(d.total) || 0 : 0 });
+    if (vdays === 1) return '';
+    let out = [];
+    if (vdays === 365) {
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
+        out.push({ k: dayKey(d).slice(0, 7), v: 0 });
+      }
+      visitDocs.forEach((x) => {
+        const m = out.find((o) => o.k === String(x._id || '').slice(0, 7));
+        if (m) m.v += Number(x.total) || 0;
+      });
+    } else {
+      for (let i = vdays - 1; i >= 0; i--) {
+        const k = dayKey(new Date(Date.now() - i * 86400000));
+        const d = visitDocs.find((x) => x._id === k);
+        out.push({ k, v: d ? Number(d.total) || 0 : 0 });
+      }
     }
+    if (!out.some((o) => o.v > 0)) return '<div class="vempty">مفيش زيارات مسجّلة في المدة دي.</div>';
     const max = Math.max(1, ...out.map((o) => o.v));
-    const w = out.length > 60 ? 2 : out.length > 30 ? 4 : 10;
-    return `<div class="vchart">${out.map((o) => `<i style="height:${Math.max(2, Math.round((o.v / max) * 100))}%;width:${w}px" title="${o.k}: ${o.v}"></i>`).join('')}</div>`;
+    return `<div class="vchart${out.length <= 14 ? ' few' : ''}">${out.map((o) => `<i style="height:${Math.max(4, Math.round((o.v / max) * 100))}%" title="${esc(o.k)}: ${o.v}"></i>`).join('')}</div>`;
   })();
   const gaCard = `<div class="cd gacd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg> Google Analytics</h2>
     ${ga.ok ? `<div class="vt"><b>${n((ga.totals || [])[0])}</b><span>جلسة · ${esc(VR[vdays])}</span></div>
@@ -934,7 +952,7 @@ async function homePage(host, who, variant, days, vrange) {
     ${chipRow('الجهاز', 'devices')}
     ${chipRow('نظام التشغيل', 'os')}
     ${chipRow('المتصفح', 'browsers')}
-    <div class="note">كل فتح لصفحة من صفحات الموقع = زيارة واحدة، بتتسجل في فايربيز على يوم القاهرة. الزيارة عضو لو فيه جلسة دخول، وغير كده زائر. البلد من هيدر Vercel المجاني (x-vercel-ip-country). مفيش نوع ولا سن — مش موجودين في بيانات المنصة ومش مخترعين. الأرقام من أول ما العدّاد اشتغل النهاردة، مفيش أرقام قديمة.</div></div>`;
+    <div class="note">كل فتح لصفحة من صفحات الموقع = زيارة واحدة، بتتسجل في فايربيز على يوم القاهرة. الزيارة عضو لو فيه جلسة دخول، وغير كده زائر. <b>زيارات حسابات الإدارة مستثناة</b> — مش بتتعدّ. العدّاد بدأ ${esc(vStart)}، فمفيش أرقام قبله. البلد من هيدر Vercel المجاني، والجهاز/النظام/المتصفح من User-Agent. مفيش نوع ولا سن — مش موجودين ومش مخترعين.</div></div>`;
 
   const body = shell('الرئيسية', `<div class="banner">
         <span class="deco">🤖</span>
