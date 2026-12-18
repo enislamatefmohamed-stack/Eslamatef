@@ -323,12 +323,12 @@ body{background:#F4F7FB}
 /* content */
 .mn{padding:14px}
 @media(min-width:1024px){.mn{padding:16px 20px}}
-.banner{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;background:linear-gradient(115deg,#0EA5E9 0%,#38BDF8 45%,#7DD3FC 100%);color:#fff;display:flex;flex-direction:column;gap:14px}
+.banner{position:relative;overflow:hidden;border-radius:20px;padding:18px;background:linear-gradient(115deg,#0EA5E9 0%,#38BDF8 45%,#7DD3FC 100%);color:#fff;display:flex;flex-direction:column;gap:14px;isolation:isolate}
 @media(min-width:900px){.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 24px}}
-.banner .deco{position:absolute;inset-inline-start:-6px;bottom:-18px;font-size:84px;opacity:.22;line-height:1}
+.banner .deco{position:absolute;inset-inline-end:-14px;bottom:-26px;font-size:104px;opacity:.10;line-height:1;pointer-events:none;z-index:0;filter:saturate(.6)}
 .banner h1{margin:0;font-size:21px;font-weight:900}
 @media(min-width:900px){.banner h1{font-size:25px}}
-.banner p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.92);max-width:520px;line-height:1.7}
+.banner p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.95);max-width:520px;line-height:1.7}
 .banner .acts{display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
 .btnp{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0369A1;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:900;font-size:13px;box-shadow:0 6px 16px rgba(3,105,161,.22)}
 .selp{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:10px 13px;font:inherit;font-weight:800;font-size:12.5px}
