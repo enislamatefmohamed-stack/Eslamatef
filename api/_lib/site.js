@@ -276,12 +276,12 @@ const SOCIAL = [
 ];
 const socials = () => `<div class="soc">${SOCIAL.map(([u, c, i, t]) => `<a href="${u}" target="_blank" rel="noopener" style="background:${c}" aria-label="${t}" title="${t}">${i}</a>`).join('')}</div>`;
 
-const NAV = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الاختبارات', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app']];
+const NAV = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['تعليم', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app']];
 const DRAWER = [['الرئيسية', '/', ICON.home], ['الكورسات', '/courses', ICON.school], ['المقالات', '/blog', ICON.article],
-  ['الاختبارات', '/exams', ICON.quiz],
+  ['تعليم', '/exams', ICON.quiz],
   ['الألعاب', '/games', ICON.game], ['الأدوات', '/tools', ICON.tool], ['التطبيق', '/app', ICON.app], ['من نحن', '/about', ICON.info],
   ['سياسة الاستخدام', '/privacy', ICON.policy], ['تواصل معنا', '/contact', ICON.support]];
-const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['الاختبارات', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
+const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['تعليم', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
 
 function header(current, hideAccount) {
   return `<header class="top"><div class="in">

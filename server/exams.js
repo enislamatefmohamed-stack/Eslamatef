@@ -117,7 +117,7 @@ const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 const findGrade = (slug) => GRADES.find((g) => g.slug === slug) || null;
 const examsOf = (slug) => EXAMS.filter((e) => e.grade === slug);
 const examAt = (grade, subject) => EXAMS.find((e) => e.grade === grade && e.subject === subject) || null;
-const examPath = (e) => `/exams/${e.grade}/${e.subject}`;
+const examPath = (e) => `/exams/${e.grade}/exams/${e.subject}`;
 const playUrl = (e) => `/exams/files/${e.file}.html?bank=${e.file}.json`;
 const label = (e) => `${SUBJECTS[e.subject].name} — ${findGrade(e.grade).name}`;
 const gradeName = (slug) => (findGrade(slug) || {}).name || slug;
@@ -282,7 +282,7 @@ function articleBody(e) {
     : '';
   const tips = a.tips.map((t) => `<li>${esc(t)}</li>`).join('');
   return `<style>${CSS}</style><div class="wrap">
-<div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">الاختبارات</a><span>›</span><a href="/exams/${g.slug}">${esc(g.name)}</a><span>›</span><span>${esc(SUBJECTS[e.subject].name)}</span></div>
+<div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">تعليم</a><span>›</span><a href="/exams/${g.slug}">${esc(g.name)}</a><span>›</span><span>${esc(SUBJECTS[e.subject].name)}</span></div>
 <div class="sect" style="margin-top:18px">
 <span class="pill2 g">مقال الاختبار</span>
 <h1 class="h1">${esc(a.title)}</h1>
@@ -318,6 +318,9 @@ module.exports = async function handler(req, res) {
   const gradeSlug = q('grade');
   const subjectSlug = q('subject');
   const sectionSlug = q('section');
+  // The old /exams/<grade>/<subject> links still work: a known subject in the section slot is the
+  // exam article, not a section name.
+  const legacySubject = !subjectSlug && SUBJECTS[sectionSlug] ? sectionSlug : '';
   const addFlag = q('add') === '1';
   await refreshExams();
   await refreshEdu();
@@ -335,7 +338,7 @@ module.exports = async function handler(req, res) {
   if (!g) return notFound(res, host, u.pathname);
 
   // /exams/<grade>/exams/<subject> and the old /exams/<grade>/<subject> both land on the article.
-  const asExam = subjectSlug && (sectionSlug === 'exams' || !isSection(sectionSlug)) ? examAt(g.slug, subjectSlug) : null;
+  const asExam = subjectSlug && (sectionSlug === 'exams' || !isSection(sectionSlug)) ? examAt(g.slug, subjectSlug) : (legacySubject ? examAt(g.slug, legacySubject) : null);
   if (asExam) {
     const e = asExam;
     return send(res, 200, page({
@@ -391,7 +394,7 @@ module.exports.label = label;
 
 function notFound(res, host, path) {
   return send(res, 404, page({
-    host, path, current: '/exams', title: 'الاختبار غير موجود', description: '',
-    body: `<div style="max-width:600px;margin:60px auto;text-align:center;padding:0 16px"><h1 style="font-size:22px">الاختبار ده مش موجود</h1><p><a class="btn2 cy" style="display:inline-flex;text-decoration:none" href="/exams">رجوع لقسم الاختبارات</a></p></div>`,
+    host, path, current: '/exams', title: 'الصفحة غير موجودة — تعليم', description: '',
+    body: `<div style="max-width:600px;margin:60px auto;text-align:center;padding:0 16px"><h1 style="font-size:22px">الاختبار ده مش موجود</h1><p><a class="btn2 cy" style="display:inline-flex;text-decoration:none" href="/exams">رجوع لقسم تعليم</a></p></div>`,
   }), 'no-store');
 }
