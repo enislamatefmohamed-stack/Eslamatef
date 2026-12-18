@@ -322,10 +322,10 @@ body{background:#F4F7FB}
 @media(max-width:720px){.srch{display:none}}
 /* content */
 .mn{padding:14px}
-@media(min-width:1024px){.mn{padding:20px 22px}}
+@media(min-width:1024px){.mn{padding:16px 20px}}
 .banner{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;background:linear-gradient(115deg,#0EA5E9 0%,#38BDF8 45%,#7DD3FC 100%);color:#fff;display:flex;flex-direction:column;gap:14px}
-@media(min-width:900px){.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:24px 26px}}
-.banner .deco{position:absolute;inset-inline-start:-6px;bottom:-16px;font-size:92px;opacity:.22;line-height:1}
+@media(min-width:900px){.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 24px}}
+.banner .deco{position:absolute;inset-inline-start:-6px;bottom:-18px;font-size:84px;opacity:.22;line-height:1}
 .banner h1{margin:0;font-size:21px;font-weight:900}
 @media(min-width:900px){.banner h1{font-size:25px}}
 .banner p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.92);max-width:520px;line-height:1.7}
@@ -336,8 +336,8 @@ body{background:#F4F7FB}
 .sts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 @media(min-width:720px){.sts{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1180px){.sts{grid-template-columns:repeat(5,1fr)}}
-.st{background:#fff;border:1px solid #EFF3F8;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
-.st .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.st{background:#fff;border:1px solid #EFF3F8;border-radius:18px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.st .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px}
 .st .ic svg{width:21px;height:21px}
 .st .n{font-size:26px;font-weight:900;line-height:1;letter-spacing:-.5px}
 .st .l{font-size:12.5px;color:#64748B;font-weight:800;margin-top:4px}
@@ -347,7 +347,7 @@ body{background:#F4F7FB}
 @media(min-width:1024px){.grid2{grid-template-columns:1.55fr 1fr}}
 .grid3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media(min-width:1024px){.grid3{grid-template-columns:1fr 1.6fr 1fr}}
-.cd{background:#fff;border:1px solid #EFF3F8;border-radius:20px;padding:15px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.cd{background:#fff;border:1px solid #EFF3F8;border-radius:18px;padding:13px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
 .cd h2{margin:0 0 12px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:7px}
 .cd h2 svg{width:17px;height:17px;color:#0284C7}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
@@ -409,7 +409,7 @@ function relTime(v) {
 }
 
 function lineChart(days, counts) {
-  const W = 640, H = 190, P = 26;
+  const W = 640, H = 160, P = 24;
   const max = Math.max(1, ...counts);
   const step = counts.length > 1 ? (W - P * 2) / (counts.length - 1) : 0;
   const pts = counts.map((c, i) => [P + i * step, H - P - (c / max) * (H - P * 2)]);
