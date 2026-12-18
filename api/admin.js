@@ -402,6 +402,8 @@ body{background:#F4F7FB}
 .ucd .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ucd .kv span{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;color:#475569}
 .ub{display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;background:#fff;color:#0369A1;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.ucd .ud{display:none}
+.ucd .ud.open{display:block}
 .udg{display:grid;grid-template-columns:1fr;gap:6px 14px;padding:10px 0 2px}
 @media(min-width:640px){.udg{grid-template-columns:1fr 1fr}}
 .udg .f{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:5px 8px;background:#fff;border:1px solid #EEF3F8;border-radius:9px}
