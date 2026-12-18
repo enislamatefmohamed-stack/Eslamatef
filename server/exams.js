@@ -89,7 +89,9 @@ const GRADES = DATA.grades;
 const SUBJECTS = DATA.subjects;
 // Exams live in Firestore only (one doc per exam, the full object in `json`), so nothing here
 // needs a code change when a test is added or removed.
-let EXAMS = [];
+// The file copy is the safety net for a page Firestore cannot answer for, the same way the
+// articles and courses pages keep their built-in lists; Firestore wins whenever it answers.
+let EXAMS = DATA.exams;
 const FS = require('../api/_lib/fstore');
 async function refreshExams() {
   const docs = await FS.list('exams');

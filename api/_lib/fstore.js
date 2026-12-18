@@ -33,21 +33,30 @@ function enc(v) {
 const fieldsOf = (o) => { const f = {}; for (const k in o) f[k] = enc(o[k]); return f; };
 
 // Every document of a collection, flattened to plain objects. Never throws: a failed read
-// returns [] so a page can fall back to its built-in data.
+// returns the last good answer, or [] so a page can fall back to its built-in data.
+// One small in-memory cache per collection keeps the Firestore read count low: a warm function
+// answers every page in the window from memory, and a failed read never blanks a page.
+const LIST_TTL_MS = 60 * 1000;
+const listCache = new Map();
 async function list(col) {
+  const hit = listCache.get(col);
+  if (hit && Date.now() - hit.at < LIST_TTL_MS) return hit.rows;
   const out = [];
   let token = '';
+  let ok = true;
   try {
     for (let i = 0; i < 20; i++) {
       const url = `${BASE}/${col}?pageSize=300&key=${KEY}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`;
       const r = await fetch(url);
-      if (!r.ok) return out;
+      if (!r.ok) { ok = false; break; }
       const j = await r.json();
       for (const d of j.documents || []) { const o = obj(d.fields || {}); o._id = d.name.split('/').pop(); out.push(o); }
       token = j.nextPageToken;
       if (!token) break;
     }
-  } catch (e) { return out; }
+  } catch (e) { ok = false; }
+  if (!ok) return hit ? hit.rows : out;
+  listCache.set(col, { at: Date.now(), rows: out });
   return out;
 }
 
