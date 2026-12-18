@@ -382,6 +382,7 @@ body{background:#F4F7FB}
 .lo{display:inline-flex;align-items:center;gap:6px;border:1px solid #E9EFF6;background:#fff;color:#475569;border-radius:11px;padding:9px 13px;font-size:12.5px;font-weight:900;text-decoration:none;white-space:nowrap}
 .lo:hover{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
 .utw{display:none;overflow-x:auto;margin-top:12px}
+.ulist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 @media(min-width:900px){.utw{display:block}.ulist{display:none}}
 .utbl{width:100%;border-collapse:collapse;font-size:12.5px}
 .utbl th{text-align:right;color:#94A3B8;font-size:11px;font-weight:800;padding:8px 6px;white-space:nowrap;border-bottom:1px solid #EFF3F8}
@@ -393,7 +394,6 @@ body{background:#F4F7FB}
 .uwho{display:flex;align-items:center;gap:9px;min-width:150px}
 .uwho b{display:block;font-size:12.5px;font-weight:900;line-height:1.3}
 .uwho small{display:block;font-size:10.5px;color:#94A3B8;font-weight:700;direction:ltr;text-align:right}
-.ulist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .ucd{background:#fff;border:1px solid #EFF3F8;border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
 .ucd .top{display:flex;align-items:center;gap:10px}
 .ucd .top .nm2{flex:1;min-width:0}
