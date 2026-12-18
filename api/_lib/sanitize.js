@@ -51,6 +51,16 @@ function sanitizeHtml(input) {
   let s = String(input || '');
   if (!s) return '';
   s = s.replace(/<!--[\s\S]*?-->/g, '');
+  // A YouTube player is the one embed allowed, and only from YouTube's own embed path: it becomes
+  // a fixed, responsive 16:9 box. Every other iframe (and any other host) is removed.
+  const yt = [];
+  s = s.replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, (m) => {
+    const src = (m.match(/src\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+    const id = (src.match(/(?:youtube\.com|youtube-nocookie\.com)\/embed\/([A-Za-z0-9_-]{6,})/) || [])[1];
+    if (!id) return '';
+    yt.push(id);
+    return '\u0000YT' + (yt.length - 1) + '\u0000';
+  });
   const block = new RegExp('<\\s*(' + DROP + ')\\b[\\s\\S]*?<\\s*\\/\\s*\\1\\s*>', 'gi');
   const single = new RegExp('<\\s*(?:' + DROP + ')\\b[^>]*\\/?>', 'gi');
   for (let i = 0; i < 3; i++) {
@@ -65,6 +75,12 @@ function sanitizeHtml(input) {
     if (tag === 'a') return '<a' + at + ' target="_blank" rel="noopener nofollow">';
     if (tag === 'img') return '<img' + at + ' loading="lazy">';
     return '<' + tag + at + '>';
+  });
+  s = s.replace(/\u0000YT(\d+)\u0000/g, (m, i) => {
+    const id = yt[Number(i)];
+    if (!id) return '';
+    return '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + id +
+      '" title="فيديو يوتيوب" loading="lazy" allowfullscreen frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>';
   });
   return s;
 }

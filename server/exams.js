@@ -82,6 +82,8 @@ ul.tips{margin:0;padding-inline-start:18px;color:var(--mut2);font-size:13.5px;li
 .edub table{width:100%;border-collapse:collapse;font-size:13px}
 .edub td,.edub th{border:1px solid var(--bd);padding:8px;text-align:right}
 .edub ul,.edub ol{padding-inline-start:20px}
+.edub .yt{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:10px 0}
+.edub .yt iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .btn2[hidden]{display:none}
 `;
 
