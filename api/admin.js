@@ -163,7 +163,7 @@ function signInPage(host, error) {
   </button>
   <div class="err" id="err">${esc(error || '')}</div>
   </div></div>`;
-  return page({ host, path: '/admin', title: 'لوحة التحكم', description: 'لوحة تحكم الموقع', body, current: '', extraJs: FIREBASE + `<style>${CSS2}</style>`, noFab: true });
+  return page({ host, path: '/admin', title: 'لوحة التحكم', description: 'لوحة تحكم الموقع', body, current: '', extraJs: FIREBASE + `var _st=document.createElement('style');_st.textContent=${JSON.stringify(CSS2)};document.head.appendChild(_st);`, noFab: true });
 }
 
 const fmt = (v) => {
