@@ -262,53 +262,12 @@ const ICONS = {
   education: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 8.6 12 4.3l9.2 4.3L12 12.9z"/><path d="M6.2 10.7v4.6c0 1.6 2.6 2.9 5.8 2.9s5.8-1.3 5.8-2.9v-4.6"/><path d="M21.2 8.6v5.2"/></svg>',
 };
 
-const HOME_CSS = `<style>
-.aw{max-width:1180px;margin:0 auto;padding:14px 12px 40px}
-.who{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #E8EDF3;border-radius:16px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#64748B;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.who form{margin:0}.who button{border:1px solid #E2E8F0;background:#fff;color:#0F172A;border-radius:10px;padding:7px 14px;font:inherit;font-weight:800;font-size:12px}
-/* ---------- A: شبكة بطاقات ---------- */
-.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:700px){.kg{grid-template-columns:repeat(3,1fr);gap:16px}}
-@media(min-width:1080px){.kg{grid-template-columns:repeat(6,1fr);gap:14px}}
-.kc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fff;border:1px solid #EDF1F6;border-radius:22px;padding:20px 12px 16px;box-shadow:0 8px 24px rgba(15,23,42,.06);transition:transform .18s ease,box-shadow .18s ease}
-.kc:active{transform:scale(.975)}
-@media(hover:hover){.kc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(2,132,199,.16)}}
-.kc .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,#E0F2FE,#F0F9FF);color:#0284C7}
-.kc .ic svg{width:24px;height:24px}
-.kc .n{font-size:30px;font-weight:900;color:#0F172A;line-height:1;letter-spacing:-.5px}
-.kc .l{font-size:14px;font-weight:900;color:#0F172A}
-.kc .d{font-size:11px;color:#94A3B8;line-height:1.5}
-/* ---------- B: صفوف أنيقة ---------- */
-.rg{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:700px){.rg{grid-template-columns:repeat(2,1fr);gap:14px}}
-@media(min-width:1080px){.rg{grid-template-columns:repeat(3,1fr)}}
-.rc{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #EDF1F6;border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(15,23,42,.05);transition:transform .18s ease,box-shadow .18s ease}
-.rc:active{transform:scale(.985)}
-@media(hover:hover){.rc:hover{box-shadow:0 12px 26px rgba(2,132,199,.14);transform:translateY(-2px)}}
-.rc .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#F0F9FF;color:#0284C7;border:1px solid #DBEAFE}
-.rc .ic svg{width:25px;height:25px}
-.rc .tx{min-width:0;flex:1}
-.rc .l{font-size:15px;font-weight:900;color:#0F172A}
-.rc .d{font-size:11.5px;color:#94A3B8;margin-top:2px}
-.rc .n{font-size:26px;font-weight:900;color:#0284C7;line-height:1;letter-spacing:-.5px}
-</style>`;
-
 const ADMIN_BASE = `<style>
 :root{--p:#0284C7;--cy:#06B6D4;--ink:#0F172A;--mut:#64748B;--mut2:#94A3B8;--bd:#E8EDF3;--card:#fff;--bg:#F6F9FC}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(1200px 400px at 50% -120px,#E8F6FD 0%,#F6F9FC 55%) ,#F6F9FC;color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:#F6F9FC;color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.adhd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
-.adhd .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 14px}
-.adhd img{width:34px;height:34px;border-radius:10px;object-fit:cover;background:#E0F2FE}
-.adhd .tt{font-size:15px;font-weight:900;line-height:1.2}
-.adhd .tt small{display:block;font-size:10.5px;font-weight:800;color:var(--p);letter-spacing:.2px}
-.adhd .sp{flex:1}
-.adhd .em{font-size:11.5px;color:var(--mut);max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.adhd form{margin:0}
-.adhd .out{border:1px solid var(--bd);background:#fff;color:var(--ink);border-radius:11px;padding:7px 13px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
-@media(max-width:520px){.adhd .em{display:none}}
 </style>`;
 
 function adminDoc(opts) {
@@ -320,44 +279,271 @@ function adminDoc(opts) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 ${ADMIN_BASE}${o.css || ''}
-</head><body>
-<header class="adhd"><div class="in">
-  <img src="/t/assets/images/logo.webp" alt="" onerror="this.style.display='none'">
-  <div class="tt">لوحة التحكم<small>Code &amp; AI</small></div>
-  <div class="sp"></div>
-  ${o.email ? `<span class="em">${esc(o.email)}</span>` : ''}
-  ${o.email ? `<form method="POST" action="/admin/logout"><button class="out" type="submit">خروج</button></form>` : ''}
-</div></header>
-<main>${o.body || ''}</main>
-${o.scripts || ''}
-</body></html>`;
+</head><body>${o.body || ''}${o.scripts || ''}</body></html>`;
 }
 
-function shell(host, who, title, inner, css) {
-  return adminDoc({ title: title, email: who.email, css: (css || '') + HOME_CSS, body: `<div class="aw">${inner}</div>` });
+const PANEL_CSS = `<style>
+*{box-sizing:border-box}
+body{background:#F4F7FB}
+.wrap{display:grid;grid-template-columns:1fr;min-height:100vh}
+@media(min-width:1024px){.wrap{grid-template-columns:236px 1fr}}
+/* sidebar */
+.sb{background:#fff;border-left:1px solid #E9EFF6;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:1024px){.sb{position:sticky;top:0;height:100vh}}
+.sb .brand{display:flex;align-items:center;gap:9px;margin:2px 4px 16px}
+.sb .brand img{width:32px;height:32px;border-radius:9px;object-fit:cover;background:#E0F2FE}
+.sb .brand b{font-size:15px;font-weight:900;letter-spacing:-.2px}
+.sb a,.sb span.it{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;font-size:13.5px;font-weight:800;color:#475569;text-decoration:none}
+.sb a svg,.sb span.it svg{width:19px;height:19px;flex:none;color:#94A3B8}
+.sb .on{background:#EAF6FE;color:#0284C7;box-shadow:inset 3px 0 0 #0284C7}
+.sb .on svg{color:#0284C7}
+@media(max-width:1023px){
+  .sb{position:fixed;top:0;bottom:0;right:0;width:250px;z-index:60;transform:translateX(105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(15,23,42,.18)}
+  body.nav .sb{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:50;display:none}
+  body.nav .scrim{display:block}
+}
+@media(min-width:1024px){.scrim{display:none!important}}
+/* topbar */
+.tb{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E9EFF6;padding:10px 14px;position:sticky;top:0;z-index:40}
+.burger{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid #E9EFF6;background:#fff;color:#0F172A}
+@media(min-width:1024px){.burger{display:none}}
+.who2{display:flex;align-items:center;gap:9px}
+.who2 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#0284C7,#06B6D4);color:#fff;font-weight:900;font-size:13px}
+.who2 .nm{line-height:1.15}
+.who2 .nm b{display:block;font-size:13px;font-weight:900}
+.who2 .nm small{display:block;font-size:11px;color:#94A3B8;font-weight:700}
+.ib2{position:relative;width:38px;height:38px;border-radius:11px;border:1px solid #E9EFF6;background:#fff;display:grid;place-items:center;color:#475569}
+.ib2 svg{width:19px;height:19px}
+.ib2 .bdg{position:absolute;top:-5px;inset-inline-start:-5px;min-width:18px;height:18px;border-radius:9px;background:#EF4444;color:#fff;font-size:10.5px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+.srch{flex:1;max-width:460px;margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:#F4F7FB;border:1px solid #E9EFF6;border-radius:13px;padding:9px 13px;color:#94A3B8}
+.srch input{border:0;background:transparent;outline:none;font:inherit;font-size:13px;color:#0F172A;width:100%}
+.srch svg{width:17px;height:17px;flex:none}
+@media(max-width:720px){.srch{display:none}}
+/* content */
+.mn{padding:14px}
+@media(min-width:1024px){.mn{padding:20px 22px}}
+.banner{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;background:linear-gradient(115deg,#0EA5E9 0%,#38BDF8 45%,#7DD3FC 100%);color:#fff;display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){.banner{flex-direction:row;align-items:center;justify-content:space-between;padding:24px 26px}}
+.banner .deco{position:absolute;inset-inline-start:-6px;bottom:-16px;font-size:92px;opacity:.22;line-height:1}
+.banner h1{margin:0;font-size:21px;font-weight:900}
+@media(min-width:900px){.banner h1{font-size:25px}}
+.banner p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.92);max-width:520px;line-height:1.7}
+.banner .acts{display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.btnp{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0369A1;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:900;font-size:13px;box-shadow:0 6px 16px rgba(3,105,161,.22)}
+.selp{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:10px 13px;font:inherit;font-weight:800;font-size:12.5px}
+/* stat cards */
+.sts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:720px){.sts{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1180px){.sts{grid-template-columns:repeat(5,1fr)}}
+.st{background:#fff;border:1px solid #EFF3F8;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.st .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.st .ic svg{width:21px;height:21px}
+.st .n{font-size:26px;font-weight:900;line-height:1;letter-spacing:-.5px}
+.st .l{font-size:12.5px;color:#64748B;font-weight:800;margin-top:4px}
+.st .s{font-size:11px;color:#94A3B8;margin-top:6px;font-weight:700}
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:1024px){.grid2{grid-template-columns:1.55fr 1fr}}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:1024px){.grid3{grid-template-columns:1fr 1.6fr 1fr}}
+.cd{background:#fff;border:1px solid #EFF3F8;border-radius:20px;padding:15px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.cd h2{margin:0 0 12px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:7px}
+.cd h2 svg{width:17px;height:17px;color:#0284C7}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs a{font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:9px;text-decoration:none;color:#64748B;background:#F4F7FB}
+.tabs a.on{background:#0284C7;color:#fff}
+.don{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.don .big{font-size:22px;font-weight:900}
+.pb{margin-top:9px}
+.pb .rw{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:#475569;margin-bottom:5px}
+.pb .tr{height:7px;border-radius:6px;background:#EEF3F8;overflow:hidden}
+.pb .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,#0284C7,#38BDF8)}
+.qa{display:flex;flex-direction:column;gap:9px}
+.qa a{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:13px;padding:12px 14px;font-size:13px;font-weight:900;text-decoration:none}
+.qa .q1{background:#EAF6FE;color:#0369A1}
+.qa .q2{background:#EDE9FE;color:#5B21B6}
+.qa .q3{background:#DCFCE7;color:#166534}
+.feed{display:flex;flex-direction:column;gap:11px}
+.feed .it{display:flex;gap:9px;align-items:flex-start}
+.feed .it .ic{width:30px;height:30px;border-radius:9px;background:#F1F7FD;color:#0284C7;display:grid;place-items:center;flex:none}
+.feed .it .ic svg{width:15px;height:15px}
+.feed .it b{font-size:12.5px;font-weight:800;display:block;line-height:1.5}
+.feed .it small{font-size:11px;color:#94A3B8}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:right;color:#94A3B8;font-size:11px;font-weight:800;padding:6px 4px}
+.tbl td{padding:8px 4px;border-top:1px solid #F1F5F9;font-weight:700}
+.bar{height:7px;border-radius:6px;background:#EEF3F8;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#0284C7,#38BDF8)}
+.chip{display:inline-block;border-radius:8px;padding:3px 9px;font-size:10.5px;font-weight:900}
+.chip.g{background:#ECFDF5;color:#047857}.chip.o{background:#FFF7ED;color:#C2410C}
+.note{font-size:11px;color:#94A3B8;margin-top:10px;line-height:1.6}
+</style>`;
+
+const SI = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20v-5h5v5"/></svg>',
+  doc: ICONS.articles, course: ICONS.courses, game: ICONS.games, tool: ICONS.tools, exam: ICONS.education, edu: ICONS.education,
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 5.6a3 3 0 0 1 0 5.6"/><path d="M17.5 14.8c2 .5 3.5 2.2 3.5 4.7"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 8a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 3.6h.1A1.7 1.7 0 0 0 10 2.1V2a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 14 18 8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>',
+  expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9"/><path d="M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-5 3 3 4-6"/></svg>',
+  act: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5.5 13H11l-1 8 8-10.5H12z"/></svg>',
+};
+
+function relTime(v) {
+  const t = Date.parse(v);
+  if (!t) return '';
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'الآن';
+  if (m < 60) return `منذ ${m} دقيقة`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `منذ ${h} ساعة`;
+  const d = Math.round(h / 24);
+  if (d === 1) return 'منذ يوم';
+  if (d < 30) return `منذ ${d} يوم`;
+  return new Date(t).toISOString().slice(0, 10);
 }
 
-async function homePage(host, who, variant) {
-  const [articles, courses, agents] = await Promise.all([
-    list('articles', ['title', 'status', 'isPublished', 'updatedAt'], { live: true }).catch(() => []),
-    list('courses', ['title', 'isPublished', 'lessons'], { live: true }).catch(() => []),
-    boardList('agentCards', ['name']),
+function lineChart(days, counts) {
+  const W = 640, H = 190, P = 26;
+  const max = Math.max(1, ...counts);
+  const step = counts.length > 1 ? (W - P * 2) / (counts.length - 1) : 0;
+  const pts = counts.map((c, i) => [P + i * step, H - P - (c / max) * (H - P * 2)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L${(P + (counts.length - 1) * step).toFixed(1)} ${H - P} L${P} ${H - P} Z`;
+  const ticks = [0, 0.5, 1].map((f) => `<line x1="${P}" x2="${W - P}" y1="${(H - P - f * (H - P * 2)).toFixed(1)}" y2="${(H - P - f * (H - P * 2)).toFixed(1)}" stroke="#EEF3F8" stroke-width="1"/>`).join('');
+  const labels = counts.length ? `<text x="${P}" y="${H - 6}" font-size="10" fill="#94A3B8">أقدم</text><text x="${W - P}" y="${H - 6}" font-size="10" fill="#94A3B8" text-anchor="end">اليوم</text>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${ticks}
+  <path d="${area}" fill="rgba(56,189,248,.16)"/>
+  <path d="${line}" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  ${pts.filter((_, i) => i % Math.ceil(counts.length / 8) === 0).map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="#0284C7"/>`).join('')}
+  ${labels}</svg>`;
+}
+
+function donut(pct) {
+  const r = 52, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
+  return `<svg viewBox="0 0 130 130" style="width:120px;height:120px;flex:none">
+  <circle cx="65" cy="65" r="${r}" fill="none" stroke="#EEF3F8" stroke-width="14"/>
+  <circle cx="65" cy="65" r="${r}" fill="none" stroke="#0284C7" stroke-width="14" stroke-linecap="round"
+    stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 65 65)"/>
+  <text x="65" y="61" text-anchor="middle" font-size="24" font-weight="900" fill="#0F172A">${pct}%</text>
+  <text x="65" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#94A3B8">معدل الإنجاز</text></svg>`;
+}
+
+async function homePage(host, who, variant, days) {
+  const [articles, courses] = await Promise.all([
+    list('articles', ['title', 'status', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
+    list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
   ]);
+  const notifs = await list('notifications', ['title'], { live: true }).catch(() => []);
   const play = playData();
   const edu = eduData();
-  const items = [
-    ['articles', 'المقالات', articles.length, 'مقالات الموقع وحالتها'],
-    ['tools', 'الأدوات', play.tools.length, 'أدوات جاهزة للاستخدام'],
-    ['games', 'الألعاب', play.games.length, 'ألعاب تعليمية تفاعلية'],
-    ['courses', 'الكورسات', courses.length, 'كورسات ومحاضرات'],
-    ['agents', 'الوكلاء', agents.length, 'وكلاء العمل وحالتهم'],
-    ['education', 'التعليم', edu.exams.length, 'اختبارات ومراجعات'],
-  ];
-  const v = variant === 'b' ? 'b' : 'a';
-  const inner = v === 'a'
-    ? `<div class="kg">${items.map(([k, l, n, d]) => `<div class="kc"><div class="ic">${ICONS[k]}</div><div class="n">${n}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>`
-    : `<div class="rg">${items.map(([k, l, n, d]) => `<div class="rc"><div class="ic">${ICONS[k]}</div><div class="tx"><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div><div class="n">${n}</div></div>`).join('')}</div>`;
-  return shell(host, who, 'لوحة التحكم', inner, HOME_CSS);
+
+  const pub = articles.filter((a) => a.isPublished !== false && a.status !== 'مسودة');
+  const drafts = articles.length - pub.length;
+  const visCourses = courses.filter((c) => !(c.isHidden === true || c.hidden === true || c.isPublished === false));
+  const examsWithFile = edu.exams.filter((e) => e.file);
+  const ready = pub.length + visCourses.length + examsWithFile.length;
+  const total = articles.length + courses.length + edu.exams.length;
+  const pct = total ? Math.round((ready / total) * 100) : 0;
+
+  const span = [7, 30, 90].indexOf(Number(days)) >= 0 ? Number(days) : 30;
+  const now = Date.now();
+  const buckets = new Array(span).fill(0);
+  const stamps = articles.map((a) => Date.parse(a.createdAt || a.updatedAt)).filter(Boolean);
+  stamps.forEach((t) => {
+    const idx = span - 1 - Math.floor((now - t) / 86400000);
+    if (idx >= 0 && idx < span) buckets[idx] += 1;
+  });
+  const inSpan = buckets.reduce((a, b) => a + b, 0);
+
+  const stat = (ic, color, bg, n, l, s) => `<div class="st"><div class="ic" style="background:${bg};color:${color}">${ic}</div>
+    <div class="n">${n}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`;
+
+  const statCards = [
+    stat(SI.exam, '#16A34A', '#E9F9EE', edu.exams.length, 'الاختبارات', `${edu.exams.length * 2} ملف · 7 صفوف`),
+    stat(SI.game, '#EA580C', '#FFF1E7', play.games.length, 'الألعاب', 'مكتبة الألعاب التفاعلية'),
+    stat(SI.tool, '#7C3AED', '#F2EBFE', play.tools.length, 'الأدوات', 'أدوات جاهزة داخل المتصفح'),
+    stat(SI.course, '#0D9488', '#E7F8F5', courses.length, 'الكورسات', `${visCourses.length} ظاهر · ${courses.length - visCourses.length} مخفي`),
+    stat(SI.doc, '#0284C7', '#EAF6FE', articles.length, 'المقالات', `${pub.length} منشور · ${drafts} مسودة`),
+  ].join('');
+
+  const feed = articles.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 4).map((a) => {
+    const live = a.isPublished !== false && a.status !== 'مسودة';
+    return `<div class="it"><div class="ic">${SI.doc}</div><div><b>${esc(a.title || '(بدون عنوان)')}</b>
+    <small>${live ? 'منشور' : 'مسودة'} · ${esc(relTime(a.updatedAt || a.createdAt))}</small></div></div>`;
+  }).join('');
+
+  const rows = [
+    ['المقالات', articles.length, articles.length],
+    ['الكورسات', courses.length, courses.length],
+    ['الألعاب', play.games.length, play.games.length],
+    ['الأدوات', play.tools.length, play.tools.length],
+    ['الاختبارات', edu.exams.length, edu.exams.length],
+  ].map(([l, n, mx]) => {
+    const w = mx ? Math.round((n / mx) * 100) : 0;
+    return `<tr><td>${esc(l)}</td><td style="width:34%"><div class="bar"><i style="width:${w}%"></i></div></td>
+    <td style="width:34px;text-align:center">${n}</td><td style="width:64px"><span class="chip g">نشط</span></td></tr>`;
+  }).join('');
+
+  const pb = (l, v) => `<div class="pb"><div class="rw"><span>${esc(l)}</span><span>${v}%</span></div><div class="tr"><div class="fl" style="width:${v}%"></div></div></div>`;
+
+  const nav = [['الرئيسية', SI.home, true], ['المقالات', SI.doc], ['الكورسات', SI.course], ['الألعاب', SI.game], ['الأدوات', SI.tool], ['الاختبارات', SI.exam], ['التعليم', SI.edu], ['المستخدمون', SI.users], ['الإعدادات', SI.gear]]
+    .map(([l, ic, on]) => (on ? `<span class="it on">${ic}${esc(l)}</span>` : `<span class="it">${ic}${esc(l)}</span>`)).join('');
+
+  const body = `<div class="wrap">
+  <div class="scrim" onclick="document.body.classList.remove('nav')"></div>
+  <aside class="sb">
+    <div class="brand"><img src="/t/assets/images/logo.webp" alt="" onerror="this.style.display='none'"><b>Code&amp;AI</b></div>
+    ${nav}
+  </aside>
+  <div>
+    <div class="tb">
+      <button class="burger" onclick="document.body.classList.toggle('nav')" aria-label="القائمة">☰</button>
+      <div class="who2">
+        <span class="av">EA</span>
+        <span class="nm"><b>Eslam Atef</b><small>مدير النظام</small></span>
+        <span class="ib2">${SI.bell}${notifs.length ? `<span class="bdg">${notifs.length}</span>` : ''}</span>
+        <span class="ib2">${SI.gear}</span>
+        <span class="ib2">${SI.expand}</span>
+      </div>
+      <div class="srch">${SI.search}<input placeholder="ابحث في المنصة..."></div>
+    </div>
+    <div class="mn">
+      <div class="banner">
+        <span class="deco">🤖</span>
+        <div style="position:relative;z-index:1"><h1>مرحبًا بك في Code&amp;AI 👋</h1>
+          <p>لوحة التحكم الخاصة بإدارة جميع محتويات المنصة ومتابعة الأداء.</p></div>
+        <div class="acts"><span class="selp">آخر ${span} يومًا</span><button class="btnp" type="button">+ إضافة محتوى</button></div>
+      </div>
+      <div class="sts">${statCards}</div>
+      <div class="grid2">
+        <div class="cd"><h2>${SI.chart} نشاط المنصة</h2>
+          <div class="tabs"><a class="${span === 7 ? 'on' : ''}" href="/admin?days=7">7 أيام</a><a class="${span === 30 ? 'on' : ''}" href="/admin?days=30">30 يومًا</a><a class="${span === 90 ? 'on' : ''}" href="/admin?days=90">90 يومًا</a></div>
+          ${lineChart(span, buckets)}
+          <div class="note">الرسم من تواريخ نشر المقالات الحقيقية: ${inSpan} مقال خلال آخر ${span} يومًا (إجمالي ${articles.length}).</div></div>
+        <div class="cd"><h2>${SI.chart} أداء المنصة</h2>
+          <div class="don">${donut(pct)}<div style="flex:1;min-width:150px">
+            ${pb('المحتوى المنشور', articles.length ? Math.round((pub.length / articles.length) * 100) : 0)}
+            ${pb('الكورسات الظاهرة', courses.length ? Math.round((visCourses.length / courses.length) * 100) : 0)}
+            ${pb('الاختبارات الجاهزة', edu.exams.length ? Math.round((examsWithFile.length / edu.exams.length) * 100) : 0)}
+          </div></div>
+          <div class="note">المعادلة: (مقالات منشورة ${pub.length} + كورسات ظاهرة ${visCourses.length} + اختبارات لها ملف ${examsWithFile.length}) ÷ (${articles.length} + ${courses.length} + ${edu.exams.length}) = ${pct}%.</div></div>
+      </div>
+      <div class="grid3">
+        <div class="cd"><h2>${SI.bolt} المهام السريعة</h2>
+          <div class="qa"><a class="q1" href="#">+ إضافة مقال</a><a class="q2" href="#">+ إضافة كورس</a><a class="q3" href="#">إدارة المستخدمين</a></div></div>
+        <div class="cd"><h2>${SI.act} آخر النشاطات</h2><div class="feed">${feed || '<div class="note">مفيش نشاط مسجّل.</div>'}</div></div>
+        <div class="cd"><h2>${SI.grid} الأقسام والمحتوى</h2>
+          <table class="tbl"><thead><tr><th>القسم</th><th>النسبة</th><th>العدد</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </div>
+    </div>
+  </div></div>`;
+  return adminDoc({ title: 'لوحة التحكم', email: '', css: PANEL_CSS, body: body });
 }
 
 async function readJson(req) {
@@ -406,6 +592,8 @@ module.exports = async function handler(req, res) {
   if (!who) return res.end(signInPage(host));
   const seg = String(path || '').split('/').filter(Boolean)[1] || '';
   if (seg) { res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end('<h1>404</h1>'); }
-  const html = await homePage(host, who, process.env.ADMIN_CARDS_VARIANT || 'a');
+  const q = String(req.url || '').split('?')[1] || '';
+  const days = (q.match(/days=(\d+)/) || [])[1] || '30';
+  const html = await homePage(host, who, 'a', days);
   res.end(html);
 };
