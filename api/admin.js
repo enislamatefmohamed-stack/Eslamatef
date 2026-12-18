@@ -460,6 +460,10 @@ body{background:#F4F7FB}
 .ucd .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ucd .kv span{background:#F4F7FB;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;color:#475569}
 .ub{display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;background:#fff;color:#0369A1;border-radius:9px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.grd{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.grd{grid-template-columns:repeat(3,1fr)}}
+.gcard{background:#fff;border:1px solid #EFF3F8;border-radius:14px;padding:18px 14px;text-align:center;font-size:14px;font-weight:900;color:#0F172A}
+a.st{text-decoration:none;color:inherit}
 .stn{align-items:flex-start}
 .stn .l{margin-top:10px;font-size:13px;color:#0F172A}
 .vt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
@@ -582,8 +586,7 @@ function shell(active, inner) {
     ['الكورسات', SI.course, ''],
     ['الألعاب', SI.game, ''],
     ['الأدوات', SI.tool, ''],
-    ['الاختبارات', SI.exam, ''],
-    ['التعليم', SI.edu, ''],
+    ['تعليم', SI.edu, '/admin/education'],
     ['المستخدمون', SI.users, '/admin/users'],
     ['الإعدادات', SI.gear, ''],
   ];
@@ -770,6 +773,24 @@ document.addEventListener('click',function(e){
 `;
 const USERS_SDK = SDK + `<script>${USERS_JS}</script>`;
 
+function eduGrades() {
+  try {
+    const fs = require('fs'), pathMod = require('path');
+    const ex = JSON.parse(fs.readFileSync(pathMod.join(process.cwd(), 'server', 'data', 'exams.json'), 'utf8'));
+    return ex.grades || [];
+  } catch (e) { return []; }
+}
+
+// تعليم: the grades, and nothing else on the page.
+function educationPage(host, who) {
+  const grades = eduGrades();
+  const inner = `<div class="cd">
+    <h2>${SI.edu} تعليم</h2>
+    <div class="grd">${grades.map((g) => `<div class="gcard">${esc(g.name)}</div>`).join('') || '<div class="note">مفيش صفوف مسجّلة.</div>'}</div>
+  </div>`;
+  return adminDoc({ title: 'تعليم · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('تعليم', inner) });
+}
+
 function usersPage(host, who) {
   const inner = `<div class="cd">
     <h2>${SI.users} المستخدمون المسجلون</h2>
@@ -815,11 +836,13 @@ async function homePage(host, who, variant, days, vrange) {
   const inSpan = buckets.reduce((a, b) => a + b, 0);
 
   // Names only: he asked for the six cards to carry no numbers at all.
-  const stat = (ic, color, bg, l) => `<div class="st stn"><div class="ic" style="background:${bg};color:${color}">${ic}</div>
-    <div class="l">${esc(l)}</div></div>`;
+  const stat = (ic, color, bg, l, href) => {
+    const inner = `<div class="ic" style="background:${bg};color:${color}">${ic}</div><div class="l">${esc(l)}</div>`;
+    return href ? `<a class="st stn" href="${href}">${inner}</a>` : `<div class="st stn">${inner}</div>`;
+  };
 
   const statCards = [
-    stat(SI.exam, '#16A34A', '#E9F9EE', 'الاختبارات'),
+    stat(SI.edu, '#16A34A', '#E9F9EE', 'تعليم', '/admin/education'),
     stat(SI.game, '#EA580C', '#FFF1E7', 'الألعاب'),
     stat(SI.tool, '#7C3AED', '#F2EBFE', 'الأدوات'),
     stat(SI.users, '#B45309', '#FEF3C7', 'المستخدمون'),
@@ -1088,6 +1111,7 @@ module.exports = async function handler(req, res) {
   if (!who) return res.end(signInPage(host));
   const seg = String(path || '').split('/').filter(Boolean)[1] || '';
   if (seg === 'users') return res.end(usersPage(host, who));
+  if (seg === 'education') return res.end(educationPage(host, who));
   if (seg) { res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end('<h1>404</h1>'); }
   const q = String(req.url || '').split('?')[1] || '';
   const days = (q.match(/days=(\d+)/) || [])[1] || '30';
