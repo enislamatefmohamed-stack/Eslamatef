@@ -227,10 +227,11 @@
           flush();
           countVisit(state.user);
         }, function () {
+          // Auth failed to answer: do not count this page load at all, so a broken session is
+          // never recorded as a guest visit.
           state.ready = true;
           render(state.user);
           flush();
-          countVisit(null);
         });
       };
       if (p && p.then) p.then(watch, watch); else watch();
