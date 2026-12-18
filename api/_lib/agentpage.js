@@ -1,7 +1,7 @@
-// api/_lib/agentpage.js  —  the page one agent (كريم) signs in to and writes his own cards on.
-// Everything it shows comes from the agent's own document `agentCards/{slug}` in Firestore, read
-// with the agent's own ID token, so the Firestore rules decide what he may see and write.
-// Nothing here invents a number: an empty card says «لسه مفيش تحديث».
+// api/_lib/agentpage.js  —  the page one agent signs in to and writes his own cards on.
+// Two modes on the same URL: the agent who owns the card gets the editors, and an admin (or anyone
+// else allowed to look) gets the same three cards read-only. What may be read or written is decided
+// by the Firestore rules on agentCards/{slug}, not by this file.
 module.exports = function build(deps) {
   const adminDoc = deps.adminDoc, esc = deps.esc;
 
@@ -13,12 +13,15 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .top b{display:block;font-size:15.5px;font-weight:900}
 .top small{display:block;font-size:12px;color:#64748B;font-weight:700;margin-top:1px}
 .top .lo{margin-inline-start:auto;font-size:12px;font-weight:800;color:#0F172A;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:10px;padding:7px 11px;text-decoration:none}
+.ro{margin-top:10px;font-size:12px;font-weight:800;color:#475569;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:11px;padding:8px 11px;text-align:center}
 .lg{background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:16px 14px;margin-top:12px;max-width:420px}
 .lg h2{font-size:16px;font-weight:900;margin:0 0 12px}
 .lg label{display:block;font-size:12.5px;font-weight:800;color:#475569;margin-bottom:10px}
 .lg input{width:100%;margin-top:5px;border:1px solid #DCE6F1;border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14px;background:#FBFDFF}
 .lg button{width:100%;border:0;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;font-weight:900;color:#fff;background:#0284C7}
 .err{color:#DC2626;font-size:12.5px;font-weight:800;margin-top:10px;min-height:16px}
+.deny{background:#fff;border:1px solid #FECACA;border-radius:16px;padding:16px 14px;margin-top:12px;font-size:13px;font-weight:800;color:#B91C1C;text-align:center}
+.note{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 11px;margin-bottom:10px}
 .cd{background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:0;margin-top:12px;overflow:hidden}
 .cdh{display:flex;align-items:center;gap:9px;padding:13px 14px;border-bottom:1px solid #F1F5F9}
 .cdh .dot{width:9px;height:9px;border-radius:50%;background:#0284C7;flex:none}
@@ -46,13 +49,15 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .msg{font-size:12px;font-weight:800;margin-top:9px;min-height:15px;color:#059669}
 .msg.bad{color:#DC2626}
 .empty{font-size:12.5px;font-weight:800;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:14px;text-align:center;margin-bottom:10px}
-.adm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #BFDBFE;border-radius:16px;padding:12px 14px;margin-top:12px}
-.adm b{font-size:13px;font-weight:900;color:#0F172A;display:block}
-.adm span{font-size:12px;font-weight:700;color:#64748B}
-.adm button{margin-inline-start:auto;border:0;border-radius:11px;padding:9px 13px;font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;background:#0284C7}
-.deny{background:#fff;border:1px solid #FECACA;border-radius:16px;padding:16px 14px;margin-top:12px;font-size:13px;font-weight:800;color:#B91C1C;text-align:center}
-.note{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 11px;margin-bottom:10px}
 .warn{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:9px 11px;margin:12px 0 0}
+/* read-only rendering */
+.vrow{border:1px solid #EDF2F8;border-radius:13px;padding:11px;margin-bottom:9px;background:#FCFDFF}
+.vrow .vt{font-size:13px;font-weight:900;color:#0F172A;margin-bottom:7px}
+.vk{display:grid;grid-template-columns:1fr;gap:6px}
+.vp{display:flex;align-items:baseline;gap:6px;font-size:12px}
+.vp span{color:#64748B;font-weight:800;flex:none}
+.vp b{color:#0F172A;font-weight:800;word-break:break-word}
+.vnote{font-size:12px;font-weight:800;color:#334155;background:#F8FAFC;border-radius:10px;padding:9px 11px;margin-top:6px}
 </style>`;
 
   const BODY = `<div class="aw">
@@ -62,17 +67,20 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
 
-  <div class="adm" id="adm" style="display:none">
-    <div><b>أنت داخل كأدمن</b><span>تقدر تفتح كارت __NAME__ وتعدله من هنا.</span></div>
-    <button id="admGo">فتح بجلسة الأدمن</button>
-    <div class="err" id="admErr"></div>
-  </div>
+  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
 
   <div class="deny" id="deny" style="display:none"></div>
 
-  <div class="lg" id="login">
+  <div class="lg" id="look" style="display:none">
+    <h2>عرض كارت __NAME__</h2>
+    <div class="note">الشاشة دي للعرض بس. الكتابة على __NAME__ نفسه من حسابه.</div>
+    <button id="lookGo">عرض الكارت</button>
+    <div class="err" id="lookErr"></div>
+  </div>
+
+  <div class="lg" id="login" style="display:none">
     <h2>دخول __NAME__</h2>
-    <div class="note" id="lgNote" style="display:none">الحساب لسه مش متعمل. الأدمن بس اللي يقدر يفتح الكارت دلوقتي.</div>
+    <div class="note" id="lgNote" style="display:none">الحساب لسه مش متعمل.</div>
     <label>الإيميل<input id="em" type="email" autocomplete="username" dir="ltr"></label>
     <label>كلمة السر<input id="pw" type="password" autocomplete="current-password" dir="ltr"></label>
     <button id="go">دخول</button>
@@ -84,54 +92,45 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
     <section class="cd">
       <div class="cdh"><span class="dot"></span><h2>كارت الحالة · يوتيوب</h2><span class="stamp none" id="stA">لسه مفيش تحديث</span></div>
-      <div class="cdb">
-        <div class="todayline" id="todayA" style="display:none"></div>
-        <label class="ck"><input type="checkbox" id="nochange"> تم الدخول النهاردة ومفيش أي تعديلات</label>
-        <div class="sub">الكورسات المرفوعة</div>
-        <div id="rowsA"></div>
-        <button class="add" id="addA">+ إضافة كورس</button>
-        <button class="sv" id="svA">حفظ كارت الحالة</button>
-        <div class="msg" id="msgA"></div>
-      </div>
+      <div class="cdb" id="bdA"></div>
     </section>
 
     <section class="cd">
       <div class="cdh"><span class="dot" style="background:#DB2777"></span><h2>كارت الريلز</h2><span class="stamp none" id="stB">لسه مفيش تحديث</span></div>
-      <div class="cdb">
-        <div class="f2">
-          <label class="f">عدد الريلز المرفوعة<input id="bcount" inputmode="numeric"></label>
-          <label class="f">متجدول لغاية<input id="buntil" type="date"></label>
-        </div>
-        <div class="sub">الريلز المتجدولة</div>
-        <div id="rowsB"></div>
-        <button class="add" id="addB">+ إضافة ريلز متجدول</button>
-        <label class="f">مشاكل<textarea id="bprob"></textarea></label>
-        <button class="sv" id="svB">حفظ كارت الريلز</button>
-        <div class="msg" id="msgB"></div>
-      </div>
+      <div class="cdb" id="bdB"></div>
     </section>
 
     <section class="cd">
       <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>كارت المناسبات</h2><span class="stamp none" id="stC">لسه مفيش تحديث</span></div>
-      <div class="cdb">
-        <div class="sub">المناسبات المتجدولة</div>
-        <div id="rowsC"></div>
-        <button class="add" id="addC">+ إضافة مناسبة</button>
-        <div class="f2">
-          <label class="f">الناقص<textarea id="cmiss"></textarea></label>
-          <label class="f">المحتاجه<textarea id="cneed"></textarea></label>
-        </div>
-        <button class="sv" id="svC">حفظ كارت المناسبات</button>
-        <div class="msg" id="msgC"></div>
-      </div>
+      <div class="cdb" id="bdC"></div>
     </section>
   </div>
 </div>`;
 
+  // The editors, kept in their own template so the read-only view never renders them at all.
+  const EDIT = {
+    A: '<div class="todayline" id="todayA" style="display:none"></div>'
+      + '<label class="ck"><input type="checkbox" id="nochange"> تم الدخول النهاردة ومفيش أي تعديلات</label>'
+      + '<div class="sub">الكورسات المرفوعة</div><div id="rowsA"></div>'
+      + '<button class="add" id="addA">+ إضافة كورس</button><button class="sv" id="svA">حفظ كارت الحالة</button><div class="msg" id="msgA"></div>',
+    B: '<div class="f2"><label class="f">عدد الريلز المرفوعة<input id="bcount" inputmode="numeric"></label>'
+      + '<label class="f">متجدول لغاية<input id="buntil" type="date"></label></div>'
+      + '<div class="sub">الريلز المتجدولة</div><div id="rowsB"></div>'
+      + '<button class="add" id="addB">+ إضافة ريلز متجدول</button>'
+      + '<label class="f">مشاكل<textarea id="bprob"></textarea></label>'
+      + '<button class="sv" id="svB">حفظ كارت الريلز</button><div class="msg" id="msgB"></div>',
+    C: '<div class="sub">المناسبات المتجدولة</div><div id="rowsC"></div>'
+      + '<button class="add" id="addC">+ إضافة مناسبة</button>'
+      + '<div class="f2"><label class="f">الناقص<textarea id="cmiss"></textarea></label>'
+      + '<label class="f">المحتاجه<textarea id="cneed"></textarea></label></div>'
+      + '<button class="sv" id="svC">حفظ كارت المناسبات</button><div class="msg" id="msgC"></div>',
+  };
+
   const JS = `<script>
 var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__', OWNER_UID='__OWNERUID__', ADMIN_COOKIE=__ADMIN__;
+var EDIT_HTML={A:${JSON.stringify(EDIT.A)},B:${JSON.stringify(EDIT.B)},C:${JSON.stringify(EDIT.C)}};
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
-var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, READERR='';
+var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, READERR='', MODE='';
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function el(id){return document.getElementById(id);}
 function two(n){return (n<10?'0':'')+n;}
@@ -145,8 +144,7 @@ function login(){
   el('lerr').textContent=''; el('go').disabled=true;
   auth.signInWithEmailAndPassword(em,pw).then(function(){el('go').disabled=false;}).catch(function(e){
     el('go').disabled=false;
-    var c=(e&&e.code)||'';
-    var m='تعذر الدخول.';
+    var c=(e&&e.code)||''; var m='تعذر الدخول.';
     if(c==='auth/invalid-email')m='الإيميل مش مظبوط.';
     else if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/invalid-login-credentials')m='كلمة السر غلط.';
     else if(c==='auth/user-not-found')m='مفيش حساب بالإيميل ده.';
@@ -158,28 +156,22 @@ function login(){
   });
 }
 
+/* ---------- editors (owner only) ---------- */
 function courseRow(c){
   c=c||{};
   var d=document.createElement('div'); d.className='row';
   d.innerHTML='<div class="rh"><b>كورس</b><button class="del" type="button">حذف</button></div>'
    +'<label class="f">اسم الكورس<input data-k="title" value="'+esc2(c.title)+'"></label>'
    +'<label class="f">لينك قائمة التشغيل<input data-k="playlist" dir="ltr" value="'+esc2(c.playlist)+'"></label>'
-   +'<div class="f2">'
-   +'<label class="f">عدد المحاضرات<input data-k="lectures" inputmode="numeric" value="'+esc2(c.lectures)+'"></label>'
-   +'<label class="f">مواعيد النشر<input data-k="publish" value="'+esc2(c.publish)+'"></label>'
-   +'</div>'
-   +'<div class="f2">'
-   +'<label class="f">يبدأ<input data-k="start" type="date" value="'+esc2(c.start)+'"></label>'
-   +'<label class="f">يخلّص<input data-k="end" type="date" value="'+esc2(c.end)+'"></label>'
-   +'</div>'
+   +'<div class="f2"><label class="f">عدد المحاضرات<input data-k="lectures" inputmode="numeric" value="'+esc2(c.lectures)+'"></label>'
+   +'<label class="f">مواعيد النشر<input data-k="publish" value="'+esc2(c.publish)+'"></label></div>'
+   +'<div class="f2"><label class="f">يبدأ<input data-k="start" type="date" value="'+esc2(c.start)+'"></label>'
+   +'<label class="f">يخلّص<input data-k="end" type="date" value="'+esc2(c.end)+'"></label></div>'
    +'<label class="ck"><input type="checkbox" data-k="uploading"'+(c.uploading?' checked':'')+'> بيرفع حاليًا</label>'
-   +'<div class="f2">'
-   +'<label class="f">الناقص<textarea data-k="missing">'+esc2(c.missing)+'</textarea></label>'
-   +'<label class="f">الزايد<textarea data-k="extra">'+esc2(c.extra)+'</textarea></label>'
-   +'</div>'
-   +'<div class="pbwrap"></div>';
-  var del=d.querySelector('.del'); del.onclick=function(){d.remove();syncPlay();};
-  d.querySelector('[data-k=playlist]').addEventListener('input',function(){syncPlay();});
+   +'<div class="f2"><label class="f">الناقص<textarea data-k="missing">'+esc2(c.missing)+'</textarea></label>'
+   +'<label class="f">الزايد<textarea data-k="extra">'+esc2(c.extra)+'</textarea></label></div><div class="pbwrap"></div>';
+  d.querySelector('.del').onclick=function(){d.remove();syncPlay();};
+  d.querySelector('[data-k=playlist]').addEventListener('input',syncPlay);
   function syncPlay(){var w=d.querySelector('.pbwrap');var u=(d.querySelector('[data-k=playlist]').value||'').trim();
     w.innerHTML=u?'<a class="pb" target="_blank" rel="noopener" href="'+esc2(u)+'">فتح قائمة التشغيل ↗</a>':'<span class="pb off">قائمة التشغيل لسه</span>';}
   syncPlay();
@@ -201,49 +193,70 @@ function readCourses(){var out=[];el('rowsA').querySelectorAll('.row').forEach(f
   var o={};r.querySelectorAll('[data-k]').forEach(function(i){o[i.getAttribute('data-k')]=i.type==='checkbox'?i.checked:i.value.trim();});
   if(o.title||o.playlist||o.lectures)out.push(o);});return out;}
 
-function paint(){
+function paintEdit(){
   var s=(DATA&&DATA.status)||{}, b=(DATA&&DATA.reels)||{}, c=(DATA&&DATA.events)||{}, st=(DATA&&DATA.stamps)||{};
+  el('bdA').innerHTML=EDIT_HTML.A; el('bdB').innerHTML=EDIT_HTML.B; el('bdC').innerHTML=EDIT_HTML.C;
   stamp('stA',st.status); stamp('stB',st.reels); stamp('stC',st.events);
   var tA=el('todayA');
   if(s.noteAt){tA.style.display='block';tA.textContent='تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.';}else{tA.style.display='none';}
   el('nochange').checked=!!s.nochange;
-  el('rowsA').innerHTML=''; (s.courses||[]).forEach(function(x){el('rowsA').appendChild(courseRow(x));});
+  (s.courses||[]).forEach(function(x){el('rowsA').appendChild(courseRow(x));});
   if(!(s.courses||[]).length){el('rowsA').innerHTML='<div class="empty">لسه مفيش كورسات متسجلة</div>';}
   el('bcount').value=b.count||''; el('buntil').value=b.until||''; el('bprob').value=b.problems||'';
-  el('rowsB').innerHTML=''; (b.scheduled||[]).forEach(function(x){el('rowsB').appendChild(pairRow(x,'ريلز'));});
+  (b.scheduled||[]).forEach(function(x){el('rowsB').appendChild(pairRow(x,'ريلز'));});
   if(!(b.scheduled||[]).length){el('rowsB').innerHTML='<div class="empty">لسه مفيش ريلز متجدول</div>';}
   el('cmiss').value=c.missing||''; el('cneed').value=c.needed||'';
-  el('rowsC').innerHTML=''; (c.scheduled||[]).forEach(function(x){el('rowsC').appendChild(pairRow(x,'مناسبة'));});
+  (c.scheduled||[]).forEach(function(x){el('rowsC').appendChild(pairRow(x,'مناسبة'));});
   if(!(c.scheduled||[]).length){el('rowsC').innerHTML='<div class="empty">لسه مفيش مناسبات متجدولة</div>';}
+  el('addA').onclick=function(){var e0=el('rowsA').querySelector('.empty'); if(e0)e0.remove(); el('rowsA').appendChild(courseRow({}));};
+  el('addB').onclick=function(){var e0=el('rowsB').querySelector('.empty'); if(e0)e0.remove(); el('rowsB').appendChild(pairRow({},'ريلز'));};
+  el('addC').onclick=function(){var e0=el('rowsC').querySelector('.empty'); if(e0)e0.remove(); el('rowsC').appendChild(pairRow({},'مناسبة'));};
+  el('svA').onclick=function(){var now=new Date();
+    save('status',{status:{courses:readCourses(),nochange:el('nochange').checked,noteAt:el('nochange').checked?firebase.firestore.Timestamp.fromDate(now):null}},'msgA');};
+  el('svB').onclick=function(){save('reels',{reels:{count:el('bcount').value.trim(),until:el('buntil').value,scheduled:readPairs(el('rowsB')),problems:el('bprob').value.trim()}},'msgB');};
+  el('svC').onclick=function(){save('events',{events:{scheduled:readPairs(el('rowsC')),missing:el('cmiss').value.trim(),needed:el('cneed').value.trim()}},'msgC');};
 }
 
-function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})}).then(function(r){return r.json();}).catch(function(){return {admin:false};});}
-// Who may open this card: its own agent account, or an admin.
-function gate(u){
-  var owner=(DATA&&DATA.ownerUid)?DATA.ownerUid:(OWNER_UID||'');
-  if(owner&&owner===u.uid)return Promise.resolve(true);
-  if(OWNER_EMAIL&&u.email&&u.email.toLowerCase()===OWNER_EMAIL.toLowerCase())return Promise.resolve(true);
-  if(!owner&&!OWNER_EMAIL)return Promise.resolve(true);
-  return u.getIdToken().then(whoami).then(function(j){return !!(j&&j.admin);});
-}
-function load(){
-  el('login').style.display='none'; el('deny').style.display='none';
-  return db.collection('agentCards').doc(SLUG).get().then(function(d){
-    READERR=''; DATA=d.exists?d.data():null;
-  }).catch(function(e){ READERR=(e&&e.code)||'error'; DATA=null; })
-  .then(function(){ return gate(ME); })
-  .then(function(ok){
-    if(!ok){
-      el('panel').style.display='none'; el('adm').style.display='none';
-      el('deny').style.display='block';
-      el('deny').textContent='الحساب ده ('+(ME.email||'')+') مش لكارت '+NAME+' ومش إدارة.';
-      return;
-    }
-    el('deny').style.display='none'; el('adm').style.display='none'; el('panel').style.display='block';
-    el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ بيانات الكارت من فايربيز دلوقتي ('+esc2(READERR)+'). اللي تحت ممكن يكون قديم.</div>':'';
-    paint();
+/* ---------- read-only rendering (admin looking at an agent's card) ---------- */
+function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b></div>':'';}
+function paintView(){
+  var s=(DATA&&DATA.status)||{}, b=(DATA&&DATA.reels)||{}, c=(DATA&&DATA.events)||{}, st=(DATA&&DATA.stamps)||{};
+  stamp('stA',st.status); stamp('stB',st.reels); stamp('stC',st.events);
+  el('roline').style.display='block';
+  var A='';
+  if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
+  var cs=s.courses||[];
+  if(!cs.length){A+='<div class="empty">لسه مفيش كورسات متسجلة</div>';}
+  cs.forEach(function(x){
+    var u=(x.playlist||'').trim();
+    A+='<div class="vrow"><div class="vt">'+esc2(x.title||'كورس')+'</div>'
+      +'<div class="vk">'
+      +vp('عدد المحاضرات',x.lectures)+vp('مواعيد النشر',x.publish)+vp('يبدأ',x.start)+vp('يخلّص',x.end)
+      +(x.uploading?'<div class="vp"><span>الحالة:</span><b>بيرفع حاليًا</b></div>':'')
+      +vp('الناقص',x.missing)+vp('الزايد',x.extra)
+      +'</div>'
+      +(u?'<div style="margin-top:9px"><a class="pb" target="_blank" rel="noopener" href="'+esc2(u)+'">فتح قائمة التشغيل ↗</a></div>':'')
+      +'</div>';
   });
+  el('bdA').innerHTML=A;
+
+  var B='<div class="vk">'+vp('عدد الريلز المرفوعة',b.count)+vp('متجدول لغاية',b.until)+'</div>';
+  var bs=b.scheduled||[];
+  if(!bs.length){B+='<div class="empty" style="margin-top:10px">لسه مفيش ريلز متجدول</div>';}
+  bs.forEach(function(x){B+='<div class="vrow" style="margin-top:9px"><div class="vt">'+esc2(x.name||'ريلز')+'</div><div class="vk">'+vp('موعد النشر',x.at)+'</div></div>';});
+  if(b.problems){B+='<div class="vnote">مشاكل: '+esc2(b.problems)+'</div>';}
+  el('bdB').innerHTML=B;
+
+  var C='';
+  var es=c.scheduled||[];
+  if(!es.length){C+='<div class="empty">لسه مفيش مناسبات متجدولة</div>';}
+  es.forEach(function(x){C+='<div class="vrow"><div class="vt">'+esc2(x.name||'مناسبة')+'</div><div class="vk">'+vp('موعد النشر',x.at)+'</div></div>';});
+  if(c.missing){C+='<div class="vnote">الناقص: '+esc2(c.missing)+'</div>';}
+  if(c.needed){C+='<div class="vnote">المحتاجه: '+esc2(c.needed)+'</div>';}
+  el('bdC').innerHTML=C;
 }
+
+function paint(){ if(MODE==='edit'){paintEdit();} else {paintView();} }
 
 function save(kind,payload,msgId){
   payload.ownerUid=(DATA&&DATA.ownerUid)||OWNER_UID||''; payload.slug=SLUG; payload.name=NAME;
@@ -252,37 +265,56 @@ function save(kind,payload,msgId){
   var m=el(msgId); m.className='msg'; m.textContent='بنحفظ…';
   db.collection('agentCards').doc(SLUG).set(payload,{merge:true}).then(function(){
     m.textContent='اتحفظ ✓'; return load();
-  }).catch(function(e){
-    m.className='msg bad'; m.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');
+  }).catch(function(e){ m.className='msg bad'; m.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ'); });
+}
+
+function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})}).then(function(r){return r.json();}).catch(function(){return {admin:false};});}
+// edit only for the agent who owns this card; an admin gets the same cards read-only.
+function gate(u){
+  var owner=(DATA&&DATA.ownerUid)?DATA.ownerUid:(OWNER_UID||'');
+  if(owner&&owner===u.uid)return Promise.resolve('edit');
+  if(OWNER_EMAIL&&u.email&&u.email.toLowerCase()===OWNER_EMAIL.toLowerCase())return Promise.resolve('edit');
+  return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'view':'';});
+}
+function load(){
+  el('login').style.display='none'; el('look').style.display='none'; el('deny').style.display='none';
+  return db.collection('agentCards').doc(SLUG).get().then(function(d){
+    READERR=''; DATA=d.exists?d.data():null;
+  }).catch(function(e){ READERR=(e&&e.code)||'error'; DATA=null; })
+  .then(function(){ return gate(ME); })
+  .then(function(mode){
+    MODE=mode||'';
+    if(!MODE){
+      el('panel').style.display='none'; el('roline').style.display='none';
+      el('deny').style.display='block';
+      el('deny').textContent='الحساب ده ('+(ME.email||'')+') مش لكارت '+NAME+' ومش إدارة.';
+      return;
+    }
+    el('deny').style.display='none'; el('panel').style.display='block';
+    el('roline').style.display=MODE==='view'?'block':'none';
+    el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ بيانات الكارت من فايربيز دلوقتي ('+esc2(READERR)+'). اللي تحت ممكن يكون قديم.</div>':'';
+    paint();
   });
 }
 
 el('go').onclick=login;
 el('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
-el('addA').onclick=function(){var e0=el('rowsA').querySelector('.empty'); if(e0)e0.remove(); el('rowsA').appendChild(courseRow({}));};
-el('addB').onclick=function(){var e0=el('rowsB').querySelector('.empty'); if(e0)e0.remove(); el('rowsB').appendChild(pairRow({},'ريلز'));};
-el('addC').onclick=function(){var e0=el('rowsC').querySelector('.empty'); if(e0)e0.remove(); el('rowsC').appendChild(pairRow({},'مناسبة'));};
-el('svA').onclick=function(){
-  var now=new Date();
-  save('status',{status:{courses:readCourses(),nochange:el('nochange').checked,noteAt:el('nochange').checked?firebase.firestore.Timestamp.fromDate(now):null}},'msgA');
-};
-el('svB').onclick=function(){save('reels',{reels:{count:el('bcount').value.trim(),until:el('buntil').value,scheduled:readPairs(el('rowsB')),problems:el('bprob').value.trim()}},'msgB');};
-el('svC').onclick=function(){save('events',{events:{scheduled:readPairs(el('rowsC')),missing:el('cmiss').value.trim(),needed:el('cneed').value.trim()}},'msgC');};
-
-el('admGo').onclick=function(){
-  el('admErr').textContent='';
+el('lookGo').onclick=function(){
+  el('lookErr').textContent='';
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){
-    el('admErr').textContent='تعذر الدخول: '+((e&&e.code)||'');
+    el('lookErr').textContent='تعذر الدخول: '+((e&&e.code)||'');
   });
 };
 
 auth.onAuthStateChanged(function(u){
   ME=u;
   if(!u){
-    el('panel').style.display='none'; el('deny').style.display='none'; el('logout').style.display='none';
-    el('adm').style.display=ADMIN_COOKIE?'flex':'none';
-    el('lgNote').style.display=OWNER_EMAIL?'none':'block';
-    el('login').style.display=OWNER_EMAIL?'block':'none';
+    el('panel').style.display='none'; el('deny').style.display='none'; el('roline').style.display='none'; el('logout').style.display='none';
+    var hasAcc=!!OWNER_EMAIL;
+    el('login').style.display=(hasAcc&&!ADMIN_COOKIE)?'block':'none';
+    el('lgNote').style.display=hasAcc?'none':'block';
+    el('look').style.display=ADMIN_COOKIE?'block':'none';
+    if(!hasAcc&&ADMIN_COOKIE){el('login').style.display='none';}
     return;
   }
   el('logout').style.display='inline-block';
