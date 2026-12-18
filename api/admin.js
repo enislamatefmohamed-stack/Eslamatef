@@ -237,7 +237,8 @@ async function boardList(col, fields) {
     });
   } catch (e) { return []; }
 }
-function playData() {
+const FSTORE = require('./_lib/fstore');
+function filePlay() {
   try {
     const fs = require('fs'), pathMod = require('path');
     const src = fs.readFileSync(pathMod.join(process.cwd(), 'server', 'play.js'), 'utf8');
@@ -245,12 +246,69 @@ function playData() {
     return m ? JSON.parse(m[1]) : { games: [], tools: [] };
   } catch (e) { return { games: [], tools: [] }; }
 }
-function eduData() {
+function fileEdu() {
   try {
     const fs = require('fs'), pathMod = require('path');
     const ex = JSON.parse(fs.readFileSync(pathMod.join(process.cwd(), 'server', 'data', 'exams.json'), 'utf8'));
     return { exams: ex.exams || [] };
   } catch (e) { return { exams: [] }; }
+}
+
+// The dashboard counts what the site actually serves: Firestore first, the built-in files second.
+async function playData() {
+  const [g, t] = await Promise.all([FSTORE.list('games'), FSTORE.list('tools')]);
+  if (g.length || t.length) {
+    return {
+      games: g.sort((a, b) => (a.order || 0) - (b.order || 0)),
+      tools: t.sort((a, b) => (a.order || 0) - (b.order || 0)),
+    };
+  }
+  return filePlay();
+}
+async function eduData() {
+  const docs = await FSTORE.list('exams');
+  const parsed = [];
+  for (const d of docs.sort((a, b) => (a.order || 0) - (b.order || 0))) {
+    try { parsed.push(d.json ? JSON.parse(d.json) : d); } catch (e) { /* skip a broken doc */ }
+  }
+  return parsed.length ? { exams: parsed } : fileEdu();
+}
+
+// Copies the built-in games, tools and exams into Firestore (idempotent, admin only).
+async function seedContent(req, res) {
+  const body = await readJson(req);
+  const idToken = body.idToken;
+  if (!idToken) return json(res, 400, { ok: false, error: 'missing token' });
+  let u = null;
+  try {
+    const r = await fetch(AUTH, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) });
+    const j = await r.json();
+    u = (j && j.users && j.users[0]) || null;
+  } catch (e) { u = null; }
+  if (!u) return json(res, 401, { ok: false, error: 'جلسة غير صالحة' });
+  const allow = DEFAULT_ALLOW.concat((process.env.ADMIN_EMAILS || '').split(',')).map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const byEmail = !!u.email && allow.includes(String(u.email).toLowerCase());
+  const role = byEmail ? 'admin' : await roleOf(u.localId, idToken).catch(() => '');
+  if (!byEmail && !ADMIN_ROLES.includes(String(role || '').trim())) return json(res, 403, { ok: false, error: 'الحساب ده مش إدارة' });
+
+  const play = filePlay();
+  const edu = fileEdu();
+  const items = [];
+  (play.games || []).forEach((g, i) => items.push({ col: 'games', id: g.id, data: { id: g.id, name: g.name || '', sub: g.sub || '', cat: g.cat || '', url: g.url || '', isNew: g.isNew === true, order: i } }));
+  (play.tools || []).forEach((t, i) => items.push({ col: 'tools', id: t.id, data: { id: t.id, title: t.title || '', desc: t.desc || '', cat: t.cat || '', color: t.color || '', file: t.file || '', order: i } }));
+  (edu.exams || []).forEach((e, i) => items.push({
+    col: 'exams',
+    id: `${e.grade}-${e.subject}-t${e.term || 1}`,
+    data: { grade: e.grade, subject: e.subject, term: e.term || 1, file: e.file || '', questions: e.questions || 0, minutes: e.minutes || 0, order: i, json: JSON.stringify(e) },
+  }));
+  const out = { ok: true, games: 0, tools: 0, exams: 0 };
+  for (let i = 0; i < items.length; i += 400) {
+    const chunk = items.slice(i, i + 400);
+    const w = await FSTORE.writeAll(chunk, idToken);
+    if (!w.ok) return json(res, w.status, { ok: false, error: 'فايربيز رفض الكتابة (' + w.status + ')', detail: w.body, written: out });
+    chunk.forEach((it) => { out[it.col] += 1; });
+  }
+  return json(res, 200, out);
 }
 
 const ICONS = {
@@ -687,8 +745,8 @@ async function homePage(host, who, variant, days) {
     list('articles', ['title', 'status', 'isPublished', 'updatedAt', 'createdAt'], { live: true }).catch(() => []),
     list('courses', ['title', 'isPublished', 'isHidden', 'hidden', 'lessons'], { live: true }).catch(() => []),
   ]);
-  const play = playData();
-  const edu = eduData();
+  const play = await playData();
+  const edu = await eduData();
 
   const pub = articles.filter((a) => a.isPublished !== false && a.status !== 'مسودة');
   const drafts = articles.length - pub.length;
@@ -868,6 +926,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (path.endsWith('/admin/users/save')) return saveUser(req, res);
+  if (path.endsWith('/admin/seed')) return seedContent(req, res);
 
   const who = session(req);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');

@@ -101,6 +101,28 @@ service cloud.firestore {
       allow delete: if isAdmin() || hasPerm('articles', 'delete');
     }
 
+    // 2b. Games, tools and exams (public read; write by a full admin or a per-section permission)
+    match /games/{gameId} {
+      allow read: if true;
+      allow create: if isAdmin() || hasPerm('games', 'add');
+      allow update: if isAdmin() || hasPerm('games', 'edit');
+      allow delete: if isAdmin() || hasPerm('games', 'delete');
+    }
+
+    match /tools/{toolId} {
+      allow read: if true;
+      allow create: if isAdmin() || hasPerm('tools', 'add');
+      allow update: if isAdmin() || hasPerm('tools', 'edit');
+      allow delete: if isAdmin() || hasPerm('tools', 'delete');
+    }
+
+    match /exams/{examId} {
+      allow read: if true;
+      allow create: if isAdmin() || hasPerm('exams', 'add');
+      allow update: if isAdmin() || hasPerm('exams', 'edit');
+      allow delete: if isAdmin() || hasPerm('exams', 'delete');
+    }
+
     // 3. Public Educational Content (Quizzes, Updates, Recording, Kids Session Custom Code)
     match /interactive_quizzes/{quizId} {
       allow read: if true;

@@ -75,7 +75,19 @@ ul.tips{margin:0;padding-inline-start:18px;color:var(--mut2);font-size:13.5px;li
 
 const GRADES = DATA.grades;
 const SUBJECTS = DATA.subjects;
-const EXAMS = DATA.exams;
+// Exams live in Firestore (one doc per exam, the full object in `json`); the file above is the
+// fallback, so the exams pages keep working if Firestore is unreachable or not seeded yet.
+let EXAMS = DATA.exams;
+const FS = require('../api/_lib/fstore');
+async function refreshExams() {
+  const docs = await FS.list('exams');
+  if (!docs.length) return;
+  const parsed = [];
+  for (const d of docs.sort((a, b) => (a.order || 0) - (b.order || 0))) {
+    try { parsed.push(d.json ? JSON.parse(d.json) : d); } catch (e) { /* skip a broken doc */ }
+  }
+  if (parsed.length) EXAMS = parsed;
+}
 
 // A subject's own colour and two-letter monogram, so a card is recognisable without a photo.
 const SUB_STYLE = {
@@ -192,6 +204,7 @@ module.exports = async function handler(req, res) {
   const q = (k) => String((req.query && req.query[k]) || u.searchParams.get(k) || '').toLowerCase();
   const gradeSlug = q('grade');
   const subjectSlug = q('subject');
+  await refreshExams();
 
   if (!gradeSlug) {
     return send(res, 200, page({
