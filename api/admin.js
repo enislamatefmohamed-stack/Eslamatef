@@ -1735,7 +1735,7 @@ module.exports = async function handler(req, res) {
     })));
     if (slug === 'kareem') return res.end(renderKareem(payload));
     if (slug === 'belal') return res.end(renderBelal(payload));
-    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { editEmail: WORK_EDIT_EMAIL[slug] || '' })));
+    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: WORK_EDIT_EMAIL[slug] || '' })));
     // كارت على اللوحة الحقيقية: بنقراه بالسيرفر وندفنه في الصفحة، عشان الصفحة متحتاجش تسجيل دخول.
     if (cfg.board) {
       let boardData = null;
