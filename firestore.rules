@@ -264,10 +264,15 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email != null &&
         request.auth.token.email.lower() == 'site.articles@agents.codeandai.app';
     }
+    // حساب وكيل الأرشفة والـSEO (ياسين) — كروت ياسين بس.
+    function seoUser() {
+      return isSignedIn() && request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'site.seo@agents.codeandai.app';
+    }
 
     match /agentCards/{slug} {
       allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid
-                    || aserCard(slug) || (slug == 'sara' && saraUser()));
+                    || aserCard(slug) || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()));
       allow create, update: if isSignedIn()
         && request.resource.data.slug == slug
         && (
@@ -278,6 +283,8 @@ service cloud.firestore {
           || (aserCard(slug) && request.resource.data.ownerUid == '')
           // سارة: كارت سارة بس.
           || (slug == 'sara' && saraUser() && request.resource.data.ownerUid == '')
+          // ياسين: كارت ياسين بس.
+          || (slug == 'yassin' && seoUser() && request.resource.data.ownerUid == '')
         );
       allow delete: if isAdmin() || (isSignedIn() && agentSlug() == slug);
     }
@@ -285,21 +292,23 @@ service cloud.firestore {
     // كروت الوكيل عند آسر: يقدر يضيف كارت بأي اسم على أي وكيل من وكلائه الأحد عشر،
     // ويعدّل صفوفه، ويمسح الكروت اللي هو أنشأها بس. مفيش أي وصول لكروت وكلاي آدم.
     match /agentCards/{slug}/cards/{cardId} {
-      allow read: if isSignedIn() && (isAdmin() || aserCard(slug) || (slug == 'sara' && saraUser()));
-      allow create: if (isAdmin() || aserCard(slug) || (slug == 'sara' && saraUser()))
+      allow read: if isSignedIn() && (isAdmin() || aserCard(slug)
+                    || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()));
+      allow create: if (isAdmin() || aserCard(slug) || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()))
         && request.resource.data.slug == slug
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 60
         && request.resource.data.rows is list;
-      allow update: if (isAdmin() || aserCard(slug) || (slug == 'sara' && saraUser()))
+      allow update: if (isAdmin() || aserCard(slug) || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()))
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 60
         && request.resource.data.rows is list;
       allow delete: if isAdmin()
         || (aserCard(slug) && resource.data.createdBy == request.auth.token.email.lower())
-        || (slug == 'sara' && saraUser() && resource.data.createdBy == request.auth.token.email.lower());
+        || (slug == 'sara' && saraUser() && resource.data.createdBy == request.auth.token.email.lower())
+        || (slug == 'yassin' && seoUser() && resource.data.createdBy == request.auth.token.email.lower());
     }
 
     // Deny everything else by default
