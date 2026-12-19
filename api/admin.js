@@ -1056,10 +1056,10 @@ document.addEventListener('submit', function(e){
   var steps = f.querySelector('[name=steps]'), tips = f.querySelector('[name=tips]'), ch = f.querySelector('[name=chapters]');
   if (steps || tips || ch) {
     var art = { title: (f.querySelector('[name=atitle]')||{}).value || '', lead: (f.querySelector('[name=alead]')||{}).value || '' };
-    art.steps = String((steps||{}).value || '').split('\n').map(function(l){ var p = l.split('|'); return p.length > 1 ? [p[0].trim(), p.slice(1).join('|').trim()] : null; }).filter(Boolean);
-    art.tips = String((tips||{}).value || '').split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+    art.steps = String((steps||{}).value || '').split('\\n').map(function(l){ var p = l.split('|'); return p.length > 1 ? [p[0].trim(), p.slice(1).join('|').trim()] : null; }).filter(Boolean);
+    art.tips = String((tips||{}).value || '').split('\\n').map(function(l){ return l.trim(); }).filter(Boolean);
     data.article = art;
-    var chapters = String((ch||{}).value || '').split('\n').map(function(l){ var p = l.split('|'); return p.length > 1 ? [p[0].trim(), Number(p[1]) || 0] : null; }).filter(Boolean);
+    var chapters = String((ch||{}).value || '').split('\\n').map(function(l){ var p = l.split('|'); return p.length > 1 ? [p[0].trim(), Number(p[1]) || 0] : null; }).filter(Boolean);
     data.chapters = chapters;
     delete data.steps; delete data.tips; delete data.chapters; delete data.atitle; delete data.alead;
   }
