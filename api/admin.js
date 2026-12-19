@@ -361,14 +361,6 @@ const AGENT_ACCOUNTS = {
       doc: 'status',
     },
   },
-  'social-manager': {
-    board: {
-      project: PROJECT,
-      key: KEY,
-      collection: 'agentCards/social-manager/cards',
-      doc: 'status',
-    },
-  },
 };
 let AGENT_PAGES = null;
 function agentPages() {
@@ -1234,14 +1226,13 @@ const AGENT_IMG = {
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
-  'تامر': 'social-manager',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
   edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
 };
 const AGENT_TREE = [
-  ['social', 'السوشيال', [['إدارة القسم', 'تامر'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
+  ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
@@ -1730,7 +1721,7 @@ module.exports = async function handler(req, res) {
     // كارت وكيل تليجرام (عمرو) مستنده agentCards/telegram، والباقي بنفس السلاج.
     const CARD_PAGE = ASER_SLUGS.indexOf(slug) > -1
       || slug === 'sara' || slug === 'omar' || slug === 'yassin'
-      || slug === 'amr' || slug === 'social-manager'
+      || slug === 'amr'
       || ADAM_SLUGS.indexOf(slug) > -1;
     if (CARD_PAGE) return res.end(renderAserPage(Object.assign({}, payload, {
       collection: 'agentCards', doc: slug === 'amr' ? 'telegram' : slug, cards: ASER_CARDS,
