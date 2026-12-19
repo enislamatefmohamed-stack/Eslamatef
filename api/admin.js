@@ -1704,9 +1704,10 @@ module.exports = async function handler(req, res) {
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
     if (slug === 'amr') return res.end(await renderTelegram(Object.assign({ slug: 'amr' }, payload)));
-    if (ASER_SLUGS.indexOf(slug) > -1 || slug === 'sara') return res.end(renderAserPage(Object.assign({}, payload, {
+    const FREE_ROW = ASER_SLUGS.indexOf(slug) > -1 || slug === 'sara' || slug === 'omar' || slug === 'yassin';
+    if (FREE_ROW) return res.end(renderAserPage(Object.assign({}, payload, {
       collection: 'agentCards', doc: slug, cards: ASER_CARDS,
-      editEmail: slug === 'sara' ? SARA_EDIT_EMAIL : ASER_EDIT_EMAIL,
+      editEmail: ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : (slug === 'sara' ? SARA_EDIT_EMAIL : ''),
       extra: { ownerUid: '', owner: 'aser' },
     })));
     return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : WORK_SLUGS.has(slug) ? renderWorks(Object.assign({ slug: slug }, payload)) : renderAgentPage(slug, payload));

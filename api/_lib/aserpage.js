@@ -53,6 +53,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .newc{background:#fff;border:1px dashed #93C5FD;border-radius:16px;padding:13px 14px;margin-top:12px}
 .newc h2{font-size:14px;font-weight:900;margin:0 0 10px;color:#0369A1}
+.pb{display:inline-flex;align-items:center;gap:6px;background:#EAF6FE;color:#0369A1;border:1px solid #BAE6FD;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:900;text-decoration:none;margin:0 0 8px 6px}
 </style>`;
 
   const BODY = `<div class="aw">
@@ -119,6 +120,7 @@ function paintView(){
     (c.rows||[]).forEach(function(r){
       if(!r)return;
       if(r.h){out+='<div class="vh">'+esc2(r.h)+'</div>';return;}
+      if(r.u){out+='<a class="pb" target="_blank" rel="noopener" href="'+esc2(r.u)+'">'+esc2(r.t||r.u)+' ↗</a>';return;}
       if(r.t&&(r.v||r.n)){
         out+='<div class="vrow">'+(r.t?'<div class="vt">'+esc2(r.t)+'</div>':'')
           +(r.v?'<div class="vv">'+esc2(r.v)+'</div>':'')
@@ -144,6 +146,7 @@ function rowEl(kind,val){
     d.innerHTML='<div class="rh"><b>صف</b><button class="del" type="button">حذف</button></div>'
       +'<label class="f">اسم البند<input data-k="t" value="'+esc2(val&&val.t)+'"></label>'
       +'<label class="f">القيمة<input data-k="v" value="'+esc2(val&&val.v)+'"></label>'
+      +'<label class="f">رابط (اختياري — يبقى زرار)<input data-k="u" dir="ltr" value="'+esc2(val&&val.u)+'"></label>'
       +'<label class="f">ملاحظة<textarea data-k="n">'+esc2(val&&val.n)+'</textarea></label>';
   }
   d.querySelector('.del').onclick=function(){d.remove();};
@@ -151,7 +154,7 @@ function rowEl(kind,val){
 }
 function readRows(box){var out=[];box.querySelectorAll('.row').forEach(function(r){
   var o={};r.querySelectorAll('[data-k]').forEach(function(i){var v=i.value.trim();if(v)o[i.getAttribute('data-k')]=v;});
-  if(o.h||o.t||o.v||o.n)out.push(o);});return out;}
+  if(o.h||o.t||o.v||o.n||o.u)out.push(o);});return out;}
 
 function paintEdit(){
   el('newc').style.display='block';
