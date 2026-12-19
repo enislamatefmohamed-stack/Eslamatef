@@ -94,17 +94,17 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <div id="warn"></div>
 
     <section class="cd">
-      <div class="cdh"><span class="dot"></span><h2>كارت الحالة · يوتيوب</h2><span class="stamp none" id="stA">لسه مفيش تحديث</span></div>
+      <div class="cdh"><span class="dot"></span><h2>__T1__</h2><span class="stamp none" id="stA">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bdA"></div>
     </section>
 
     <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#DB2777"></span><h2>كارت الريلز</h2><span class="stamp none" id="stB">لسه مفيش تحديث</span></div>
+      <div class="cdh"><span class="dot" style="background:#DB2777"></span><h2>__T2__</h2><span class="stamp none" id="stB">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bdB"></div>
     </section>
 
     <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>كارت المناسبات</h2><span class="stamp none" id="stC">لسه مفيش تحديث</span></div>
+      <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>__T3__</h2><span class="stamp none" id="stC">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bdC"></div>
     </section>
   </div>
@@ -131,7 +131,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   };
 
   const JS = `<script>
-var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__', OWNER_UID='__OWNERUID__', ADMIN_COOKIE=__ADMIN__;
+var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__', OWNER_UID='__OWNERUID__', ADMIN_COOKIE=__ADMIN__, BOARD=__BOARD__;
 var EDIT_HTML={A:${JSON.stringify(EDIT.A)},B:${JSON.stringify(EDIT.B)},C:${JSON.stringify(EDIT.C)}};
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
 var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, READERR='', MODE='';
@@ -307,6 +307,60 @@ function load(){
   });
 }
 
+/* ---------- a card that lives on the management board (boardCards) ---------- */
+function boardRows(rows){
+  var out='';
+  (rows||[]).forEach(function(r){
+    var t=r.t||'', v=r.v||'', n=r.n||'';
+    if(!t&&!v&&!n) return;
+    out+='<div class="vrow">'+(t?'<div class="vt">'+esc2(t)+'</div>':'')
+      +(v?'<div class="vp"><b>'+esc2(v)+'</b></div>':'')
+      +(n?'<div class="vp"><span>'+esc2(n)+'</span></div>':'')+'</div>';
+  });
+  return out||'<div class="empty">لسه مفيش تحديث</div>';
+}
+function boardIssues(issues){
+  var out='';
+  (issues||[]).forEach(function(it){
+    var title=it.title||it.name||'', items=it.items||[], note=it.note||'';
+    out+='<div class="vrow"><div class="vt">'+esc2(title||'مشكلة')+'</div>'
+      +(items.length?'<div class="vk">'+items.map(function(x){return '<div class="vp"><b>'+esc2(x)+'</b></div>';}).join('')+'</div>':'')
+      +(note?'<div class="vp"><span>'+esc2(note)+'</span></div>':'')+'</div>';
+  });
+  return out||'<div class="empty">مفيش مشاكل مسجلة</div>';
+}
+function paintBoard(d){
+  d=d||{};
+  el('roline').style.display='block';
+  el('roline').textContent='الكارت بيتقرا من لوحة الإدارة (boardCards) — العرض للقراءة فقط.';
+  var st=el('stA');
+  if(d.updatedAt){st.className='stamp';st.textContent='آخر تحديث '+fmt(d.updatedAt);}else{st.className='stamp none';st.textContent='لسه مفيش تحديث';}
+  el('stB').className='stamp none'; el('stB').textContent='';
+  el('stC').className='stamp none'; el('stC').textContent=d.lastSourceReadAt?('آخر قراءة '+esc2(String(d.lastSourceReadAt).slice(0,16).replace('T',' '))):'';
+  el('bdA').innerHTML=boardRows(d.status);
+  el('bdB').innerHTML=boardIssues(d.issues);
+  var info='<div class="vk">'
+    +(d.label?'<div class="vp"><span>الدور:</span><b>'+esc2(d.label)+'</b></div>':'')
+    +(d.role?'<div class="vp"><span>الوصف:</span><b>'+esc2(d.role)+'</b></div>':'')
+    +(d.summary?'<div class="vp"><span>الملخص:</span><b>'+esc2(d.summary)+'</b></div>':'')
+    +(d.drive?'<div class="vp"><span>الدرايف:</span><b>'+esc2(d.drive)+'</b></div>':'')
+    +'</div>';
+  el('bdC').innerHTML=info;
+  el('panel').style.display='block';
+}
+function loadBoard(){
+  var app;
+  try{ app=firebase.app('board'); }catch(e){ app=firebase.initializeApp({apiKey:BOARD.key,projectId:BOARD.project,authDomain:BOARD.project+'.firebaseapp.com'},'board'); }
+  var bdb=firebase.firestore(app);
+  return bdb.collection(BOARD.collection).doc(BOARD.doc).get().then(function(d){
+    if(!d.exists){ paintBoard(null); return; }
+    paintBoard(d.data());
+  }).catch(function(e){
+    el('warn').innerHTML='<div class="warn">مش قادر أقرأ الكارت من اللوحة ('+esc2((e&&e.code)||'error')+').</div>';
+    paintBoard(null);
+  });
+}
+
 el('go').onclick=login;
 el('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
 el('lookGo').onclick=function(){
@@ -322,6 +376,10 @@ el('logout').onclick=function(e){
   auth.signOut().then(function(){location.reload();});
 };
 
+if(BOARD){
+  el('login').style.display='none'; el('look').style.display='none'; el('logout').style.display='none';
+  loadBoard();
+} else {
 auth.onAuthStateChanged(function(u){
   ME=u;
   if(!u){
@@ -337,10 +395,15 @@ auth.onAuthStateChanged(function(u){
   el('logout').style.display='inline-block';
   load();
 });
+}
 </script>`;
 
   return function renderAgentPage(slug, cfg) {
+    const titles = cfg.board ? ['الحالة', 'المشاكل', 'المعلومات'] : ['كارت الحالة · يوتيوب', 'كارت الريلز', 'كارت المناسبات'];
     const html = BODY
+      .split('__T1__').join(titles[0])
+      .split('__T2__').join(titles[1])
+      .split('__T3__').join(titles[2])
       .split('__SLUG__').join(slug)
       .split('__NAME__').join(esc(cfg.name))
       .split('__DEPT__').join(esc(cfg.dept))
@@ -351,6 +414,7 @@ auth.onAuthStateChanged(function(u){
       .split('__EMAIL__').join(cfg.email || '')
       .split('__OWNERUID__').join(cfg.ownerUid || '')
       .split('__ADMIN__').join(cfg.admin ? 'true' : 'false')
+      .split('__BOARD__').join(cfg.board ? JSON.stringify(cfg.board) : 'null')
       .split('__KEY__').join(cfg.key)
       .split('__PROJECT__').join(cfg.project);
     return adminDoc({

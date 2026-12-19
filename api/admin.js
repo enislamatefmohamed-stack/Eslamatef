@@ -347,6 +347,15 @@ ${ADMIN_BASE}${o.css || ''}
 // The accounts that exist. An agent without one still has a card page the admin can open.
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
+  // His card lives on the management board (boardCards in ghorfet-el-edara), not in agentCards.
+  'social-manager': {
+    board: {
+      project: 'ghorfet-el-edara',
+      key: 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o',
+      collection: 'boardCards',
+      doc: 'social-manager',
+    },
+  },
 };
 let AGENT_PAGES = null;
 function agentPages() {
@@ -357,7 +366,7 @@ function agentPages() {
       const slug = AGENT_IMG[person];
       if (!slug) return;
       const acc = AGENT_ACCOUNTS[slug] || {};
-      out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '' };
+      out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '', board: acc.board || null };
     });
   });
   AGENT_PAGES = out;
@@ -1157,13 +1166,14 @@ const AGENT_IMG = {
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
+  'مدير السوشيال': 'social-manager',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
   edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
 };
 const AGENT_TREE = [
-  ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
+  ['social', 'السوشيال', [['إدارة القسم', 'مدير السوشيال'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['خمسات', 'عمرو'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['odk', 'ع د ك', [['الألعاب', 'طه'], ['الأدوات', 'أحمد'], ['الكورسات', 'مينا']]],
