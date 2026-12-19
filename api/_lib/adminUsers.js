@@ -9,7 +9,7 @@ const AGENT_DOMAINS = ['@agents.codeandai.app', '@codeai.local'];
 
 function initApp() {
   if (admin.apps.length) return admin.app();
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_KEY || process.env.FIREBASE_SERVICE_ACCOUNT;
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_KEY || process.env.FIREBASE_SERVICE_ACCOUNT || process.env.GA_SA_JSON;
   if (raw) {
     try {
       const s = raw.trim().startsWith('{') ? raw.trim() : Buffer.from(raw.trim(), 'base64').toString('utf8');
