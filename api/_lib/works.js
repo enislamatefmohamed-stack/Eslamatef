@@ -74,6 +74,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   </div>
 
   <div class="vrow" style="margin-top:10px;text-align:center"><div class="vp" style="justify-content:center"><span>الدرايف:</span><b id="drvval">لا يوجد</b></div></div>
+  <div class="vrow" id="agentrow" style="margin-top:8px;text-align:center;display:none"><div class="vp" style="justify-content:center"><span>الوكيل المسؤول:</span><b id="agentval"></b></div></div>
 
   <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
   <div class="deny" id="deny" style="display:none"></div>
@@ -156,6 +157,8 @@ function drvShort(v){var n=String(v==null?'':v).trim(); if(!n) return 'لا يو
  if(n==='يوتيوب'||/شغل/.test(n)) return 'لا يوجد';
  return n;}
 function showDrive(){ el('drvval').textContent=drvShort(DATA&&DATA.driveName); }
+function showAgent(){ var r=el('agentrow'); if(!r) return; var a=DATA&&DATA.agentName;
+  if(a){ r.style.display='block'; el('agentval').textContent=a; } else { r.style.display='none'; } }
 
 function login(){
   var em=(el('em').value||'').trim(), pw=el('pw').value||'';
@@ -283,7 +286,7 @@ function paintView(){
   el('bd2').innerHTML=C;
 }
 
-function paint(){ showDrive(); if(MODE==='edit'){paintEdit();} else {paintView();} }
+function paint(){ showDrive(); showAgent(); if(MODE==='edit'){paintEdit();} else {paintView();} }
 
 function save(kind,payload,msgId){
   payload.ownerUid=(DATA&&DATA.ownerUid)||OWNER_UID||''; payload.slug=SLUG; payload.name=NAME;
