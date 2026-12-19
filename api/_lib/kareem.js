@@ -211,7 +211,7 @@ function paintEdit(){
   el('addE').onclick=function(){var e0=el('rowsE').querySelector('.empty'); if(e0)e0.remove(); el('rowsE').appendChild(pairRow({},'مناسبة'));};
   el('sv2').onclick=function(){save('events',{events:{scheduled:readRows(el('rowsE')),missing:el('emiss').value.trim(),needed:el('eneed').value.trim()}},'m2');};
   // الدروس التعليمية / البودكاست / البرامج — نفس الشكل
-  [['3','lessons','ls','الدروس المرفوعة','درس'],['4','podcast','pc','الحلقات','حلقة'],['5','programs','pg','البرامج','برنامج']].forEach(function(t){
+  [['3','lessons',ls,'الدروس المرفوعة','درس'],['4','podcast',pc,'الحلقات','حلقة'],['5','programs',pg,'البرامج','برنامج']].forEach(function(t){
     var i=t[0], key=t[1], obj=t[2], sub=t[3], one=t[4];
     el('bd'+i).innerHTML='<div class="sub">'+sub+'</div><div id="rows'+i+'"></div>'
       +'<button class="add" id="add'+i+'">+ إضافة '+one+'</button>'
