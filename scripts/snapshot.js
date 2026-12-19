@@ -40,9 +40,9 @@ async function fetchAll(col) {
   const docs = []; let token = '';
   for (let i = 0; i < 30; i++) {
     const r = await fetch(`${BASE}/${col}?pageSize=100&key=${KEY}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`);
-    reads += (j.documents || []).length;
     if (!r.ok) throw new Error(col + ' ' + r.status);
     const j = await r.json();
+    reads += (j.documents || []).length;
     docs.push(...(j.documents || []));
     token = j.nextPageToken; if (!token) break;
   }
