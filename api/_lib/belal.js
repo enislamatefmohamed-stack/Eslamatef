@@ -93,6 +93,11 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <div id="warn"></div>
 
     <section class="cd">
+      <div class="cdh"><span class="dot"></span><h2>كارت الحالة</h2><span class="stamp none" id="st0">لسه مفيش تحديث</span></div>
+      <div class="cdb" id="bd0"></div>
+    </section>
+
+    <section class="cd">
       <div class="cdh"><span class="dot" style="background:#0284C7"></span><h2>الجدولة</h2><span class="stamp none" id="st1">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bd1"></div>
     </section>
@@ -110,7 +115,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 </div>`;
 
   const EDIT = {
-    S: '<label class="ck"><input type="checkbox" id="nochange"> تم الدخول النهاردة ومفيش أي تعديلات</label>'
+    S: '<label class="f">شغل النهاردة<textarea id="stext" style="min-height:220px"></textarea></label>'
       + '<button class="sv" id="svS">حفظ كارت الحالة</button><div class="msg" id="msgS"></div>',
     A: '<label class="f">آخر يوم متاح جدولته على ميتا<input id="slast" type="date"></label>'
       + '<div class="f2"><label class="f">متجدول من<input id="sfrom" type="date"></label>'
@@ -196,8 +201,10 @@ function readDays(){var out=[];el('days').querySelectorAll('.day').forEach(funct
 
 function paintEdit(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
-  el('bd1').innerHTML=EDIT_HTML.A; el('bd2').innerHTML=EDIT_HTML.B; el('bd3').innerHTML=EDIT_HTML.C;
-  stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
+  el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.A; el('bd2').innerHTML=EDIT_HTML.B; el('bd3').innerHTML=EDIT_HTML.C;
+  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
+  el('stext').value=(s.text||'');
+  el('svS').onclick=function(){save('status',{status:{text:el('stext').value}},'msgS');};
   el('slast').value=a.lastAvailable||''; el('sfrom').value=a.from||''; el('sto').value=a.to||''; el('scount').value=a.count||''; el('sprob').value=a.problems||'';
   (a.gaps||[]).forEach(function(x){el('rowsE').appendChild(emptyDayRow(x));});
   el('addE').onclick=function(){el('rowsE').appendChild(emptyDayRow({}));};
@@ -224,8 +231,12 @@ function paintEdit(){
 /* ---------- read-only ---------- */
 function paintView(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
-  stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
+  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
   el('roline').style.display='block';
+
+  el('bd0').innerHTML = s.text
+    ? '<div class="vrow"><div class="vk" style="white-space:pre-line;line-height:1.9">'+esc2(s.text)+'</div></div>'
+    : emptyCard('لسه مفيش حاجة متسجلة');
 
   var B='<div class="vk">'+vp('آخر يوم متاح جدولته على ميتا',ard(a.lastAvailable))+'</div>'
     +'<div class="vk">'+vp('المتجدول من',ard(a.from))+'</div>'
