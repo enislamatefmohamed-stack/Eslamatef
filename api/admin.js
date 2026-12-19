@@ -346,7 +346,7 @@ ${ADMIN_BASE}${o.css || ''}
 // Firestore rules on agentCards/{slug} are what stop him from touching anyone else's card.
 // The accounts that exist. An agent without one still has a card page the admin can open.
 // Agents whose photo is not in web/agents yet: the list shows the initial instead of a broken image.
-const AGENT_NO_PHOTO = new Set([]);
+const AGENT_NO_PHOTO = new Set(['medhat']);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
   // His card lives on the management board (boardCards in ghorfet-el-edara), not in agentCards.

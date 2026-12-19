@@ -10,6 +10,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .aw{max-width:780px;margin:0 auto;padding:14px 12px 46px}
 .top{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:12px 14px}
 .top img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:#E0F2FE}
+.top .avfb{width:46px;height:46px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;background:#E0F2FE;color:#0369A1;font-size:17px;font-weight:900}
 .top b{display:block;font-size:15.5px;font-weight:900}
 .top small{display:block;font-size:12px;color:#64748B;font-weight:700;margin-top:1px}
 .top .lo{margin-inline-start:auto;font-size:12px;font-weight:800;color:#0F172A;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:10px;padding:7px 11px;text-decoration:none}
@@ -30,6 +31,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .stamp{font-size:10.5px;font-weight:800;color:#64748B;background:#F1F5F9;border-radius:12px;padding:5px 10px;white-space:normal;line-height:1.6;max-width:100%}
 .stamp.none{color:#94A3B8;background:#F6F8FB}
 .cdb{padding:12px 14px 14px}
+.cap{font-size:11.5px;font-weight:800;color:#64748B;background:#F8FAFC;border-bottom:1px solid #F1F5F9;padding:9px 14px;line-height:1.7}
 .todayline{font-size:12.5px;font-weight:800;color:#0E7490;background:#ECFEFF;border:1px solid #CFFAFE;border-radius:11px;padding:9px 11px;margin-bottom:11px}
 .sub{font-size:12.5px;font-weight:900;color:#334155;margin:4px 0 8px}
 .row{border:1px solid #EDF2F8;border-radius:13px;padding:10px;margin-bottom:9px;background:#FCFDFF}
@@ -97,16 +99,19 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
     <section class="cd">
       <div class="cdh"><span class="dot"></span><h2>كارت الحالة</h2><span class="stamp none" id="st0">لسه مفيش تحديث</span></div>
+      <div class="cap">حالة الحساب على المنصة، وأي حاجة واقفة قدامه.</div>
       <div class="cdb" id="bd0"></div>
     </section>
 
     <section class="cd">
       <div class="cdh"><span class="dot" style="background:#0284C7"></span><h2>كارت أوامر الشغل</h2><span class="stamp none" id="st1">لسه مفيش تحديث</span></div>
+      <div class="cap">أوامر الشغل اللي جاية، ووصل كل واحد فيها لفين.</div>
       <div class="cdb" id="bd1"></div>
     </section>
 
     <section class="cd">
       <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>كارت التسليمات</h2><span class="stamp none" id="st2">لسه مفيش تحديث</span></div>
+      <div class="cap">الشغل اللي اتسلّم فعلاً، والفلوس بتظهر لما إسلام يبعتها.</div>
       <div class="cdb" id="bd2"></div>
     </section>
   </div>
@@ -236,7 +241,7 @@ function paintView(){
     A='<div class="vrow"><div class="vk">'
       +vp('الحساب',s.account)
       +'<div class="vp"><span>حالة الحساب:</span><b>'+esc2(s.state||'—')+'</b></div>'
-      +vp('أعطال أو مشاكل',s.issues)+vp('اللي اتعمل عليه',s.actions)
+      +vp('أعطال أو مشاكل',s.issues||'لا يوجد مشاكل')+vp('اللي اتعمل عليه',s.actions)
       +'</div></div>';
   } else { A=emptyCard('فاضي — مستني'); }
   var props=(s.proposals||s.projects||s.bids||[]), P='<div class="sub">المشاريع اللي قدم عليها</div>';
