@@ -1,9 +1,11 @@
-// api/_lib/telegram.js  —  مصطفى (تليجرام): صفحته في لوحة الإدارة.
-// الكارت بتاعه مش في agentCards (مشروع الموقع) — هو على لوحة الإدارة boardCards/amr في مشروع
-// ghorfet-el-edara، ونفس المستند هو اللي وكيل التليجرام بيكتب فيه من حسابه.
+// api/_lib/telegram.js  —  عمرو (تليجرام): صفحته في لوحة الإدارة.
+// كارته على اللوحة الحقيقية: agentCards/telegram/cards/status في مشروع الموقع (eslam-atef-code-ai).
 // الصفحة بتقرا نفس المستند ده وقت كل فتحة، فالكروت بتظهر بآخر حاجة الوكيل كتبها.
+// (اللوحة القديمة ghorfet-el-edara اتمسحت، فمفيش أي قراءة منها هنا.)
 module.exports = function build(deps) {
   const adminDoc = deps.adminDoc, esc = deps.esc;
+  // قراءة الكارت بالسيرفر (حساب الخدمة) — الصفحة عامة من غير تسجيل دخول.
+  const readCardServer = deps.readCard || null;
 
   const CSS = `<style>
 body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),transparent 72%),radial-gradient(900px 220px at 12% -80px,rgba(129,140,248,.22),transparent 72%),linear-gradient(180deg,#EAF4FF 0,#F5FAFF 300px,#F8FBFF 100%);background-repeat:no-repeat;background-attachment:fixed}
@@ -56,6 +58,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   async function readCard(board) {
     const url = `https://firestore.googleapis.com/v1/projects/${board.project}/databases/(default)/documents/${board.collection}/${board.doc}?key=${board.key}`;
     const r = await fetch(url, { cache: 'no-store' });
+    if (r.status === 404) return null;          // مفيش كارت لسه — الصفحة بتعرض الحالة الفاضية
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     const out = {};
@@ -101,7 +104,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   return async function renderTelegram(cfg) {
     const board = cfg.board || {};
     let card = null, err = '';
-    try { card = await readCard(board); } catch (e) { err = String((e && e.message) || e); }
+    try { card = readCardServer ? await readCardServer(board) : await readCard(board); }
+    catch (e) { err = String((e && e.message) || e); }
 
     const avatar = cfg.photo === false
       ? `<span class="avfb">${esc(String(cfg.name || '؟').slice(0, 1))}</span>`
@@ -113,8 +117,12 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     } else if (!card) {
       inner += '<div class="empty" style="margin-top:12px">مفيش كارت متسجل على اللوحة لسه.</div>';
     } else {
-      const secs = sections(card.status);
-      const upd = card.updatedAt ? `<span class="stamp">آخر تحديث ${esc(arDate(card.updatedAt))}</span>` : '';
+      // الكارت الجديد على اللوحة شكله {title, rows:[{h,t,v,n}], stamp:{at}} — بنقراه زي القديم بالظبط.
+      const src = Array.isArray(card.status) ? card.status : (Array.isArray(card.rows) ? card.rows : []);
+      const secs = sections(src);
+      if (secs.length && !secs[0].title) secs[0].title = card.title || 'الحالة';
+      const stampRaw = card.updatedAt || (card.stamp && card.stamp.at) || '';
+      const upd = stampRaw ? `<span class="stamp">آخر تحديث ${esc(arDate(stampRaw))}</span>` : '';
       secs.forEach((s, i) => {
         const body = s.rows.map(row).join('');
         inner += `<section class="cd">
@@ -123,7 +131,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
         </section>`;
       });
       if (!secs.length) {
-        inner += `<section class="cd"><div class="cdh"><span class="dot"></span><h2>الحالة</h2>${upd}</div>
+        inner += `<section class="cd"><div class="cdh"><span class="dot"></span><h2>${esc(card.title || 'الحالة')}</h2>${upd}</div>
           <div class="cdb"><div class="empty">لسه مفيش حاجة متسجلة</div></div></section>`;
       }
       const issues = Array.isArray(card.issues) ? card.issues.filter((x) => x && (x.title || x.name || (x.items || []).length)) : [];

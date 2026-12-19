@@ -133,7 +133,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   };
 
   const JS = `<script>
-var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__', OWNER_UID='__OWNERUID__', ADMIN_COOKIE=__ADMIN__, BOARD=__BOARD__;
+var SLUG='__SLUG__', NAME='__NAME__', OWNER_EMAIL='__EMAIL__', OWNER_UID='__OWNERUID__', ADMIN_COOKIE=__ADMIN__, BOARD=__BOARD__, BOARDDATA=__BOARDDATA__;
 var EDIT_HTML={A:${JSON.stringify(EDIT.A)},B:${JSON.stringify(EDIT.B)},C:${JSON.stringify(EDIT.C)}};
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
 var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, READERR='', MODE='';
@@ -380,7 +380,7 @@ el('logout').onclick=function(e){
 
 if(BOARD){
   el('login').style.display='none'; el('look').style.display='none'; el('logout').style.display='none';
-  loadBoard();
+  if(BOARDDATA!==false){ paintBoard(BOARDDATA); } else { loadBoard(); }
 } else {
 auth.onAuthStateChanged(function(u){
   ME=u;
@@ -429,6 +429,7 @@ auth.onAuthStateChanged(function(u){
       .split('__OWNERUID__').join(cfg.ownerUid || '')
       .split('__ADMIN__').join(cfg.admin ? 'true' : 'false')
       .split('__BOARD__').join(cfg.board ? JSON.stringify(cfg.board) : 'null')
+      .split('__BOARDDATA__').join(cfg.boardData === undefined ? 'false' : JSON.stringify(cfg.boardData))
       .split('__KEY__').join(cfg.key)
       .split('__PROJECT__').join(cfg.project);
     return adminDoc({

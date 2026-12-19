@@ -213,7 +213,8 @@ async function listAs(col, fields, token) {
   });
 }
 
-const BOARD = { project: 'ghorfet-el-edara', key: 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o' };
+// اللوحة القديمة (ghorfet-el-edara) اتمسحت — كل قراءات اللوحة بقت على مشروع الموقع.
+const BOARD = { project: PROJECT, key: KEY };
 function valOf(f) {
   if (!f) return '';
   if (f.stringValue !== undefined) return f.stringValue;
@@ -349,22 +350,21 @@ ${ADMIN_BASE}${o.css || ''}
 const AGENT_NO_PHOTO = new Set([]);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
-  // His card lives on the management board (boardCards in ghorfet-el-edara), not in agentCards.
-  // وكيل تليجرام: كارته على اللوحة boardCards/amr — نفس المستند اللي بيكتب فيه هو.
+  // كارت وكيل تليجرام على اللوحة الحقيقية: agentCards/telegram/cards/status في مشروع الموقع.
   amr: {
     board: {
-      project: 'ghorfet-el-edara',
-      key: 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o',
-      collection: 'boardCards',
-      doc: 'amr',
+      project: PROJECT,
+      key: KEY,
+      collection: 'agentCards/telegram/cards',
+      doc: 'status',
     },
   },
   'social-manager': {
     board: {
-      project: 'ghorfet-el-edara',
-      key: 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o',
-      collection: 'boardCards',
-      doc: 'social-manager',
+      project: PROJECT,
+      key: KEY,
+      collection: 'agentCards/social-manager/cards',
+      doc: 'status',
     },
   },
 };
@@ -383,7 +383,7 @@ function agentPages() {
   AGENT_PAGES = out;
   return out;
 }
-const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
+const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc, readCard });
 const renderAserPage = require('./_lib/aserpage')({ adminDoc, esc });
 
 // وكلاء آسر على اللوحة الحقيقية: إحدى عشر وكيل موجودين أصلًا في شجرة الوكلاء، وآسر هو اللي
@@ -407,7 +407,8 @@ const SARA_EDIT_EMAIL = '';
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
-const renderTelegram = require('./_lib/telegram')({ adminDoc, esc });
+const readCard = require('./_lib/cardread');
+const renderTelegram = require('./_lib/telegram')({ adminDoc, esc, readCard });
 const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
 
 const PANEL_CSS = `<style>
@@ -1710,7 +1711,16 @@ module.exports = async function handler(req, res) {
       editEmail: ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : (slug === 'sara' ? SARA_EDIT_EMAIL : ''),
       extra: { ownerUid: '', owner: 'aser' },
     })));
-    return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : WORK_SLUGS.has(slug) ? renderWorks(Object.assign({ slug: slug }, payload)) : renderAgentPage(slug, payload));
+    if (slug === 'kareem') return res.end(renderKareem(payload));
+    if (slug === 'belal') return res.end(renderBelal(payload));
+    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload)));
+    // كارت على اللوحة الحقيقية: بنقراه بالسيرفر وندفنه في الصفحة، عشان الصفحة متحتاجش تسجيل دخول.
+    if (cfg.board) {
+      let boardData = null;
+      try { boardData = await readCard(cfg.board); } catch (e) { boardData = null; }
+      return res.end(renderAgentPage(slug, Object.assign({}, payload, { boardData: boardData })));
+    }
+    return res.end(renderAgentPage(slug, payload));
   }
 
   const who = session(req);

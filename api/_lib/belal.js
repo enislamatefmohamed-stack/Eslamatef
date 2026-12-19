@@ -72,9 +72,6 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
   <div class="vrow" style="margin-top:10px;text-align:center"><div class="vp" style="justify-content:center"><span>الدرايف:</span><b id="drvval">لا يوجد</b></div></div>
 
-  <a class="pb" id="promptbtn" href="https://ghorfet-el-edara.web.app/prompts/wed" target="_blank" rel="noopener"
-     style="display:flex;justify-content:center;margin-top:10px;padding:12px 14px;font-size:13.5px">برومتات فيديو الأربعاء ↗</a>
-
   <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
   <div class="deny" id="deny" style="display:none"></div>
 
