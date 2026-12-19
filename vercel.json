@@ -4,6 +4,10 @@
   "buildCommand": "bash build.sh",
   "routes": [
     {
+      "src": "^/api/admin-users/?$",
+      "dest": "/api/admin-users.js"
+    },
+    {
       "src": "^/$",
       "dest": "/api/site.js?p=home"
     },

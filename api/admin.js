@@ -931,12 +931,16 @@ document.addEventListener('click',function(e){
   if(!u){ uFail('مفيش جلسة فايربيز في المتصفح. اعمل خروج وادخل بجوجل تاني.'); return; }
   u.getIdToken().then(function(t){
     UTOKEN=t;
-    return uTotalCount(t).catch(function(){ return null; });
-  }).then(function(n){
-    UTOTAL=n;
-    return uPage();
-  }).then(function(){ uRender(UDOCS); })
-   .catch(function(err){ uFail(err.message.indexOf('429') >= 0 ? 'قراءة المستخدمين متوقفة مؤقتًا (حصة فايربيز اليومية خلصت) — هتشتغل تلقائيًا بعد تجديد الحصة.' : 'تعذر قراءة مجموعة users: '+err.message); });
+    return fetch('/api/admin-users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})});
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if(!j || !j.ok) throw new Error((j && j.error) || 'فشل');
+    UTOTAL=j.total;
+    UDOCS=(j.rows||[]).map(function(x){ return {id:x.id,f:x.f}; });
+    uRender(UDOCS);
+    var more=document.getElementById('uMore'); if(more) more.style.display='none';
+    uMeta('إجمالي الحسابات في Firebase Auth: '+j.total+' — منهم '+j.agents+' وكيل. قراءة '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC.');
+  })
+   .catch(function(err){ uFail('تعذر قراءة حسابات Firebase Auth: '+err.message); });
  });
 })();
 `;
@@ -1376,7 +1380,7 @@ function itemsPage(kind, host, who) {
 
 function usersPage(host, who) {
   const inner = `<div class="cd">
-    <h2>${SI.users} المستخدمون المسجلون</h2>
+    <h2>${SI.users} كل الحسابات <span id="uCount" style="font-size:13px;font-weight:900;color:#0284C7">—</span> <small id="uCountSub" style="font-size:11px;color:#64748B"></small></h2>
     <div class="note" id="uMeta">بنقرأ قايمة المستخدمين من فايربيز بجلسة الأدمن…</div>
     <button id="uMore" type="button" style="display:none;margin:12px auto 0;border:0;border-radius:12px;padding:11px 16px;font-family:inherit;font-size:13px;font-weight:900;color:#fff;background:#0284C7;cursor:pointer">عرض المزيد</button>
     <div class="utw"><table class="utbl"><thead><tr>
