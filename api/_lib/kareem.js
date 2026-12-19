@@ -125,7 +125,7 @@ function clock(d){var h=d.getHours(),m=d.getMinutes(),ap=h<12?'ص':'م';h=h%12;i
 function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(isNaN(d.getTime()))return '';return 'يوم '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' الساعة '+clock(d);}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 function stamp(i,st){var e=el('st'+i);if(st&&st.at){e.className='stamp';e.textContent='تمت الكتابة بواسطة كريم — '+fmt(st.at);}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
-function showDrive(){var n=(DATA&&DATA.driveName)||'يوتيوب'; el('drvval').textContent=n;}
+function showDrive(){var n=String((DATA&&DATA.driveName)||'').trim(); if(!n||n==='يوتيوب')n='لا يوجد'; el('drvval').textContent=n;}
 
 /* ---------- helpers للعرض ---------- */
 function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b></div>':'';}
@@ -174,7 +174,7 @@ function paintEdit(){
       ls=(DATA&&DATA.lessons)||{}, pc=(DATA&&DATA.podcast)||{}, pg=(DATA&&DATA.programs)||{}, st=(DATA&&DATA.stamps)||{};
   stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons); stamp(4,st.podcast); stamp(5,st.programs);
   // الكورسات
-  el('bd0').innerHTML='<label class="f">الاسم المختصر للدرايف<input id="drvinput" value="'+esc2((DATA&&DATA.driveName)||'يوتيوب')+'"></label>'
+  el('bd0').innerHTML='<label class="f">الاسم المختصر للدرايف<input id="drvinput" placeholder="لا يوجد" value="'+esc2((DATA&&DATA.driveName)==='يوتيوب'?'':((DATA&&DATA.driveName)||''))+'"></label>'
    +'<label class="ck"><input type="checkbox" id="nochange"'+(s.nochange?' checked':'')+'> تم الدخول النهاردة ومفيش أي تعديلات</label>'
    +'<div class="sub">الكورسات المرفوعة</div><div id="rowsC"></div>'
    +'<button class="add" id="addC">+ إضافة كورس</button>'
@@ -229,10 +229,15 @@ function paintView(){
   var A='';
   if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
   (s.courses||[]).forEach(function(x){
+    // Each course is a playlist on the channel: the button carries the playlist's name
+    // (the course title) and opens it, so the list is one tap away from the card.
+    var pl=String(x.playlist||'').trim();
     A+='<div class="vrow"><div class="vt">'+esc2(x.title||'كورس')+'</div><div class="vk">'
       +vp('عدد المحاضرات',x.lectures)+vp('مواعيد النشر',x.publish)+vp('يبدأ',x.start)+vp('يخلّص',x.end)
       +(x.uploading?'<div class="vp"><span>الحالة:</span><b>بيرفع حاليًا</b></div>':'')
-      +vp('الناقص',x.missing)+vp('الزايد',x.extra)+'</div></div>';
+      +vp('الناقص',x.missing)+vp('الزايد',x.extra)+'</div>'
+      +(pl?'<a class="pb" target="_blank" rel="noopener" href="'+esc2(pl)+'">قائمة «'+esc2(x.title||'الكورس')+'» ↗</a>':'')
+      +'</div>';
   });
   if(!(s.courses||[]).length){A+=emptyCard('فاضي — مستني');}
   A+='<div class="vrow"><div class="vt">الأيام الفارغة في السنة</div><div class="vk">'
