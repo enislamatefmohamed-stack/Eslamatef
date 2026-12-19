@@ -93,7 +93,20 @@ const SUBJECTS = DATA.subjects;
 // the pasted pieces out of Firestore at build time, so a page view costs zero reads. The file copy
 // answers only when the snapshot has no exams yet.
 const SNAP = (() => { try { return require('./data/snapshot.json'); } catch (e) { return {}; } })();
-let EXAMS = Array.isArray(SNAP.exams) && SNAP.exams.length ? SNAP.exams : DATA.exams;
+// An exam document in Firestore keeps the whole definition (article, book, chapters, perAttempt)
+// inside its `json` field. The snapshot copies the document, so the field is unpacked here: without
+// it the page has no article to read. A document whose json does not parse keeps its own fields.
+const parseExam = (e) => {
+  if (!e || typeof e.json !== 'string' || !e.json) return e;
+  try {
+    const o = JSON.parse(e.json);
+    return Object.assign({}, o, {
+      _id: e._id, _updated: e._updated, hasFile: e.hasFile, order: e.order,
+      file: e.file || o.file, grade: e.grade || o.grade, subject: e.subject || o.subject, term: e.term || o.term,
+    });
+  } catch (err) { return e; }
+};
+let EXAMS = (Array.isArray(SNAP.exams) && SNAP.exams.length ? SNAP.exams : DATA.exams).map(parseExam);
 const refreshExams = async () => {};
 
 // A subject's own colour and two-letter monogram, so a card is recognisable without a photo.
