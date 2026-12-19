@@ -145,6 +145,7 @@ function ard(s){if(!s)return '';var p=String(s).slice(0,10).split('-');if(p.leng
  var d=parseInt(p[2],10),mo=parseInt(p[1],10),y=parseInt(p[0],10);if(!d||!mo||!y)return s;
  var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});};
  return ar(d)+' '+MON[mo-1]+' '+ar(y);}
+function arNum(v){return String(v==null?'':v).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});}
 function drvShort(v){var n=String(v==null?'':v).trim(); if(!n) return 'لا يوجد';
  if(n.indexOf('@')>-1) n=n.split('@')[0];
  if(n==='يوتيوب'||/شغل/.test(n)) return 'لا يوجد';
@@ -243,7 +244,7 @@ function paintView(){
   props.forEach(function(x){
     P+='<div class="vrow"><div class="vt">'+esc2(x.project||x.title||'مشروع')+'</div><div class="vk">'
       +vp('اتقدم في',ard(x.date))
-      +'<div class="vp"><span>السعر اللي اتقدم بيه:</span><b>'+esc2(x.price||'فاضي — مستني')+'</b></div>'
+      +'<div class="vp"><span>السعر اللي اتقدم بيه:</span><b>'+esc2(x.price?arNum(x.price):'فاضي — مستني')+'</b></div>'
       +vp('الحالة',x.state)+vp('ملاحظة',x.note)
       +'</div></div>';
   });
