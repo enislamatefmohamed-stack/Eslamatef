@@ -70,6 +70,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
 
+  <div class="vrow" style="margin-top:10px;text-align:center"><div class="vp" style="justify-content:center"><span>الدرايف:</span><b id="drvval">لا يوجد</b></div></div>
+
   <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
   <div class="deny" id="deny" style="display:none"></div>
 
@@ -204,6 +206,12 @@ function paintEdit(){
   el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.A; el('bd2').innerHTML=EDIT_HTML.B; el('bd3').innerHTML=EDIT_HTML.C;
   stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
   el('stext').value=(s.text||'');
+  if(!el('drvname')){
+    var dd=document.createElement('label'); dd.className='f'; dd.innerHTML='الاسم المختصر للدرايف<input id="drvname" placeholder="لا يوجد">';
+    el('bd0').insertBefore(dd, el('bd0').firstChild);
+  }
+  el('drvname').value=String((DATA&&DATA.driveName)||'').trim();
+  el('svS').onclick=function(){save('status',{status:{text:el('stext').value},driveName:el('drvname').value.trim()},'msgS');};
   el('svS').onclick=function(){save('status',{status:{text:el('stext').value}},'msgS');};
   el('slast').value=a.lastAvailable||''; el('sfrom').value=a.from||''; el('sto').value=a.to||''; el('scount').value=a.count||''; el('sprob').value=a.problems||'';
   (a.gaps||[]).forEach(function(x){el('rowsE').appendChild(emptyDayRow(x));});
@@ -278,7 +286,8 @@ function paintView(){
   el('bd3').innerHTML=D;
 }
 
-function paint(){ if(MODE==='edit'){paintEdit();} else {paintView();} }
+function showDrive(){var n=String((DATA&&DATA.driveName)||'').trim(); el('drvval').textContent=n||'لا يوجد';}
+function paint(){ showDrive(); if(MODE==='edit'){paintEdit();} else {paintView();} }
 
 function save(kind,payload,msgId){
   payload.ownerUid=(DATA&&DATA.ownerUid)||OWNER_UID||''; payload.slug=SLUG; payload.name=NAME;
