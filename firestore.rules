@@ -300,6 +300,8 @@ service cloud.firestore {
         && request.resource.data.slug == slug
         && (
           (agentSlug() == slug && request.resource.data.ownerUid == request.auth.uid)
+          // وكيل بإيميل داخلي (agent.<slug>@codeai.local): يكتب على كارته هو بس.
+          || (agentCardSlug() == slug)
           || (isAdmin() && (resource == null || resource.data == null
                 || request.resource.data.ownerUid == resource.data.get('ownerUid', agentUid(slug))))
           // آسر: كروت وكلائه بس، ومن غير ما يبقى صاحب الكارت.
