@@ -388,7 +388,7 @@ const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
 const renderTelegram = require('./_lib/telegram')({ adminDoc, esc });
-const WORK_SLUGS = new Set(['mahmoud','hesham']);
+const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1206,7 +1206,7 @@ async function codePage(kind, id, host, who) {
 // Photo of each agent, matched on the first name. The files are 400px WebP copies under web/agents/.
 const AGENT_IMG = {
   'كريم': 'kareem', 'بلال': 'belal', 'مصطفى': 'mostafa', 'عمرو': 'amr', 'محمود': 'mahmoud', 'سارة': 'sara',
-  'هشام': 'hesham', 'زياد': 'ziad', 'عمر': 'omar', 'ياسين': 'yassin',
+  'مدحت': 'medhat', 'هشام': 'hesham', 'زياد': 'ziad', 'عمر': 'omar', 'ياسين': 'yassin',
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
@@ -1218,7 +1218,7 @@ const DEPT_COLORS = {
 };
 const AGENT_TREE = [
   ['social', 'السوشيال', [['إدارة القسم', 'تامر'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
-  ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
+  ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['odk', 'ع د ك', [['الألعاب', 'طه'], ['الأدوات', 'أحمد'], ['الكورسات', 'مينا']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],

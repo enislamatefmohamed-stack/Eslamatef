@@ -1,4 +1,4 @@
-// api/_lib/works.js  —  the freelance agents (كفيل، أمازون). Exactly three cards on
+// api/_lib/works.js  —  the freelance agents (كفيل، مستقل، أمازون). Exactly three cards on
 // their pages: كارت الحالة، كارت أوامر الشغل، كارت التسليمات. No fourth card. Same look as كريم's
 // cards: a title, rows, and a «آخر قراءة» stamp per card. Money on a delivery is written by Islam,
 // not by the agent: the card only shows it once it arrives.
