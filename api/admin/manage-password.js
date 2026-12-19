@@ -26,6 +26,7 @@ function initFirebaseAdmin() {
       }
       return admin.initializeApp({
         credential: admin.credential.cert(serviceAccount),
+        projectId: process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai',
       });
     } catch (e) {
       console.error('Failed to parse Firebase Service Account:', e.message);

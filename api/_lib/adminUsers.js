@@ -13,7 +13,12 @@ function initApp() {
   if (raw) {
     try {
       const s = raw.trim().startsWith('{') ? raw.trim() : Buffer.from(raw.trim(), 'base64').toString('utf8');
-      return admin.initializeApp({ credential: admin.credential.cert(JSON.parse(s)) });
+      const j = JSON.parse(s);
+      // projectId لازم يطابق المشروع اللي التوكن جاي منه، وإلا verifyIdToken بيرفض بـaud mismatch.
+      return admin.initializeApp({
+        credential: admin.credential.cert(j),
+        projectId: process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai',
+      });
     } catch (e) { /* fall through */ }
   }
   if (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY) {
