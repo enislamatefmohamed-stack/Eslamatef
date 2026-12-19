@@ -376,6 +376,7 @@ function agentPages() {
 }
 const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
+const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1652,7 +1653,7 @@ module.exports = async function handler(req, res) {
     if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
-    return res.end(slug === 'kareem' ? renderKareem(payload) : renderAgentPage(slug, payload));
+    return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : renderAgentPage(slug, payload));
   }
 
   const who = session(req);
