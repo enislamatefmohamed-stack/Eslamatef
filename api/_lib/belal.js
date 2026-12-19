@@ -176,6 +176,7 @@ function eventRow(x){
   d.innerHTML='<div class="rh"><b>مناسبة</b><button class="del" type="button">حذف</button></div>'
    +'<div class="f2"><label class="f">المناسبة<input data-k="name" value="'+esc2(x.name)+'"></label>'
    +'<label class="f">التاريخ<input data-k="date" type="date" value="'+esc2(x.date)+'"></label></div>'
+   +'<label class="f">المحتوى (نص/صورة/ريل)<input data-k="counts" value="'+esc2(x.counts)+'"></label>'
    +'<label class="ck"><input type="checkbox" data-k="ready"'+(x.ready?' checked':'')+'> جاهزة</label>'
    +'<label class="f">الناقص<textarea data-k="missing">'+esc2(x.missing)+'</textarea></label>';
   d.querySelector('.del').onclick=function(){d.remove();};
@@ -247,7 +248,7 @@ function paintView(){
   var items=(ev.items||[]);
   if(!items.length){D+=emptyCard('لسه مفيش مناسبات متسجلة');}
   items.forEach(function(x){
-    D+='<div class="vrow"><div class="vt">'+esc2(x.name||'مناسبة')+'</div><div class="vk">'+vp('التاريخ',x.date)
+    D+='<div class="vrow"><div class="vt">'+esc2(x.name||'مناسبة')+'</div><div class="vk">'+vp('التاريخ',x.date)+vp('المحتوى',x.counts)
       +'<div class="vp"><span>الحالة:</span><b>'+(x.ready?'جاهزة':'ناقصها '+(x.missing||'حاجة مش محددة'))+'</b></div></div></div>';
   });
   el('bd3').innerHTML=D;
