@@ -7,12 +7,17 @@
 //   /read/course/:id           one course + lesson list
 //   /read/lesson/:cid/:lid     one lesson
 const PNG_KEEP = new Set(['images/articles/37/4.png', 'images/articles/47/2.png']);
+const PNG_TOKEN = /[^\s"'`()<>,[\]{}=|;\\]+/g;
+const PNG_MATCH = /[^\s"'`()<>,[\]{}=|;\\]*\.png/gi;
+const pngFix = (m) => {
+  if (!/(^|\/)images\//.test(m)) return m;
+  if (PNG_KEEP.has(m.replace(/^\/+/, ''))) return m;
+  return m.replace(/\.png$/i, '.webp');
+};
 function webpRefs(html) {
-  return String(html).replace(/[^\s"'`()<>,[\]{}=|;\\]*\.png/gi, (m) => {
-    if (!/(^|\/)images\//.test(m)) return m;
-    if (PNG_KEEP.has(m.replace(/^\/+/, ''))) return m;
-    return m.replace(/\.png$/i, '.webp');
-  });
+  const s = String(html);
+  if (s.toLowerCase().indexOf('.png') === -1) return s;
+  return s.replace(PNG_TOKEN, (tok) => (tok.toLowerCase().indexOf('.png') === -1 ? tok : tok.replace(PNG_MATCH, pngFix)));
 }
 
 const PROJECT = process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai';
