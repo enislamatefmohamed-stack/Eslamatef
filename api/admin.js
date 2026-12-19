@@ -345,6 +345,8 @@ ${ADMIN_BASE}${o.css || ''}
 // One page per agent account: /admin/a/<slug>. Each agent writes on his own cards only; the
 // Firestore rules on agentCards/{slug} are what stop him from touching anyone else's card.
 // The accounts that exist. An agent without one still has a card page the admin can open.
+// Agents whose photo is not in web/agents yet: the list shows the initial instead of a broken image.
+const AGENT_NO_PHOTO = new Set(['social-manager']);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
   // His card lives on the management board (boardCards in ghorfet-el-edara), not in agentCards.
@@ -366,7 +368,7 @@ function agentPages() {
       const slug = AGENT_IMG[person];
       if (!slug) return;
       const acc = AGENT_ACCOUNTS[slug] || {};
-      out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '', board: acc.board || null };
+      out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '', board: acc.board || null, photo: !AGENT_NO_PHOTO.has(slug) };
     });
   });
   AGENT_PAGES = out;
@@ -1187,7 +1189,7 @@ function agentsPage() {
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" style="--c:${DEPT_COLORS[id] || '#0284C7'}">
       <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
-      ${subs.map(([sub, person]) => `<a class="arow" href="/admin/a/${AGENT_IMG[person] || ''}"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
+      ${subs.map(([sub, person]) => `<a class="arow" href="/admin/a/${AGENT_IMG[person] || ''}"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] && !AGENT_NO_PHOTO.has(AGENT_IMG[person]) ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
         <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
         <span class="ach" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${(DEPT_COLORS[id] || '#0284C7')}">لسه</span><span class="cv" style="font-size:11px">‹</span></a>`).join('')}

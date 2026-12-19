@@ -10,6 +10,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .aw{max-width:780px;margin:0 auto;padding:14px 12px 46px}
 .top{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:12px 14px}
 .top img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:#E0F2FE}
+.avfb{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:#E0F2FE;color:#0369A1;font-size:17px;font-weight:900}
 .top b{display:block;font-size:15.5px;font-weight:900}
 .top small{display:block;font-size:12px;color:#64748B;font-weight:700;margin-top:1px}
 .top .lo{margin-inline-start:auto;font-size:12px;font-weight:800;color:#0F172A;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:10px;padding:7px 11px;text-decoration:none}
@@ -63,7 +64,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
   const BODY = `<div class="aw">
   <div class="top">
-    <img src="/agents/__SLUG__.webp" alt="">
+    __AVATAR__
     <span><b>__NAME__</b><small>__DEPT__ · __SUB__</small></span>
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
@@ -400,7 +401,11 @@ auth.onAuthStateChanged(function(u){
 
   return function renderAgentPage(slug, cfg) {
     const titles = cfg.board ? ['الحالة', 'المشاكل', 'المعلومات'] : ['كارت الحالة · يوتيوب', 'كارت الريلز', 'كارت المناسبات'];
+    const avatar = cfg.photo === false
+      ? `<span class="avfb">${esc(String(cfg.name || '؟').slice(0, 1))}</span>`
+      : `<img src="/agents/${slug}.webp" alt="">`;
     const html = BODY
+      .split('__AVATAR__').join(avatar)
       .split('__T1__').join(titles[0])
       .split('__T2__').join(titles[1])
       .split('__T3__').join(titles[2])
