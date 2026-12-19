@@ -776,20 +776,29 @@ function uavatar(f,name){
  if(f.photoUrl) return '<img class="uph" src="'+uesc(f.photoUrl)+'" alt="">';
  return '<span class="uph">'+uesc(String(name||'?').trim().slice(0,1))+'</span>';
 }
-function allUsers(token){var out=[],tok='',n=0;
- function step(){
-  var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/users?pageSize=300&key='+KEY+(tok?'&pageToken='+encodeURIComponent(tok):'');
-  return fetch(url,{headers:{Authorization:'Bearer '+token}}).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    return r.json();
-  }).then(function(j){
-    (j.documents||[]).forEach(function(d){ out.push({id:d.name.split('/').pop(),f:uflat(d.fields)}); });
-    tok=j.nextPageToken; n++;
-    if(tok&&n<20) return step();
-    return out;
-  });
- }
- return step();
+// The number of accounts comes from a count() aggregation (1 read per 1000 documents, not one
+// read per account), and the rows come 50 at a time. A «عرض المزيد» button fetches the next 50,
+// so opening the page costs ~51 reads instead of one read per registered account.
+var UTOKEN='', UDOCS=[], UTOTAL=null, UTOK='', ULOADING=false, PAGE=50;
+function uTotalCount(token){
+ var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents:runAggregationQuery?key='+KEY;
+ var body={structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'users'}]},aggregations:[{alias:'c',count:{}}]}};
+ return fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .then(function(j){ try{return Number(j[0].result.aggregateFields.c.integerValue)||0;}catch(e){return null;} });
+}
+function uPage(){
+ if(ULOADING) return Promise.resolve([]);
+ ULOADING=true;
+ var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/users?pageSize='+PAGE+'&key='+KEY+(UTOK?'&pageToken='+encodeURIComponent(UTOK):'');
+ return fetch(url,{headers:{Authorization:'Bearer '+UTOKEN}}).then(function(r){
+   if(!r.ok) throw new Error('HTTP '+r.status);
+   return r.json();
+ }).then(function(j){
+   var got=(j.documents||[]).map(function(d){return {id:d.name.split('/').pop(),f:uflat(d.fields)};});
+   UDOCS=UDOCS.concat(got); UTOK=j.nextPageToken||''; ULOADING=false;
+   return got;
+ }).catch(function(e){ ULOADING=false; throw e; });
 }
 function uSort(a,b){
  var x=Date.parse(a.f.createdAt)||0, y=Date.parse(b.f.createdAt)||0;
@@ -811,8 +820,14 @@ function uFail(msg){
 }
 function uRender(docs){
  docs.sort(uSort);
- uCount(docs);
- uMeta('القراءة: '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC · '+docs.length+' حساب مسجّل في مجموعة users.');
+ var total=(UTOTAL==null?docs.length:UTOTAL);
+ uCount({length:total});
+ uMeta('القراءة: '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC · '+total+' حساب مسجّل في مجموعة users.'+(docs.length<total?' — معروض '+docs.length+' منهم':''));
+ var more=document.getElementById('uMore');
+ if(more){
+  if(UTOK){ more.style.display='block'; more.textContent='عرض '+PAGE+' حساب كمان ('+docs.length+' من '+total+')'; more.disabled=false; }
+  else { more.style.display='none'; }
+ }
  var tb=document.getElementById('uBody');
  if(tb){
   tb.innerHTML=docs.map(function(u,i){
@@ -860,6 +875,14 @@ document.addEventListener('submit',function(e){
 document.addEventListener('click',function(e){
  var t=e.target;
  if(!t||!t.closest) return;
+ if(t.closest('#uMore')){
+  var mb=t.closest('#uMore'); mb.disabled=true; mb.textContent='بنقرأ…';
+  uPage().then(function(){ uRender(UDOCS); }).catch(function(err){
+    mb.disabled=false; mb.textContent='عرض '+PAGE+' حساب كمان';
+    uMeta('القراءة فشلت: '+err.message);
+  });
+  return;
+ }
  var b=t.closest('[data-ud]');
  if(b){var r=document.getElementById(b.getAttribute('data-ud')); if(r) r.classList.toggle('open'); return;}
  var c=t.closest('[data-uc]');
@@ -870,8 +893,13 @@ document.addEventListener('click',function(e){
  if(!firebase.apps.length) firebase.initializeApp({apiKey:KEY,authDomain:PROJ+'.firebaseapp.com',projectId:PROJ});
  firebase.auth().onAuthStateChanged(function(u){
   if(!u){ uFail('مفيش جلسة فايربيز في المتصفح. اعمل خروج وادخل بجوجل تاني.'); return; }
-  u.getIdToken().then(function(t){ return allUsers(t); })
-   .then(function(docs){ uRender(docs); })
+  u.getIdToken().then(function(t){
+    UTOKEN=t;
+    return uTotalCount(t).catch(function(){ return null; });
+  }).then(function(n){
+    UTOTAL=n;
+    return uPage();
+  }).then(function(){ uRender(UDOCS); })
    .catch(function(err){ uFail(err.message.indexOf('429') >= 0 ? 'قراءة المستخدمين متوقفة مؤقتًا (حصة فايربيز اليومية خلصت) — هتشتغل تلقائيًا بعد تجديد الحصة.' : 'تعذر قراءة مجموعة users: '+err.message); });
  });
 })();
@@ -1302,6 +1330,7 @@ function usersPage(host, who) {
   const inner = `<div class="cd">
     <h2>${SI.users} المستخدمون المسجلون</h2>
     <div class="note" id="uMeta">بنقرأ قايمة المستخدمين من فايربيز بجلسة الأدمن…</div>
+    <button id="uMore" type="button" style="display:none;margin:12px auto 0;border:0;border-radius:12px;padding:11px 16px;font-family:inherit;font-size:13px;font-weight:900;color:#fff;background:#0284C7;cursor:pointer">عرض المزيد</button>
     <div class="utw"><table class="utbl"><thead><tr>
       <th>المستخدم</th><th>الصلاحية</th><th>التسجيل</th><th>آخر دخول</th><th>الدولة</th><th></th>
     </tr></thead><tbody id="uBody"></tbody></table></div>

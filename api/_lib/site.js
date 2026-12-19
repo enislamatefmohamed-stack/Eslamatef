@@ -32,7 +32,7 @@ const pick = (d, fields) => { if (!fields || !fields.length) return d; const o =
 // re-reads articles and courses once (about 35 reads) and keeps them in memory for the next hour.
 // If Firestore is unavailable it keeps the snapshot it has, and tries again an hour later.
 let lastTry = 0;
-const SNAP_TTL = 600e3; // 10 minutes: a new article or course reaches the list pages without a deploy
+const SNAP_TTL = 6 * 3600e3; // 6 hours: the snapshot is rebuilt on every deploy, so a cold instance re-reads a few times a day at most
 async function refreshSnap() {
   if (!SNAP || Date.now() - lastTry < SNAP_TTL || Date.now() - Date.parse(SNAP.generatedAt || 0) < SNAP_TTL) return;
   lastTry = Date.now();
