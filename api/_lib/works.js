@@ -122,8 +122,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       + '<label class="f">حالة الحساب<select id="sstate"><option value="شغال">شغال</option><option value="واقف">واقف</option></select></label>'
       + '<label class="f">أعطال أو مشاكل<textarea id="sissues"></textarea></label>'
       + '<label class="f">اللي اتعمل عليه<textarea id="sactions"></textarea></label>'
-      + '<div class="sub">المشاريع اللي قدم عليها</div><div id="rowsP"></div>'
-      + '<button class="add" id="addP">+ إضافة مشروع</button>'
+      + '<div id="propWrap"><div class="sub">المشاريع اللي قدم عليها</div><div id="rowsP"></div>'
+      + '<button class="add" id="addP">+ إضافة مشروع</button></div>'
       + '<button class="sv" id="svS">حفظ كارت الحالة</button><div class="msg" id="msgS"></div>',
     W: '<div id="rowsW"></div><button class="add" id="addW">+ إضافة أمر شغل</button>'
       + '<button class="sv" id="svW">حفظ كارت أوامر الشغل</button><div class="msg" id="msgW"></div>',
@@ -219,6 +219,7 @@ function paintEdit(){
   el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.W; el('bd2').innerHTML=EDIT_HTML.D;
   stamp(0,st.status); stamp(1,st.work); stamp(2,st.deliveries);
   el('saccount').value=s.account||''; el('sstate').value=s.state||'شغال'; el('sissues').value=s.issues||''; el('sactions').value=s.actions||'';
+  if(SLUG!=='mahmoud' && !((s.proposals||s.projects||s.bids||[]).length)){ var pw=el('propWrap'); if(pw) pw.style.display='none'; }
   (s.proposals||s.projects||s.bids||[]).forEach(function(x){el('rowsP').appendChild(proposalRow(x));});
   el('addP').onclick=function(){el('rowsP').appendChild(proposalRow({}));};
   el('svS').onclick=function(){save('status',{status:{account:el('saccount').value.trim(),state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim(),proposals:readRows(el('rowsP'))}},'msgS');};
@@ -244,7 +245,9 @@ function paintView(){
       +vp('أعطال أو مشاكل',s.issues||'لا يوجد مشاكل')+vp('اللي اتعمل عليه',s.actions)
       +'</div></div>';
   } else { A=emptyCard('فاضي — مستني'); }
-  var props=(s.proposals||s.projects||s.bids||[]), P='<div class="sub">المشاريع اللي قدم عليها</div>';
+  var props=(s.proposals||s.projects||s.bids||[]), P='';
+  if(SLUG==='mahmoud'||props.length){
+  P='<div class="sub">المشاريع اللي قدم عليها</div>';
   if(!props.length){ P+=emptyCard('فاضي — مستني'); }
   props.forEach(function(x){
     P+='<div class="vrow"><div class="vt">'+esc2(x.project||x.title||'مشروع')+'</div><div class="vk">'
@@ -253,7 +256,8 @@ function paintView(){
       +vp('الحالة',x.state)+vp('ملاحظة',x.note)
       +'</div></div>';
   });
-  el('bd0').innerHTML=A+'<div style="margin-top:14px;padding-top:12px;border-top:1px solid #F1F5F9">'+P+'</div>';
+  }
+  el('bd0').innerHTML=A+(P?'<div style="margin-top:14px;padding-top:12px;border-top:1px solid #F1F5F9">'+P+'</div>':'');
 
   var B='';
   var wi=(w.items||[]);
