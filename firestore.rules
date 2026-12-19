@@ -275,6 +275,25 @@ service cloud.firestore {
       allow delete: if isAdmin() || (isSignedIn() && agentSlug() == slug);
     }
 
+    // كروت الوكيل عند آسر: يقدر يضيف كارت بأي اسم على أي وكيل من وكلائه الأحد عشر،
+    // ويعدّل صفوفه، ويمسح الكروت اللي هو أنشأها بس. مفيش أي وصول لكروت وكلاي آدم.
+    match /agentCards/{slug}/cards/{cardId} {
+      allow read: if isSignedIn() && (isAdmin() || aserCard(slug));
+      allow create: if (isAdmin() || aserCard(slug))
+        && request.resource.data.slug == slug
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 60
+        && request.resource.data.rows is list;
+      allow update: if (isAdmin() || aserCard(slug))
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 60
+        && request.resource.data.rows is list;
+      allow delete: if isAdmin()
+        || (aserCard(slug) && resource.data.createdBy == request.auth.token.email.lower());
+    }
+
     // Deny everything else by default
     match /{document=**} {
       allow read, write: if false;

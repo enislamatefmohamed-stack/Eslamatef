@@ -1,7 +1,9 @@
-// api/_lib/aserpage.js — a page with free-row cards: a heading line, or a row of label / value / note.
-// The rows are the same shape the management board used ({h} for a heading, {t,v,n} for a row), so
-// whoever writes the card adds and removes rows instead of filling fixed fields.
-// Who may read or write is decided by the Firestore rules on the collection, not by this file.
+// api/_lib/aserpage.js — one agent's cards, as a list he can grow himself.
+// Every card is a document in agentCards/{agent}/cards/{cardId}: a title, and rows that are either
+// a heading ({h}) or a row of label / value / note ({t,v,n}). Same shape the management board used.
+// The page can add a card with any name, edit its rows, rename it, and delete the cards it created.
+// The owner of the cards sees the editors; everybody else, the admin included, reads them.
+// Who may read or write is decided by the Firestore rules, not by this file.
 module.exports = function build(deps) {
   const adminDoc = deps.adminDoc, esc = deps.esc;
 
@@ -44,10 +46,13 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .f textarea{min-height:58px;resize:vertical}
 .add{border:1px dashed #93C5FD;color:#0369A1;background:#F5FAFF;border-radius:11px;padding:9px 12px;font-family:inherit;font-size:12.5px;font-weight:900;width:100%;margin:2px 0 10px}
 .sv{border:0;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:13.5px;font-weight:900;color:#fff;background:#0284C7;width:100%}
+.sv.ghost{background:#FEF2F2;color:#DC2626;border:1px solid #FCA5A5;margin-top:8px}
 .msg{font-size:12px;font-weight:800;margin-top:9px;min-height:15px;color:#059669}
 .msg.bad{color:#DC2626}
 .warn{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:9px 11px;margin:12px 0 0}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.newc{background:#fff;border:1px dashed #93C5FD;border-radius:16px;padding:13px 14px;margin-top:12px}
+.newc h2{font-size:14px;font-weight:900;margin:0 0 10px;color:#0369A1}
 </style>`;
 
   const BODY = `<div class="aw">
@@ -56,7 +61,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <span><b>__NAME__</b><small>__DEPT__ · __SUB__</small></span>
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
-  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على الحساب المصرّح له.</div>
+  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت.</div>
   <div class="deny" id="deny" style="display:none"></div>
   <div class="lg" id="login" style="display:none">
     <h2>دخول __NAME__</h2>
@@ -66,26 +71,27 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <div class="err" id="lerr"></div>
   </div>
   <div id="warn"></div>
-  __CARDS__
+  <div id="cards"></div>
+  <div class="newc" id="newc" style="display:none">
+    <h2>+ كارت جديد</h2>
+    <label class="f">اسم الكارت<input id="newtitle" placeholder="مثال: خطة الأسبوع، مشاكل الرفع، تسليمات العميل"></label>
+    <button class="sv" id="mkcard">أضف الكارت</button>
+    <div class="msg" id="mkmsg"></div>
+  </div>
 </div>`;
 
-  const cardHtml = (c) => `<section class="cd" data-card="${c.key}">
-    <div class="cdh"><span class="dot" style="background:${c.dot}"></span><h2>${esc(c.title)}</h2><span class="stamp none" id="st-${c.key}">لسه مفيش تحديث</span></div>
-    <div class="cdb" id="bd-${c.key}"></div>
-  </section>`;
-
   const JS = `<script>
-var COLLECTION='__COLLECTION__', DOC='__DOC__', NAME='__NAME__', EDIT_EMAIL='__EDITEMAIL__', CARDS=__CARDSJSON__, ADMIN=__ADMIN__;
-var EXTRA=__EXTRA__;
+var SLUG='__SLUG__', NAME='__NAME__', EDIT_EMAIL='__EDITEMAIL__', ADMIN=__ADMIN__;
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
-var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, MODE='', READERR='';
+var auth=firebase.auth(), db=firebase.firestore(), ME=null, CARDS=[], MODE='', READERR='';
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function el(id){return document.getElementById(id);}
 function two(n){return (n<10?'0':'')+n;}
 function clock(d){var h=d.getHours(),m=d.getMinutes(),ap=h<12?'ص':'م';h=h%12;if(h===0)h=12;return h+':'+two(m)+' '+ap;}
 function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(isNaN(d.getTime()))return '';return 'يوم '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' الساعة '+clock(d);}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
-function stamp(k,st){var e=el('st-'+k);if(!e)return;if(st&&st.at){e.className='stamp';e.textContent='آخر تحديث: '+fmt(st.at);}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
+function myEmail(){return ((ME&&ME.email)||'').toLowerCase();}
+function mine(c){return c&&c.createdBy&&c.createdBy===myEmail();}
 
 function login(){
   var em=(el('em').value||'').trim(), pw=el('pw').value||'';
@@ -101,15 +107,16 @@ function login(){
   });
 }
 
-function rowsOf(k){var d=(DATA&&DATA[k])||[];return Array.isArray(d)?d:[];}
+function cardsRef(){return db.collection('agentCards').doc(SLUG).collection('cards');}
 
 /* ---------- read-only ---------- */
 function paintView(){
-  var st=(DATA&&DATA.stamps)||{};
+  el('newc').style.display='none';
+  var host=el('cards'); host.innerHTML='';
+  if(!CARDS.length){host.innerHTML='<div class="cd"><div class="cdb"><div class="empty">لسه مفيش كروت للوكيل ده.</div></div></div>';return;}
   CARDS.forEach(function(c){
-    var rows=rowsOf(c.key), out='';
-    stamp(c.key,st[c.key]);
-    rows.forEach(function(r){
+    var out='';
+    (c.rows||[]).forEach(function(r){
       if(!r)return;
       if(r.h){out+='<div class="vh">'+esc2(r.h)+'</div>';return;}
       if(r.t&&(r.v||r.n)){
@@ -121,7 +128,9 @@ function paintView(){
       var plain=r.t||r.n||'';
       if(plain)out+='<div class="vnote">'+esc2(plain)+'</div>';
     });
-    el('bd-'+c.key).innerHTML=out||'<div class="empty">'+esc2(c.empty||'فاضي — مستني')+'</div>';
+    host.insertAdjacentHTML('beforeend','<section class="cd"><div class="cdh"><span class="dot"></span><h2>'+esc2(c.title||'كارت')+'</h2>'
+      +'<span class="stamp'+((c.stamp&&c.stamp.at)?'':' none')+'">'+((c.stamp&&c.stamp.at)?('آخر تحديث: '+fmt(c.stamp.at)):'لسه مفيش تحديث')+'</span></div>'
+      +'<div class="cdb">'+(out||'<div class="empty">فاضي — مستني</div>')+'</div></section>');
   });
 }
 
@@ -145,70 +154,81 @@ function readRows(box){var out=[];box.querySelectorAll('.row').forEach(function(
   if(o.h||o.t||o.v||o.n)out.push(o);});return out;}
 
 function paintEdit(){
-  var st=(DATA&&DATA.stamps)||{};
+  el('newc').style.display='block';
+  var host=el('cards'); host.innerHTML='';
+  if(!CARDS.length){host.innerHTML='<div class="cd"><div class="cdb"><div class="empty">لسه مفيش كروت — ابدأ بكارت جديد تحت.</div></div></div>';}
   CARDS.forEach(function(c){
-    stamp(c.key,st[c.key]);
-    var box=el('bd-'+c.key);
-    box.innerHTML='<div class="sub" id="rows-'+c.key+'"></div>'
+    var sec=document.createElement('section'); sec.className='cd';
+    sec.innerHTML='<div class="cdh"><span class="dot"></span><h2>'+esc2(c.title||'كارت')+'</h2>'
+      +'<span class="stamp'+((c.stamp&&c.stamp.at)?'':' none')+'">'+((c.stamp&&c.stamp.at)?('آخر تحديث: '+fmt(c.stamp.at)):'لسه مفيش تحديث')+'</span></div>'
+      +'<div class="cdb"><label class="f">اسم الكارت<input class="ctitle" value="'+esc2(c.title||'')+'"></label>'
+      +'<div class="rows"></div>'
       +'<div class="acts"><button class="add" data-add="row">+ صف</button><button class="add" data-add="head">+ عنوان</button></div>'
-      +'<button class="sv" data-save="1">حفظ '+esc2(c.title)+'</button><div class="msg" id="msg-'+c.key+'"></div>';
-    var host=el('rows-'+c.key);
-    rowsOf(c.key).forEach(function(r){
-      if(!r)return;
-      host.appendChild(rowEl(r.h?'h':'r',r));
-    });
-    box.querySelector('[data-add="row"]').onclick=function(){host.appendChild(rowEl('r',null));};
-    box.querySelector('[data-add="head"]').onclick=function(){host.appendChild(rowEl('h',null));};
-    box.querySelector('[data-save]').onclick=function(){
-      var rows=readRows(host), m=el('msg-'+c.key);
-      var payload={}; payload[c.key]=rows;
-      payload.slug=DOC; payload.name=NAME;
-      var s={at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.uid)||'',byName:NAME};
-      payload.stamps={}; payload.stamps[c.key]=s;
-      for(var k in EXTRA)payload[k]=EXTRA[k];
+      +'<button class="sv" data-save="1">حفظ الكارت</button>'
+      +(mine(c)?'<button class="sv ghost" data-del="1">حذف الكارت</button>':'')
+      +'<div class="msg"></div></div>';
+    var rowsBox=sec.querySelector('.rows');
+    (c.rows||[]).forEach(function(r){ if(r) rowsBox.appendChild(rowEl(r.h?'h':'r',r)); });
+    sec.querySelector('[data-add="row"]').onclick=function(){rowsBox.appendChild(rowEl('r',null));};
+    sec.querySelector('[data-add="head"]').onclick=function(){rowsBox.appendChild(rowEl('h',null));};
+    sec.querySelector('[data-save]').onclick=function(){
+      var m=sec.querySelector('.msg'), title=(sec.querySelector('.ctitle').value||'').trim();
+      if(!title){m.className='msg bad';m.textContent='الكارت محتاج اسم.';return;}
       m.className='msg'; m.textContent='بنحفظ…';
-      db.collection(COLLECTION).doc(DOC).set(payload,{merge:true}).then(function(){
-        m.textContent='اتحفظ ✓'; return load();
-      }).catch(function(e){ m.className='msg bad'; m.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ'); });
+      cardsRef().doc(c.id).set({title:title,rows:readRows(rowsBox),stamp:{at:firebase.firestore.FieldValue.serverTimestamp(),by:myEmail(),byName:NAME},slug:SLUG},{merge:true})
+        .then(function(){m.textContent='اتحفظ ✓';return load();})
+        .catch(function(e){m.className='msg bad';m.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');});
     };
+    var delBtn=sec.querySelector('[data-del]');
+    if(delBtn)delBtn.onclick=function(){
+      if(!confirm('تحذف الكارت «'+(c.title||'')+'»؟')) return;
+      var m=sec.querySelector('.msg'); m.className='msg'; m.textContent='بنحذف…';
+      cardsRef().doc(c.id).delete().then(function(){return load();})
+        .catch(function(e){m.className='msg bad';m.textContent='مقدرتش أحذف: '+((e&&e.code)||'خطأ');});
+    };
+    host.appendChild(sec);
   });
-}
-
-function paint(){
-  var st=(DATA&&DATA.stamps)||{};
-  CARDS.forEach(function(c){stamp(c.key,st[c.key]);});
-  if(MODE==='edit'){paintEdit();}else{paintView();}
 }
 
 function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})}).then(function(r){return r.json();}).catch(function(){return {admin:false};});}
 function gate(u){
-  var em=((u&&u.email)||'').toLowerCase();
-  if(EDIT_EMAIL&&em===EDIT_EMAIL.toLowerCase())return Promise.resolve('edit');
-  if(ADMIN)return Promise.resolve('edit');
-  return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'edit':'';});
+  if(EDIT_EMAIL&&myEmail()===EDIT_EMAIL.toLowerCase())return Promise.resolve('edit');
+  return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'admin':'';});
 }
 function load(){
   el('login').style.display='none'; el('deny').style.display='none';
-  return db.collection(COLLECTION).doc(DOC).get().then(function(d){
-    READERR=''; DATA=d.exists?d.data():null;
-  }).catch(function(e){ READERR=(e&&e.code)||'error'; DATA=null; })
+  return cardsRef().get().then(function(q){
+    READERR=''; CARDS=[];
+    q.forEach(function(d){var x=d.data();x.id=d.id;CARDS.push(x);});
+    CARDS.sort(function(a,b){return ((a.order||0)-(b.order||0))||String(a.title||'').localeCompare(String(b.title||''));});
+  }).catch(function(e){ READERR=(e&&e.code)||'error'; CARDS=[]; })
   .then(function(){ return gate(ME); })
   .then(function(mode){
     MODE=mode||'';
     if(!MODE){
-      el('roline').style.display='none';
+      el('roline').style.display='none'; el('newc').style.display='none';
       el('deny').style.display='block';
       el('deny').textContent='الحساب ده ('+((ME&&ME.email)||'')+') مش مصرّح له بكروت '+NAME+'.';
-      CARDS.forEach(function(c){var b=el('bd-'+c.key); if(b)b.innerHTML='';});
+      el('cards').innerHTML='';
       return;
     }
+    // الإدارة بتشوف عرض بس في الوضع العادي. التحرير لصاحب الكارت، أو للإدارة لو فتحت ?edit=1 بنفسها.
+    if(MODE==='admin') MODE=/[?&]edit=1/.test(location.search)?'edit':'view';
     el('deny').style.display='none';
     el('roline').style.display=MODE==='edit'?'none':'block';
-    el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ الكارت من فايربيز دلوقتي ('+esc2(READERR)+'). اللي تحت ممكن يكون قديم.</div>':'';
-    paint();
+    el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ كروت الوكيل من فايربيز دلوقتي ('+esc2(READERR)+').</div>':'';
+    if(MODE==='edit'){paintEdit();}else{paintView();}
   });
 }
 
+el('mkcard').onclick=function(){
+  var t=(el('newtitle').value||'').trim(), m=el('mkmsg');
+  if(!t){m.className='msg bad';m.textContent='اكتب اسم الكارت الأول.';return;}
+  m.className='msg'; m.textContent='بنضيف…';
+  cardsRef().add({title:t,rows:[],order:Date.now(),createdBy:myEmail(),createdAt:firebase.firestore.FieldValue.serverTimestamp(),slug:SLUG})
+    .then(function(){el('newtitle').value='';m.textContent='اتضاف ✓';return load();})
+    .catch(function(e){m.className='msg bad';m.textContent='مقدرتش أضيف: '+((e&&e.code)||'خطأ');});
+};
 el('go').onclick=login;
 el('pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
 el('logout').onclick=function(e){if(!ME)return;e.preventDefault();auth.signOut().then(function(){location.reload();});};
@@ -217,7 +237,8 @@ auth.onAuthStateChanged(function(u){
   if(!u){
     el('logout').style.display='none';
     el('login').style.display=ADMIN?'none':'block';
-    CARDS.forEach(function(c){var b=el('bd-'+c.key); if(b)b.innerHTML='';});
+    el('newc').style.display='none';
+    el('cards').innerHTML='';
     return;
   }
   el('logout').style.display='inline-block';
@@ -225,23 +246,17 @@ auth.onAuthStateChanged(function(u){
 });
 </script>`;
 
-  return function renderAsers(cfg) {
-    const cards = cfg.cards || [{ key: 'status', title: 'كارت الحالة', dot: '#0284C7' }];
-    const cardsHtml = cards.map(cardHtml).join('\n');
+  return function renderAserPage(cfg) {
     const html = BODY
       .split('__INITIAL__').join(esc(String(cfg.name || '؟').slice(0, 1)))
       .split('__NAME__').join(esc(cfg.name))
       .split('__DEPT__').join(esc(cfg.dept || ''))
-      .split('__SUB__').join(esc(cfg.sub || ''))
-      .split('__CARDS__').join(cardsHtml);
+      .split('__SUB__').join(esc(cfg.sub || ''));
     const js = JS
-      .split('__COLLECTION__').join(cfg.collection)
-      .split('__DOC__').join(cfg.doc)
+      .split('__SLUG__').join(cfg.doc)
       .split('__NAME__').join(String(cfg.name || '').replace(/\\/g, '').replace(/'/g, "\\'"))
       .split('__EDITEMAIL__').join(cfg.editEmail || '')
-      .split('__CARDSJSON__').join(JSON.stringify(cards.map((c) => ({ key: c.key, title: c.title, empty: c.empty || 'فاضي — مستني' }))))
       .split('__ADMIN__').join(cfg.admin ? 'true' : 'false')
-      .split('__EXTRA__').join(JSON.stringify(cfg.extra || {}))
       .split('__KEY__').join(cfg.key)
       .split('__PROJECT__').join(cfg.project);
     return adminDoc({
