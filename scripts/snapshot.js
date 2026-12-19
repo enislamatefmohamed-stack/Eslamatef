@@ -57,6 +57,9 @@ async function fetchAll(col) {
   const ageMin = prev.generatedAt ? (Date.now() - Date.parse(prev.generatedAt)) / 60000 : 1e9;
   const sameCommit = !!SHA && prev._sha === SHA; // a rebuild of the same commit = a content edit fired the hook
   if (process.env.SNAPSHOT_FORCE !== '1' && !sameCommit && ageMin < MAX_AGE_MIN) {
+    // Stamp this commit on the copy without reading anything, so the rebuild that a panel edit
+    // fires (same commit, no new push) is recognised as "the content may have changed".
+    if (SHA && prev._sha !== SHA) { prev._sha = SHA; fs.writeFileSync(SNAP_PATH, JSON.stringify(prev)); }
     console.log('snapshot: skipped — ' + Math.round(ageMin) + ' min old, commit ' + (SHA || 'local').slice(0, 7) + ', 0 Firestore reads');
     process.exit(0);
   }
