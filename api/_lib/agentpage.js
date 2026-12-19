@@ -334,7 +334,7 @@ function boardIssues(issues){
 function paintBoard(d){
   d=d||{};
   el('roline').style.display='block';
-  el('roline').textContent='الكارت بيتقرا من لوحة الإدارة (boardCards) — العرض للقراءة فقط.';
+  el('roline').textContent='الكارت بيتقرا من اللوحة (agentCards) — العرض للقراءة فقط.';
   var st=el('stA');
   if(d.updatedAt){st.className='stamp';st.textContent='آخر تحديث '+fmt(d.updatedAt);}else{st.className='stamp none';st.textContent='لسه مفيش تحديث';}
   el('stB').className='stamp none'; el('stB').textContent='';
