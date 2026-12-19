@@ -931,16 +931,12 @@ document.addEventListener('click',function(e){
   if(!u){ uFail('مفيش جلسة فايربيز في المتصفح. اعمل خروج وادخل بجوجل تاني.'); return; }
   u.getIdToken().then(function(t){
     UTOKEN=t;
-    return fetch('/api/admin-users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})});
-  }).then(function(r){ return r.json(); }).then(function(j){
-    if(!j || !j.ok) throw new Error((j && j.error) || 'فشل');
-    UTOTAL=j.total;
-    UDOCS=(j.rows||[]).map(function(x){ return {id:x.id,f:x.f}; });
-    uRender(UDOCS);
-    var more=document.getElementById('uMore'); if(more) more.style.display='none';
-    uMeta('إجمالي الحسابات في Firebase Auth: '+j.total+' — منهم '+j.agents+' وكيل. قراءة '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC.');
-  })
-   .catch(function(err){ uFail('تعذر قراءة حسابات Firebase Auth: '+err.message); });
+    return uTotalCount(t).catch(function(){ return null; });
+  }).then(function(n){
+    UTOTAL=n;
+    return uPage();
+  }).then(function(){ uRender(UDOCS); })
+   .catch(function(err){ uFail(err.message.indexOf('429') >= 0 ? 'قراءة المستخدمين متوقفة مؤقتًا (حصة فايربيز اليومية خلصت) — هتشتغل تلقائيًا بعد تجديد الحصة.' : 'تعذر قراءة مجموعة users: '+err.message); });
  });
 })();
 `;
