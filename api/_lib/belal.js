@@ -146,7 +146,7 @@ function two(n){return (n<10?'0':'')+n;}
 function clock(d){var h=d.getHours(),m=d.getMinutes(),ap=h<12?'ص':'م';h=h%12;if(h===0)h=12;return h+':'+two(m)+' '+ap;}
 function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(isNaN(d.getTime()))return '';return 'يوم '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' الساعة '+clock(d);}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
-function stamp(i,st){var e=el('st'+i);if(!e)return;if(st&&st.at){e.className='stamp';e.textContent='آخر قراءة: '+fmt(st.at)+' — كتبها '+NAME;}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
+function stamp(i,st){var e=el('st'+i);if(!e)return;if(st&&st.at){e.className='stamp';e.textContent='آخر قراءة: '+fmt(st.at);}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
 function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b></div>':'';}
 function emptyCard(m){return '<div class="waiting">'+m+'</div>';}
 
