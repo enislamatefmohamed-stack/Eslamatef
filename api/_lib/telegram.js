@@ -26,6 +26,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .cdb{padding:12px 14px 14px}
 .vrow{border:1px solid #EDF2F8;border-radius:13px;padding:11px;margin-bottom:9px;background:#FCFDFF}
 .vrow:last-child{margin-bottom:0}
+.vdate{font-size:11.5px;font-weight:900;color:#64748B;padding:2px 4px 8px}
 .vh{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
 .vh b{font-size:13px;font-weight:900;color:#0F172A;flex:1;line-height:1.6;word-break:break-word}
 .vt{font-size:10.5px;font-weight:900;color:#0369A1;background:#EAF6FE;border:1px solid #BAE6FD;border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
@@ -67,7 +68,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   function arDate(iso) {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    const day = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    const day = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long' }).format(d);
     const time = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
     return day + '، ' + time;
   }
@@ -78,6 +79,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     const link = (n.match(/https?:\/\/[^\s]+/) || [''])[0];
     const label = link ? n.replace(link, '').replace(/[·\-–]\s*$/, '').trim() : n;
     const ok = /^(شغال|متصل|نشط)$/.test(v);
+    if (!t && !v && n) return `<div class="vdate">${esc(n)}</div>`;
     return '<div class="vrow">'
       + (v ? '<div class="vh">' + (t ? `<span class="vt${ok ? ' ok' : ''}">${esc(t)}</span>` : '') + `<b>${esc(v)}</b></div>` : (t ? `<div class="vh"><span class="vt${ok ? ' ok' : ''}">${esc(t)}</span></div>` : ''))
       + (n ? `<div class="vn">${label ? `<span>${esc(label)}</span>` : ''}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">فتح الرابط ↗</a>` : ''}</div>` : '')
