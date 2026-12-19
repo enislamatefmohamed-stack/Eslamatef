@@ -63,7 +63,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .big{font-size:13px;font-weight:900;color:#0F172A}
 .vrow .vp[style]{display:flex;align-items:baseline;gap:6px}
 .vrow .vp[style] span,.vrow .vp[style] b{display:inline}
-.waiting{font-size:13px;font-weight:900;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:16px;text-align:center}
+.waiting{font-size:13px;font-weight:900;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:18px 14px 20px;line-height:1.9;text-align:center}
 </style>`;
 
   const BODY = `<div class="aw">
