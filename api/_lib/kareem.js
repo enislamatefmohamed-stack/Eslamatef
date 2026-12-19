@@ -98,7 +98,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     </section>
 
     <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#7C3AED"></span><h2>الدروس التعليمية</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
+      <div class="cdh"><span class="dot" style="background:#7C3AED"></span><h2>المراجعات</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bd3"></div>
     </section>
 
