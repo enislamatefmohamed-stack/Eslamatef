@@ -1666,6 +1666,12 @@ module.exports = async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'eslamatef-sepia.vercel.app';
   const path = String(req.url || '').split('?')[0];
 
+  // قايمة كل حسابات Firebase Auth — بتتنده من /api/admin-users (route في vercel.json)
+  // أو من /api/admin.js?view=users. الملف في _lib عشان عدد الدوال يفضل ١٢.
+  if (String(req.url || '').indexOf('view=users') > -1 || path.endsWith('/api/admin-users')) {
+    return require('./_lib/adminUsers')(req, res);
+  }
+
   if (path.endsWith('/admin/logout')) {
     clearCookie(res);
     res.statusCode = 302; res.setHeader('Location', '/admin');
