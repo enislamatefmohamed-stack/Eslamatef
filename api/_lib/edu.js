@@ -125,8 +125,8 @@ async function save(req, res) {
 // One endpoint for every panel edit: exams, games, tools and the pasted pieces. The section's own
 // perms row decides who may add / edit / delete, the Firestore rules check it again, and the site's
 // snapshot is rebuilt afterwards.
-const ALLOWED_COLS = ['exams', 'games', 'tools', 'eduContent'];
-const SECTION_OF = { exams: 'exams', games: 'games', tools: 'tools', eduContent: 'exams' };
+const ALLOWED_COLS = ['exams', 'games', 'tools', 'eduContent', 'articles', 'courses'];
+const SECTION_OF = { exams: 'exams', games: 'games', tools: 'tools', eduContent: 'exams', articles: 'articles', courses: 'courses' };
 async function saveItem(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
