@@ -289,7 +289,11 @@ function paintView(){
   el('bd3').innerHTML=D;
 }
 
-function showDrive(){var n=String((DATA&&DATA.driveName)||'').trim(); el('drvval').textContent=n||'لا يوجد';}
+function drvShort(v){var n=String(v==null?'':v).trim(); if(!n) return 'لا يوجد';
+ if(n.indexOf('@')>-1) n=n.split('@')[0];
+ if(n==='يوتيوب'||/شغل/.test(n)) return 'لا يوجد';
+ return n;}
+function showDrive(){ el('drvval').textContent=drvShort(DATA&&DATA.driveName); }
 function paint(){ showDrive(); if(MODE==='edit'){paintEdit();} else {paintView();} }
 
 function save(kind,payload,msgId){
