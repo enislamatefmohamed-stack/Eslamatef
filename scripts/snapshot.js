@@ -1,6 +1,10 @@
 // scripts/snapshot.js  -  copies the public content out of Firestore into files in the repo.
 // Page views then cost zero Firestore reads: the pages read these files, not the database.
-// Runs at every build (build.sh) and on a schedule (.github/workflows/snapshot.yml).
+// When it runs: a build only reads Firestore when the content may have changed.
+//   * a panel write calls the deploy hook, which rebuilds the SAME commit -> full read;
+//   * an ordinary push (new commit) skips the read and keeps the committed snapshot;
+//   * a snapshot older than SNAPSHOT_MAX_AGE_MIN minutes (default 360 = 6h) is always refreshed.
+// SNAPSHOT_FORCE=1 forces a read. A skipped run costs zero Firestore reads.
 // If Firestore cannot be read (quota, network), the files already in the repo are kept.
 // Writes: server/data/snapshot.json   decoded docs, used by the page renderers
 //         server/data/raw.json        raw docs (long text removed), used by the sitemap
@@ -31,10 +35,12 @@ function slim(x) {
   }
   return x;
 }
+let reads = 0;
 async function fetchAll(col) {
   const docs = []; let token = '';
   for (let i = 0; i < 30; i++) {
     const r = await fetch(`${BASE}/${col}?pageSize=100&key=${KEY}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`);
+    reads += (j.documents || []).length;
     if (!r.ok) throw new Error(col + ' ' + r.status);
     const j = await r.json();
     docs.push(...(j.documents || []));
@@ -43,6 +49,17 @@ async function fetchAll(col) {
   return docs;
 }
 (async () => {
+  const SNAP_PATH = path.join(root, 'server/data/snapshot.json');
+  let prev = {};
+  try { prev = JSON.parse(fs.readFileSync(SNAP_PATH, 'utf8')); } catch (e) { prev = {}; }
+  const SHA = process.env.VERCEL_GIT_COMMIT_SHA || '';
+  const MAX_AGE_MIN = Number(process.env.SNAPSHOT_MAX_AGE_MIN || 360);
+  const ageMin = prev.generatedAt ? (Date.now() - Date.parse(prev.generatedAt)) / 60000 : 1e9;
+  const sameCommit = !!SHA && prev._sha === SHA; // a rebuild of the same commit = a content edit fired the hook
+  if (process.env.SNAPSHOT_FORCE !== '1' && !sameCommit && ageMin < MAX_AGE_MIN) {
+    console.log('snapshot: skipped — ' + Math.round(ageMin) + ' min old, commit ' + (SHA || 'local').slice(0, 7) + ', 0 Firestore reads');
+    process.exit(0);
+  }
   const cols = ['articles', 'courses', 'lessons', 'notifications'];
   const raw = {};
   for (const c of cols) raw[c] = await fetchAll(c);
@@ -51,9 +68,6 @@ async function fetchAll(col) {
   for (const c of cols) snap[c] = raw[c].map((d) => ({ ...obj(d.fields || {}), _id: d.name.split('/').pop(), _updated: d.updateTime }));
   // تعليم: the exams and the pieces pasted from the site. A read that fails keeps the copy the
   // previous snapshot already has, so one bad minute never empties the section.
-  const SNAP_PATH = path.join(root, 'server/data/snapshot.json');
-  let prev = {};
-  try { prev = JSON.parse(fs.readFileSync(SNAP_PATH, 'utf8')); } catch (e) { prev = {}; }
   for (const c of ['exams', 'eduContent', 'games', 'tools']) {
     try {
       const docs = await fetchAll(c);
@@ -77,9 +91,13 @@ async function fetchAll(col) {
   }
   const rawSlim = {};
   for (const c of ['articles', 'courses', 'lessons']) rawSlim[c] = slim(raw[c]);
+  snap._sha = SHA;
+  snap._docs = Object.keys(snap).filter((k) => Array.isArray(snap[k])).reduce((n, k) => n + snap[k].length, 0);
+  snap._reads = reads;
   const w = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o)); };
   w(path.join(root, 'server/data/snapshot.json'), snap);
   w(path.join(root, 'server/data/raw.json'), rawSlim);
   w(path.join(root, 'web/notifications.json'), { documents: raw.notifications });
-  console.log('snapshot:', cols.map((c) => c + '=' + raw[c].length).join(' '));
+  console.log('snapshot:', cols.map((c) => c + '=' + raw[c].length).join(' '),
+    '| docs=' + snap._docs, '| reads=' + reads, '| commit=' + (SHA || 'local').slice(0, 7));
 })().catch((e) => { console.log('snapshot skipped:', e.message); process.exit(0); });
