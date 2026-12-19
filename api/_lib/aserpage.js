@@ -53,6 +53,17 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .newc{background:#fff;border:1px dashed #93C5FD;border-radius:16px;padding:13px 14px;margin-top:12px}
 .newc h2{font-size:14px;font-weight:900;margin:0 0 10px;color:#0369A1}
+.sblk{margin:0 0 10px}
+.shd{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sok{font-size:11px;font-weight:900;color:#059669;background:rgba(16,185,129,.14);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.sno{font-size:11px;font-weight:900;color:#B45309;background:rgba(245,158,11,.16);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.sact{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.sact .ok{border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;background:#059669}
+.sact .ed{border:1px solid #BAE6FD;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:900;color:#0369A1;background:#EAF6FE}
+.sedit{width:100%}
+.sedit textarea{width:100%;min-height:52px;border:1px solid #DCE6F1;border-radius:10px;padding:9px 10px;font-family:inherit;font-size:13px;background:#fff;color:#0F172A}
+.sedit .sv{width:auto;padding:9px 14px;margin-top:6px}
+.snote{margin-top:6px}
 .pb{display:inline-flex;align-items:center;gap:6px;background:#EAF6FE;color:#0369A1;border:1px solid #BAE6FD;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:900;text-decoration:none;margin:0 0 8px 6px}
 </style>`;
 
@@ -82,7 +93,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 </div>`;
 
   const JS = `<script>
-var SLUG='__SLUG__', NAME='__NAME__', EDIT_EMAIL='__EDITEMAIL__', ADMIN=__ADMIN__;
+var SLUG='__SLUG__', NAME='__NAME__', EDIT_EMAIL='__EDITEMAIL__', ADMIN=__ADMIN__, SERIES=__SERIES__;
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
 var auth=firebase.auth(), db=firebase.firestore(), ME=null, CARDS=[], MODE='', READERR='';
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -110,17 +121,65 @@ function login(){
 
 function cardsRef(){return db.collection('agentCards').doc(SLUG).collection('cards');}
 
+/* ---------- موافقة السلاسل (البودكاست) ---------- */
+function sState(c,key){var m=(c&&c.series)||{};return m[key]||{};}
+function sBadge(st){return (st&&st.status==='approved')?'<span class="sok">معتمد \u2713</span>':'<span class="sno">\u0645\u0633\u062a\u0646\u064a \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629</span>';}
+function sNote(st){return (st&&st.note)?('<div class="vnote snote">\u0645\u0644\u0627\u062d\u0638\u0629: '+esc2(st.note)+'</div>'):'';}
+function sBtns(key){
+  return '<div class="sact"><button type="button" class="ok" data-ok="'+esc2(key)+'">\u0623\u0648\u0627\u0641\u0642</button>'
+    +'<button type="button" class="ed" data-ed="'+esc2(key)+'">\u062a\u0639\u062f\u064a\u0644</button>'
+    +'<div class="sedit" style="display:none"><textarea data-note="'+esc2(key)+'" placeholder="\u0645\u0644\u0627\u062d\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0644\u0633\u0644\u0629"></textarea>'
+    +'<button type="button" class="sv" data-sn="'+esc2(key)+'">\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0629</button><div class="msg"></div></div></div>';
+}
+function saveSeries(card,key,patch,msgEl){
+  var cur=Object.assign({},(card&&card.series)||{});
+  cur[key]=Object.assign({},cur[key]||{},patch);
+  if(msgEl){msgEl.className='msg';msgEl.textContent='\u0628\u0646\u062d\u0641\u0638\u2026';}
+  return cardsRef().doc(card.id).set({series:cur},{merge:true}).then(function(){return load();})
+    .catch(function(e){if(msgEl){msgEl.className='msg bad';msgEl.textContent='\u0645\u0642\u062f\u0631\u062a\u0634 \u0623\u062d\u0641\u0638: '+((e&&e.code)||'\u062e\u0637\u0623');}});
+}
+function wireSeries(scope,card){
+  scope.querySelectorAll('[data-ok]').forEach(function(b){
+    b.onclick=function(){
+      b.disabled=true; b.textContent='\u0628\u0646\u062d\u0641\u0638\u2026';
+      saveSeries(card,b.getAttribute('data-ok'),{status:'approved',at:firebase.firestore.FieldValue.serverTimestamp(),by:myEmail()},null);
+    };
+  });
+  scope.querySelectorAll('[data-ed]').forEach(function(b){
+    b.onclick=function(){
+      var box=b.parentNode.querySelector('.sedit'); if(!box)return;
+      var show=box.style.display==='none';
+      box.style.display=show?'block':'none';
+      var ta=box.querySelector('textarea');
+      if(show&&ta&&!ta.value) ta.value=(sState(card,b.getAttribute('data-ed')).note||'');
+    };
+  });
+  scope.querySelectorAll('[data-sn]').forEach(function(b){
+    b.onclick=function(){
+      var box=b.parentNode, ta=box.querySelector('textarea'), m=box.querySelector('.msg');
+      saveSeries(card,b.getAttribute('data-sn'),{note:(ta&&ta.value||'').trim()},m);
+    };
+  });
+}
+
 /* ---------- read-only ---------- */
 function paintView(){
   el('newc').style.display='none';
   var host=el('cards'); host.innerHTML='';
-  if(!CARDS.length){host.innerHTML='<div class="cd"><div class="cdb"><div class="empty">لسه مفيش كروت للوكيل ده.</div></div></div>';return;}
+  if(!CARDS.length){host.innerHTML='<div class="cd"><div class="cdb"><div class="empty">\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0643\u0631\u0648\u062a \u0644\u0644\u0648\u0643\u064a\u0644 \u062f\u0647.</div></div></div>';return;}
   CARDS.forEach(function(c){
-    var out='';
+    var out='', open=false, key='';
     (c.rows||[]).forEach(function(r){
       if(!r)return;
-      if(r.h){out+='<div class="vh">'+esc2(r.h)+'</div>';return;}
-      if(r.u){out+='<a class="pb" target="_blank" rel="noopener" href="'+esc2(r.u)+'">'+esc2(r.t||r.u)+' ↗</a>';return;}
+      if(r.h){
+        if(open)out+='</div>';
+        key=String(r.h);
+        out+='<div class="sblk"><div class="vh shd"><span class="snm">'+esc2(r.h)+'</span>'+(SERIES?sBadge(sState(c,key)):'')+'</div>';
+        if(SERIES&&MODE)out+=sNote(sState(c,key))+sBtns(key);
+        open=true;
+        return;
+      }
+      if(r.u){out+='<a class="pb" target="_blank" rel="noopener" href="'+esc2(r.u)+'">'+esc2(r.t||r.u)+' \u2197</a>';return;}
       if(r.t&&(r.v||r.n)){
         out+='<div class="vrow">'+(r.t?'<div class="vt">'+esc2(r.t)+'</div>':'')
           +(r.v?'<div class="vv">'+esc2(r.v)+'</div>':'')
@@ -130,9 +189,13 @@ function paintView(){
       var plain=r.t||r.n||'';
       if(plain)out+='<div class="vnote">'+esc2(plain)+'</div>';
     });
-    host.insertAdjacentHTML('beforeend','<section class="cd"><div class="cdh"><span class="dot"></span><h2>'+esc2(c.title||'كارت')+'</h2>'
-      +'<span class="stamp'+((c.stamp&&c.stamp.at)?'':' none')+'">'+((c.stamp&&c.stamp.at)?('آخر تحديث: '+fmt(c.stamp.at)):'لسه مفيش تحديث')+'</span></div>'
-      +'<div class="cdb">'+(out||'<div class="empty">فاضي — مستني</div>')+'</div></section>');
+    if(open)out+='</div>';
+    var sec=document.createElement('section'); sec.className='cd';
+    sec.innerHTML='<div class="cdh"><span class="dot"></span><h2>'+esc2(c.title||'\u0643\u0627\u0631\u062a')+'</h2>'
+      +'<span class="stamp'+((c.stamp&&c.stamp.at)?'':' none')+'">'+((c.stamp&&c.stamp.at)?('\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b: '+fmt(c.stamp.at)):'\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062a\u062d\u062f\u064a\u062b')+'</span></div>'
+      +'<div class="cdb">'+(out||'<div class="empty">\u0641\u0627\u0636\u064a \u2014 \u0645\u0633\u062a\u0646\u064a</div>')+'</div>';
+    host.appendChild(sec);
+    if(SERIES&&MODE)wireSeries(sec,c);
   });
 }
 
@@ -217,8 +280,10 @@ function load(){
     }
     // الإدارة بتشوف عرض بس في الوضع العادي. التحرير لصاحب الكارت، أو للإدارة لو فتحت ?edit=1 بنفسها.
     if(MODE==='admin') MODE=/[?&]edit=1/.test(location.search)?'edit':'view';
+    if(MODE==='edit'&&SERIES&&!/[?&]full=1/.test(location.search)) MODE='own';
     el('deny').style.display='none';
-    el('roline').style.display=MODE==='edit'?'none':'block';
+    if(MODE==='own'){el('roline').style.display='block';el('roline').innerHTML='<a href="?full=1" style="color:#0369A1;text-decoration:none">\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0643\u0627\u0631\u062a (\u0635\u0641\u0648\u0641 \u0648\u0628\u0646\u0648\u062f) \u2190</a>';}
+    else el('roline').style.display=MODE==='edit'?'none':'block';
     el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ كروت الوكيل من فايربيز دلوقتي ('+esc2(READERR)+').</div>':'';
     if(MODE==='edit'){paintEdit();}else{paintView();}
   });
@@ -260,6 +325,7 @@ auth.onAuthStateChanged(function(u){
       .split('__NAME__').join(String(cfg.name || '').replace(/\\/g, '').replace(/'/g, "\\'"))
       .split('__EDITEMAIL__').join(cfg.editEmail || '')
       .split('__ADMIN__').join(cfg.admin ? 'true' : 'false')
+      .split('__SERIES__').join(cfg.seriesApprove ? 'true' : 'false')
       .split('__KEY__').join(cfg.key)
       .split('__PROJECT__').join(cfg.project);
     return adminDoc({

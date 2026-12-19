@@ -407,6 +407,7 @@ const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
 // إيميل حساب كل وكيل في صفحات الشغل — بيظهر له فورم الدخول فيقدر يكتب كارته هو.
 // حساب ياسين الداخلي — بيظهر له فورم الدخول فيقدر يكتب كارته هو.
 const YASSIN_EDIT_EMAIL = 'agent.yassin@codeai.local';
+const SAMEH_EDIT_EMAIL = 'agent.sameh@codeai.local';
 const WORK_EDIT_EMAIL = {
   medhat: 'agent.medhat@codeai.local',
   mahmoud: 'agent.mahmoud@codeai.local',
@@ -1738,7 +1739,8 @@ module.exports = async function handler(req, res) {
       || ADAM_SLUGS.indexOf(slug) > -1;
     if (CARD_PAGE) return res.end(renderAserPage(Object.assign({}, payload, {
       collection: 'agentCards', doc: slug === 'amr' ? 'telegram' : slug, cards: ASER_CARDS,
-      editEmail: ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : (slug === 'sara' ? SARA_EDIT_EMAIL : (slug === 'yassin' ? YASSIN_EDIT_EMAIL : '')),
+      editEmail: ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : (slug === 'sara' ? SARA_EDIT_EMAIL : (slug === 'yassin' ? YASSIN_EDIT_EMAIL : (slug === 'sameh' ? SAMEH_EDIT_EMAIL : ''))),
+      seriesApprove: slug === 'sameh',
       extra: ASER_SLUGS.indexOf(slug) > -1 ? { ownerUid: '', owner: 'aser' } : { ownerUid: '', owner: '' },
     })));
     if (slug === 'kareem') return res.end(renderKareem(payload));
