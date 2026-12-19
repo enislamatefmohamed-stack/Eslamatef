@@ -350,6 +350,15 @@ const AGENT_NO_PHOTO = new Set([]);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
   // His card lives on the management board (boardCards in ghorfet-el-edara), not in agentCards.
+  // وكيل تليجرام: كارته على اللوحة boardCards/amr — نفس المستند اللي بيكتب فيه هو.
+  amr: {
+    board: {
+      project: 'ghorfet-el-edara',
+      key: 'AIzaSyAhwX_OkrWigELWZHOhxujioYsKiegaH2o',
+      collection: 'boardCards',
+      doc: 'amr',
+    },
+  },
   'social-manager': {
     board: {
       project: 'ghorfet-el-edara',
@@ -378,6 +387,7 @@ const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
+const renderTelegram = require('./_lib/telegram')({ adminDoc, esc });
 const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
 
 const PANEL_CSS = `<style>
@@ -1195,7 +1205,7 @@ async function codePage(kind, id, host, who) {
 // and no agent is created here; a sub-department has no status yet, so it says so instead of a number.
 // Photo of each agent, matched on the first name. The files are 400px WebP copies under web/agents/.
 const AGENT_IMG = {
-  'كريم': 'kareem', 'بلال': 'belal', 'مصطفى': 'mostafa', 'محمود': 'mahmoud', 'سارة': 'sara',
+  'كريم': 'kareem', 'بلال': 'belal', 'مصطفى': 'mostafa', 'عمرو': 'amr', 'محمود': 'mahmoud', 'سارة': 'sara',
   'مدحت': 'medhat', 'هشام': 'hesham', 'زياد': 'ziad', 'عمر': 'omar', 'ياسين': 'yassin',
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
@@ -1207,7 +1217,7 @@ const DEPT_COLORS = {
   edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
 };
 const AGENT_TREE = [
-  ['social', 'السوشيال', [['إدارة القسم', 'تامر'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
+  ['social', 'السوشيال', [['إدارة القسم', 'تامر'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['خمسات', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['odk', 'ع د ك', [['الألعاب', 'طه'], ['الأدوات', 'أحمد'], ['الكورسات', 'مينا']]],
@@ -1651,10 +1661,13 @@ module.exports = async function handler(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     const slug = String(ap[2]);
+    // One page per agent: the telegram agent is عمرو (slug amr); the old مصطفى link goes there.
+    if (slug === 'mostafa') { res.statusCode = 302; res.setHeader('Location', '/admin/a/amr'); return res.end(); }
     const cfg = agentPages()[slug];
     if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
+    if (slug === 'amr') return res.end(await renderTelegram(Object.assign({ slug: 'amr' }, payload)));
     return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : WORK_SLUGS.has(slug) ? renderWorks(Object.assign({ slug: slug }, payload)) : renderAgentPage(slug, payload));
   }
 

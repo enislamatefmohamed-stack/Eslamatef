@@ -24,10 +24,10 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .err{color:#DC2626;font-size:12.5px;font-weight:800;margin-top:10px;min-height:16px}
 .deny{background:#fff;border:1px solid #FECACA;border-radius:16px;padding:16px 14px;margin-top:12px;font-size:13px;font-weight:800;color:#B91C1C;text-align:center}
 .cd{background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:0;margin-top:12px;overflow:hidden}
-.cdh{display:flex;align-items:center;gap:9px;padding:13px 14px;border-bottom:1px solid #F1F5F9}
+.cdh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid #F1F5F9}
 .cdh .dot{width:9px;height:9px;border-radius:50%;background:#0284C7;flex:none}
-.cdh h2{font-size:14.5px;font-weight:900;margin:0;flex:1}
-.stamp{font-size:10.5px;font-weight:800;color:#64748B;background:#F1F5F9;border-radius:999px;padding:4px 9px;white-space:nowrap;max-width:56%;overflow:hidden;text-overflow:ellipsis}
+.cdh h2{font-size:14.5px;font-weight:900;margin:0;flex:1 1 auto;min-width:118px}
+.stamp{font-size:10.5px;font-weight:800;color:#64748B;background:#F1F5F9;border-radius:12px;padding:5px 10px;white-space:normal;line-height:1.6;max-width:100%}
 .stamp.none{color:#94A3B8;background:#F6F8FB}
 .cdb{padding:12px 14px 14px}
 .todayline{font-size:12.5px;font-weight:800;color:#0E7490;background:#ECFEFF;border:1px solid #CFFAFE;border-radius:11px;padding:9px 11px;margin-bottom:11px}
@@ -53,11 +53,14 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .vrow{border:1px solid #EDF2F8;border-radius:13px;padding:11px;margin-bottom:9px;background:#FCFDFF}
 .vrow .vt{font-size:13px;font-weight:900;color:#0F172A;margin-bottom:7px}
 .vk{display:grid;grid-template-columns:1fr;gap:6px}
-.vp{display:flex;align-items:baseline;gap:6px;font-size:12px}
-.vp span{color:#64748B;font-weight:800;flex:none}
-.vp b{color:#0F172A;font-weight:800;word-break:break-word}
+.vp{display:block;font-size:12px;margin-bottom:7px}
+.vp:last-child{margin-bottom:0}
+.vp span{display:block;color:#64748B;font-weight:800;font-size:11.5px;margin-bottom:3px}
+.vp b{display:block;color:#0F172A;font-weight:800;line-height:1.85;word-break:break-word}
 .vnote{font-size:12px;font-weight:800;color:#334155;background:#F8FAFC;border-radius:10px;padding:9px 11px;margin-top:6px}
 .big{font-size:13px;font-weight:900;color:#0F172A}
+.vrow .vp[style]{display:flex;align-items:baseline;gap:6px}
+.vrow .vp[style] span,.vrow .vp[style] b{display:inline}
 .waiting{font-size:13px;font-weight:900;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:16px;text-align:center}
 </style>`;
 
@@ -114,6 +117,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       + '<label class="f">حالة الحساب<select id="sstate"><option value="شغال">شغال</option><option value="واقف">واقف</option></select></label>'
       + '<label class="f">أعطال أو مشاكل<textarea id="sissues"></textarea></label>'
       + '<label class="f">اللي اتعمل عليه<textarea id="sactions"></textarea></label>'
+      + '<div class="sub">المشاريع اللي قدم عليها</div><div id="rowsP"></div>'
+      + '<button class="add" id="addP">+ إضافة مشروع</button>'
       + '<button class="sv" id="svS">حفظ كارت الحالة</button><div class="msg" id="msgS"></div>',
     W: '<div id="rowsW"></div><button class="add" id="addW">+ إضافة أمر شغل</button>'
       + '<button class="sv" id="svW">حفظ كارت أوامر الشغل</button><div class="msg" id="msgW"></div>',
@@ -131,7 +136,7 @@ var MON=['يناير','فبراير','مارس','أبريل','مايو','يون�
 function el(id){return document.getElementById(id);}
 function two(n){return (n<10?'0':'')+n;}
 function clock(d){var h=d.getHours(),m=d.getMinutes(),ap=h<12?'ص':'م';h=h%12;if(h===0)h=12;return h+':'+two(m)+' '+ap;}
-function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(isNaN(d.getTime()))return '';return 'يوم '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' الساعة '+clock(d);}
+function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(isNaN(d.getTime()))return '';return d.getDate()+' '+MON[d.getMonth()]+'، '+clock(d);}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 function stamp(i,st){var e=el('st'+i);if(!e)return;if(st&&st.at){e.className='stamp';e.textContent='آخر قراءة: '+fmt(st.at);}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
 function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b></div>':'';}
@@ -186,6 +191,18 @@ function delivRow(x){
   d.querySelector('.del').onclick=function(){d.remove();};
   return d;
 }
+function proposalRow(x){
+  x=x||{};
+  var d=document.createElement('div'); d.className='row';
+  d.innerHTML='<div class="rh"><b>مشروع</b><button class="del" type="button">حذف</button></div>'
+   +'<label class="f">اسم المشروع<input data-k="project" value="'+esc2(x.project)+'"></label>'
+   +'<div class="f2"><label class="f">اتقدم في<input data-k="date" type="date" value="'+esc2(x.date)+'"></label>'
+   +'<label class="f">السعر اللي اتقدم بيه<input data-k="price" value="'+esc2(x.price)+'"></label></div>'
+   +'<div class="f2"><label class="f">الحالة<input data-k="state" value="'+esc2(x.state)+'"></label>'
+   +'<label class="f">ملاحظة<input data-k="note" value="'+esc2(x.note)+'"></label></div>';
+  d.querySelector('.del').onclick=function(){d.remove();};
+  return d;
+}
 function readRows(box){var out=[];box.querySelectorAll('.row').forEach(function(r){
   var o={};r.querySelectorAll('[data-k]').forEach(function(i){o[i.getAttribute('data-k')]=i.type==='checkbox'?i.checked:i.value.trim();});
   var any=false; for(var k in o){ if(o[k]) any=true; }
@@ -196,7 +213,9 @@ function paintEdit(){
   el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.W; el('bd2').innerHTML=EDIT_HTML.D;
   stamp(0,st.status); stamp(1,st.work); stamp(2,st.deliveries);
   el('saccount').value=s.account||''; el('sstate').value=s.state||'شغال'; el('sissues').value=s.issues||''; el('sactions').value=s.actions||'';
-  el('svS').onclick=function(){save('status',{status:{account:el('saccount').value.trim(),state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim()}},'msgS');};
+  (s.proposals||[]).forEach(function(x){el('rowsP').appendChild(proposalRow(x));});
+  el('addP').onclick=function(){el('rowsP').appendChild(proposalRow({}));};
+  el('svS').onclick=function(){save('status',{status:{account:el('saccount').value.trim(),state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim(),proposals:readRows(el('rowsP'))}},'msgS');};
   (w.items||[]).forEach(function(x){el('rowsW').appendChild(workRow(x));});
   el('addW').onclick=function(){el('rowsW').appendChild(workRow({}));};
   el('svW').onclick=function(){save('work',{work:{items:readRows(el('rowsW'))}},'msgW');};
@@ -219,7 +238,16 @@ function paintView(){
       +vp('أعطال أو مشاكل',s.issues)+vp('اللي اتعمل عليه',s.actions)
       +'</div></div>';
   } else { A=emptyCard('فاضي — مستني'); }
-  el('bd0').innerHTML=A;
+  var props=(s.proposals||[]), P='<div class="sub">المشاريع اللي قدم عليها</div>';
+  if(!props.length){ P+=emptyCard('فاضي — مستني'); }
+  props.forEach(function(x){
+    P+='<div class="vrow"><div class="vt">'+esc2(x.project||x.title||'مشروع')+'</div><div class="vk">'
+      +vp('اتقدم في',ard(x.date))
+      +'<div class="vp"><span>السعر اللي اتقدم بيه:</span><b>'+esc2(x.price||'فاضي — مستني')+'</b></div>'
+      +vp('الحالة',x.state)+vp('ملاحظة',x.note)
+      +'</div></div>';
+  });
+  el('bd0').innerHTML=A+'<div style="margin-top:14px;padding-top:12px;border-top:1px solid #F1F5F9">'+P+'</div>';
 
   var B='';
   var wi=(w.items||[]);
