@@ -402,6 +402,8 @@ const ASER_CARDS = [
 ];
 // الحساب المصرّح له بكروت آسر: يتعرف بالإيميل اللي في التوكن.
 const ASER_EDIT_EMAIL = 'islam.atef.sec@gmail.com';
+// صفحة وكيل المقالات (سارة): كارت واحد بمصفوفة صفوف زي صفحات آسر.
+const SARA_EDIT_EMAIL = '';
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
@@ -615,7 +617,6 @@ a.gcard:hover{border-color:#BFDBFE;background:#F8FBFF}
 .vrow{flex-wrap:wrap;gap:2px 10px}
 .vmini{font-size:10.5px;color:#94A3B8;font-weight:800;flex-basis:100%}
 .perf2{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:1000px){.perf2{grid-template-columns:1fr 1fr}}
 .perf2 .cd{box-shadow:none;border:1px solid #EFF3F8}
 .perf2 .cd h2 svg,.cd h2 svg{width:17px;height:17px;flex:none}
 .perf2 .vtabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
@@ -1519,19 +1520,24 @@ async function homePage(host, who, variant, days, vrange) {
     const max = Math.max(1, ...out.map((o) => o.v));
     return `<div class="vchart${out.length <= 14 ? ' few' : ''}">${out.map((o) => `<i style="height:${Math.max(4, Math.round((o.v / max) * 100))}%" title="${esc(o.k)}: ${o.v}"></i>`).join('')}</div>`;
   })();
+  // تاريخ القراءة بالعربي على يوم القاهرة (مش يوم السيرفر).
+  const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const todayAr = (() => {
+    const iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const [y, m, d] = iso.split('-').map(Number);
+    return Number(d) + ' ' + AR_MONTHS[m - 1] + ' ' + y;
+  })();
   const gaCard = `<div class="cd gacd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg> Google Analytics</h2>
-    ${ga.ok ? `<div class="vt"><b>${n((ga.totals || [])[0])}</b><span>جلسة · ${esc(VR[vdays])}</span></div>
+    ${ga.ok ? `<div class="vt"><b>${n((ga.totals || [])[1])}</b><span>زائر · ${esc(VR[vdays])}</span></div>
     <div class="vsplit">
-      <div class="vsp"><i class="vm"></i><span>مستخدمون</span><b>${n((ga.totals || [])[1])}</b></div>
+      <div class="vsp"><i class="vm"></i><span>جلسات</span><b>${n((ga.totals || [])[0])}</b></div>
       <div class="vsp"><i class="vg"></i><span>مشاهدات صفحات</span><b>${n((ga.totals || [])[2])}</b></div>
     </div>
     ${(ga.days || []).length ? `<div class="vchart">${(() => { const mx = Math.max(1, ...ga.days.map((d) => d.value)); return ga.days.map((d) => `<i style="height:${Math.max(2, Math.round((d.value / mx) * 100))}%;width:${ga.days.length > 60 ? 2 : ga.days.length > 30 ? 4 : 10}px" title="${d.label}: ${d.value}"></i>`).join(''); })()}</div>` : ''}
     ${(ga.countries || []).length ? `<div class="vgrp"><span class="vgt">البلد</span>${ga.countries.map((c) => `<span class="vcc"><i>${esc(c.label)}</i>${n(c.value)}</span>`).join('')}</div>` : ''}
     ${(ga.devices || []).length ? `<div class="vgrp"><span class="vgt">الجهاز</span>${ga.devices.map((c) => `<span class="vcc"><i>${esc(c.label)}</i>${n(c.value)}</span>`).join('')}</div>` : ''}
-    <div class="note">من خاصية GA4 «eslam-atef-code-ai» (G-XXCBZ6JMDH) عبر Analytics Data API — نفس المدة المختارة فوق.</div>`
-      : `<div class="ga0">${ga.error === 'not-configured'
-        ? 'لسه مش متوصل: مفتاح خدمة جوجل محتاج يتضاف على فيرسل (GA_SA_JSON) عشان اللوحة تقرا من GA.'
-        : 'القراءة من Google Analytics فشلت دلوقتي — العدّاد بتاعنا فوق شغال عادي.'}</div>`}</div>`;
+    <div class="note">المصدر: جوجل أناليتيكس — خاصية GA4 «eslam-atef-code-ai» (G-XXCBZ6JMDH) عبر Analytics Data API، نفس المدة المختارة فوق. قراءة ${esc(todayAr)}</div>`
+      : `<div class="ga0">مفيش رقم زوار دلوقتي — المصدر: جوجل أناليتيكس</div>`}</div>`;
   const visitsCard = `<div class="cd"><h2>${SI.chart} زيارات الموقع</h2>
     <div class="tabs vtabs">${vTabs}</div>
     <div class="vt"><b>${n(vSel.total)}</b><span>زيارة · ${esc(VR[vdays])}</span></div>
@@ -1567,7 +1573,6 @@ async function homePage(host, who, variant, days, vrange) {
           <div class="note">الرسم من تواريخ إنشاء المقالات في فايربيز (كل المقالات، منشورة ومسودات): ${inSpan} مقال خلال آخر ${span} يومًا من إجمالي ${articles.length}.</div></div>
         <div class="cd"><h2>${SI.chart} أداء المنصة</h2>
           <div class="perf2">
-            ${visitsCard}
             ${gaCard}
           </div>
         </div>
@@ -1699,8 +1704,9 @@ module.exports = async function handler(req, res) {
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
     if (slug === 'amr') return res.end(await renderTelegram(Object.assign({ slug: 'amr' }, payload)));
-    if (ASER_SLUGS.indexOf(slug) > -1) return res.end(renderAserPage(Object.assign({}, payload, {
-      collection: 'agentCards', doc: slug, cards: ASER_CARDS, editEmail: ASER_EDIT_EMAIL,
+    if (ASER_SLUGS.indexOf(slug) > -1 || slug === 'sara') return res.end(renderAserPage(Object.assign({}, payload, {
+      collection: 'agentCards', doc: slug, cards: ASER_CARDS,
+      editEmail: slug === 'sara' ? SARA_EDIT_EMAIL : ASER_EDIT_EMAIL,
       extra: { ownerUid: '', owner: 'aser' },
     })));
     return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : WORK_SLUGS.has(slug) ? renderWorks(Object.assign({ slug: slug }, payload)) : renderAgentPage(slug, payload));
