@@ -410,6 +410,8 @@ const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
 const renderTelegram = require('./_lib/telegram')({ adminDoc, esc, readCard });
 const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
+// وكلاء آدم اللي صفحاتهم لسه فاضية: نفس صفحة الكارت الحر عشان يقدروا يضيفوا كروت.
+const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef'];
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1704,12 +1706,16 @@ module.exports = async function handler(req, res) {
     if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
-    if (slug === 'amr') return res.end(await renderTelegram(Object.assign({ slug: 'amr' }, payload)));
-    const FREE_ROW = ASER_SLUGS.indexOf(slug) > -1 || slug === 'sara' || slug === 'omar' || slug === 'yassin';
-    if (FREE_ROW) return res.end(renderAserPage(Object.assign({}, payload, {
-      collection: 'agentCards', doc: slug, cards: ASER_CARDS,
+    // صفحة الكارت الحر: كروت في agentCards/<doc>/cards، و«+ كارت جديد» لصاحب الكارت وللإدارة.
+    // كارت وكيل تليجرام (عمرو) مستنده agentCards/telegram، والباقي بنفس السلاج.
+    const CARD_PAGE = ASER_SLUGS.indexOf(slug) > -1
+      || slug === 'sara' || slug === 'omar' || slug === 'yassin'
+      || slug === 'amr' || slug === 'social-manager'
+      || ADAM_SLUGS.indexOf(slug) > -1;
+    if (CARD_PAGE) return res.end(renderAserPage(Object.assign({}, payload, {
+      collection: 'agentCards', doc: slug === 'amr' ? 'telegram' : slug, cards: ASER_CARDS,
       editEmail: ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : (slug === 'sara' ? SARA_EDIT_EMAIL : ''),
-      extra: { ownerUid: '', owner: 'aser' },
+      extra: ASER_SLUGS.indexOf(slug) > -1 ? { ownerUid: '', owner: 'aser' } : { ownerUid: '', owner: '' },
     })));
     if (slug === 'kareem') return res.end(renderKareem(payload));
     if (slug === 'belal') return res.end(renderBelal(payload));
