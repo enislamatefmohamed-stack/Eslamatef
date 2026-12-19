@@ -93,11 +93,6 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <div id="warn"></div>
 
     <section class="cd">
-      <div class="cdh"><span class="dot"></span><h2>كارت الحالة</h2><span class="stamp none" id="st0">لسه مفيش تحديث</span></div>
-      <div class="cdb" id="bd0"></div>
-    </section>
-
-    <section class="cd">
       <div class="cdh"><span class="dot" style="background:#0284C7"></span><h2>الجدولة</h2><span class="stamp none" id="st1">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bd1"></div>
     </section>
@@ -148,6 +143,10 @@ function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 function stamp(i,st){var e=el('st'+i);if(!e)return;if(st&&st.at){e.className='stamp';e.textContent='آخر قراءة: '+fmt(st.at);}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
 function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b></div>':'';}
+function ard(s){if(!s)return '';var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return s;
+ var d=Number(m[3]),mo=Number(m[2]),y=Number(m[1]);
+ var ar=function(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});};
+ return ar(d)+' '+MON[mo-1]+' '+ar(y);}
 function emptyCard(m){return '<div class="waiting">'+m+'</div>';}
 
 function login(){
@@ -197,11 +196,8 @@ function readDays(){var out=[];el('days').querySelectorAll('.day').forEach(funct
 
 function paintEdit(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
-  el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.A; el('bd2').innerHTML=EDIT_HTML.B; el('bd3').innerHTML=EDIT_HTML.C;
-  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
-  el('nochange').checked=!!s.nochange;
-  el('svS').onclick=function(){var now=new Date();
-    save('status',{status:{nochange:el('nochange').checked,noteAt:el('nochange').checked?firebase.firestore.Timestamp.fromDate(now):null}},'msgS');};
+  el('bd1').innerHTML=EDIT_HTML.A; el('bd2').innerHTML=EDIT_HTML.B; el('bd3').innerHTML=EDIT_HTML.C;
+  stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
   el('slast').value=a.lastAvailable||''; el('sfrom').value=a.from||''; el('sto').value=a.to||''; el('scount').value=a.count||''; el('sprob').value=a.problems||'';
   (a.gaps||[]).forEach(function(x){el('rowsE').appendChild(emptyDayRow(x));});
   el('addE').onclick=function(){el('rowsE').appendChild(emptyDayRow({}));};
@@ -228,15 +224,13 @@ function paintEdit(){
 /* ---------- read-only ---------- */
 function paintView(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
-  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
+  stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
   el('roline').style.display='block';
 
-  var A='';
-  if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
-  if(!A){A+=emptyCard('لسه مفيش حاجة متسجلة');}
-  el('bd0').innerHTML=A;
-
-  var B='<div class="vk">'+vp('آخر يوم متاح جدولته على ميتا',a.lastAvailable)+vp('المتجدول من',a.from)+vp('متجدول لـ',a.to)+vp('العدد المتجدول',a.count)+'</div>';
+  var B='<div class="vk">'+vp('آخر يوم متاح جدولته على ميتا',ard(a.lastAvailable))+'</div>'
+    +'<div class="vk">'+vp('المتجدول من',ard(a.from))+'</div>'
+    +'<div class="vk">'+vp('متجدول لـ',ard(a.to))+'</div>'
+    +'<div class="vk">'+vp('العدد المتجدول',a.count)+'</div>';
   var gaps=(a.gaps||[]);
   B+='<div class="sub" style="margin-top:11px">أيام فاضية جوّه النافذة</div>';
   if(!gaps.length){B+='<div class="vrow"><div class="vk"><div class="vp"><b>مفيش أيام فاضية جوّه النافذة</b></div></div></div>';}
@@ -246,7 +240,7 @@ function paintView(){
   var out=a.outside||{};
   if(out.day){
     B+='<div class="sub" style="margin-top:11px">أول يوم بره النافذة</div>'
-      +'<div class="vrow"><div class="vt">'+esc2(out.day)+'</div><div class="vk">'
+      +'<div class="vrow"><div class="vt">'+esc2(ard(out.day))+'</div><div class="vk">'
       +'<div class="vp"><span>محتواه:</span><b>'+(out.ready===false?'ناقص':'جاهز')+'</b></div>'
       +vp('ملاحظة',out.missing)+'</div></div>';
   }
@@ -267,7 +261,7 @@ function paintView(){
   var items=(ev.items||[]);
   if(!items.length){D+=emptyCard('لسه مفيش مناسبات متسجلة');}
   items.forEach(function(x){
-    D+='<div class="vrow"><div class="vt">'+esc2(x.name||'مناسبة')+'</div><div class="vk">'+vp('التاريخ',x.date)+vp('المحتوى',x.counts)
+    D+='<div class="vrow"><div class="vt">'+esc2(x.name||'مناسبة')+'</div><div class="vk">'+vp('التاريخ',ard(x.date))+vp('المحتوى',x.counts)
       +'<div class="vp"><span>الحالة:</span><b>'+(x.ready?'جاهزة':'ناقصها '+(x.missing||'حاجة مش محددة'))+'</b></div></div></div>';
   });
   el('bd3').innerHTML=D;
