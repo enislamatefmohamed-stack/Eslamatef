@@ -102,15 +102,6 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       <div class="cdb" id="bd3"></div>
     </section>
 
-    <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#0EA5E9"></span><h2>البودكاست</h2><span class="stamp none" id="st4">لسه مفيش تحديث</span></div>
-      <div class="cdb" id="bd4"></div>
-    </section>
-
-    <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#D97706"></span><h2>البرامج</h2><span class="stamp none" id="st5">لسه مفيش تحديث</span></div>
-      <div class="cdb" id="bd5"></div>
-    </section>
   </div>
 </div>`;
 
@@ -176,7 +167,7 @@ function readCourses(){var out=[];el('rowsC').querySelectorAll('.row').forEach(f
 function paintEdit(){
   var s=(DATA&&DATA.status)||{}, r=(DATA&&DATA.reels)||{}, ev=(DATA&&DATA.events)||{},
       ls=(DATA&&DATA.lessons)||{}, pc=(DATA&&DATA.podcast)||{}, pg=(DATA&&DATA.programs)||{}, st=(DATA&&DATA.stamps)||{};
-  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons); stamp(4,st.podcast); stamp(5,st.programs);
+  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons);
   // الكورسات
   el('bd0').innerHTML='<label class="f">الاسم المختصر للدرايف<input id="drvinput" placeholder="لا يوجد" value="'+esc2((DATA&&DATA.driveName)==='يوتيوب'?'':((DATA&&DATA.driveName)||''))+'"></label>'
    +'<label class="ck"><input type="checkbox" id="nochange"'+(s.nochange?' checked':'')+'> تم الدخول النهاردة ومفيش أي تعديلات</label>'
@@ -210,8 +201,8 @@ function paintEdit(){
   if(!(ev.scheduled||[]).length){el('rowsE').innerHTML='<div class="empty">فاضي — مستني</div>';}
   el('addE').onclick=function(){var e0=el('rowsE').querySelector('.empty'); if(e0)e0.remove(); el('rowsE').appendChild(pairRow({},'مناسبة'));};
   el('sv2').onclick=function(){save('events',{events:{scheduled:readRows(el('rowsE')),missing:el('emiss').value.trim(),needed:el('eneed').value.trim()}},'m2');};
-  // الدروس التعليمية / البودكاست / البرامج — نفس الشكل
-  [['3','lessons',ls,'الدروس المرفوعة','درس'],['4','podcast',pc,'الحلقات','حلقة'],['5','programs',pg,'البرامج','برنامج']].forEach(function(t){
+  // الدروس المرفوعة
+  [['3','lessons',ls,'الدروس المرفوعة','درس']].forEach(function(t){
     var i=t[0], key=t[1], obj=t[2], sub=t[3], one=t[4];
     el('bd'+i).innerHTML='<div class="sub">'+sub+'</div><div id="rows'+i+'"></div>'
       +'<button class="add" id="add'+i+'">+ إضافة '+one+'</button>'
@@ -228,7 +219,7 @@ function paintEdit(){
 function paintView(){
   var s=(DATA&&DATA.status)||{}, r=(DATA&&DATA.reels)||{}, ev=(DATA&&DATA.events)||{},
       ls=(DATA&&DATA.lessons)||{}, pc=(DATA&&DATA.podcast)||{}, pg=(DATA&&DATA.programs)||{}, st=(DATA&&DATA.stamps)||{};
-  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons); stamp(4,st.podcast); stamp(5,st.programs);
+  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons);
   el('roline').style.display='block';
   var A='';
   if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
@@ -262,7 +253,7 @@ function paintView(){
   if(ev.needed){C+='<div class="vnote">المحتاجه: '+esc2(ev.needed)+'</div>';}
   el('bd2').innerHTML=C;
 
-  [[3,ls],[4,pc],[5,pg]].forEach(function(t){
+  [[3,ls]].forEach(function(t){
     var i=t[0], o=t[1], H='';
     (o.items||[]).forEach(function(x){H+='<div class="vrow"><div class="vt">'+esc2(x.name||'—')+'</div><div class="vk">'+vp('موعد النشر',x.at)+'</div></div>';});
     if(!(o.items||[]).length){H+=emptyCard('فاضي — مستني');}
