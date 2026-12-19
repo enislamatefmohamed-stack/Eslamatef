@@ -267,6 +267,8 @@ service cloud.firestore {
         : e == 'agent.karim@codeai.local' ? 'kareem'
         : e == 'agent.khaled@codeai.local' ? 'khaled'
         : e == 'agent.mostafa@codeai.local' ? 'amr'
+        : e == 'agent.medhat@codeai.local' ? 'medhat'
+        : e == 'agent.mahmoud@codeai.local' ? 'mahmoud'
         : e == 'agent.omar@codeai.local' ? 'omar'
         : e == 'agent.ramy@codeai.local' ? 'ramy'
         : e == 'agent.sameh@codeai.local' ? 'sameh'
@@ -292,6 +294,7 @@ service cloud.firestore {
 
     match /agentCards/{slug} {
       allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid
+                    || agentCardSlug() == slug
                     || aserCard(slug) || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()));
       allow create, update: if isSignedIn()
         && request.resource.data.slug == slug
