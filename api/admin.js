@@ -818,7 +818,7 @@ function uavatar(f,name){
 var UTOKEN='', UDOCS=[], UTOTAL=null, UTOK='', ULOADING=false, PAGE=50;
 function uTotalCount(token){
  var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents:runAggregationQuery?key='+KEY;
- var body={structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'users'}]},aggregations:[{alias:'c',count:{}}]}};
+ var body={structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'authMirror'}]},aggregations:[{alias:'c',count:{}}]}};
  return fetch(url,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
   .then(function(j){ try{return Number(j[0].result.aggregateFields.c.integerValue)||0;}catch(e){return null;} });
@@ -826,7 +826,7 @@ function uTotalCount(token){
 function uPage(){
  if(ULOADING) return Promise.resolve([]);
  ULOADING=true;
- var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/users?pageSize='+PAGE+'&key='+KEY+(UTOK?'&pageToken='+encodeURIComponent(UTOK):'');
+ var url='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/authMirror?pageSize='+PAGE+'&key='+KEY+(UTOK?'&pageToken='+encodeURIComponent(UTOK):'');
  return fetch(url,{headers:{Authorization:'Bearer '+UTOKEN}}).then(function(r){
    if(!r.ok) throw new Error('HTTP '+r.status);
    return r.json();
