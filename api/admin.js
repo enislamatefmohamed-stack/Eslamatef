@@ -383,6 +383,7 @@ function agentPages() {
   AGENT_PAGES = out;
   return out;
 }
+const readCard = require('./_lib/cardread');
 const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc, readCard });
 const renderAserPage = require('./_lib/aserpage')({ adminDoc, esc });
 
@@ -407,7 +408,6 @@ const SARA_EDIT_EMAIL = '';
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
-const readCard = require('./_lib/cardread');
 const renderTelegram = require('./_lib/telegram')({ adminDoc, esc, readCard });
 const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
 
