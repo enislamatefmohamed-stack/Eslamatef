@@ -213,7 +213,7 @@ function paintEdit(){
   el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.W; el('bd2').innerHTML=EDIT_HTML.D;
   stamp(0,st.status); stamp(1,st.work); stamp(2,st.deliveries);
   el('saccount').value=s.account||''; el('sstate').value=s.state||'شغال'; el('sissues').value=s.issues||''; el('sactions').value=s.actions||'';
-  (s.proposals||[]).forEach(function(x){el('rowsP').appendChild(proposalRow(x));});
+  (s.proposals||s.projects||s.bids||[]).forEach(function(x){el('rowsP').appendChild(proposalRow(x));});
   el('addP').onclick=function(){el('rowsP').appendChild(proposalRow({}));};
   el('svS').onclick=function(){save('status',{status:{account:el('saccount').value.trim(),state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim(),proposals:readRows(el('rowsP'))}},'msgS');};
   (w.items||[]).forEach(function(x){el('rowsW').appendChild(workRow(x));});
@@ -238,7 +238,7 @@ function paintView(){
       +vp('أعطال أو مشاكل',s.issues)+vp('اللي اتعمل عليه',s.actions)
       +'</div></div>';
   } else { A=emptyCard('فاضي — مستني'); }
-  var props=(s.proposals||[]), P='<div class="sub">المشاريع اللي قدم عليها</div>';
+  var props=(s.proposals||s.projects||s.bids||[]), P='<div class="sub">المشاريع اللي قدم عليها</div>';
   if(!props.length){ P+=emptyCard('فاضي — مستني'); }
   props.forEach(function(x){
     P+='<div class="vrow"><div class="vt">'+esc2(x.project||x.title||'مشروع')+'</div><div class="vk">'
