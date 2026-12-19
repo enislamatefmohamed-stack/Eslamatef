@@ -1169,14 +1169,14 @@ const AGENT_IMG = {
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
-  'مدير السوشيال': 'social-manager',
+  'تامر': 'social-manager',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
   edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
 };
 const AGENT_TREE = [
-  ['social', 'السوشيال', [['إدارة القسم', 'مدير السوشيال'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
+  ['social', 'السوشيال', [['إدارة القسم', 'تامر'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'مصطفى']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['خمسات', 'عمرو'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['odk', 'ع د ك', [['الألعاب', 'طه'], ['الأدوات', 'أحمد'], ['الكورسات', 'مينا']]],
@@ -1193,7 +1193,7 @@ function agentsPage() {
       ${subs.map(([sub, person]) => `<a class="arow" href="/admin/a/${AGENT_IMG[person] || ''}"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] && !AGENT_NO_PHOTO.has(AGENT_IMG[person]) ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
         <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
-        <span class="ach" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${(DEPT_COLORS[id] || '#0284C7')}">لسه</span><span class="cv" style="font-size:11px">‹</span></a>`).join('')}
+        <span class="cv" style="font-size:11px">‹</span></a>`).join('')}
     </details>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
