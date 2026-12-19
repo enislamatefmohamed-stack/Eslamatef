@@ -233,7 +233,7 @@ function paintView(){
   var A='';
   if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
   var cs=s.courses||[];
-  if(!cs.length){A+='<div class="empty">لسه مفيش كورسات متسجلة</div>';}
+  if(!cs.length){A+='<div class="empty">__EMPTYA__</div>';}
   cs.forEach(function(x){
     var u=(x.playlist||'').trim();
     A+='<div class="vrow"><div class="vt">'+esc2(x.title||'كورس')+'</div>'
@@ -422,6 +422,7 @@ auth.onAuthStateChanged(function(u){
       .split('__DEPT__').join(esc(cfg.dept))
       .split('__SUB__').join(esc(cfg.sub));
     const js = JS
+      .split('__EMPTYA__').join(generic ? 'لسه مفيش حاجة متسجلة' : 'لسه مفيش كورسات متسجلة')
       .split('__SLUG__').join(slug)
       .split('__NAME__').join(cfg.name.replace(/\\/g, '').replace(/'/g, "\\'"))
       .split('__EMAIL__').join(cfg.email || '')
