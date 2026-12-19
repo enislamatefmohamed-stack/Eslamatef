@@ -306,9 +306,12 @@ auth.onAuthStateChanged(function(u){
 
   return function renderWorks(cfg) {
     const slug = cfg.slug || '';
+    // The initial shows through when the agent has no photo file yet.
+    const initial = esc(String(cfg.name || '؟').slice(0, 1));
     const avatar = cfg.photo === false
-      ? `<span class="avfb">${esc(String(cfg.name || '؟').slice(0, 1))}</span>`
-      : `<img src="/agents/${slug}.webp" alt="">`;
+      ? `<span class="avfb">${initial}</span>`
+      : `<span class="avfb" style="position:relative;overflow:hidden">${initial}`
+        + `<img src="/agents/${slug}.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.remove()"></span>`;
     const html = BODY
       .split('__AVATAR__').join(avatar)
       .split('__NAME__').join(esc(cfg.name))
