@@ -60,6 +60,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .vp span{color:#64748B;font-weight:800;flex:none}
 .vp b{color:#0F172A;font-weight:800;word-break:break-word}
 .vnote{font-size:12px;font-weight:800;color:#334155;background:#F8FAFC;border-radius:10px;padding:9px 11px;margin-top:6px}
+.gen #secB,.gen #secC{display:none!important}
 </style>`;
 
   const BODY = `<div class="aw">
@@ -99,12 +100,12 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       <div class="cdb" id="bdA"></div>
     </section>
 
-    <section class="cd">
+    <section class="cd" id="secB">
       <div class="cdh"><span class="dot" style="background:#DB2777"></span><h2>__T2__</h2><span class="stamp none" id="stB">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bdB"></div>
     </section>
 
-    <section class="cd">
+    <section class="cd" id="secC">
       <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>__T3__</h2><span class="stamp none" id="stC">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bdC"></div>
     </section>
@@ -400,11 +401,18 @@ auth.onAuthStateChanged(function(u){
 </script>`;
 
   return function renderAgentPage(slug, cfg) {
-    const titles = cfg.board ? ['الحالة', 'المشاكل', 'المعلومات'] : ['كارت الحالة · يوتيوب', 'كارت الريلز', 'كارت المناسبات'];
+    // Only the youtube-channel agent (an account + a card of his own) and the board agent
+    // (a card on the management board) have the reels/events cards. Any other agent keeps
+    // his own status card alone: the youtube cards are كريم's work, not his.
+    const generic = !cfg.board && !cfg.ownerUid;
+    const titles = cfg.board ? ['الحالة', 'المشاكل', 'المعلومات']
+      : generic ? ['كارت الحالة', '', '']
+      : ['كارت الحالة · يوتيوب', 'كارت الريلز', 'كارت المناسبات'];
     const avatar = cfg.photo === false
       ? `<span class="avfb">${esc(String(cfg.name || '؟').slice(0, 1))}</span>`
       : `<img src="/agents/${slug}.webp" alt="">`;
     const html = BODY
+      .split('<div class="aw">').join('<div class="' + (generic ? 'aw gen' : 'aw') + '">')
       .split('__AVATAR__').join(avatar)
       .split('__T1__').join(titles[0])
       .split('__T2__').join(titles[1])
