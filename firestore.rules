@@ -250,13 +250,27 @@ service cloud.firestore {
       return slug == 'kareem' ? 'DHmrsjVdg4eJwSzyndyAwnMVer13' : '';
     }
 
+    // حساب آسر (الإنستنكت التاني لإسلام) — يتعرف بالإيميل اللي في التوكن، مش بالـuid.
+    // بيكتب على كروت وكلائه الأحد عشر بس، ومالوش أي كارت من كروت آدم.
+    function aserUser() {
+      return isSignedIn() && request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'islam.atef.sec@gmail.com';
+    }
+    function aserCard(slug) {
+      return aserUser() && slug in ['ziad','hoda','dina','tarek','nour','ramy','laila','hossam','khaled','ibrahim','fady'];
+    }
+
     match /agentCards/{slug} {
-      allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid);
+      allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid
+                    || aserCard(slug));
       allow create, update: if isSignedIn()
         && request.resource.data.slug == slug
         && (
           (agentSlug() == slug && request.resource.data.ownerUid == request.auth.uid)
-          || (isAdmin() && request.resource.data.ownerUid == (resource == null ? agentUid(slug) : resource.data.ownerUid))
+          || (isAdmin() && (resource == null || resource.data == null
+                || request.resource.data.ownerUid == resource.data.get('ownerUid', agentUid(slug))))
+          // آسر: كروت وكلائه بس، ومن غير ما يبقى صاحب الكارت.
+          || (aserCard(slug) && request.resource.data.ownerUid == '')
         );
       allow delete: if isAdmin() || (isSignedIn() && agentSlug() == slug);
     }

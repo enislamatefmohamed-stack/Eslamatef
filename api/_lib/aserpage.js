@@ -75,7 +75,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   </section>`;
 
   const JS = `<script>
-var COLLECTION='__COLLECTION__', DOC='__DOC__', NAME='__NAME__', EDIT_UID='__EDITUID__', CARDS=__CARDSJSON__, ADMIN=__ADMIN__;
+var COLLECTION='__COLLECTION__', DOC='__DOC__', NAME='__NAME__', EDIT_EMAIL='__EDITEMAIL__', CARDS=__CARDSJSON__, ADMIN=__ADMIN__;
 var EXTRA=__EXTRA__;
 firebase.initializeApp({apiKey:'__KEY__',authDomain:'__PROJECT__.firebaseapp.com',projectId:'__PROJECT__'});
 var auth=firebase.auth(), db=firebase.firestore(), ME=null, DATA=null, MODE='', READERR='';
@@ -182,7 +182,8 @@ function paint(){
 
 function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})}).then(function(r){return r.json();}).catch(function(){return {admin:false};});}
 function gate(u){
-  if(EDIT_UID&&u.uid===EDIT_UID)return Promise.resolve('edit');
+  var em=((u&&u.email)||'').toLowerCase();
+  if(EDIT_EMAIL&&em===EDIT_EMAIL.toLowerCase())return Promise.resolve('edit');
   if(ADMIN)return Promise.resolve('edit');
   return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'edit':'';});
 }
@@ -237,7 +238,7 @@ auth.onAuthStateChanged(function(u){
       .split('__COLLECTION__').join(cfg.collection)
       .split('__DOC__').join(cfg.doc)
       .split('__NAME__').join(String(cfg.name || '').replace(/\\/g, '').replace(/'/g, "\\'"))
-      .split('__EDITUID__').join(cfg.editUid || '')
+      .split('__EDITEMAIL__').join(cfg.editEmail || '')
       .split('__CARDSJSON__').join(JSON.stringify(cards.map((c) => ({ key: c.key, title: c.title, empty: c.empty || 'فاضي — مستني' }))))
       .split('__ADMIN__').join(cfg.admin ? 'true' : 'false')
       .split('__EXTRA__').join(JSON.stringify(cfg.extra || {}))

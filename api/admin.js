@@ -386,33 +386,22 @@ function agentPages() {
 const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
 const renderAserPage = require('./_lib/aserpage')({ adminDoc, esc });
 
-// وكلاء أقسام آسر: نفس الأقسام الأربعة اللي كانت على اللوحة القديمة (كورسات، هكر، دروس ومراجعات،
-// تسويق). الاسم والدور من كروت اللوحة القديمة نفسها، مش مكتوبين من دماغنا. الكروت فاضية لحد
-// ما آسر يكتب فيها بنفسه.
+// وكلاء آسر على اللوحة الحقيقية: إحدى عشر وكيل موجودين أصلًا في شجرة الوكلاء، وآسر هو اللي
+// بيتعامل عليهم. كروتهم من نوعين بس — كارت الحالة وكارت المشاكل — بمصفوفة بنود حرة
+// ({h} عنوان، أو {t,v,n} صف)، والكتابة عليهم للحساب المصرّح له وللإدارة.
 const ASER_AGENTS = [
-  ['karim', 'كريم', 'كورسات', 'إنتاج الكورسات'],
-  ['yassin', 'ياسين', 'كورسات', 'إنتاج المحاضرات'],
-  ['ehab', 'إيهاب', 'هكر', 'البج باونتي'],
-  ['hany', 'هاني', 'دروس ومراجعات', 'العلوم'],
-  ['khaled', 'خالد', 'دروس ومراجعات', 'اللغة الإنجليزية'],
-  ['mostafa', 'مصطفى', 'دروس ومراجعات', 'اللغة العربية'],
-  ['nebil', 'نبيل', 'دروس ومراجعات', 'الدراسات'],
-  ['walid', 'وليد', 'دروس ومراجعات', 'الرياضيات'],
-  ['anas', 'أنس', 'تسويق', 'مسوق'],
-  ['hatem', 'حاتم', 'تسويق', 'مراجعة السوشيال والمواقع'],
-  ['ziad', 'زياد', 'تسويق', 'مسوق'],
+  ['ziad', 'هكر'],
+  ['hoda', 'التعليم'], ['dina', 'التعليم'], ['tarek', 'التعليم'], ['nour', 'التعليم'], ['ramy', 'التعليم'],
+  ['laila', 'الكورسات'], ['hossam', 'البرامج التعليمية'],
+  ['khaled', 'البرمجة'], ['ibrahim', 'البرمجة'], ['fady', 'البرمجة'],
 ];
+const ASER_SLUGS = ASER_AGENTS.map((x) => x[0]);
 const ASER_CARDS = [
   { key: 'status', title: 'كارت الحالة', dot: '#0284C7' },
   { key: 'issues', title: 'كارت المشاكل', dot: '#DB2777' },
 ];
-// زياد كارتَيه هما الشغل والتسليم، زي ما إسلام سمّاهم.
-const ZIAD_CARDS = [
-  { key: 'work', title: 'كارت الشغل', dot: '#0284C7' },
-  { key: 'deliveries', title: 'كارت تسليم الشغل', dot: '#16A34A' },
-];
-// الحساب المصرّح له بكروت آسر. فاضي = مفيش حساب لسه، والكتابة للإدارة بس.
-const ASER_EDIT_UID = '';
+// الحساب المصرّح له بكروت آسر: يتعرف بالإيميل اللي في التوكن.
+const ASER_EDIT_EMAIL = 'islam.atef.sec@gmail.com';
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
@@ -1276,10 +1265,10 @@ function agentsPage() {
     </div>
     <div class="dgrid">${blocks}</div>
     <div class="cd" style="margin-top:12px">
-      <div class="abn"><div><h2 style="margin:0">وكلاء أقسام آسر</h2>
-        <p class="note" style="margin:6px 0 0">كورسات · هكر · دروس ومراجعات · تسويق — كارت الحالة وكارت المشاكل لكل وكيل، فاضيين لحد ما آسر يكتب فيهم بنفسه.</p></div></div>
-      <div>${ASER_AGENTS.map(([id, name, dept, sub]) => `<a class="arow" href="${id === 'ziad' ? '/admin/a/ziad' : '/admin/aser/' + id}"><span class="aav" style="background:#0284C71F;color:#0284C7">${esc(String(name).slice(0, 1))}</span>
-        <span class="anm"><b>${esc(name)}</b><i>${esc(dept)} · ${esc(sub)}</i></span>
+      <div class="abn"><div><h2 style="margin:0">وكلاء آسر</h2>
+        <p class="note" style="margin:6px 0 0">أحد عشر وكيل — هكر · التعليم · الكورسات · البرامج التعليمية · البرمجة — لكل واحد كارت الحالة وكارت المشاكل، وآسر هو اللي بيكتب فيهم.</p></div></div>
+      <div>${ASER_AGENTS.map(([id, dept]) => `<a class="arow" href="/admin/a/${id}"><span class="aav" style="background:#0284C71F;color:#0284C7"><img src="/agents/${id}.webp" alt="" loading="lazy" width="34" height="34" onerror="this.style.display='none'"></span>
+        <span class="anm"><b>${esc((agentPages()[id] || {}).name || id)}</b><i>${esc(dept)}</i></span>
         <span class="cv" style="font-size:11px">‹</span></a>`).join('')}</div>
     </div>
   </div>`;
@@ -1693,19 +1682,11 @@ module.exports = async function handler(req, res) {
   if (path.endsWith('/admin/seed')) return seedContent(req, res);
 
   const ap = String(path || '').split('/').filter(Boolean);
-  // صفحات وكلاء أقسام آسر: /admin/aser/<id>، كارت الحالة وكارت المشاكل بمصفوفة بنود.
+  // صفحات وكلاء آسر: /admin/aser/<slug> بيودّي لصفحة الوكيل نفسها.
   if (ap[0] === 'admin' && ap[1] === 'aser') {
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-store');
-    const id = String(ap[2] || '');
-    const a = ASER_AGENTS.find((x) => x[0] === id);
-    if (!a) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
-    if (id === 'ziad') { res.statusCode = 302; res.setHeader('Location', '/admin/a/ziad'); return res.end(); }
-    return res.end(renderAserPage({
-      key: KEY, project: PROJECT, sdk: SDK, admin: !!session(req),
-      collection: 'aserCards', doc: a[0], name: a[1], dept: a[2], sub: a[3],
-      editUid: ASER_EDIT_UID, cards: ASER_CARDS,
-    }));
+    res.statusCode = 302;
+    res.setHeader('Location', '/admin/a/' + String(ap[2] || ''));
+    return res.end();
   }
   if (ap[0] === 'admin' && ap[1] === 'a' && ap[2]) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -1718,9 +1699,9 @@ module.exports = async function handler(req, res) {
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
     if (slug === 'amr') return res.end(await renderTelegram(Object.assign({ slug: 'amr' }, payload)));
-    if (slug === 'ziad') return res.end(renderAserPage(Object.assign({}, payload, {
-      collection: 'agentCards', doc: 'ziad', cards: ZIAD_CARDS, editUid: ASER_EDIT_UID,
-      extra: { ownerUid: '' },
+    if (ASER_SLUGS.indexOf(slug) > -1) return res.end(renderAserPage(Object.assign({}, payload, {
+      collection: 'agentCards', doc: slug, cards: ASER_CARDS, editEmail: ASER_EDIT_EMAIL,
+      extra: { ownerUid: '', owner: 'aser' },
     })));
     return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : WORK_SLUGS.has(slug) ? renderWorks(Object.assign({ slug: slug }, payload)) : renderAgentPage(slug, payload));
   }
