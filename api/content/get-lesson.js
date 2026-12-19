@@ -1,48 +1,63 @@
 // api/content/get-lesson.js
-// Vercel Serverless Function: Secure Server-Side Paid Lesson Content Protection
+// Vercel Serverless Function: درس واحد للصفحة العامة.
+// مفيش admin credentials هنا: القراءة من فايرستور بالـREST وبمفتاح المشروع العام
+// (قواعد فايرستور بتسمح بقراءة courses و lessons/courses لأي حد)، والتحقق من جلسة
+// الطالب بيتم على Identity Toolkit، وقراءة users/{uid} بتتم بجلسة الطالب نفسه.
 
-const admin = require('firebase-admin');
+const PROJECT = process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai';
+const KEY = process.env.FIREBASE_API_KEY || 'AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U';
+const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+const IDT = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${KEY}`;
 
 const SUPER_ADMIN_EMAIL = 'islamatef01016834012@gmail.com';
 
-function initFirebaseAdmin() {
-  if (admin.apps.length > 0) {
-    return admin.app();
+// فك قيم فايرستور (REST) لحاجة عادية.
+function val(v) {
+  if (!v || typeof v !== 'object') return '';
+  if ('stringValue' in v) return v.stringValue;
+  if ('timestampValue' in v) return v.timestampValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('nullValue' in v) return null;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(val);
+  if ('mapValue' in v) {
+    const o = {};
+    const f = v.mapValue.fields || {};
+    Object.keys(f).forEach((k) => { o[k] = val(f[k]); });
+    return o;
   }
+  return '';
+}
+function plainDoc(doc) {
+  if (!doc || !doc.fields) return null;
+  const out = {};
+  Object.keys(doc.fields).forEach((k) => { out[k] = val(doc.fields[k]); });
+  const id = String(doc.name || '').split('/').pop();
+  out.id = out.id || id;
+  return out;
+}
 
-  const rawServiceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_KEY || process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (rawServiceAccount) {
-    try {
-      const raw = rawServiceAccount.trim();
-      const serviceAccount = raw.startsWith('{')
-        ? JSON.parse(raw)
-        : JSON.parse(Buffer.from(raw, 'base64').toString('utf8'));
-      return admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
-      });
-    } catch (e) {
-      console.error('Failed to parse Firebase Service Account:', e.message);
-    }
-  }
+// قراءة مستند. بترجع {data} أو {missing:true} أو {denied:true}.
+async function getDoc(path, idToken) {
+  const headers = {};
+  if (idToken) headers.Authorization = 'Bearer ' + idToken;
+  const r = await fetch(`${BASE}/${path}?key=${KEY}`, { headers, cache: 'no-store' });
+  if (r.status === 404) return { missing: true };
+  if (r.status === 403 || r.status === 401) return { denied: true };
+  if (!r.ok) throw new Error('Firestore HTTP ' + r.status);
+  return { data: plainDoc(await r.json()) };
+}
 
-  if (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY) {
-    return admin.initializeApp({
-      credential: admin.credential.cert({
-        projectId: process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai',
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
-      }),
-    });
-  }
-
-  try {
-    return admin.initializeApp({
-      projectId: process.env.FIREBASE_PROJECT_ID || 'eslam-atef-code-ai',
-    });
-  } catch (e) {
-    console.error('Default initApp error:', e.message);
-    return null;
-  }
+function previewOf(lesson) {
+  return {
+    id: lesson.id,
+    title: lesson.title,
+    description: lesson.description,
+    image: lesson.image || lesson.imageUrl,
+    duration: lesson.duration,
+    isPaid: true,
+  };
 }
 
 module.exports = async function handler(req, res) {
@@ -50,39 +65,25 @@ module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const courseId = req.query.courseId || req.body?.courseId;
-  const lessonId = req.query.lessonId || req.body?.lessonId;
-
+  const courseId = req.query.courseId || (req.body && req.body.courseId);
+  const lessonId = req.query.lessonId || (req.body && req.body.lessonId);
   if (!courseId || !lessonId) {
     return res.status(400).json({ error: 'MISSING_PARAMS', message: 'courseId and lessonId are required' });
   }
 
-  const app = initFirebaseAdmin();
-  if (!app) {
-    return res.status(503).json({ error: 'SERVER_UNAVAILABLE', message: 'Firebase service is not initialized' });
-  }
-
-  const db = admin.firestore();
-
   try {
-    // 1. Fetch lesson from subcollection or fallback to course doc
+    // 1. الدرس من الـsubcollection، ولو مش موجود من مصفوفة lessons في مستند الكورس.
     let lessonData = null;
-    const lessonSubRef = db.collection('courses').doc(courseId).collection('lessons').doc(lessonId);
-    const lessonSnap = await lessonSubRef.get();
-
-    if (lessonSnap.exists) {
-      lessonData = { id: lessonSnap.id, ...lessonSnap.data() };
+    const sub = await getDoc(`courses/${encodeURIComponent(courseId)}/lessons/${encodeURIComponent(lessonId)}`);
+    if (sub.data) {
+      lessonData = sub.data;
     } else {
-      // Fallback: check course doc 'lessons' array
-      const courseSnap = await db.collection('courses').doc(courseId).get();
-      if (courseSnap.exists) {
-        const courseData = courseSnap.data();
-        const lessons = courseData.lessons || [];
-        lessonData = lessons.find((l) => l.id === lessonId || l.title === lessonId);
+      const course = await getDoc(`courses/${encodeURIComponent(courseId)}`);
+      if (course.data) {
+        const arr = Array.isArray(course.data.lessons) ? course.data.lessons : [];
+        lessonData = arr.find((l) => l && (l.id === lessonId || l.title === lessonId)) || null;
       }
     }
 
@@ -92,16 +93,12 @@ module.exports = async function handler(req, res) {
 
     const isPaid = lessonData.isPaid === true || lessonData.isFree === false;
 
-    // 2. If lesson is free, return immediately
+    // 2. درس مجاني: المحتوى بيرجع على طول.
     if (!isPaid) {
-      return res.status(200).json({
-        success: true,
-        unlocked: true,
-        lesson: lessonData,
-      });
+      return res.status(200).json({ success: true, unlocked: true, lesson: lessonData });
     }
 
-    // 3. Lesson is paid: verify Authorization
+    // 3. درس مدفوع: لازم جلسة.
     const authHeader = req.headers.authorization || '';
     if (!authHeader.startsWith('Bearer ')) {
       return res.status(200).json({
@@ -109,98 +106,75 @@ module.exports = async function handler(req, res) {
         unlocked: false,
         lockedReason: 'AUTH_REQUIRED',
         message: 'هذا الدرس مخصص للمشتركين. يرجى تسجيل الدخول أولاً.',
-        preview: {
-          id: lessonData.id,
-          title: lessonData.title,
-          description: lessonData.description,
-          image: lessonData.image || lessonData.imageUrl,
-          duration: lessonData.duration,
-          isPaid: true,
-        },
+        preview: previewOf(lessonData),
       });
     }
 
     const idToken = authHeader.split('Bearer ')[1].trim();
-    let decodedToken;
+
+    // التحقق من الجلسة على Identity Toolkit (مش محتاج admin).
+    let who = null;
     try {
-      decodedToken = await admin.auth().verifyIdToken(idToken);
+      const r = await fetch(IDT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+        cache: 'no-store',
+      });
+      const j = await r.json();
+      who = (j && j.users && j.users[0]) || null;
     } catch (e) {
+      who = null;
+    }
+    if (!who || !who.localId) {
       return res.status(401).json({ error: 'INVALID_TOKEN', message: 'جلسة تسجيل الدخول منتهية أو غير صالحة' });
     }
 
-    const uid = decodedToken.uid;
-    const email = (decodedToken.email || '').toLowerCase();
+    const uid = who.localId;
+    const email = String(who.email || '').toLowerCase();
+    let claims = {};
+    try { claims = who.customAttributes ? JSON.parse(who.customAttributes) : {}; } catch (e) { claims = {}; }
 
-    // Check Admin rights
     const isAdmin = (
-      decodedToken.admin === true ||
-      decodedToken.role === 'admin' ||
+      claims.admin === true ||
+      claims.role === 'admin' ||
       email === SUPER_ADMIN_EMAIL.toLowerCase()
     );
-
     if (isAdmin) {
-      return res.status(200).json({
-        success: true,
-        unlocked: true,
-        lesson: lessonData,
-      });
+      return res.status(200).json({ success: true, unlocked: true, lesson: lessonData });
     }
 
-    // Check student subscription in Firestore
-    const userSnap = await db.collection('users').doc(uid).get();
-    if (!userSnap.exists) {
+    // بيانات الطالب: بتتقرا بجلسته هو (قواعد فايرستور بتسمح لصاحب المستند).
+    const user = await getDoc(`users/${encodeURIComponent(uid)}`, idToken);
+    if (!user.data) {
       return res.status(403).json({
         success: true,
         unlocked: false,
         lockedReason: 'NOT_SUBSCRIBED',
         message: 'أنت غير مشترك في هذا الكورس بعد.',
-        preview: {
-          id: lessonData.id,
-          title: lessonData.title,
-          description: lessonData.description,
-          image: lessonData.image || lessonData.imageUrl,
-          duration: lessonData.duration,
-          isPaid: true,
-        },
+        preview: previewOf(lessonData),
       });
     }
 
-    const userData = userSnap.data();
+    const userData = user.data;
     if (userData.role === 'admin') {
-      return res.status(200).json({
-        success: true,
-        unlocked: true,
-        lesson: lessonData,
-      });
+      return res.status(200).json({ success: true, unlocked: true, lesson: lessonData });
     }
 
-    const allowedCourses = userData.allowedCourses || [];
-    const allowedLessons = userData.allowedLessons || [];
-
+    const allowedCourses = Array.isArray(userData.allowedCourses) ? userData.allowedCourses : [];
+    const allowedLessons = Array.isArray(userData.allowedLessons) ? userData.allowedLessons : [];
     const hasAccess = allowedCourses.includes(courseId) || allowedLessons.includes(lessonId);
 
     if (hasAccess) {
-      return res.status(200).json({
-        success: true,
-        unlocked: true,
-        lesson: lessonData,
-      });
+      return res.status(200).json({ success: true, unlocked: true, lesson: lessonData });
     }
 
-    // Not subscribed
     return res.status(200).json({
       success: true,
       unlocked: false,
       lockedReason: 'NOT_SUBSCRIBED',
       message: 'هذا المحتوى مخصص للمشتركين في هذا الكورس.',
-      preview: {
-        id: lessonData.id,
-        title: lessonData.title,
-        description: lessonData.description,
-        image: lessonData.image || lessonData.imageUrl,
-        duration: lessonData.duration,
-        isPaid: true,
-      },
+      preview: previewOf(lessonData),
     });
   } catch (error) {
     console.error('get-lesson error:', error);

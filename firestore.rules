@@ -292,8 +292,8 @@ service cloud.firestore {
     // كروت الوكيل عند آسر: يقدر يضيف كارت بأي اسم على أي وكيل من وكلائه الأحد عشر،
     // ويعدّل صفوفه، ويمسح الكروت اللي هو أنشأها بس. مفيش أي وصول لكروت وكلاي آدم.
     match /agentCards/{slug}/cards/{cardId} {
-      allow read: if isSignedIn() && (isAdmin() || aserCard(slug)
-                    || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()));
+      // قراءة عامة: صفحات الوكلاء في اللوحة بتفتح من غير تسجيل دخول. الكتابة زي ما هي تحت.
+      allow read: if true;
       allow create: if (isAdmin() || aserCard(slug) || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()))
         && request.resource.data.slug == slug
         && request.resource.data.title is string
