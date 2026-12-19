@@ -110,7 +110,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 </div>`;
 
   const EDIT = {
-    S: '<label class="f">حالة الحساب<select id="sstate"><option value="شغال">شغال</option><option value="واقف">واقف</option></select></label>'
+    S: '<label class="f">الحساب<textarea id="saccount"></textarea></label>'
+      + '<label class="f">حالة الحساب<select id="sstate"><option value="شغال">شغال</option><option value="واقف">واقف</option></select></label>'
       + '<label class="f">أعطال أو مشاكل<textarea id="sissues"></textarea></label>'
       + '<label class="f">اللي اتعمل عليه<textarea id="sactions"></textarea></label>'
       + '<button class="sv" id="svS">حفظ كارت الحالة</button><div class="msg" id="msgS"></div>',
@@ -194,8 +195,8 @@ function paintEdit(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, w=(DATA&&DATA.work)||{}, dl=(DATA&&DATA.deliveries)||{};
   el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.W; el('bd2').innerHTML=EDIT_HTML.D;
   stamp(0,st.status); stamp(1,st.work); stamp(2,st.deliveries);
-  el('sstate').value=s.state||'شغال'; el('sissues').value=s.issues||''; el('sactions').value=s.actions||'';
-  el('svS').onclick=function(){save('status',{status:{state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim()}},'msgS');};
+  el('saccount').value=s.account||''; el('sstate').value=s.state||'شغال'; el('sissues').value=s.issues||''; el('sactions').value=s.actions||'';
+  el('svS').onclick=function(){save('status',{status:{account:el('saccount').value.trim(),state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim()}},'msgS');};
   (w.items||[]).forEach(function(x){el('rowsW').appendChild(workRow(x));});
   el('addW').onclick=function(){el('rowsW').appendChild(workRow({}));};
   el('svW').onclick=function(){save('work',{work:{items:readRows(el('rowsW'))}},'msgW');};
@@ -211,8 +212,9 @@ function paintView(){
   el('roline').style.display='block';
 
   var A='';
-  if(s.state||s.issues||s.actions){
+  if(s.state||s.issues||s.actions||s.account){
     A='<div class="vrow"><div class="vk">'
+      +vp('الحساب',s.account)
       +'<div class="vp"><span>حالة الحساب:</span><b>'+esc2(s.state||'—')+'</b></div>'
       +vp('أعطال أو مشاكل',s.issues)+vp('اللي اتعمل عليه',s.actions)
       +'</div></div>';
@@ -236,7 +238,8 @@ function paintView(){
     C+='<div class="vrow"><div class="vt">'+esc2(x.name||'تسليم')+'</div><div class="vk">'
       +vp('العميل',x.client)+vp('تاريخ التسليم',ard(x.date))
       +'<div class="vp"><span>اتسلّم للعميل:</span><b>أيوه</b></div>'
-      +vp('التكلفة',x.cost)+vp('الواصل',x.received)
+      +'<div class="vp"><span>التكلفة:</span><b>'+esc2(x.cost||'فاضي — مستني')+'</b></div>'
+      +'<div class="vp"><span>الواصل:</span><b>'+esc2(x.received||'فاضي — مستني')+'</b></div>'
       +'</div></div>';
   });
   el('bd2').innerHTML=C;
