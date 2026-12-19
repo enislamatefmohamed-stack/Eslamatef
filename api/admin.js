@@ -348,6 +348,8 @@ ${ADMIN_BASE}${o.css || ''}
 // The accounts that exist. An agent without one still has a card page the admin can open.
 // Agents whose photo is not in web/agents yet: the list shows the initial instead of a broken image.
 const AGENT_NO_PHOTO = new Set([]);
+// كروت ظاهرة على اللوحة بس مقفولة: مش بتفتح.
+const LOCKED_SLUGS = new Set(['maryam','youssef']);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
   // كارت وكيل تليجرام على اللوحة الحقيقية: agentCards/telegram/cards/status في مشروع الموقع.
@@ -1242,7 +1244,6 @@ const AGENT_TREE = [
   ['social', 'السوشيال', [['إدارة القسم', 'تامر'], ['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
-  ['odk', 'ع د ك', [['الألعاب', 'طه'], ['الأدوات', 'أحمد'], ['الكورسات', 'مينا']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
   ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
   ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
@@ -1253,10 +1254,17 @@ function agentsPage() {
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" style="--c:${DEPT_COLORS[id] || '#0284C7'}">
       <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
-      ${subs.map(([sub, person]) => `<a class="arow" href="/admin/a/${AGENT_IMG[person] || ''}"><span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${AGENT_IMG[person] && !AGENT_NO_PHOTO.has(AGENT_IMG[person]) ? `<img src="/agents/${AGENT_IMG[person]}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
-        <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}</i></span>
+      ${subs.map(([sub, person]) => {
+        const slug = AGENT_IMG[person] || '';
+        const locked = LOCKED_SLUGS.has(slug);
+        const inner = `<span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${slug && !AGENT_NO_PHOTO.has(slug) ? `<img src="/agents/${slug}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
+        <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}${locked ? ' · مقفول' : ''}</i></span>
         <span class="abar"><i style="width:0%"></i></span>
-        <span class="cv" style="font-size:11px">‹</span></a>`).join('')}
+        <span class="cv" style="font-size:11px">${locked ? '🔒' : '‹'}</span>`;
+        return locked
+          ? `<span class="arow" title="الكارت مقفول" style="opacity:.5;cursor:not-allowed">${inner}</span>`
+          : `<a class="arow" href="/admin/a/${slug}">${inner}</a>`;
+      }).join('')}
     </details>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
@@ -1704,6 +1712,18 @@ module.exports = async function handler(req, res) {
     if (slug === 'mostafa') { res.statusCode = 302; res.setHeader('Location', '/admin/a/amr'); return res.end(); }
     const cfg = agentPages()[slug];
     if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    if (LOCKED_SLUGS.has(slug)) {
+      res.statusCode = 403;
+      return res.end('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+        + '<meta name="viewport" content="width=device-width,initial-scale=1"><title>الكارت مقفول</title></head>'
+        + '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#F4F8FD;font-family:system-ui,\'Segoe UI\',Tahoma,sans-serif">'
+        + '<div style="background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:26px 22px;max-width:420px;text-align:center">'
+        + '<div style="font-size:30px">🔒</div>'
+        + '<h1 style="font-size:17px;margin:10px 0 6px;color:#0F172A">كارت ' + esc(cfg.name) + ' مقفول</h1>'
+        + '<p style="font-size:13px;color:#475569;margin:0 0 14px">الكارت ظاهر على اللوحة بس مش مفتوح للاستخدام دلوقتي.</p>'
+        + '<a href="/admin/agents" style="display:inline-block;background:#0284C7;color:#fff;border-radius:11px;padding:9px 16px;font-size:13px;font-weight:800;text-decoration:none">رجوع للوكلاء</a>'
+        + '</div></body></html>');
+    }
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
     // صفحة الكارت الحر: كروت في agentCards/<doc>/cards، و«+ كارت جديد» لصاحب الكارت وللإدارة.
