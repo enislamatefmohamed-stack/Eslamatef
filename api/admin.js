@@ -404,6 +404,11 @@ const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
 const renderTelegram = require('./_lib/telegram')({ adminDoc, esc, readCard });
 const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
+// إيميل حساب كل وكيل في صفحات الشغل — بيظهر له فورم الدخول فيقدر يكتب كارته هو.
+const WORK_EDIT_EMAIL = {
+  medhat: 'agent.medhat@codeai.local',
+  mahmoud: 'agent.mahmoud@codeai.local',
+};
 // وكلاء آدم اللي صفحاتهم لسه فاضية: نفس صفحة الكارت الحر عشان يقدروا يضيفوا كروت.
 const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef'];
 
@@ -1730,7 +1735,7 @@ module.exports = async function handler(req, res) {
     })));
     if (slug === 'kareem') return res.end(renderKareem(payload));
     if (slug === 'belal') return res.end(renderBelal(payload));
-    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload)));
+    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { editEmail: WORK_EDIT_EMAIL[slug] || '' })));
     // كارت على اللوحة الحقيقية: بنقراه بالسيرفر وندفنه في الصفحة، عشان الصفحة متحتاجش تسجيل دخول.
     if (cfg.board) {
       let boardData = null;
