@@ -176,7 +176,10 @@ service cloud.firestore {
     // 4. Users & Private Student Progress (Locked to Owner or Admin!)
     // نسخة من حسابات Firebase Auth — للأدمن بس، الصفحة بتقرا منها.
     match /authMirror/{uid} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      // الكتابة لحسابات الوكلاء الداخلية بس (تعبئة القايمة من صندوق الشغل).
+      allow create, update: if isSignedIn() && request.auth.token.email != null
+        && request.auth.token.email.lower().matches('.*@codeai\\.local');
     }
 
     match /users/{userId} {
