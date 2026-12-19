@@ -148,9 +148,9 @@ function fmt(ts){if(!ts)return '';var d=(ts.toDate?ts.toDate():new Date(ts));if(
 function esc2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 function stamp(i,st){var e=el('st'+i);if(!e)return;if(st&&st.at){e.className='stamp';e.textContent='آخر قراءة: '+fmt(st.at);}else{e.className='stamp none';e.textContent='لسه مفيش تحديث';}}
 function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b></div>':'';}
-function ard(s){if(!s)return '';var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return s;
- var d=Number(m[3]),mo=Number(m[2]),y=Number(m[1]);
- var ar=function(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});};
+function ard(s){if(!s)return '';var p=String(s).slice(0,10).split('-');if(p.length!==3)return s;
+ var d=parseInt(p[2],10),mo=parseInt(p[1],10),y=parseInt(p[0],10);if(!d||!mo||!y)return s;
+ var ar=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c];});};
  return ar(d)+' '+MON[mo-1]+' '+ar(y);}
 function emptyCard(m){return '<div class="waiting">'+m+'</div>';}
 
