@@ -117,11 +117,16 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   const EDIT = {
     S: '<label class="ck"><input type="checkbox" id="nochange"> تم الدخول النهاردة ومفيش أي تعديلات</label>'
       + '<button class="sv" id="svS">حفظ كارت الحالة</button><div class="msg" id="msgS"></div>',
-    A: '<div class="f2"><label class="f">متجدول من<input id="sfrom" type="date"></label>'
+    A: '<label class="f">آخر يوم متاح جدولته على ميتا<input id="slast" type="date"></label>'
+      + '<div class="f2"><label class="f">متجدول من<input id="sfrom" type="date"></label>'
       + '<label class="f">متجدول لـ<input id="sto" type="date"></label></div>'
       + '<label class="f">العدد المتجدول<input id="scount" inputmode="numeric"></label>'
-      + '<div class="sub">الأيام الفاضية</div><div id="rowsE"></div>'
+      + '<div class="sub">أيام فاضية جوّه النافذة</div><div id="rowsE"></div>'
       + '<button class="add" id="addE">+ إضافة يوم فاضي</button>'
+      + '<div class="sub">أول يوم بره النافذة</div>'
+      + '<div class="f2"><label class="f">اليوم<input id="sout" type="date"></label>'
+      + '<label class="f">محتواه<select id="soutready"><option value="1">جاهز</option><option value="0">ناقص</option></select></label></div>'
+      + '<label class="f">الناقص / ملاحظة<input id="soutmiss"></label>'
       + '<label class="f">مشاكل<textarea id="sprob"></textarea></label>'
       + '<button class="sv" id="svA">حفظ كارت الجدولة</button><div class="msg" id="msgA"></div>',
     B: '<div id="days"></div><button class="sv" id="svB">حفظ كارت المحتوى الجاهز</button><div class="msg" id="msgB"></div>',
@@ -197,10 +202,16 @@ function paintEdit(){
   el('nochange').checked=!!s.nochange;
   el('svS').onclick=function(){var now=new Date();
     save('status',{status:{nochange:el('nochange').checked,noteAt:el('nochange').checked?firebase.firestore.Timestamp.fromDate(now):null}},'msgS');};
-  el('sfrom').value=a.from||''; el('sto').value=a.to||''; el('scount').value=a.count||''; el('sprob').value=a.problems||'';
-  (a.empty||[]).forEach(function(x){el('rowsE').appendChild(emptyDayRow(x));});
+  el('slast').value=a.lastAvailable||''; el('sfrom').value=a.from||''; el('sto').value=a.to||''; el('scount').value=a.count||''; el('sprob').value=a.problems||'';
+  (a.gaps||[]).forEach(function(x){el('rowsE').appendChild(emptyDayRow(x));});
   el('addE').onclick=function(){el('rowsE').appendChild(emptyDayRow({}));};
-  el('svA').onclick=function(){save('schedule',{schedule:{from:el('sfrom').value,to:el('sto').value,count:el('scount').value.trim(),empty:readRows(el('rowsE')),problems:el('sprob').value.trim()}},'msgA');};
+  var out=a.outside||{};
+  el('sout').value=out.day||''; el('soutready').value=out.ready===false?'0':'1'; el('soutmiss').value=out.missing||out.note||'';
+  el('svA').onclick=function(){save('schedule',{schedule:{
+    lastAvailable:el('slast').value,from:el('sfrom').value,to:el('sto').value,count:el('scount').value.trim(),
+    gaps:readRows(el('rowsE')),
+    outside:{day:el('sout').value,ready:el('soutready').value==='1',missing:el('soutmiss').value.trim()},
+    problems:el('sprob').value.trim()}},'msgA');};
   var have={}; (r.days||[]).forEach(function(d){have[d.day]=d;});
   el('days').innerHTML=DAYS.map(function(d){
     var x=have[d]||{};
@@ -225,12 +236,20 @@ function paintView(){
   if(!A){A+=emptyCard('لسه مفيش حاجة متسجلة');}
   el('bd0').innerHTML=A;
 
-  var B='<div class="vk">'+vp('متجدول من',a.from)+vp('متجدول لـ',a.to)+vp('العدد المتجدول',a.count)+'</div>';
-  var em=(a.empty||[]);
-  if(!em.length){B+='<div class="empty" style="margin-top:10px">مفيش أيام فاضية متسجلة</div>';}
-  em.forEach(function(x){
+  var B='<div class="vk">'+vp('آخر يوم متاح جدولته على ميتا',a.lastAvailable)+vp('المتجدول من',a.from)+vp('متجدول لـ',a.to)+vp('العدد المتجدول',a.count)+'</div>';
+  var gaps=(a.gaps||[]);
+  B+='<div class="sub" style="margin-top:11px">أيام فاضية جوّه النافذة</div>';
+  if(!gaps.length){B+='<div class="vrow"><div class="vk"><div class="vp"><b>مفيش أيام فاضية جوّه النافذة</b></div></div></div>';}
+  gaps.forEach(function(x){
     B+='<div class="vrow" style="margin-top:9px"><div class="vt">'+esc2(x.day||'يوم')+'</div><div class="vk">'+vp('الناقص',x.missing)+'</div></div>';
   });
+  var out=a.outside||{};
+  if(out.day){
+    B+='<div class="sub" style="margin-top:11px">أول يوم بره النافذة</div>'
+      +'<div class="vrow"><div class="vt">'+esc2(out.day)+'</div><div class="vk">'
+      +'<div class="vp"><span>محتواه:</span><b>'+(out.ready===false?'ناقص':'جاهز')+'</b></div>'
+      +vp('ملاحظة',out.missing)+'</div></div>';
+  }
   if(a.problems){B+='<div class="vnote">مشاكل: '+esc2(a.problems)+'</div>';}
   el('bd1').innerHTML=B;
 
