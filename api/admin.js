@@ -384,6 +384,35 @@ function agentPages() {
   return out;
 }
 const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc });
+const renderAserPage = require('./_lib/aserpage')({ adminDoc, esc });
+
+// وكلاء أقسام آسر: نفس الأقسام الأربعة اللي كانت على اللوحة القديمة (كورسات، هكر، دروس ومراجعات،
+// تسويق). الاسم والدور من كروت اللوحة القديمة نفسها، مش مكتوبين من دماغنا. الكروت فاضية لحد
+// ما آسر يكتب فيها بنفسه.
+const ASER_AGENTS = [
+  ['karim', 'كريم', 'كورسات', 'إنتاج الكورسات'],
+  ['yassin', 'ياسين', 'كورسات', 'إنتاج المحاضرات'],
+  ['ehab', 'إيهاب', 'هكر', 'البج باونتي'],
+  ['hany', 'هاني', 'دروس ومراجعات', 'العلوم'],
+  ['khaled', 'خالد', 'دروس ومراجعات', 'اللغة الإنجليزية'],
+  ['mostafa', 'مصطفى', 'دروس ومراجعات', 'اللغة العربية'],
+  ['nebil', 'نبيل', 'دروس ومراجعات', 'الدراسات'],
+  ['walid', 'وليد', 'دروس ومراجعات', 'الرياضيات'],
+  ['anas', 'أنس', 'تسويق', 'مسوق'],
+  ['hatem', 'حاتم', 'تسويق', 'مراجعة السوشيال والمواقع'],
+  ['ziad', 'زياد', 'تسويق', 'مسوق'],
+];
+const ASER_CARDS = [
+  { key: 'status', title: 'كارت الحالة', dot: '#0284C7' },
+  { key: 'issues', title: 'كارت المشاكل', dot: '#DB2777' },
+];
+// زياد كارتَيه هما الشغل والتسليم، زي ما إسلام سمّاهم.
+const ZIAD_CARDS = [
+  { key: 'work', title: 'كارت الشغل', dot: '#0284C7' },
+  { key: 'deliveries', title: 'كارت تسليم الشغل', dot: '#16A34A' },
+];
+// الحساب المصرّح له بكروت آسر. فاضي = مفيش حساب لسه، والكتابة للإدارة بس.
+const ASER_EDIT_UID = '';
 const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
@@ -1246,6 +1275,13 @@ function agentsPage() {
       ${card('تحتاج مراجعة', '0', '', '#D97706', '#FEF3C7', SI.doc)}
     </div>
     <div class="dgrid">${blocks}</div>
+    <div class="cd" style="margin-top:12px">
+      <div class="abn"><div><h2 style="margin:0">وكلاء أقسام آسر</h2>
+        <p class="note" style="margin:6px 0 0">كورسات · هكر · دروس ومراجعات · تسويق — كارت الحالة وكارت المشاكل لكل وكيل، فاضيين لحد ما آسر يكتب فيهم بنفسه.</p></div></div>
+      <div>${ASER_AGENTS.map(([id, name, dept, sub]) => `<a class="arow" href="${id === 'ziad' ? '/admin/a/ziad' : '/admin/aser/' + id}"><span class="aav" style="background:#0284C71F;color:#0284C7">${esc(String(name).slice(0, 1))}</span>
+        <span class="anm"><b>${esc(name)}</b><i>${esc(dept)} · ${esc(sub)}</i></span>
+        <span class="cv" style="font-size:11px">‹</span></a>`).join('')}</div>
+    </div>
   </div>`;
   return adminDoc({ title: 'الوكلاء · لوحة التحكم', email: '', css: PANEL_CSS, body: shell('الوكلاء', inner) });
 }
@@ -1657,6 +1693,20 @@ module.exports = async function handler(req, res) {
   if (path.endsWith('/admin/seed')) return seedContent(req, res);
 
   const ap = String(path || '').split('/').filter(Boolean);
+  // صفحات وكلاء أقسام آسر: /admin/aser/<id>، كارت الحالة وكارت المشاكل بمصفوفة بنود.
+  if (ap[0] === 'admin' && ap[1] === 'aser') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    const id = String(ap[2] || '');
+    const a = ASER_AGENTS.find((x) => x[0] === id);
+    if (!a) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
+    if (id === 'ziad') { res.statusCode = 302; res.setHeader('Location', '/admin/a/ziad'); return res.end(); }
+    return res.end(renderAserPage({
+      key: KEY, project: PROJECT, sdk: SDK, admin: !!session(req),
+      collection: 'aserCards', doc: a[0], name: a[1], dept: a[2], sub: a[3],
+      editUid: ASER_EDIT_UID, cards: ASER_CARDS,
+    }));
+  }
   if (ap[0] === 'admin' && ap[1] === 'a' && ap[2]) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
@@ -1668,6 +1718,10 @@ module.exports = async function handler(req, res) {
     const isAdm = !!session(req);
     const payload = Object.assign({ key: KEY, project: PROJECT, sdk: SDK, admin: isAdm }, cfg);
     if (slug === 'amr') return res.end(await renderTelegram(Object.assign({ slug: 'amr' }, payload)));
+    if (slug === 'ziad') return res.end(renderAserPage(Object.assign({}, payload, {
+      collection: 'agentCards', doc: 'ziad', cards: ZIAD_CARDS, editUid: ASER_EDIT_UID,
+      extra: { ownerUid: '' },
+    })));
     return res.end(slug === 'kareem' ? renderKareem(payload) : slug === 'belal' ? renderBelal(payload) : WORK_SLUGS.has(slug) ? renderWorks(Object.assign({ slug: slug }, payload)) : renderAgentPage(slug, payload));
   }
 
