@@ -180,15 +180,22 @@ module.exports = async function handler(req, res) {
     const d = isDoc ? { body: '', text: '' } : parseDoc(raw);
     const frame = isDoc ? `<iframe id="lf" class="lf" src="${lessonHref(cid, lid)}?raw=1" title="${esc(l.title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" style="height:700px"></iframe>` : '';
     const prev = lessons[idx - 1], next = lessons[idx + 1];
+    const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
+    // Lesson titles already carry the course and the lecture number ("… | المحاضرة 01 | كورس …");
+    // keep the first two parts for the title tag so it stays inside the length Google shows.
+    const lParts = String(l.title || '').split('|').map((x) => x.trim()).filter(Boolean);
+    const lessonTitle = clip(lParts.slice(0, 2).join(' | ') || l.title, 60);
+    const lessonDesc = String(d.text || `${lParts[0] || l.title} — محاضرة${l.number != null ? ' رقم ' + l.number : ''} من كورس «${clip(title, 30)}»${dur(l) ? '، مدتها ' + dur(l) : ''}.`).replace(/\s+/g, ' ').trim().slice(0, 155);
     const body = `<style>${CSS}</style><main class="cd1">${crumbs} / <a href="${courseHref(cid)}">${esc(title)}</a></div>
-<h1 style="font-size:23px;font-weight:900;line-height:1.45;margin:0 0 14px">${esc(l.title)}</h1>
+<h1 style="font-size:23px;font-weight:900;line-height:1.45;margin:0 0 10px">${esc(l.title)}</h1>
+${d.text ? '' : `<p style="margin:0 0 14px;color:var(--mut2);font-size:15px;line-height:1.9">${esc(lParts[0] || l.title)} — محاضرة${l.number != null ? ' رقم ' + esc(String(l.number)) : ''} من كورس «${esc(title)}»${dur(l) ? '، ومدتها ' + esc(dur(l)) : ''}. ${esc(((off && off.desc) || c.desc || '').slice(0, 190))}</p>`}
 ${vid ? `<div class="vid"><img src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault.jpg" alt="${esc(l.title)}" width="480" height="360" loading="eager" decoding="async"><button type="button" id="pv" data-v="${esc(vid)}" aria-label="تشغيل الفيديو"><i></i></button></div>` : ''}
 ${frame}${d.text ? `<article class="prose">${d.body}</article>` : ''}
 <div class="pn2">${prev ? `<a href="${lessonHref(cid, prev.id)}">→ السابق</a>` : '<span style="flex:1"></span>'}${next ? `<a href="${lessonHref(cid, next.id)}">التالي ←</a>` : '<span style="flex:1"></span>'}</div>
 <div class="note">للتسجيل في الدورة وحفظ تقدمك: <a href="/profile">سجّل الدخول من هنا</a>. الاختبارات القصيرة للمحاضرات: <a href="/quiz">افتح الاختبارات</a>.</div>
 ${modules(lessons, cid).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((x) => `<li><a href="${lessonHref(cid, x.id)}"${x.id === lid ? ' style="color:var(--p)"' : ''}><span class="no">${esc(x.number != null ? x.number : '•')}</span><span class="t">${esc(x.title)}</span>${dur(x) ? `<span class="d">${esc(dur(x))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}</main>`;
-    return send(res, 200, page({ host, path: `/courses/${encodeURIComponent(cid)}/${encodeURIComponent(lid)}`, current: '/courses', body, extraJs: VID_JS + FRAME_JS, title: `${l.title} | ${title}`,
-      description: String(d.text || l.title + ' | ' + title).slice(0, 155),
+    return send(res, 200, page({ host, path: `/courses/${encodeURIComponent(cid)}/${encodeURIComponent(lid)}`, current: '/courses', body, extraJs: VID_JS + FRAME_JS, title: lessonTitle,
+      description: lessonDesc,
       ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, inLanguage: 'ar', isPartOf: { '@type': 'Course', name: title } } }), CACHE);
   } catch (e) {
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
