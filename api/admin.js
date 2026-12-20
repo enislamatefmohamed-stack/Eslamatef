@@ -347,7 +347,7 @@ ${ADMIN_BASE}${o.css || ''}
 // Firestore rules on agentCards/{slug} are what stop him from touching anyone else's card.
 // The accounts that exist. An agent without one still has a card page the admin can open.
 // Agents whose photo is not in web/agents yet: the list shows the initial instead of a broken image.
-const AGENT_NO_PHOTO = new Set([]);
+const AGENT_NO_PHOTO = new Set(['loay']);
 // كروت ظاهرة على اللوحة بس مقفولة: مش بتفتح.
 const LOCKED_SLUGS = new Set(['maryam','youssef']);
 const AGENT_ACCOUNTS = {
@@ -1238,6 +1238,7 @@ const AGENT_IMG = {
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
+  'لؤي': 'loay',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
@@ -1248,7 +1249,7 @@ const AGENT_TREE = [
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
-  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
+  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['خطط الكورسات', 'لؤي'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
   ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
 ];
 
