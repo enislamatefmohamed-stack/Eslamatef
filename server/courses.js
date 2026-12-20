@@ -52,11 +52,12 @@ const secs = (v) => String(v || '').split(':').map(Number).reduce((a, x) => a * 
 const totalDur = (ls) => { const t = ls.reduce((a, l) => a + secs(l.duration), 0); if (!t) return ''; const h = Math.floor(t / 3600), m = Math.round((t % 3600) / 60); return h ? `${h} ساعة${m ? ` و${m} دقيقة` : ''}` : `${m} دقيقة`; };
 const dur = (l) => String(l.duration || '').trim();
 // Same split as the app: level 1 = lessons 1-5, level 2 = 6-14, the rest are extras.
-function modules(lessons) {
+function modules(lessons, cid) {
   const n = (l) => (typeof l.number === 'number' ? l.number : 0);
   const l1 = lessons.filter((l) => l.levelNumber === 1 || (n(l) >= 1 && n(l) <= 5));
   const l2 = lessons.filter((l) => l.levelNumber === 2 || (n(l) >= 6 && n(l) <= 14));
   const ex = lessons.filter((l) => !l1.includes(l) && !l2.includes(l));
+  if (cid && cid !== '01_cs_fundamentals') return [['دروس الكورس', lessons]].filter((x) => x[1].length);
   return [['المستوى 1: عالم الكمبيوتر والإنترنت', l1], ['المستوى 2: التفكير البرمجي والخوارزميات', l2], ['المحاضرات الإضافية وتحديثات الأكاديمية', ex]].filter((x) => x[1].length);
 }
 const imgTag = (p, alt, w, h, eager) => {
@@ -116,7 +117,9 @@ module.exports = async function handler(req, res) {
   const q = req.query || {};
   const cid = q.course || q.courseId || q.c || q.id || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id') || '';
   const lid = q.lesson || q.lessonId || q.l || u.searchParams.get('lesson') || u.searchParams.get('lessonId') || u.searchParams.get('l') || '';
-  if (cid && RETIRED.has(cid)) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
+  // A course that is not shown yet keeps no course page, but a lesson that is already published
+  // still opens by its own link, so the content can be shared before the course is shown.
+  if (cid && RETIRED.has(cid) && !lid) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
   // One URL per course/lesson: the legacy query form is a permanent alias of the path form.
   const fromQuery = !!((q.course || q.courseId || q.c || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id')));
   if (cid && fromQuery && !q.clean && !(q.raw || u.searchParams.get('raw'))) {
@@ -155,7 +158,7 @@ module.exports = async function handler(req, res) {
     const crumbs = `<div class="cr"><a href="/">الرئيسية</a> / <a href="/courses">الكورسات</a>`;
     if (!lid) {
       const tot = lessons.length;
-      const mods = modules(lessons).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((l) => `<li><a href="${lessonHref(cid, l.id)}"><span class="no">${esc(l.number != null ? l.number : '•')}</span><span class="t">${esc(l.title)}</span>${dur(l) ? `<span class="d">${esc(dur(l))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('');
+      const mods = modules(lessons, cid).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((l) => `<li><a href="${lessonHref(cid, l.id)}"><span class="no">${esc(l.number != null ? l.number : '•')}</span><span class="t">${esc(l.title)}</span>${dur(l) ? `<span class="d">${esc(dur(l))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('');
       const body = `<style>${CSS}</style><main class="cd1">${crumbs} / ${esc(title)}</div><header class="hd1"><div class="im">${imgTag((off && off.image) || c.image, title, 1000, 437, true)}</div><div class="in"><span class="ct">${esc((off && off.category) || c.category || '')}</span><h1>${esc(title)}</h1><p>${esc((off && off.desc) || c.desc || '')}</p><div class="meta"><span> ${tot} ${tot <= 10 ? 'محاضرات' : 'محاضرة'}</span>${totalDur(lessons) ? `<span>⏱ ${esc(totalDur(lessons))}</span>` : ''}<span>مجاني</span></div>${lessons[0] ? `<a class="go1" href="${lessonHref(cid, lessons[0].id)}">ابدأ مشاهدة الدورة الآن </a> <a class="go1" style="background:transparent;border:1.5px solid var(--p);color:var(--p);box-shadow:none" href="/profile">سجّل بالدورة</a>` : ''}</div></header>
 <h2 style="font-size:20px;font-weight:900;margin:20px 0 12px">محتوى الدورة</h2>${mods || '<div class="note">لا توجد محاضرات منشورة حالياً في هذا الكورس. سيتم إضافة المحاضرات قريباً </div>'}</main>`;
       return send(res, 200, page({ host, path: `/courses/${encodeURIComponent(cid)}`, current: '/courses', body, title: `${title} | منصة إسلام عاطف`,
@@ -183,7 +186,7 @@ ${vid ? `<div class="vid"><img src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault
 ${frame}${d.text ? `<article class="prose">${d.body}</article>` : ''}
 <div class="pn2">${prev ? `<a href="${lessonHref(cid, prev.id)}">→ السابق</a>` : '<span style="flex:1"></span>'}${next ? `<a href="${lessonHref(cid, next.id)}">التالي ←</a>` : '<span style="flex:1"></span>'}</div>
 <div class="note">للتسجيل في الدورة وحفظ تقدمك: <a href="/profile">سجّل الدخول من هنا</a>. الاختبارات القصيرة للمحاضرات: <a href="/quiz">افتح الاختبارات</a>.</div>
-${modules(lessons).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((x) => `<li><a href="${lessonHref(cid, x.id)}"${x.id === lid ? ' style="color:var(--p)"' : ''}><span class="no">${esc(x.number != null ? x.number : '•')}</span><span class="t">${esc(x.title)}</span>${dur(x) ? `<span class="d">${esc(dur(x))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}</main>`;
+${modules(lessons, cid).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<small>${ls.length} دروس</small></h2><ul class="ls">${ls.map((x) => `<li><a href="${lessonHref(cid, x.id)}"${x.id === lid ? ' style="color:var(--p)"' : ''}><span class="no">${esc(x.number != null ? x.number : '•')}</span><span class="t">${esc(x.title)}</span>${dur(x) ? `<span class="d">${esc(dur(x))}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}</main>`;
     return send(res, 200, page({ host, path: `/courses/${encodeURIComponent(cid)}/${encodeURIComponent(lid)}`, current: '/courses', body, extraJs: VID_JS + FRAME_JS, title: `${l.title} | ${title}`,
       description: String(d.text || l.title + ' | ' + title).slice(0, 155),
       ld: { '@context': 'https://schema.org', '@type': 'LearningResource', name: l.title, inLanguage: 'ar', isPartOf: { '@type': 'Course', name: title } } }), CACHE);
