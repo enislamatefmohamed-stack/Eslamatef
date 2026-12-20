@@ -1458,81 +1458,15 @@ async function homePage(host, who, variant, days, vrange) {
     <td style="width:34px;text-align:center">${n}</td><td style="width:64px"><span class="chip g">نشط</span></td></tr>`;
   }).join('');
 
-  const pb = (l, v) => `<div class="pb"><div class="rw"><span>${esc(l)}</span><span>${v}%</span></div><div class="tr"><div class="fl" style="width:${v}%"></div></div></div>`;
-  // Visits: one counter per Cairo day in Firestore, written by /api/track on every page load.
-  const visitDocs = await FSTORE.list('visits');
   const VR = { 1: 'آخر ٢٤ ساعة', 7: 'آخر ٧ أيام', 30: 'آخر ٣٠ يوم', 365: 'آخر سنة' };
   const vdays = VR[Number(vrange)] ? Number(vrange) : 7;
   const GA = require('./_lib/ga');
   const gaRange = vdays === 1 ? 'yesterday' : vdays === 7 ? '7daysAgo' : vdays === 30 ? '30daysAgo' : '365daysAgo';
   const ga = await GA.report(gaRange).catch(() => ({ ok: false, error: 'x' }));
-  const dayKey = (d) => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } };
-  const vToday = dayKey(new Date());
-  const vSum = (n) => {
-    const out = { total: 0, members: 0, guests: 0, days: 0 };
-    const from = new Date(Date.now() - (n - 1) * 86400000);
-    const fromKey = dayKey(from);
-    visitDocs.forEach((v) => {
-      if (!v._id || v._id < fromKey || v._id > vToday) return;
-      out.total += Number(v.total) || 0;
-      out.members += Number(v.members) || 0;
-      out.guests += Number(v.guests) || 0;
-      out.days += 1;
-    });
-    return out;
-  };
-  const v1 = vSum(1), v7 = vSum(7), v30 = vSum(30), vAll = vSum(3650);
-  const vSel = vSum(vdays);
-  const vDays = visitDocs.map((x) => String(x._id || '')).filter(Boolean).sort();
-  const vStart = vDays.length ? `${vDays[0]} (أول يوم فيه بيانات)` : 'لسه مفيش بيانات';
-  const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const n = (x) => Number(x || 0).toLocaleString('en-US');
-  const vline = (label, v) => `<div class="vrow"><span>${esc(label)}</span><b>${n(v.total)}</b>
-    <span class="vmini">أعضاء ${n(v.members)} · زوار ${n(v.guests)}</span></div>`;
-  const tally = (field) => {
-    const out = {};
-    visitDocs.forEach((v) => { const m = v[field] || {}; for (const k in m) out[k] = (out[k] || 0) + (Number(m[k]) || 0); });
-    return out;
-  };
-  const countries = tally('countries');
-  const topCountries = Object.keys(countries).sort((a, b) => countries[b] - countries[a]).slice(0, 6);
-  const LBL = {
-    devices: { phone: 'موبايل', tablet: 'تابلت', desktop: 'كمبيوتر' },
-    os: { android: 'أندرويد', ios: 'iOS', windows: 'ويندوز', macos: 'ماك', linux: 'لينكس', other: 'غير معروف' },
-    browsers: { chrome: 'كروم', safari: 'سفاري', firefox: 'فايرفوكس', edge: 'إيدج', opera: 'أوبرا', other: 'غير معروف' },
-  };
-  const chipRow = (title, field) => {
-    const t = tally(field);
-    const keys = Object.keys(t).sort((a, b) => t[b] - t[a]);
-    if (!keys.length) return '';
-    return `<div class="vgrp"><span class="vgt">${esc(title)}</span>${keys.map((k) => `<span class="vcc"><i>${esc((LBL[field] && LBL[field][k]) || k)}</i>${n(t[k])}</span>`).join('')}</div>`;
-  };
+  // كل أرقام الزوار من جوجل أناليتيكس بس. عدّاد الزوار القديم اللي كان بيسجّل كل فتح صفحة في
+  // فايربيز (visits/{اليوم} عن طريق /api/track) اتشال بالكامل — ٢٠ ديسمبر ٢٠٢٦.
   const vTabs = [1, 7, 30, 365].map((d) => `<a class="${vdays === d ? 'on' : ''}" href="/admin?v=${d}">${VR[d]}</a>`).join('');
-  // The chart follows the chosen range: a single day has no bars, a year is summed per month,
-  // everything else is one bar per day. No range ever draws hundreds of hairlines.
-  const visitBars = (() => {
-    if (vdays === 1) return '';
-    let out = [];
-    if (vdays === 365) {
-      for (let i = 11; i >= 0; i--) {
-        const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
-        out.push({ k: dayKey(d).slice(0, 7), v: 0 });
-      }
-      visitDocs.forEach((x) => {
-        const m = out.find((o) => o.k === String(x._id || '').slice(0, 7));
-        if (m) m.v += Number(x.total) || 0;
-      });
-    } else {
-      for (let i = vdays - 1; i >= 0; i--) {
-        const k = dayKey(new Date(Date.now() - i * 86400000));
-        const d = visitDocs.find((x) => x._id === k);
-        out.push({ k, v: d ? Number(d.total) || 0 : 0 });
-      }
-    }
-    if (!out.some((o) => o.v > 0)) return '<div class="vempty">مفيش زيارات مسجّلة في المدة دي.</div>';
-    const max = Math.max(1, ...out.map((o) => o.v));
-    return `<div class="vchart${out.length <= 14 ? ' few' : ''}">${out.map((o) => `<i style="height:${Math.max(4, Math.round((o.v / max) * 100))}%" title="${esc(o.k)}: ${o.v}"></i>`).join('')}</div>`;
-  })();
   // تاريخ القراءة بالعربي على يوم القاهرة (مش يوم السيرفر).
   const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const todayAr = (() => {
@@ -1541,6 +1475,7 @@ async function homePage(host, who, variant, days, vrange) {
     return Number(d) + ' ' + AR_MONTHS[m - 1] + ' ' + y;
   })();
   const gaCard = `<div class="cd gacd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg> Google Analytics</h2>
+    <div class="tabs vtabs">${vTabs}</div>
     ${ga.ok ? `<div class="vt"><b>${n((ga.totals || [])[1])}</b><span>زائر · ${esc(VR[vdays])}</span></div>
     <div class="vsplit">
       <div class="vsp"><i class="vm"></i><span>جلسات</span><b>${n((ga.totals || [])[0])}</b></div>
@@ -1551,27 +1486,6 @@ async function homePage(host, who, variant, days, vrange) {
     ${(ga.devices || []).length ? `<div class="vgrp"><span class="vgt">الجهاز</span>${ga.devices.map((c) => `<span class="vcc"><i>${esc(c.label)}</i>${n(c.value)}</span>`).join('')}</div>` : ''}
     <div class="note">المصدر: جوجل أناليتيكس — خاصية GA4 «eslam-atef-code-ai» (G-XXCBZ6JMDH) عبر Analytics Data API، نفس المدة المختارة فوق. قراءة ${esc(todayAr)}</div>`
       : `<div class="ga0">مفيش رقم زوار دلوقتي — المصدر: جوجل أناليتيكس</div>`}</div>`;
-  const visitsCard = `<div class="cd"><h2>${SI.chart} زيارات الموقع</h2>
-    <div class="tabs vtabs">${vTabs}</div>
-    <div class="vt"><b>${n(vSel.total)}</b><span>زيارة · ${esc(VR[vdays])}</span></div>
-    ${visitBars}
-    <div class="vsplit">
-      <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${n(v1.members)}</b></div>
-      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${n(v1.guests)}</b></div>
-    </div>
-    <div class="vsplit">
-      <div class="vsp"><i class="vm"></i><span>أعضاء مسجلين</span><b>${n(vSel.members)}</b></div>
-      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${n(vSel.guests)}</b></div>
-    </div>
-    ${pb('نسبة الزيارات من الأعضاء', pctOf(vSel.members, vSel.total))}
-    <div class="vgrp"><span class="vgt">البلد</span>${topCountries.length
-      ? topCountries.map((c) => `<span class="vcc"><i>${esc(c)}</i>${n(countries[c])}</span>`).join('')
-      : '<span class="vcc vc0">مفيش بلد مسجّل لسه</span>'}</div>
-    ${chipRow('الجهاز', 'devices')}
-    ${chipRow('نظام التشغيل', 'os')}
-    ${chipRow('المتصفح', 'browsers')}
-    <div class="note">كل فتح لصفحة من صفحات الموقع = زيارة واحدة، بتتسجل في فايربيز على يوم القاهرة. الزيارة عضو لو فيه جلسة دخول، وغير كده زائر. <b>زيارات حسابات الإدارة مستثناة</b> — مش بتتعدّ. العدّاد بدأ ${esc(vStart)}، فمفيش أرقام قبله. البلد من هيدر Vercel المجاني، والجهاز/النظام/المتصفح من User-Agent. مفيش نوع ولا سن — مش موجودين ومش مخترعين.</div></div>`;
-
   const body = shell('الرئيسية', `<div class="banner">
         <span class="deco">🤖</span>
         <div style="position:relative;z-index:1"><h1>مرحبًا بك في Code&amp;AI 👋</h1>
