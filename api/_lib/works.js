@@ -133,7 +133,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     </section>
 
     <section class="cd" id="cd3" style="display:none">
-      <div class="cdh"><span class="dot" style="background:#7C3AED"></span><h2 id="t3">مشروعات جديدة</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
+      <div class="cdh"><span class="dot" style="background:#7C3AED"></span><h2 id="t3">__OFFERS_TITLE__</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
       <div class="cap">كل مشروع جديد بترشحه، وقرار إسلام عليه: موافق = ابعته للعميل، رفض = يتحذف، تعديل = فيه نص هيوصلك.</div>
       <div class="cdb" id="bd3"></div>
     </section>
@@ -517,6 +517,8 @@ auth.onAuthStateChanged(function(u){
     const slug = cfg.slug || '';
     // The initial shows through when the agent has no photo file yet.
     const initial = esc(String(cfg.name || '؟').slice(0, 1));
+    // The offers card is titled per agent on the server too, so it is right before the data loads.
+    const offersTitle = slug === 'mahmoud' ? 'مشروعات جديدة' : (slug === 'medhat' ? 'عروض' : (slug === 'jobs' ? 'شغل جديد' : ''));
     const avatar = cfg.photo === false
       ? `<span class="avfb">${initial}</span>`
       : `<span class="avfb" style="position:relative;overflow:hidden">${initial}`
@@ -525,7 +527,8 @@ auth.onAuthStateChanged(function(u){
       .split('__AVATAR__').join(avatar)
       .split('__NAME__').join(esc(cfg.name))
       .split('__DEPT__').join(esc(cfg.dept))
-      .split('__SUB__').join(esc(cfg.sub));
+      .split('__SUB__').join(esc(cfg.sub))
+      .split('__OFFERS_TITLE__').join(esc(offersTitle));
     const js = JS
       .split('__SLUG__').join(slug)
       .split('__NAME__').join(cfg.name.replace(/\\/g, '').replace(/'/g, "\\'"))
