@@ -334,6 +334,14 @@ service cloud.firestore {
         request.auth.token.email.lower() == 'site.seo@agents.codeandai.app';
     }
 
+    // كارت المشاكل لكل وكيل: صاحبه بس يكتب ويقرا، والإدارة على الكل.
+    match /agentIssues/{slug} {
+      allow read, write: if isAdmin() || agentCardOwner(slug) || (isSignedIn() && agentSlug() == slug);
+      match /{document=**} {
+        allow read, write: if isAdmin() || agentCardOwner(slug) || (isSignedIn() && agentSlug() == slug);
+      }
+    }
+
     match /agentCards/{slug} {
       allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid
                     || agentCardOwner(slug)

@@ -288,7 +288,15 @@ function gate(u){
   if(OWNER_EMAIL&&u.email&&OWNER_EMAIL.toLowerCase().split(',').indexOf(u.email.toLowerCase())>-1)return Promise.resolve('edit');
   return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'view':'';});
 }
+function wipeCreds(){
+  var e=document.getElementById('em'), p=document.getElementById('pw');
+  if(e){e.value='';e.removeAttribute('value');}
+  if(p){p.value='';p.removeAttribute('value');}
+  var lg=document.getElementById('login');
+  if(lg){lg.style.display='none';lg.innerHTML='';}
+}
 function load(){
+  wipeCreds();
   el('login').style.display='none'; el('look').style.display='none'; el('deny').style.display='none';
   return db.collection('agentCards').doc(SLUG).get().then(function(d){
     READERR=''; DATA=d.exists?d.data():null;

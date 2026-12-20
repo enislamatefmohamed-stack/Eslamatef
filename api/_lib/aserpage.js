@@ -261,7 +261,15 @@ function gate(u){
   if(EDIT_EMAIL&&EDIT_EMAIL.toLowerCase().split(',').indexOf(myEmail())>-1)return Promise.resolve('edit');
   return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'admin':'';});
 }
+function wipeCreds(){
+  var e=document.getElementById('em'), p=document.getElementById('pw');
+  if(e){e.value='';e.removeAttribute('value');}
+  if(p){p.value='';p.removeAttribute('value');}
+  var lg=document.getElementById('login');
+  if(lg){lg.style.display='none';lg.innerHTML='';}
+}
 function load(){
+  wipeCreds();
   el('login').style.display='none'; el('deny').style.display='none';
   return cardsRef().get().then(function(q){
     READERR=''; CARDS=[];
