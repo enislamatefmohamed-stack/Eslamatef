@@ -140,18 +140,6 @@ service cloud.firestore {
       allow delete: if isAdmin() || hasPerm('exams', 'delete');
     }
 
-    // 2c. Site visits: one counter per Cairo day, written only by /api/track.
-    // A write may add exactly one visit, so the public counter cannot be set to a made-up number.
-    match /visits/{day} {
-      allow read: if true;
-      allow create: if request.resource.data.total == 1 &&
-        request.resource.data.get('members', 0) + request.resource.data.get('guests', 0) == 1;
-      allow update: if request.resource.data.total == resource.data.total + 1 &&
-        request.resource.data.get('members', 0) + request.resource.data.get('guests', 0) ==
-          resource.data.get('members', 0) + resource.data.get('guests', 0) + 1;
-      allow delete: if isAdmin();
-    }
-
     // 3. Public Educational Content (Quizzes, Updates, Recording, Kids Session Custom Code)
     match /interactive_quizzes/{quizId} {
       allow read: if true;
