@@ -367,7 +367,7 @@ function writeDecision(i,status,note,msgEl){
   }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
 }
 
-function paint(){ showDrive(); showAgent(); if(MODE==='edit'){paintEdit();} else {paintView();} }
+function paint(){ showDrive(); showAgent(); if(MODE==='edit'){paintEdit();} else {paintView();} paintOffers(); }
 
 function save(kind,payload,msgId){
   payload.ownerUid=(DATA&&DATA.ownerUid)||OWNER_UID||''; payload.slug=SLUG; payload.name=NAME;
