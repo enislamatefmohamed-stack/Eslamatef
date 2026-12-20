@@ -332,7 +332,8 @@ function paintOffers(){
       +'<button type="button" class="no" data-dec="rejected" data-i="'+i+'"'+(st==='rejected'?' disabled':'')+'>رفض</button>'
       +'<button type="button" class="ed" data-dec="edit" data-i="'+i+'">تعديل</button></div>'
       +'<div class="dedit"><textarea placeholder="النص اللي هيوصل لصاحب الكارت"></textarea>'
-      +'<button type="button" class="sv" data-savenote="'+i+'">حفظ النص</button><div class="msg"></div></div>'
+      +'<button type="button" class="sv" data-savenote="'+i+'">حفظ النص</button></div>'
+      +'<div class="msg"></div>'
       +'</div>';
   });
   el('bd3').innerHTML=h;
@@ -345,13 +346,13 @@ function paintOffers(){
         return;
       }
       b.disabled=true;
-      writeDecision(i,kind,'',null);
+      writeDecision(i,kind,'',b.parentNode.parentNode.querySelector('.msg'));
     };
   });
   el('bd3').querySelectorAll('[data-savenote]').forEach(function(b){
     b.onclick=function(){
       var i=+b.getAttribute('data-savenote');
-      var box=b.parentNode, ta=box.querySelector('textarea'), m=box.querySelector('.msg');
+      var box=b.parentNode, ta=box.querySelector('textarea'), m=b.parentNode.parentNode.querySelector('.msg');
       writeDecision(i,'edit',(ta.value||'').trim(),m);
     };
   });
@@ -359,7 +360,7 @@ function paintOffers(){
 function writeDecision(i,status,note,msgEl){
   var items=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
   if(!items[i]) return;
-  items[i].decision={status:status,note:note||'',at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.email)||''};
+  items[i].decision={status:status,note:note||'',at:new Date().toISOString(),by:(ME&&ME.email)||''};
   if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
   db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
     if(msgEl) msgEl.textContent='اتحفظ ✓';
