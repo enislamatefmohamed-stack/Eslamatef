@@ -81,6 +81,32 @@ module.exports = async function handler(req, res) {
       .map((t) => ({ loc: `${baseUrl}/tools/${t}.html`, lastmod: TOOLS_UPDATED, changefreq: 'monthly', priority: '0.70' })),
   ];
 
+  // 1.5 Exam catalogue: the exams hub, one page per grade, and one page per subject exam.
+  // Google already knows these pages through internal links; listing them makes the sitemap complete.
+  try {
+    const ex = require('../server/data/exams.json');
+    const EXAMS_UPDATED = '2026-12-20';
+    const gradeSlugs = (ex.grades || []).map((g) => g && g.slug).filter(Boolean);
+    const pairs = [];
+    const seenPair = new Set();
+    for (const e of (ex.exams || [])) {
+      if (!e || !e.grade || !e.subject) continue;
+      const k = e.grade + '/' + e.subject;
+      if (seenPair.has(k)) continue;
+      seenPair.add(k);
+      pairs.push(e);
+    }
+    urlEntries.push({ loc: `${baseUrl}/exams`, lastmod: EXAMS_UPDATED, changefreq: 'weekly', priority: '0.85' });
+    for (const g of gradeSlugs) {
+      urlEntries.push({ loc: `${baseUrl}/exams/${encodeURIComponent(g)}`, lastmod: EXAMS_UPDATED, changefreq: 'weekly', priority: '0.80' });
+    }
+    for (const e of pairs) {
+      urlEntries.push({ loc: `${baseUrl}/exams/${encodeURIComponent(e.grade)}/exams/${encodeURIComponent(e.subject)}`, lastmod: EXAMS_UPDATED, changefreq: 'monthly', priority: '0.75' });
+    }
+  } catch (err) {
+    console.error('Error adding exam pages to sitemap:', err.message);
+  }
+
   // 2. Fetch Live Courses & Lessons directly from Firestore (Live & Automated)
   try {
     const coursesDocs = await fetchFirestoreCollection('courses');

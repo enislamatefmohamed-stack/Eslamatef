@@ -124,7 +124,7 @@ module.exports = async function handler(req, res) {
       const g = GAMES.find((x) => x.id === id);
       if (!g) return notFound(res, host, '/games');
       const body = `<style>${CSS}</style><main class="pl"><div class="tb"><h1>${esc(g.name)}</h1><a href="${esc(gameUrl(g).replace('&embed=1', ''))}" target="_blank" rel="noopener">فتح في تبويب جديد ↗</a><a href="/games">→ كل الألعاب</a></div><iframe class="gf" src="${esc(gameUrl(g))}" title="${esc(g.name)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="fullscreen"></iframe></main>`;
-      return send(res, 200, page({ host, path: `/games?game=${encodeURIComponent(g.id)}`, current: '/games', body, title: `${g.name} | مكتبة الألعاب | منصة إسلام عاطف`, description: (g.sub || g.name).slice(0, 155), noFab: true }), CACHE);
+      return send(res, 200, page({ host, path: '/games', current: '/games', body, title: `${g.name} | مكتبة الألعاب | منصة إسلام عاطف`, description: (g.sub || g.name).slice(0, 155), noFab: true }), CACHE);
     }
     const catOf = (c) => CATS.find((x) => x.id === c) || CATS[1];
     const body = `<style>${CSS}</style><section class="ph"><div class="bx"><span class="tag">ألعاب ذكاء 3D · من عمر 5 حتى 12 سنة وما فوق</span><h1>مكتبة الألعاب التفاعلية ثلاثية الأبعاد</h1><p>كل الألعاب في نفس الصفحة — دوس على أي لعبة وتلعبها في الحال، مجاناً وبدون تحميل</p></div></section>
