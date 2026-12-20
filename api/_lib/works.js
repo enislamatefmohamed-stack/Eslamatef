@@ -302,7 +302,7 @@ function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-T
 function gate(u){
   var owner=(DATA&&DATA.ownerUid)?DATA.ownerUid:(OWNER_UID||'');
   if(owner&&owner===u.uid)return Promise.resolve('edit');
-  if(OWNER_EMAIL&&u.email&&u.email.toLowerCase()===OWNER_EMAIL.toLowerCase())return Promise.resolve('edit');
+  if(OWNER_EMAIL&&u.email&&OWNER_EMAIL.toLowerCase().split(',').indexOf(u.email.toLowerCase())>-1)return Promise.resolve('edit');
   return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'view':'';});
 }
 function load(){

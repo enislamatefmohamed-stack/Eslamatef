@@ -265,6 +265,41 @@ service cloud.firestore {
     }
     // حساب وكيل على إيميل داخلي: agent.<slug>@codeai.local — بيرجع سلاج الكارت بتاعه.
     // خريطة صريحة بدل أي دوال نصية، والسلاج مختلف عن اسم الحساب في ثلاث حالات بس.
+    // صاحب الكارت: الوكيل بيكتب كارته هو بس. نفس خريطة الكود في api/_lib/cardowners.js.
+    function emailIs(e) {
+      return isSignedIn() && request.auth.token.email != null && request.auth.token.email.lower() == e;
+    }
+    function agentCardOwner(slug) {
+      return false
+        || (slug == 'kareem' && emailIs('agent.karim@codeai.local'))
+        || (slug == 'belal' && emailIs('agent.bilal@codeai.local'))
+        || (slug == 'amr' && emailIs('agent.amr@codeai.local'))
+        || (slug == 'telegram' && emailIs('agent.amr@codeai.local'))
+        || (slug == 'mahmoud' && emailIs('agent.mahmoud@codeai.local'))
+        || (slug == 'medhat' && emailIs('agent.medhat@codeai.local'))
+        || (slug == 'hesham' && emailIs('agent.hesham@codeai.local'))
+        || (slug == 'ziad' && emailIs('agent.ziad@codeai.local'))
+        || (slug == 'sara' && emailIs('agent.sara@codeai.local'))
+        || (slug == 'omar' && emailIs('agent.omar@codeai.local'))
+        || (slug == 'yassin' && emailIs('agent.yassin@codeai.local'))
+        || (slug == 'hoda' && emailIs('agent.hoda@codeai.local'))
+        || (slug == 'dina' && emailIs('agent.dina@codeai.local'))
+        || (slug == 'tarek' && emailIs('agent.tarek@codeai.local'))
+        || (slug == 'nour' && emailIs('agent.nour@codeai.local'))
+        || (slug == 'ramy' && emailIs('agent.ramy@codeai.local'))
+        || (slug == 'laila' && emailIs('agent.laila@codeai.local'))
+        || (slug == 'sameh' && emailIs('agent.sameh@codeai.local'))
+        || (slug == 'hossam' && emailIs('agent.hossam@codeai.local'))
+        || (slug == 'maryam' && emailIs('agent.maryam@codeai.local'))
+        || (slug == 'youssef' && emailIs('agent.youssef@codeai.local'))
+        || (slug == 'khaled' && emailIs('agent.khaled@codeai.local'))
+        || (slug == 'ibrahim' && emailIs('agent.ibrahim@codeai.local'))
+        || (slug == 'fady' && emailIs('agent.fady@codeai.local'))
+        || (slug == 'taha' && emailIs('agent.taha@codeai.local'))
+        || (slug == 'ahmed' && emailIs('agent.ahmed@codeai.local'))
+        || (slug == 'mina' && emailIs('agent.mina@codeai.local'));
+    }
+
     function agentCardSlug() {
       let e = isSignedIn() && request.auth.token.email != null ? request.auth.token.email.lower() : '';
       return e == 'agent.amr@codeai.local' ? 'amr'
@@ -301,14 +336,14 @@ service cloud.firestore {
 
     match /agentCards/{slug} {
       allow read: if isSignedIn() && (isAdmin() || resource == null || request.auth.uid == resource.data.ownerUid
-                    || agentCardSlug() == slug
+                    || agentCardOwner(slug)
                     || aserCard(slug) || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()));
       allow create, update: if isSignedIn()
         && request.resource.data.slug == slug
         && (
           (agentSlug() == slug && request.resource.data.ownerUid == request.auth.uid)
           // وكيل بإيميل داخلي (agent.<slug>@codeai.local): يكتب على كارته هو بس.
-          || (agentCardSlug() == slug)
+          || (agentCardOwner(slug))
           || (isAdmin() && (resource == null || resource.data == null
                 || request.resource.data.ownerUid == resource.data.get('ownerUid', agentUid(slug))))
           // آسر: كروت وكلائه بس، ومن غير ما يبقى صاحب الكارت.
@@ -327,21 +362,21 @@ service cloud.firestore {
       // قراءة عامة: صفحات الوكلاء في اللوحة بتفتح من غير تسجيل دخول. الكتابة زي ما هي تحت.
       allow read: if true;
       // الوكيل بيكتب بس على كروت كارته هو (agentCards/<سلاجه>/cards) — ولا حاجة تانية.
-      allow create: if (isAdmin() || aserCard(slug) || agentCardSlug() == slug
+      allow create: if (isAdmin() || aserCard(slug) || agentCardOwner(slug)
           || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()))
         && request.resource.data.slug == slug
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 60
         && request.resource.data.rows is list;
-      allow update: if (isAdmin() || aserCard(slug) || agentCardSlug() == slug
+      allow update: if (isAdmin() || aserCard(slug) || agentCardOwner(slug)
           || (slug == 'sara' && saraUser()) || (slug == 'yassin' && seoUser()))
         && request.resource.data.title is string
         && request.resource.data.title.size() > 0
         && request.resource.data.title.size() <= 60
         && request.resource.data.rows is list;
       allow delete: if isAdmin()
-        || (agentCardSlug() == slug && resource.data.createdBy == request.auth.token.email.lower())
+        || (agentCardOwner(slug) && resource.data.createdBy == request.auth.token.email.lower())
         || (aserCard(slug) && resource.data.createdBy == request.auth.token.email.lower())
         || (slug == 'sara' && saraUser() && resource.data.createdBy == request.auth.token.email.lower())
         || (slug == 'yassin' && seoUser() && resource.data.createdBy == request.auth.token.email.lower());

@@ -403,6 +403,8 @@ const renderKareem = require('./_lib/kareem')({ adminDoc, esc });
 const renderBelal = require('./_lib/belal')({ adminDoc, esc });
 const renderWorks = require('./_lib/works')({ adminDoc, esc });
 const renderTelegram = require('./_lib/telegram')({ adminDoc, esc, readCard });
+// خريطة صاحب الكارت: سلاج → إيميل حساب الوكيل اللي بيكتب كارته هو بس.
+const { agentCardOwner } = require('./_lib/cardowners');
 const WORK_SLUGS = new Set(['mahmoud','medhat','hesham']);
 // إيميل حساب كل وكيل في صفحات الشغل — بيظهر له فورم الدخول فيقدر يكتب كارته هو.
 // حساب ياسين الداخلي — بيظهر له فورم الدخول فيقدر يكتب كارته هو.
@@ -1739,20 +1741,21 @@ module.exports = async function handler(req, res) {
       || ADAM_SLUGS.indexOf(slug) > -1;
     if (CARD_PAGE) return res.end(renderAserPage(Object.assign({}, payload, {
       collection: 'agentCards', doc: slug === 'amr' ? 'telegram' : slug, cards: ASER_CARDS,
-      editEmail: ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : (slug === 'sara' ? SARA_EDIT_EMAIL : (slug === 'yassin' ? YASSIN_EDIT_EMAIL : (slug === 'sameh' ? SAMEH_EDIT_EMAIL : ''))),
+      // صاحب الكارت بيدخل بإيميله هو؛ وكروت آسر لسه آسر يقدر يكتبها كمان.
+      editEmail: [agentCardOwner(slug), ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : ''].filter(Boolean).join(','),
       seriesApprove: slug === 'sameh',
       extra: ASER_SLUGS.indexOf(slug) > -1 ? { ownerUid: '', owner: 'aser' } : { ownerUid: '', owner: '' },
     })));
-    if (slug === 'kareem') return res.end(renderKareem(payload));
-    if (slug === 'belal') return res.end(renderBelal(payload));
-    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: WORK_EDIT_EMAIL[slug] || '' })));
+    if (slug === 'kareem') return res.end(renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) })));
+    if (slug === 'belal') return res.end(renderBelal(Object.assign({}, payload, { email: agentCardOwner(slug) })));
+    if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) || WORK_EDIT_EMAIL[slug] || '' })));
     // كارت على اللوحة الحقيقية: بنقراه بالسيرفر وندفنه في الصفحة، عشان الصفحة متحتاجش تسجيل دخول.
     if (cfg.board) {
       let boardData = null;
       try { boardData = await readCard(cfg.board); } catch (e) { boardData = null; }
-      return res.end(renderAgentPage(slug, Object.assign({}, payload, { boardData: boardData })));
+      return res.end(renderAgentPage(slug, Object.assign({}, payload, { boardData: boardData, email: agentCardOwner(slug) })));
     }
-    return res.end(renderAgentPage(slug, payload));
+    return res.end(renderAgentPage(slug, Object.assign({}, payload, { email: agentCardOwner(slug) })));
   }
 
   const who = session(req);

@@ -258,7 +258,7 @@ function paintEdit(){
 
 function whoami(t){return fetch('/api/whoami',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})}).then(function(r){return r.json();}).catch(function(){return {admin:false};});}
 function gate(u){
-  if(EDIT_EMAIL&&myEmail()===EDIT_EMAIL.toLowerCase())return Promise.resolve('edit');
+  if(EDIT_EMAIL&&EDIT_EMAIL.toLowerCase().split(',').indexOf(myEmail())>-1)return Promise.resolve('edit');
   return u.getIdToken().then(whoami).then(function(j){return (j&&j.admin)?'admin':'';});
 }
 function load(){
