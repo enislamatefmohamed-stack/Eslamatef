@@ -352,6 +352,7 @@ const AGENT_NO_PHOTO = new Set([]);
 const LOCKED_SLUGS = new Set(['maryam','youssef']);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
+  yassin: { email: 'agent.yassin@codeai.local', ownerUid: '' },
   // كارت وكيل تليجرام على اللوحة الحقيقية: agentCards/telegram/cards/status في مشروع الموقع.
   amr: {
     board: {
