@@ -347,7 +347,7 @@ ${ADMIN_BASE}${o.css || ''}
 // Firestore rules on agentCards/{slug} are what stop him from touching anyone else's card.
 // The accounts that exist. An agent without one still has a card page the admin can open.
 // Agents whose photo is not in web/agents yet: the list shows the initial instead of a broken image.
-const AGENT_NO_PHOTO = new Set(['loay']);
+const AGENT_NO_PHOTO = new Set([]);
 // كروت ظاهرة على اللوحة بس مقفولة: مش بتفتح.
 const LOCKED_SLUGS = new Set(['maryam','youssef']);
 const AGENT_ACCOUNTS = {
@@ -374,8 +374,6 @@ function agentPages() {
       out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '', board: acc.board || null, photo: !AGENT_NO_PHOTO.has(slug) };
     });
   });
-  // لؤي (خطط الكورسات) من وكلاء آدم: مالوش صف في شجرة اللوحة، وله صفحة كارت زي الباقي.
-  if (!out.loay) out.loay = { name: 'لؤي', dept: 'منشئ المحتوى', sub: 'خطط الكورسات', email: '', ownerUid: '', board: null, photo: true };
   AGENT_PAGES = out;
   return out;
 }
@@ -417,7 +415,7 @@ const WORK_EDIT_EMAIL = {
   mahmoud: 'agent.mahmoud@codeai.local',
 };
 // وكلاء آدم اللي صفحاتهم لسه فاضية: نفس صفحة الكارت الحر عشان يقدروا يضيفوا كروت.
-const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef','loay'];
+const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef'];
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1238,7 +1236,6 @@ const AGENT_IMG = {
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
-  'لؤي': 'loay',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
@@ -1249,7 +1246,7 @@ const AGENT_TREE = [
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
-  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['خطط الكورسات', 'لؤي'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
+  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
   ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
 ];
 
@@ -1748,7 +1745,7 @@ module.exports = async function handler(req, res) {
       collection: 'agentCards', doc: slug === 'amr' ? 'telegram' : slug, cards: ASER_CARDS,
       // صاحب الكارت بيدخل بإيميله هو؛ وكروت آسر لسه آسر يقدر يكتبها كمان.
       editEmail: [agentCardOwner(slug), ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : ''].filter(Boolean).join(','),
-      seriesApprove: slug === 'sameh',
+      seriesApprove: false,
       extra: ASER_SLUGS.indexOf(slug) > -1 ? { ownerUid: '', owner: 'aser' } : { ownerUid: '', owner: '' },
     })));
     if (slug === 'kareem') return res.end(renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) })));

@@ -52,6 +52,18 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .msg.bad{color:#DC2626}
 .empty{font-size:12.5px;font-weight:800;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:14px;text-align:center;margin-bottom:10px}
 .warn{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:9px 11px;margin:12px 0 0}
+.dec{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.dec button{border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;cursor:pointer}
+.dec .ok{background:#059669}.dec .no{background:#DC2626}.dec .ed{background:#0284C7}
+.dec .ok[disabled],.dec .no[disabled],.dec .ed[disabled]{opacity:.5}
+.dbadge{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;margin-inline-start:6px}
+.dbadge.a{background:rgba(16,185,129,.14);color:#059669}
+.dbadge.r{background:rgba(220,38,38,.12);color:#B91C1C}
+.dbadge.e{background:rgba(2,132,199,.12);color:#0369A1}
+.dnote{font-size:12px;font-weight:800;color:#334155;background:#F8FAFC;border-radius:9px;padding:8px 10px;margin-top:8px}
+.dedit{width:100%;margin-top:8px;display:none}
+.dedit textarea{width:100%;min-height:56px;border:1px solid #DCE6F1;border-radius:10px;padding:9px 10px;font-family:inherit;font-size:13px;background:#fff;color:#0F172A}
+.dedit .sv{width:auto;margin-top:6px;padding:9px 14px}
 .vrow{border:1px solid #EDF2F8;border-radius:13px;padding:11px;margin-bottom:9px;background:#FCFDFF}
 .vrow .vt{font-size:13px;font-weight:900;color:#0F172A;margin-bottom:7px}
 .vk{display:grid;grid-template-columns:1fr;gap:6px}
@@ -114,6 +126,12 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>كارت التسليمات</h2><span class="stamp none" id="st2">لسه مفيش تحديث</span></div>
       <div class="cap">الشغل اللي اتسلّم فعلاً، والفلوس بتظهر لما إسلام يبعتها.</div>
       <div class="cdb" id="bd2"></div>
+    </section>
+
+    <section class="cd" id="cd3" style="display:none">
+      <div class="cdh"><span class="dot" style="background:#7C3AED"></span><h2 id="t3">مشروعات جديدة</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
+      <div class="cap">كل مشروع جديد بترشحه، وقرار إسلام عليه: موافق = ابعته للعميل، رفض = يتحذف، تعديل = فيه نص هيوصلك.</div>
+      <div class="cdb" id="bd3"></div>
     </section>
   </div>
 </div>`;
@@ -284,6 +302,69 @@ function paintView(){
       +'</div></div>';
   });
   el('bd2').innerHTML=C;
+  paintOffers();
+}
+
+var OFFERS_TITLE = SLUG==='mahmoud' ? 'مشروعات جديدة' : (SLUG==='medhat' ? 'عروض' : '');
+
+function decStatus(x){ return (x&&x.decision&&x.decision.status)||''; }
+function decBadge(x){
+  var st=decStatus(x);
+  if(st==='approved') return '<span class="dbadge a">موافق ✓</span>';
+  if(st==='rejected') return '<span class="dbadge r">مرفوض</span>';
+  if(st==='edit') return '<span class="dbadge e">تعديل مطلوب</span>';
+  return '<span class="dbadge">مستني قرار</span>';
+}
+function paintOffers(){
+  if(!OFFERS_TITLE) return;
+  var wrap=el('cd3'); if(!wrap) return;
+  wrap.style.display='block'; el('t3').textContent=OFFERS_TITLE;
+  var o=(DATA&&DATA.offers)||{}, items=(o.items||[]);
+  var h='';
+  if(!items.length){ h=emptyCard('فاضي — مستني مشاريع جديدة'); }
+  items.forEach(function(x,i){
+    var st=decStatus(x);
+    h+='<div class="vrow"><div class="vt">'+esc2(x.title||'مشروع')+decBadge(x)+'</div><div class="vk">'
+      +vp('العميل',x.client)+vp('السعر',x.price?arNum(x.price):'')+vp('التفاصيل',x.details||x.note)
+      +'</div>'
+      +(x.decision&&x.decision.note?'<div class="dnote">ملاحظة إسلام: '+esc2(x.decision.note)+'</div>':'')
+      +'<div class="dec"><button type="button" class="ok" data-dec="approved" data-i="'+i+'"'+(st==='approved'?' disabled':'')+'>موافق</button>'
+      +'<button type="button" class="no" data-dec="rejected" data-i="'+i+'"'+(st==='rejected'?' disabled':'')+'>رفض</button>'
+      +'<button type="button" class="ed" data-dec="edit" data-i="'+i+'">تعديل</button></div>'
+      +'<div class="dedit"><textarea placeholder="النص اللي هيوصل لصاحب الكارت"></textarea>'
+      +'<button type="button" class="sv" data-savenote="'+i+'">حفظ النص</button><div class="msg"></div></div>'
+      +'</div>';
+  });
+  el('bd3').innerHTML=h;
+  el('bd3').querySelectorAll('[data-dec]').forEach(function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute('data-i'), kind=b.getAttribute('data-dec');
+      if(kind==='edit'){
+        var box=b.parentNode.parentNode.querySelector('.dedit');
+        box.style.display = box.style.display==='block' ? 'none' : 'block';
+        return;
+      }
+      b.disabled=true;
+      writeDecision(i,kind,'',null);
+    };
+  });
+  el('bd3').querySelectorAll('[data-savenote]').forEach(function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute('data-savenote');
+      var box=b.parentNode, ta=box.querySelector('textarea'), m=box.querySelector('.msg');
+      writeDecision(i,'edit',(ta.value||'').trim(),m);
+    };
+  });
+}
+function writeDecision(i,status,note,msgEl){
+  var items=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
+  if(!items[i]) return;
+  items[i].decision={status:status,note:note||'',at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.email)||''};
+  if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
+  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
+    if(msgEl) msgEl.textContent='اتحفظ ✓';
+    return load();
+  }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
 }
 
 function paint(){ showDrive(); showAgent(); if(MODE==='edit'){paintEdit();} else {paintView();} }

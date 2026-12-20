@@ -295,7 +295,6 @@ service cloud.firestore {
         || (slug == 'khaled' && emailIs('agent.khaled@codeai.local'))
         || (slug == 'ibrahim' && emailIs('agent.ibrahim@codeai.local'))
         || (slug == 'fady' && emailIs('agent.fady@codeai.local'))
-        || (slug == 'loay' && emailIs('agent.loay@codeai.local'))
         || (slug == 'taha' && emailIs('agent.taha@codeai.local'))
         || (slug == 'ahmed' && emailIs('agent.ahmed@codeai.local'))
         || (slug == 'mina' && emailIs('agent.mina@codeai.local'));
