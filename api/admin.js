@@ -374,6 +374,8 @@ function agentPages() {
       out[slug] = { name: person, dept: deptName, sub, email: acc.email || '', ownerUid: acc.ownerUid || '', board: acc.board || null, photo: !AGENT_NO_PHOTO.has(slug) };
     });
   });
+  // لؤي (خطط الكورسات) من وكلاء آدم: مالوش صف في شجرة اللوحة، وله صفحة كارت زي الباقي.
+  if (!out.loay) out.loay = { name: 'لؤي', dept: 'منشئ المحتوى', sub: 'خطط الكورسات', email: '', ownerUid: '', board: null, photo: true };
   AGENT_PAGES = out;
   return out;
 }
@@ -415,7 +417,7 @@ const WORK_EDIT_EMAIL = {
   mahmoud: 'agent.mahmoud@codeai.local',
 };
 // وكلاء آدم اللي صفحاتهم لسه فاضية: نفس صفحة الكارت الحر عشان يقدروا يضيفوا كروت.
-const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef'];
+const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef','loay'];
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1717,6 +1719,8 @@ module.exports = async function handler(req, res) {
     const slug = String(ap[2]);
     // One page per agent: the telegram agent is عمرو (slug amr); the old مصطفى link goes there.
     if (slug === 'mostafa') { res.statusCode = 302; res.setHeader('Location', '/admin/a/amr'); return res.end(); }
+    // اللينك القديم بيلال كان مكتوب bilal، والسلاج الصح belal.
+    if (slug === 'bilal') { res.statusCode = 302; res.setHeader('Location', '/admin/a/belal'); return res.end(); }
     const cfg = agentPages()[slug];
     if (!cfg) { res.statusCode = 404; return res.end('<h1>404</h1>'); }
     if (LOCKED_SLUGS.has(slug)) {

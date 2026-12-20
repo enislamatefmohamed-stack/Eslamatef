@@ -34,6 +34,7 @@ const AGENT_CARD_OWNERS = {
   ibrahim: 'agent.ibrahim@codeai.local',
   fady: 'agent.fady@codeai.local',
   // وكلاء آدم اللي صفحاتهم لسه فاضية
+  loay: 'agent.loay@codeai.local',
   taha: 'agent.taha@codeai.local',
   ahmed: 'agent.ahmed@codeai.local',
   mina: 'agent.mina@codeai.local',
