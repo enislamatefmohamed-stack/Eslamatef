@@ -52,6 +52,10 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 .msg.bad{color:#DC2626}
 .empty{font-size:12.5px;font-weight:800;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:14px;text-align:center;margin-bottom:10px}
 .warn{font-size:12px;font-weight:800;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:9px 11px;margin:12px 0 0}
+.dreply{margin-top:10px;background:#F8FAFC;border:1px solid #E8EDF3;border-radius:11px;padding:10px}
+.dreply .dlab{display:block;font-size:11.5px;font-weight:900;color:#0369A1;margin-bottom:6px}
+.dreply .dtext{font-size:13px;font-weight:800;color:#0F172A;line-height:1.8;white-space:pre-wrap}
+.dreply .dtext.empty2{color:#94A3B8;font-weight:700}
 .dec{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .dec button{border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;cursor:pointer}
 .dec .ok{background:#059669}.dec .no{background:#DC2626}.dec .ed{background:#0284C7}
@@ -327,6 +331,11 @@ function paintOffers(){
     h+='<div class="vrow"><div class="vt">'+esc2(x.title||'مشروع')+decBadge(x)+'</div><div class="vk">'
       +vp('العميل',x.client)+vp('السعر',x.price?arNum(x.price):'')+vp('التفاصيل',x.details||x.note)
       +'</div>'
+      +'<div class="dreply"><span class="dlab">نص الرد اللي هنبعته للعميل</span>'
+      +(x.reply?'<div class="dtext">'+esc2(x.reply)+'</div>':'<div class="dtext empty2">فاضي — مستني</div>')
+      +(MODE==='edit'?'<div class="dedit" style="display:block"><textarea data-replybox="'+i+'">'+esc2(x.reply||'')+'</textarea>'
+        +'<button type="button" class="sv" data-savereply="'+i+'">حفظ نص الرد</button></div>':'')
+      +'</div>'
       +(x.decision&&x.decision.note?'<div class="dnote">ملاحظة إسلام: '+esc2(x.decision.note)+'</div>':'')
       +'<div class="dec"><button type="button" class="ok" data-dec="approved" data-i="'+i+'"'+(st==='approved'?' disabled':'')+'>موافق</button>'
       +'<button type="button" class="no" data-dec="rejected" data-i="'+i+'"'+(st==='rejected'?' disabled':'')+'>رفض</button>'
@@ -349,6 +358,13 @@ function paintOffers(){
       writeDecision(i,kind,'',b.parentNode.parentNode.querySelector('.msg'));
     };
   });
+  el('bd3').querySelectorAll('[data-savereply]').forEach(function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute('data-savereply');
+      var ta=el('bd3').querySelector('[data-replybox="'+i+'"]');
+      writeReply(i,(ta&&ta.value||'').trim(),b.parentNode.parentNode.querySelector('.msg'));
+    };
+  });
   el('bd3').querySelectorAll('[data-savenote]').forEach(function(b){
     b.onclick=function(){
       var i=+b.getAttribute('data-savenote');
@@ -357,6 +373,17 @@ function paintOffers(){
     };
   });
 }
+function writeReply(i,text,msgEl){
+  var items=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
+  if(!items[i]) return;
+  items[i].reply=text;
+  if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
+  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
+    if(msgEl) msgEl.textContent='اتحفظ ✓';
+    return load();
+  }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
+}
+
 function writeDecision(i,status,note,msgEl){
   var items=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
   if(!items[i]) return;
