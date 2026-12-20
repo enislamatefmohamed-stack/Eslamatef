@@ -328,9 +328,19 @@ function paintOffers(){
   if(!items.length){ h=emptyCard('فاضي — مستني مشاريع جديدة'); }
   items.forEach(function(x,i){
     var st=decStatus(x);
-    h+='<div class="vrow"><div class="vt">'+esc2(x.title||'مشروع')+decBadge(x)+'</div><div class="vk">'
-      +vp('العميل',x.client)+vp('السعر',x.price?arNum(x.price):'')+vp('التفاصيل',x.details||x.note)
-      +'</div>'
+    if(MODE==='edit'){
+      h+='<div class="vrow"><div class="vt">'+esc2(x.title||'فرصة جديدة')+decBadge(x)+'</div>'
+        +'<label class="f">اسم الفرصة / المشروع<input data-f="title" data-i="'+i+'" value="'+esc2(x.title||'')+'"></label>'
+        +'<label class="f">العميل أو المصدر<input data-f="client" data-i="'+i+'" value="'+esc2(x.client||'')+'"></label>'
+        +'<label class="f">السعر أو الميزانية<input data-f="price" data-i="'+i+'" value="'+esc2(x.price||'')+'"></label>'
+        +'<label class="f">التفاصيل واللينك<textarea data-f="details" data-i="'+i+'">'+esc2(x.details||'')+'</textarea></label>'
+        +'<div class="dec"><button type="button" class="ok" data-saveoffer="'+i+'">حفظ الفرصة</button>'
+        +'<button type="button" class="no" data-deloffer="'+i+'">حذف الفرصة</button></div>';
+    } else {
+      h+='<div class="vrow"><div class="vt">'+esc2(x.title||'مشروع')+decBadge(x)+'</div><div class="vk">'
+        +vp('العميل',x.client)+vp('السعر',x.price?arNum(x.price):'')+vp('التفاصيل',x.details||x.note)
+        +'</div>';
+    }
       +'<div class="dreply"><span class="dlab">نص الرد اللي هنبعته للعميل</span>'
       +(x.reply?'<div class="dtext">'+esc2(x.reply)+'</div>':'<div class="dtext empty2">فاضي — مستني</div>')
       +(MODE==='edit'?'<div class="dedit" style="display:block"><textarea data-replybox="'+i+'">'+esc2(x.reply||'')+'</textarea>'
@@ -345,7 +355,37 @@ function paintOffers(){
       +'<div class="msg"></div>'
       +'</div>';
   });
+  if(MODE==='edit'){ h+='<button class="add" data-addoffer="1">+ إضافة فرصة</button>'; }
   el('bd3').innerHTML=h;
+  el('bd3').querySelectorAll('[data-addoffer]').forEach(function(b){
+    b.onclick=function(){
+      var items2=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
+      items2.push({title:'',client:'',price:'',details:'',reply:''});
+      saveOffers(items2,null);
+    };
+  });
+  el('bd3').querySelectorAll('[data-saveoffer]').forEach(function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute('data-saveoffer');
+      var items2=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
+      if(!items2[i]) return;
+      el('bd3').querySelectorAll('[data-f]').forEach(function(inp){
+        if(+inp.getAttribute('data-i')!==i) return;
+        var k=inp.getAttribute('data-f');
+        items2[i][k]=inp.value.trim();
+      });
+      saveOffers(items2,b.parentNode.parentNode.querySelector('.msg'));
+    };
+  });
+  el('bd3').querySelectorAll('[data-deloffer]').forEach(function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute('data-deloffer');
+      if(!confirm('تحذف الفرصة دي؟')) return;
+      var items2=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
+      items2.splice(i,1);
+      saveOffers(items2,b.parentNode.parentNode.querySelector('.msg'));
+    };
+  });
   el('bd3').querySelectorAll('[data-dec]').forEach(function(b){
     b.onclick=function(){
       var i=+b.getAttribute('data-i'), kind=b.getAttribute('data-dec');
@@ -373,6 +413,14 @@ function paintOffers(){
     };
   });
 }
+function saveOffers(items,msgEl){
+  if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
+  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
+    if(msgEl) msgEl.textContent='اتحفظ ✓';
+    return load();
+  }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
+}
+
 function writeReply(i,text,msgEl){
   var items=((DATA&&DATA.offers&&DATA.offers.items)||[]).slice();
   if(!items[i]) return;
