@@ -1237,6 +1237,7 @@ const AGENT_IMG = {
   'طه': 'taha', 'أحمد': 'ahmed', 'مينا': 'mina', 'طارق': 'tarek', 'رامي': 'ramy',
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
+  'صائد': 'jobs',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
@@ -1244,7 +1245,7 @@ const DEPT_COLORS = {
 };
 const AGENT_TREE = [
   ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
-  ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد']]],
+  ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد'], ['صيد الشغل', 'صائد']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
   ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
@@ -1665,6 +1666,7 @@ module.exports = async function handler(req, res) {
     })));
     if (slug === 'kareem') return res.end(renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) })));
     if (slug === 'belal') return res.end(renderBelal(Object.assign({}, payload, { email: agentCardOwner(slug) })));
+    if (slug === 'jobs') return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) })));
     if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) || WORK_EDIT_EMAIL[slug] || '' })));
     // كارت على اللوحة الحقيقية: بنقراه بالسيرفر وندفنه في الصفحة، عشان الصفحة متحتاجش تسجيل دخول.
     if (cfg.board) {

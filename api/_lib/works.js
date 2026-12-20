@@ -309,7 +309,7 @@ function paintView(){
   paintOffers();
 }
 
-var OFFERS_TITLE = SLUG==='mahmoud' ? 'مشروعات جديدة' : (SLUG==='medhat' ? 'عروض' : '');
+var OFFERS_TITLE = SLUG==='mahmoud' ? 'مشروعات جديدة' : (SLUG==='medhat' ? 'عروض' : (SLUG==='jobs' ? 'شغل جديد' : ''));
 
 function decStatus(x){ return (x&&x.decision&&x.decision.status)||''; }
 function decBadge(x){
