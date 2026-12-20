@@ -415,7 +415,7 @@ function paintOffers(){
 }
 function saveOffers(items,msgEl){
   if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
-  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
+  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG,stamps:{offers:{at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.uid)||'',byName:NAME}}},{merge:true}).then(function(){
     if(msgEl) msgEl.textContent='اتحفظ ✓';
     return load();
   }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
@@ -426,7 +426,7 @@ function writeReply(i,text,msgEl){
   if(!items[i]) return;
   items[i].reply=text;
   if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
-  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
+  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG,stamps:{offers:{at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.uid)||'',byName:NAME}}},{merge:true}).then(function(){
     if(msgEl) msgEl.textContent='اتحفظ ✓';
     return load();
   }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
@@ -437,7 +437,7 @@ function writeDecision(i,status,note,msgEl){
   if(!items[i]) return;
   items[i].decision={status:status,note:note||'',at:new Date().toISOString(),by:(ME&&ME.email)||''};
   if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
-  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG},{merge:true}).then(function(){
+  db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG,stamps:{offers:{at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.uid)||'',byName:NAME}}},{merge:true}).then(function(){
     if(msgEl) msgEl.textContent='اتحفظ ✓';
     return load();
   }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
