@@ -47,6 +47,20 @@ function ytId(l) {
   const m = s.match(/youtube\.com\/embed\/([\w-]{6,})/i) || s.match(/youtu\.be\/([\w-]{6,})/i) || s.match(/youtube\.com\/watch\?v=([\w-]{6,})/i);
   return m ? m[1] : '';
 }
+
+// A short written paragraph for each lecture, so the page has real content next to the video:
+// what the lecture covers and who it is for. Keyed by lesson id; a lecture without one keeps the
+// generated intro line.
+const LECTURE_NOTES = {
+  lec_1794398353325: 'المحاضرة دي بتفتح باب الكمبيوتر للأطفال: إيه الفرق بين الهاردوير والسوفتوير، وإيه اللي بيدخل الجهاز وإيه اللي بيطلع منه، وليه كل جزء موجود. الشرح بأمثلة من البيت حوالين الطفل، وبيخلي أول لقاء مع الكمبيوتر مفيهوش مصطلحات محفوظة.',
+  lec_1794399366369: 'بعد ما عرفنا مكونات الجهاز، المحاضرة دي بتعلّم الطفل يستخدمه باحتراف: إدارة الملفات والمجلدات، الاختصارات اللي بتوفر الوقت، والتنظيم اللي يخليه يلاقي شغله بسرعة. مناسبة لأي طفل بدأ يستخدم الكمبيوتر في المذاكرة أو المشاريع.',
+  lec_1794399419925: 'رحلة الرسالة من جهاز الطفل لحد أمريكا في ثانية: إيه اللي بيحصل لما تبعت رسالة، ومين بيوصّلها، وليه بتوصل بسرعة كده. المحاضرة بتبسّط فكرة الإنترنت والشبكات من غير رياضيات، وبتجاوب على أسئلة الأطفال عن «إزاي ده بيحصل».',
+  lec_1794861869538: 'الراوتر هو بوابة البيت للإنترنت، والمحاضرة دي بتشرح بيعمل إيه بالظبط: إزاي بيوزّع الاتصال على الأجهزة، وإيه الفرق بين الواي فاي والكابل، وليه الشبكة بتضعف في أوضة بعيدة. الشرح عملي وبيخلي الطفل يفهم بيته الرقمي.',
+  lec_1795494082210: 'كلمة السر أول حماية حقيقية للطفل على الإنترنت. المحاضرة بتشرح إزاي كلمة السر القوية بتشتغل، وليه التكرار خطر، وإيه الخطوات اللي تخلي الحساب صعب على أي حد يحاول يدخل عليه. مناسبة للطفل وللأهل اللي بيتابعوا استخدامه.',
+  lec_1796121410071: 'أول لقاء مع فكرة البرمجة: يعني إيه برنامج، وإزاي الكمبيوتر بينفّذ أوامر مكتوبة بلغة معينة، وليه الترتيب مهم. المحاضرة بتبدأ من الصفر تمامًا وبتخلي الطفل يشوف نفسه قادر يكتب أول تعليمات لجهاز.',
+  lec_1796655394489: 'سكراتش ولا بايثون؟ المحاضرة دي بتقارن بين أول لغة يبدأ بيها الطفل: سكراتش بالبلوكات المرئية اللي بتعلّم التفكير البرمجي، وبايثون بالكود المكتوب اللي بيفتح باب الشغل الحقيقي. وبتقول إمتى يبدأ بإيه بالترتيب.',
+  lec_1797265444556: 'الخوارزمية هي مجموعة خطوات مرتبة لحل مشكلة، والمحاضرة دي بتشرحها بأبسط مثال من الحياة اليومية قبل ما تدخل على الكود. الطفل بيخرج منها فاهم إن البرمجة تفكير منظم قبل ما تكون كتابة أوامر.',
+};
 const hasVideo = (l) => String(l.youtubeUrl || l.videoUrl || '').trim().length > 0;
 const secs = (v) => String(v || '').split(':').map(Number).reduce((a, x) => a * 60 + (isNaN(x) ? 0 : x), 0);
 const totalDur = (ls) => { const t = ls.reduce((a, l) => a + secs(l.duration), 0); if (!t) return ''; const h = Math.floor(t / 3600), m = Math.round((t % 3600) / 60); return h ? `${h} ساعة${m ? ` و${m} دقيقة` : ''}` : `${m} دقيقة`; };
@@ -188,7 +202,7 @@ module.exports = async function handler(req, res) {
     const lessonDesc = String(d.text || `${lParts[0] || l.title} — محاضرة${l.number != null ? ' رقم ' + l.number : ''} من كورس «${clip(title, 30)}»${dur(l) ? '، مدتها ' + dur(l) : ''}.`).replace(/\s+/g, ' ').trim().slice(0, 155);
     const body = `<style>${CSS}</style><main class="cd1">${crumbs} / <a href="${courseHref(cid)}">${esc(title)}</a></div>
 <h1 style="font-size:23px;font-weight:900;line-height:1.45;margin:0 0 10px">${esc(l.title)}</h1>
-${d.text ? '' : `<p style="margin:0 0 14px;color:var(--mut2);font-size:15px;line-height:1.9">${esc(lParts[0] || l.title)} — محاضرة${l.number != null ? ' رقم ' + esc(String(l.number)) : ''} من كورس «${esc(title)}»${dur(l) ? '، ومدتها ' + esc(dur(l)) : ''}. ${esc(((off && off.desc) || c.desc || '').slice(0, 190))}</p>`}
+${d.text ? '' : `<p style="margin:0 0 14px;color:var(--mut2);font-size:15px;line-height:1.9">${esc(LECTURE_NOTES[lid] || `${lParts[0] || l.title} — محاضرة${l.number != null ? ' رقم ' + esc(String(l.number)) : ''} من كورس «${esc(title)}»${dur(l) ? '، ومدتها ' + esc(dur(l)) : ''}. ${esc(((off && off.desc) || c.desc || '').slice(0, 190))}`)}</p>`}
 ${vid ? `<div class="vid"><img src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault.jpg" alt="${esc(l.title)}" width="480" height="360" loading="eager" decoding="async"><button type="button" id="pv" data-v="${esc(vid)}" aria-label="تشغيل الفيديو"><i></i></button></div>` : ''}
 ${frame}${d.text ? `<article class="prose">${d.body}</article>` : ''}
 <div class="pn2">${prev ? `<a href="${lessonHref(cid, prev.id)}">→ السابق</a>` : '<span style="flex:1"></span>'}${next ? `<a href="${lessonHref(cid, next.id)}">التالي ←</a>` : '<span style="flex:1"></span>'}</div>
