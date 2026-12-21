@@ -83,8 +83,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <div id="warn"></div>
 
     <section class="cd">
-      <div class="cdh"><span class="dot"></span><h2>الكورسات</h2><span class="stamp none" id="st0">لسه مفيش تحديث</span></div>
-      <div class="cdb" id="bd0"></div>
+      <div class="cdh"><span class="dot" style="background:#EA580C"></span><h2>إحصائيات القناة</h2><span class="stamp none" id="st4">لسه مفيش تحديث</span></div>
+      <div class="cdb" id="bd4"></div>
     </section>
 
     <section class="cd">
@@ -93,18 +93,18 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     </section>
 
     <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>المناسبات</h2><span class="stamp none" id="st2">لسه مفيش تحديث</span></div>
-      <div class="cdb" id="bd2"></div>
-    </section>
-
-    <section class="cd">
       <div class="cdh"><span class="dot" style="background:#7C3AED"></span><h2>المراجعات</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bd3"></div>
     </section>
 
     <section class="cd">
-      <div class="cdh"><span class="dot" style="background:#EA580C"></span><h2>إحصائيات القناة</h2><span class="stamp none" id="st4">لسه مفيش تحديث</span></div>
-      <div class="cdb" id="bd4"></div>
+      <div class="cdh"><span class="dot"></span><h2>الكورسات</h2><span class="stamp none" id="st0">لسه مفيش تحديث</span></div>
+      <div class="cdb" id="bd0"></div>
+    </section>
+
+    <section class="cd">
+      <div class="cdh"><span class="dot" style="background:#16A34A"></span><h2>المناسبات</h2><span class="stamp none" id="st2">لسه مفيش تحديث</span></div>
+      <div class="cdb" id="bd2"></div>
     </section>
 
   </div>
