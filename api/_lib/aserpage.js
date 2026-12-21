@@ -73,7 +73,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
     <span><b>__NAME__</b><small>__DEPT__ · __SUB__</small></span>
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
-  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت.</div>
+  <div class="ro" id="roline" style="display:none"></div>
   <div class="deny" id="deny" style="display:none"></div>
   <div class="lg" id="login" style="display:none">
     <h2>دخول __NAME__</h2>
@@ -290,8 +290,8 @@ function load(){
     if(MODE==='admin') MODE=/[?&]edit=1/.test(location.search)?'edit':'view';
     if(MODE==='edit'&&SERIES&&!/[?&]full=1/.test(location.search)) MODE='own';
     el('deny').style.display='none';
-    if(MODE==='own'){el('roline').style.display='block';el('roline').innerHTML='<a href="?full=1" style="color:#0369A1;text-decoration:none">\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0643\u0627\u0631\u062a (\u0635\u0641\u0648\u0641 \u0648\u0628\u0646\u0648\u062f) \u2190</a>';}
-    else el('roline').style.display=MODE==='edit'?'none':'block';
+    if(MODE==='own'){el('roline').style.display='none';el('roline').innerHTML='<a href="?full=1" style="color:#0369A1;text-decoration:none">\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0643\u0627\u0631\u062a (\u0635\u0641\u0648\u0641 \u0648\u0628\u0646\u0648\u062f) \u2190</a>';}
+    else el('roline').style.display='none';
     el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ كروت الوكيل من فايربيز دلوقتي ('+esc2(READERR)+').</div>':'';
     if(MODE==='edit'){paintEdit();}else{paintView();}
   });

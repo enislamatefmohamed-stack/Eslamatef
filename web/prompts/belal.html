@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برومبتات فيديوهات بلال — Code &amp; AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),transparent 72%),radial-gradient(900px 220px at 12% -80px,rgba(129,140,248,.22),transparent 72%),linear-gradient(180deg,#EAF4FF 0,#F5FAFF 300px,#F8FBFF 100%);background-attachment:fixed;color:#0F172A}
+.w{max-width:780px;margin:0 auto;padding:14px 12px 46px}
+.top{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:12px 14px}
+.top img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#E0F2FE}
+.top b{display:block;font-size:15.5px;font-weight:900}
+.top small{display:block;font-size:12px;color:#64748B;font-weight:700;margin-top:1px}
+.top a{margin-inline-start:auto;font-size:12px;font-weight:800;color:#0F172A;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:10px;padding:7px 11px;text-decoration:none}
+.cd{background:#fff;border:1px solid #E6EFF8;border-radius:18px;padding:0;margin-top:12px;overflow:hidden}
+.cdh{display:flex;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid #F1F5F9}
+.cdh .dot{width:9px;height:9px;border-radius:50%;background:#0284C7}
+.cdh h2{font-size:14.5px;font-weight:900;margin:0;flex:1}
+.cdh .c{font-size:11px;font-weight:800;color:#64748B;background:#F1F5F9;border-radius:12px;padding:5px 10px}
+.cdb{padding:12px 14px 14px}
+.p{border:1px solid #EDF2F8;border-radius:13px;padding:11px;margin-bottom:10px;background:#FCFDFF}
+.p .t{font-size:13px;font-weight:900;margin-bottom:7px}
+.p .x{font-size:12.5px;line-height:1.9;color:#334155;white-space:pre-wrap;background:#F8FAFC;border:1px solid #EEF2F7;border-radius:10px;padding:10px;max-height:220px;overflow:auto}
+.p .b{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.p button{border:0;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:12.5px;font-weight:900;color:#fff;background:#0284C7;cursor:pointer}
+.p button.ok{background:#059669}
+.p button.ghost{background:#F1F5F9;color:#334155;border:1px solid #E2E8F0}
+.empty{font-size:12.5px;font-weight:800;color:#94A3B8;background:#F8FAFC;border:1px dashed #E2E8F0;border-radius:11px;padding:16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <img src="/agents/belal.webp" alt="">
+    <span><b>برومبتات فيديوهات بلال</b><small>السوشيال · فيسبوك — كل برومبت ليه زرار نسخ</small></span>
+    <a href="/admin/a/belal">رجوع للكارت</a>
+  </div>
+  <div class="cd">
+    <div class="cdh"><span class="dot"></span><h2>البرومبتات</h2><span class="c" id="cnt">…</span></div>
+    <div class="cdb" id="list"><div class="empty">بنقرا البرومبتات…</div></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:'AIzaSyC2cfDKEt__EQmHRDeTUD660w2Ztr2vS5U',authDomain:'eslam-atef-code-ai.firebaseapp.com',projectId:'eslam-atef-code-ai'});
+var db=firebase.firestore();
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+var liveRows=[];
+db.collection('agentCards').doc('belal').collection('cards').doc('prompts').get().then(function(d){
+  var rows=(d.exists?((d.data()||{}).rows||[]):[]);
+  liveRows=rows.filter(function(r){return !r.used;});
+  document.getElementById('cnt').textContent=liveRows.length+' برومبت';
+  if(!liveRows.length){document.getElementById('list').innerHTML='<div class="empty">فاضي — مستني البرومبتات</div>';return;}
+  document.getElementById('list').innerHTML=liveRows.map(function(r,i){
+    return '<div class="p"><div class="t">'+esc(r.t||('برومبت '+(i+1)))+'</div><div class="x">'+esc(r.v||'')+'</div>'
+      +'<div class="b"><button data-copy="'+i+'">نسخ البرومبت</button>'
+      +'<button class="ghost" data-used="'+i+'">تم استخدامه — شيله</button></div></div>';
+  }).join('');
+  document.getElementById('list').querySelectorAll('[data-copy]').forEach(function(b){
+    b.onclick=function(){
+      var t=liveRows[+b.getAttribute('data-copy')].v||'';
+      navigator.clipboard.writeText(t).then(function(){b.textContent='اتنسخ ✓';b.className='ok';setTimeout(function(){b.textContent='نسخ البرومبت';b.className='';},1800);})
+      .catch(function(){b.textContent='مقدرتش أنسخ';});
+    };
+  });
+  document.getElementById('list').querySelectorAll('[data-used]').forEach(function(b){
+    b.onclick=function(){
+      var target=liveRows[+b.getAttribute('data-used')];
+      var all=rows.slice();
+      for(var k=0;k<all.length;k++){ if(all[k].t===target.t && all[k].v===target.v){ all[k].used=true; } }
+      b.textContent='بنحفظ…';
+      db.collection('agentCards').doc('belal').collection('cards').doc('prompts').update({rows:all}).then(function(){location.reload();})
+      .catch(function(e){b.textContent='مقدرتش أحفظ ('+((e&&e.code)||'')+')';});
+    };
+  });
+}).catch(function(e){
+  document.getElementById('list').innerHTML='<div class="empty">مقدرتش أقرا البرومبتات ('+((e&&e.code)||'')+')</div>';
+});
+</script>
+</body>
+</html>

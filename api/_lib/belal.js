@@ -72,7 +72,8 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
   <div class="vrow" style="margin-top:10px;text-align:center"><div class="vp" style="justify-content:center"><span>الدرايف:</span><b id="drvval">لا يوجد</b></div></div>
 
-  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
+  <a class="pb" id="promptbtn" href="/prompts/belal.html" target="_blank" rel="noopener" style="margin-top:10px">برومبتات الأربع — نسخ لكل برومبت ↗</a>
+  <div class="ro" id="roline" style="display:none"></div>
   <div class="deny" id="deny" style="display:none"></div>
 
   <div class="lg" id="look" style="display:none">
@@ -242,7 +243,7 @@ function paintEdit(){
 function paintView(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
   stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
-  el('roline').style.display='block';
+  el('roline').style.display='none';
 
   // الأرقام الحقيقية بتيجي في نص الحالة نفسه؛ مفيش خانات فاضية تتعرض.
   el('bd0').innerHTML = s.text
@@ -343,13 +344,13 @@ function load(){
       return;
     }
     el('panel').style.display='block';
-    if(MODE==='view'){ el('roline').style.display='block'; }
+    if(MODE==='view'){ el('roline').style.display='none'; }
     paint();
   });
 }
 el('go').onclick=login;
 el('pw').addEventListener('keydown',function(e){ if(e.key==='Enter')login(); });
-el('lookGo').onclick=function(){ MODE='view'; el('look').style.display='none'; el('panel').style.display='block'; el('roline').style.display='block'; paint(); };
+el('lookGo').onclick=function(){ MODE='view'; el('look').style.display='none'; el('panel').style.display='block'; el('roline').style.display='none'; paint(); };
 el('logout').onclick=function(e){ e.preventDefault(); auth.signOut().then(function(){ location.href='/admin/logout'; }); };
 auth.onAuthStateChanged(function(u){
   ME=u;

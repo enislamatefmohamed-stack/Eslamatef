@@ -92,7 +92,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   <div class="vrow" style="margin-top:10px;text-align:center"><div class="vp" style="justify-content:center"><span>الدرايف:</span><b id="drvval">لا يوجد</b></div></div>
   <div class="vrow" id="agentrow" style="margin-top:8px;text-align:center;display:none"><div class="vp" style="justify-content:center"><span>الوكيل المسؤول:</span><b id="agentval"></b></div></div>
 
-  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
+  <div class="ro" id="roline" style="display:none"></div>
   <div class="deny" id="deny" style="display:none"></div>
 
   <div class="lg" id="look" style="display:none">
@@ -273,7 +273,7 @@ function paintEdit(){
 function paintView(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, w=(DATA&&DATA.work)||{}, dl=(DATA&&DATA.deliveries)||{};
   stamp(0,st.status); stamp(1,st.work); stamp(2,st.deliveries);
-  el('roline').style.display='block';
+  el('roline').style.display='none';
 
   var A='';
   if(s.state||s.issues||s.actions||s.account){
@@ -527,13 +527,13 @@ function load(){
       return;
     }
     el('panel').style.display='block';
-    if(MODE==='view'){ el('roline').style.display='block'; }
+    if(MODE==='view'){ el('roline').style.display='none'; }
     paint();
   });
 }
 el('go').onclick=login;
 el('pw').addEventListener('keydown',function(e){ if(e.key==='Enter')login(); });
-el('lookGo').onclick=function(){ MODE='view'; el('look').style.display='none'; el('panel').style.display='block'; el('roline').style.display='block'; paint(); };
+el('lookGo').onclick=function(){ MODE='view'; el('look').style.display='none'; el('panel').style.display='block'; el('roline').style.display='none'; paint(); };
 el('logout').onclick=function(e){ e.preventDefault(); auth.signOut().then(function(){ location.href='/admin/logout'; }); };
 auth.onAuthStateChanged(function(u){
   ME=u;

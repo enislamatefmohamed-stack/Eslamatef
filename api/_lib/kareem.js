@@ -68,7 +68,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   </div>
 
   <div class="drvname" id="drvname">الدرايف: <b id="drvval">—</b></div>
-  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
+  <div class="ro" id="roline" style="display:none"></div>
   <div class="deny" id="deny" style="display:none"></div>
 
   <div class="lg" id="login" style="display:none">
@@ -233,7 +233,7 @@ function paintView(){
   var s=(DATA&&DATA.status)||{}, r=(DATA&&DATA.reels)||{}, ev=(DATA&&DATA.events)||{},
       ls=(DATA&&DATA.lessons)||{}, pc=(DATA&&DATA.podcast)||{}, pg=(DATA&&DATA.programs)||{}, st=(DATA&&DATA.stamps)||{};
   stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons); stamp(4,st.stats);
-  el('roline').style.display='block';
+  el('roline').style.display='none';
   var A='';
   if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
   (s.courses||[]).forEach(function(x){

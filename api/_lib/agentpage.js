@@ -72,7 +72,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
 
   <a class="drv" id="drv" href="#" target="_blank" rel="noopener" style="display:none">فولدر الدرايف</a>
 
-  <div class="ro" id="roline" style="display:none">العرض للقراءة فقط — الكتابة على صاحب الكارت نفسه.</div>
+  <div class="ro" id="roline" style="display:none"></div>
 
   <div class="deny" id="deny" style="display:none"></div>
 
@@ -229,7 +229,7 @@ function vp(k,v){return v?'<div class="vp"><span>'+k+':</span><b>'+esc2(v)+'</b>
 function paintView(){
   var s=(DATA&&DATA.status)||{}, b=(DATA&&DATA.reels)||{}, c=(DATA&&DATA.events)||{}, st=(DATA&&DATA.stamps)||{};
   stamp('stA',st.status); stamp('stB',st.reels); stamp('stC',st.events);
-  el('roline').style.display='block';
+  el('roline').style.display='none';
   var A='';
   if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
   var cs=s.courses||[];
@@ -311,7 +311,7 @@ function load(){
       return;
     }
     el('deny').style.display='none'; el('panel').style.display='block';
-    el('roline').style.display=MODE==='view'?'block':'none';
+    el('roline').style.display='none';
     el('warn').innerHTML=READERR?'<div class="warn">مش قادر أقرأ بيانات الكارت من فايربيز دلوقتي ('+esc2(READERR)+'). اللي تحت ممكن يكون قديم.</div>':'';
     paint();
   });
@@ -341,7 +341,7 @@ function boardIssues(issues){
 }
 function paintBoard(d){
   d=d||{};
-  el('roline').style.display='block';
+  el('roline').style.display='none';
   el('roline').textContent='الكارت بيتقرا من اللوحة (agentCards) — العرض للقراءة فقط.';
   var st=el('stA');
   if(d.updatedAt){st.className='stamp';st.textContent='آخر تحديث '+fmt(d.updatedAt);}else{st.className='stamp none';st.textContent='لسه مفيش تحديث';}
