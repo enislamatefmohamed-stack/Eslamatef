@@ -273,9 +273,25 @@ if(window.EA_AUTH&&window.EA_AUTH.ready){window.EA_AUTH.ready(function(){ask(win
 else{var n=0,tm=setInterval(function(){n++;var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;if(u){clearInterval(tm);ask(u)}else if(n>20)clearInterval(tm)},400)}
 })();`;
 
+
+// The stored article copy was written for a 25-question attempt. Every attempt now serves the whole
+// bank, so the two sentences that promise a slice are rewritten to say so; nothing else is touched.
+const fixArticleCopy = (a, e) => {
+  const n = Number(e.questions) || 0;
+  const lead = String((a && a.lead) || '')
+    .replace(/كل محاولة بتسحب \d+ سؤال منهم،/g, 'والاختبار بيعرض الأسئلة كلها في محاولة واحدة،')
+    .replace(/والمدة (\d+) دقيقة — يعني حوالي \d+ ثانية للسؤال/g,
+      (m, mins) => `والمدة ${mins} دقيقة — يعني حوالي ${n ? Math.round((Number(mins) * 60) / n) : 0} ثانية للسؤال`);
+  const tips = ((a && a.tips) || []).map((t) => String(t).replace(
+    /كل محاولة \d+ سؤال في (\d+) دقيقة \(حوالي \d+ ثانية للسؤال\)، والبنك فيه \d+ سؤال فكل محاولة غير اللي قبلها\./g,
+    (m, mins) => `${n} سؤال في ${mins} دقيقة (حوالي ${n ? Math.round((Number(mins) * 60) / n) : 0} ثانية للسؤال).`
+  ));
+  return Object.assign({}, a, { lead, tips });
+};
+
 function articleBody(e) {
   const g = findGrade(e.grade);
-  const a = e.article;
+  const a = fixArticleCopy(e.article, e);
   const steps = a.steps.map(([t, d], i) => `<div class="stp"><i>${i + 1}</i><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
   const chapters = e.chapters.length
     ? `<div class="sect">
@@ -351,7 +367,7 @@ module.exports = async function handler(req, res) {
     return send(res, 200, page({
       host, path: examPath(e), current: '/exams',
       title: `${e.article.title} | Eslam Atef`,
-      description: e.article.lead.slice(0, 300),
+      description: fixArticleCopy(e.article, e).lead.slice(0, 300),
       ld: {
         '@context': 'https://schema.org', '@type': 'Quiz',
         name: `${label(e)} — الترم الأول`, educationalLevel: g.name,
