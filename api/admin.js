@@ -339,8 +339,15 @@ function adminDoc(opts) {
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-${ADMIN_BASE}${o.css || ''}
+${ADMIN_BASE}${cssBlock(o.css)}
 </head><body>${o.body || ''}${o.scripts || ''}</body></html>`;
+}
+
+// A page may pass raw CSS or whole <style> blocks; raw CSS must never land in the body as text.
+function cssBlock(s) {
+  const t = String(s || '');
+  if (!t.trim()) return '';
+  return /^\s*</.test(t) ? t : '<style>' + t + '</style>';
 }
 
 // One page per agent account: /admin/a/<slug>. Each agent writes on his own cards only; the
@@ -1589,7 +1596,7 @@ module.exports = async function handler(req, res) {
 
   if (path.endsWith('/admin/logout')) {
     clearCookie(res);
-    res.statusCode = 302; res.setHeader('Location', '/admin');
+    res.statusCode = 302; res.setHeader('Location', '/');
     return res.end();
   }
 
