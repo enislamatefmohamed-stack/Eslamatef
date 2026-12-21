@@ -113,6 +113,11 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       <div class="cdh"><span class="dot" style="background:#DB2777"></span><h2>المناسبات</h2><span class="stamp none" id="st3">لسه مفيش تحديث</span></div>
       <div class="cdb" id="bd3"></div>
     </section>
+
+    <section class="cd">
+      <div class="cdh"><span class="dot" style="background:#EA580C"></span><h2>إحصائيات الصفحة</h2><span class="stamp none" id="st4">لسه مفيش تحديث</span></div>
+      <div class="cdb" id="bd4"></div>
+    </section>
   </div>
 </div>`;
 
@@ -204,7 +209,7 @@ function readDays(){var out=[];el('days').querySelectorAll('.day').forEach(funct
 function paintEdit(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
   el('bd0').innerHTML=EDIT_HTML.S; el('bd1').innerHTML=EDIT_HTML.A; el('bd2').innerHTML=EDIT_HTML.B; el('bd3').innerHTML=EDIT_HTML.C;
-  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
+  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events); stamp(4,st.stats);
   el('stext').value=(s.text||'');
   if(!el('drvname')){
     var dd=document.createElement('label'); dd.className='f'; dd.innerHTML='الاسم المختصر للدرايف<input id="drvname" placeholder="لا يوجد">';
@@ -234,12 +239,20 @@ function paintEdit(){
   (ev.items||[]).forEach(function(x){el('rowsV').appendChild(eventRow(x));});
   el('addV').onclick=function(){el('rowsV').appendChild(eventRow({}));};
   el('svC').onclick=function(){save('events',{events:{items:readRows(el('rowsV'))}},'msgC');};
+  // إحصائيات الصفحة
+  var sg=(DATA&&DATA.stats)||{};
+  el('bd4').innerHTML='<div class="f2"><label class="f">عدد المتابعين<input id="sgsubs" value="'+esc2(sg.subs)+'"></label>'
+   +'<label class="f">مشاهدات آخر ٢٨ يوم<input id="sgv28" value="'+esc2(sg.views28)+'"></label></div>'
+   +'<div class="f2"><label class="f">مشاهدات آخر ٤٨ ساعة<input id="sgv48" value="'+esc2(sg.views48)+'"></label>'
+   +'<label class="f">وقت المشاهدة<input id="sgwatch" value="'+esc2(sg.watch)+'"></label></div>'
+   +'<button class="sv" id="svSg">حفظ الإحصائيات</button><div class="msg" id="msgSg"></div>';
+  el('svSg').onclick=function(){save('stats',{stats:{subs:el('sgsubs').value.trim(),views28:el('sgv28').value.trim(),views48:el('sgv48').value.trim(),watch:el('sgwatch').value.trim(),readAt:firebase.firestore.Timestamp.fromDate(new Date())}},'msgSg');};
 }
 
 /* ---------- read-only ---------- */
 function paintView(){
   var st=(DATA&&DATA.stamps)||{}, s=(DATA&&DATA.status)||{}, a=(DATA&&DATA.schedule)||{}, r=(DATA&&DATA.ready)||{}, ev=(DATA&&DATA.events)||{};
-  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
+  stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events); stamp(4,st.stats);
   el('roline').style.display='block';
 
   el('bd0').innerHTML = s.text
@@ -284,6 +297,18 @@ function paintView(){
       +'<div class="vp"><span>الحالة:</span><b>'+(x.ready?'جاهزة':'ناقصها '+(x.missing||'حاجة مش محددة'))+'</b></div></div></div>';
   });
   el('bd3').innerHTML=D;
+
+  var sg=(DATA&&DATA.stats)||{}, S='';
+  if(sg.subs||sg.views28||sg.views48||sg.watch){
+    S='<div class="vrow"><div class="vk">'
+      +'<div class="vp"><span>عدد المتابعين:</span><b>'+esc2(sg.subs||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>مشاهدات آخر ٢٨ يوم:</span><b>'+esc2(sg.views28||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>مشاهدات آخر ٤٨ ساعة:</span><b>'+esc2(sg.views48||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>وقت المشاهدة:</span><b>'+esc2(sg.watch||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>تاريخ القراءة:</span><b>'+(sg.readAt?fmt(sg.readAt):'مش متسجل')+'</b></div>'
+      +'</div></div>';
+  } else { S='<div class="waiting">فاضي — مستني</div>'; }
+  el('bd4').innerHTML=S;
 }
 
 function drvShort(v){var n=String(v==null?'':v).trim(); if(!n) return 'لا يوجد';

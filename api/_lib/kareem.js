@@ -102,6 +102,11 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
       <div class="cdb" id="bd3"></div>
     </section>
 
+    <section class="cd">
+      <div class="cdh"><span class="dot" style="background:#EA580C"></span><h2>إحصائيات القناة</h2><span class="stamp none" id="st4">لسه مفيش تحديث</span></div>
+      <div class="cdb" id="bd4"></div>
+    </section>
+
   </div>
 </div>`;
 
@@ -167,7 +172,7 @@ function readCourses(){var out=[];el('rowsC').querySelectorAll('.row').forEach(f
 function paintEdit(){
   var s=(DATA&&DATA.status)||{}, r=(DATA&&DATA.reels)||{}, ev=(DATA&&DATA.events)||{},
       ls=(DATA&&DATA.lessons)||{}, pc=(DATA&&DATA.podcast)||{}, pg=(DATA&&DATA.programs)||{}, st=(DATA&&DATA.stamps)||{};
-  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons);
+  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons); stamp(4,st.stats);
   // الكورسات
   el('bd0').innerHTML='<label class="f">الاسم المختصر للدرايف<input id="drvinput" placeholder="لا يوجد" value="'+esc2((DATA&&DATA.driveName)==='يوتيوب'?'':((DATA&&DATA.driveName)||''))+'"></label>'
    +'<label class="ck"><input type="checkbox" id="nochange"'+(s.nochange?' checked':'')+'> تم الدخول النهاردة ومفيش أي تعديلات</label>'
@@ -201,6 +206,14 @@ function paintEdit(){
   if(!(ev.scheduled||[]).length){el('rowsE').innerHTML='<div class="empty">فاضي — مستني</div>';}
   el('addE').onclick=function(){var e0=el('rowsE').querySelector('.empty'); if(e0)e0.remove(); el('rowsE').appendChild(pairRow({},'مناسبة'));};
   el('sv2').onclick=function(){save('events',{events:{scheduled:readRows(el('rowsE')),missing:el('emiss').value.trim(),needed:el('eneed').value.trim()}},'m2');};
+  // إحصائيات القناة
+  var sg=(DATA&&DATA.stats)||{};
+  el('bd4').innerHTML='<div class="f2"><label class="f">عدد المشتركين<input id="sgsubs" value="'+esc2(sg.subs)+'"></label>'
+   +'<label class="f">مشاهدات آخر ٢٨ يوم<input id="sgv28" value="'+esc2(sg.views28)+'"></label></div>'
+   +'<div class="f2"><label class="f">مشاهدات آخر ٤٨ ساعة<input id="sgv48" value="'+esc2(sg.views48)+'"></label>'
+   +'<label class="f">وقت المشاهدة<input id="sgwatch" value="'+esc2(sg.watch)+'"></label></div>'
+   +'<button class="sv" id="sv4">حفظ الإحصائيات</button><div class="msg" id="m4"></div>';
+  el('sv4').onclick=function(){save('stats',{stats:{subs:el('sgsubs').value.trim(),views28:el('sgv28').value.trim(),views48:el('sgv48').value.trim(),watch:el('sgwatch').value.trim(),readAt:firebase.firestore.Timestamp.fromDate(new Date())}},'m4');};
   // الدروس المرفوعة
   [['3','lessons',ls,'الدروس المرفوعة','درس']].forEach(function(t){
     var i=t[0], key=t[1], obj=t[2], sub=t[3], one=t[4];
@@ -219,7 +232,7 @@ function paintEdit(){
 function paintView(){
   var s=(DATA&&DATA.status)||{}, r=(DATA&&DATA.reels)||{}, ev=(DATA&&DATA.events)||{},
       ls=(DATA&&DATA.lessons)||{}, pc=(DATA&&DATA.podcast)||{}, pg=(DATA&&DATA.programs)||{}, st=(DATA&&DATA.stamps)||{};
-  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons);
+  stamp(0,st.status); stamp(1,st.reels); stamp(2,st.events); stamp(3,st.lessons); stamp(4,st.stats);
   el('roline').style.display='block';
   var A='';
   if(s.noteAt){A+='<div class="todayline">تم الدخول '+fmt(s.noteAt)+' ولا يوجد أي تعديلات.</div>';}
@@ -252,6 +265,18 @@ function paintView(){
   if(ev.missing){C+='<div class="vnote">الناقص: '+esc2(ev.missing)+'</div>';}
   if(ev.needed){C+='<div class="vnote">المحتاجه: '+esc2(ev.needed)+'</div>';}
   el('bd2').innerHTML=C;
+
+  var sg=(DATA&&DATA.stats)||{}, S='';
+  if(sg.subs||sg.views28||sg.views48||sg.watch){
+    S='<div class="vrow"><div class="vk">'
+      +'<div class="vp"><span>عدد المشتركين:</span><b>'+esc2(sg.subs||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>مشاهدات آخر ٢٨ يوم:</span><b>'+esc2(sg.views28||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>مشاهدات آخر ٤٨ ساعة:</span><b>'+esc2(sg.views48||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>وقت المشاهدة:</span><b>'+esc2(sg.watch||'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>تاريخ القراءة:</span><b>'+(sg.readAt?fmt(sg.readAt):'مش متسجل')+'</b></div>'
+      +'</div></div>';
+  } else { S=emptyCard('فاضي — مستني'); }
+  el('bd4').innerHTML=S;
 
   [[3,ls]].forEach(function(t){
     var i=t[0], o=t[1], H='';
