@@ -869,7 +869,7 @@ function uRender(docs){
  docs.sort(uSort);
  var total=(UTOTAL==null?docs.length:UTOTAL);
  uCount({length:total});
- uMeta('القراءة: '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC · '+total+' حساب مسجّل في مجموعة users.'+(docs.length<total?' — معروض '+docs.length+' منهم':''));
+ uMeta('القراءة: '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC · '+total+' حساب في مرآة حسابات Firebase (authMirror).'+(docs.length<total?' — معروض '+docs.length+' منهم':''));
  var more=document.getElementById('uMore');
  if(more){
   if(UTOK){ more.style.display='block'; more.textContent='عرض '+PAGE+' حساب كمان ('+docs.length+' من '+total+')'; more.disabled=false; }
