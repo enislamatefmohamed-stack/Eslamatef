@@ -22,7 +22,7 @@ const COURSES = [
   { id: '01_cs_fundamentals', n: '01', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', open: true, color: '#00E5FF', image: 'assets/images/courses/course_01.webp', desc: 'المدخل الشامل لفهم ما بداخل الكمبيوتر، كيفية عمل الإنترنت والشبكات، الأمان الرقمي، ومدخل الخوارزميات والتفكير البرمجي.' },
 ];
 // Courses that are not published on YouTube yet: no page on the site, and an old link goes back to /courses.
-const RETIRED = new Set(['02_algorithms', '05_ai_tools', '07_cybersecurity', '03_scratch', '08_roblox_lua', '06_ai_agents', '06_roblox']);
+const RETIRED = new Set(['02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity', '03_scratch', '08_roblox_lua', '06_ai_agents', '06_roblox']);
 
 function parseDoc(html) {
   html = html || '';
@@ -133,7 +133,7 @@ module.exports = async function handler(req, res) {
   const lid = q.lesson || q.lessonId || q.l || u.searchParams.get('lesson') || u.searchParams.get('lessonId') || u.searchParams.get('l') || '';
   // A course that is not shown yet keeps no course page, but a lesson that is already published
   // still opens by its own link, so the content can be shared before the course is shown.
-  if (cid && RETIRED.has(cid) && !lid) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
+  if (cid && RETIRED.has(cid)) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
   // One URL per course/lesson: the legacy query form is a permanent alias of the path form.
   const fromQuery = !!((q.course || q.courseId || q.c || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id')));
   if (cid && fromQuery && !q.clean && !(q.raw || u.searchParams.get('raw'))) {
