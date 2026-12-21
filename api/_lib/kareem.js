@@ -269,11 +269,11 @@ function paintView(){
   var sg=(DATA&&DATA.stats)||{}, S='';
   if(sg.subs||sg.views28||sg.views48||sg.watch){
     S='<div class="vrow"><div class="vk">'
-      +'<div class="vp"><span>عدد المشتركين:</span><b>'+esc2(sg.subs||'مش متسجل')+'</b></div>'
-      +'<div class="vp"><span>مشاهدات آخر ٢٨ يوم:</span><b>'+esc2(sg.views28||'مش متسجل')+'</b></div>'
-      +'<div class="vp"><span>مشاهدات آخر ٤٨ ساعة:</span><b>'+esc2(sg.views48||'مش متسجل')+'</b></div>'
-      +'<div class="vp"><span>وقت المشاهدة:</span><b>'+esc2(sg.watch||'مش متسجل')+'</b></div>'
-      +'<div class="vp"><span>تاريخ القراءة:</span><b>'+(sg.readAt?fmt(sg.readAt):'مش متسجل')+'</b></div>'
+      +vp('عدد المشتركين',sg.subs)
+      +vp('مشاهدات آخر ٢٨ يوم',sg.views28)
+      +vp('مشاهدات آخر ٤٨ ساعة',sg.views48)
+      +vp('وقت المشاهدة',sg.watch)
+      +(sg.readAt?'<div class="vp"><span>تاريخ القراءة:</span><b>'+fmt(sg.readAt)+'</b></div>':'')
       +'</div></div>';
   } else { S=emptyCard('فاضي — مستني'); }
   el('bd4').innerHTML=S;

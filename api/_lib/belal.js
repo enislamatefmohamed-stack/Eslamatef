@@ -236,14 +236,6 @@ function paintEdit(){
   (ev.items||[]).forEach(function(x){el('rowsV').appendChild(eventRow(x));});
   el('addV').onclick=function(){el('rowsV').appendChild(eventRow({}));};
   el('svC').onclick=function(){save('events',{events:{items:readRows(el('rowsV'))}},'msgC');};
-  // إحصائيات الصفحة (جوّه كارت واحد مع نص الحالة)
-  var sg=(DATA&&DATA.stats)||{};
-  el('bd0').innerHTML+='<div class="sub" style="margin-top:14px">إحصائيات الصفحة</div><div class="f2"><label class="f">عدد المتابعين<input id="sgsubs" value="'+esc2(sg.subs)+'"></label>'
-   +'<label class="f">مشاهدات آخر ٢٨ يوم<input id="sgv28" value="'+esc2(sg.views28)+'"></label></div>'
-   +'<div class="f2"><label class="f">مشاهدات آخر ٤٨ ساعة<input id="sgv48" value="'+esc2(sg.views48)+'"></label>'
-   +'<label class="f">وقت المشاهدة<input id="sgwatch" value="'+esc2(sg.watch)+'"></label></div>'
-   +'<button class="sv" id="svSg">حفظ الإحصائيات</button><div class="msg" id="msgSg"></div>';
-  el('svSg').onclick=function(){save('stats',{stats:{subs:el('sgsubs').value.trim(),views28:el('sgv28').value.trim(),views48:el('sgv48').value.trim(),watch:el('sgwatch').value.trim(),readAt:firebase.firestore.Timestamp.fromDate(new Date())}},'msgSg');};
 }
 
 /* ---------- read-only ---------- */
@@ -252,17 +244,10 @@ function paintView(){
   stamp(0,st.status); stamp(1,st.schedule); stamp(2,st.ready); stamp(3,st.events);
   el('roline').style.display='block';
 
-  var sg=(DATA&&DATA.stats)||{};
-  var S='<div class="vrow"><div class="vk">'
-    +'<div class="vp"><span>عدد المتابعين:</span><b>'+esc2(sg.subs||'مش متسجل')+'</b></div>'
-    +'<div class="vp"><span>مشاهدات آخر ٢٨ يوم:</span><b>'+esc2(sg.views28||'مش متسجل')+'</b></div>'
-    +'<div class="vp"><span>مشاهدات آخر ٤٨ ساعة:</span><b>'+esc2(sg.views48||'مش متسجل')+'</b></div>'
-    +'<div class="vp"><span>وقت المشاهدة:</span><b>'+esc2(sg.watch||'مش متسجل')+'</b></div>'
-    +'<div class="vp"><span>تاريخ القراءة:</span><b>'+(sg.readAt?fmt(sg.readAt):'مش متسجل')+'</b></div>'
-    +'</div></div>';
-  el('bd0').innerHTML = (s.text
+  // الأرقام الحقيقية بتيجي في نص الحالة نفسه؛ مفيش خانات فاضية تتعرض.
+  el('bd0').innerHTML = s.text
     ? '<div class="vrow"><div class="vk" style="white-space:pre-line;line-height:1.9">'+esc2(s.text)+'</div></div>'
-    : emptyCard('لسه مفيش حاجة متسجلة')) + S;
+    : emptyCard('لسه مفيش حاجة متسجلة');
 
   var B='<div class="vk">'+vp('آخر يوم متاح جدولته على ميتا',ard(a.lastAvailable))+'</div>'
     +'<div class="vk">'+vp('المتجدول من',ard(a.from))+'</div>'
