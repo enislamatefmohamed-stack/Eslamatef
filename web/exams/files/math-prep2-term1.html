@@ -205,7 +205,7 @@ body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
   // ورقة محاولة واحدة: اختيار عشوائي لعدد الأسئلة المطلوب + خلط ترتيب الاختيارات
   function buildPaper(b) {
     var order = shuffle(b.pool.map(function (q, i) { return i; }));
-    var take = Math.min(b.perExam, order.length);
+    var take = order.length;
     return order.slice(0, take).map(function (qi) {
       var q = b.pool[qi];
       var idx = shuffle([0, 1, 2, 3]);

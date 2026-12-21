@@ -169,7 +169,7 @@ function sectionCard(g, sec, label, count) {
 // Level 2 card: one subject of the grade; it opens the article, not the exam.
 function subjectCard(e) {
   const s = subStyle(e.subject);
-  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${fmt(e.minutes)} دقيقة · ${fmt(e.perAttempt)} في المحاولة</i></span><span class="sca">المقال ←</span></a>`;
+  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${fmt(e.minutes)} دقيقة</i></span><span class="sca">المقال ←</span></a>`;
 }
 
 function indexBody() {
@@ -292,8 +292,7 @@ function articleBody(e) {
 <h1 class="h1">${esc(a.title)}</h1>
 <p class="lead" style="margin:0">${esc(a.lead)}</p>
 <div class="stats">
-<div><b>${e.perAttempt}</b><span>سؤال في كل محاولة</span></div>
-<div><b>${e.questions}</b><span>سؤال في البنك</span></div>
+<div><b>${e.questions}</b><span>سؤال في الاختبار</span></div>
 <div><b>${e.minutes}</b><span>دقيقة للمدة</span></div>
 <div><b>تلقائي</b><span>تصحيح وكشف حلول</span></div>
 </div>
@@ -308,7 +307,7 @@ ${chapters}
 <h2 class="h2">نصايح قبل ما تبدأ</h2>
 <div class="crd"><ul class="tips">${tips}</ul></div>
 </div>
-<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${e.perAttempt} سؤال في ${e.minutes} دقيقة من بنك ${e.questions} سؤال، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.`}</p>
+<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${e.questions} سؤال في ${e.minutes} دقيقة، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.`}</p>
 ${NO_FILES.has(e.file) ? '' : `<a class="start" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a>`}
 </div>
 <div class="sect btns"><a class="btn2 ol" href="/exams/${g.slug}">رجوع لمواد ${esc(g.name)}</a></div>
