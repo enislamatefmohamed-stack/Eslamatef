@@ -205,8 +205,13 @@ function workRow(x){
    +'<div class="f2"><label class="f">الشغل<input data-k="title" value="'+esc2(x.title)+'"></label>'
    +'<label class="f">العميل<input data-k="client" value="'+esc2(x.client)+'"></label></div>'
    +'<label class="f">التفاصيل<textarea data-k="details">'+esc2(x.details)+'</textarea></label>'
+   +'<div class="f2"><label class="f">تاريخ نزول المشروع<input data-k="posted" type="date" value="'+esc2(x.posted)+'"></label>'
+   +'<label class="f">قدّمنا؟<select data-k="submitted">'
+   +['قدّمنا','لسه ما قدمناش','اتلغى'].map(function(v){return '<option value="'+v+'"'+(x.submitted===v?' selected':'')+'>'+v+'</option>';}).join('')
+   +'</select></label></div>'
    +'<div class="f2"><label class="f">وصل لإيه<textarea data-k="progress">'+esc2(x.progress)+'</textarea></label>'
-   +'<label class="f">اتعمل فيه إيه<textarea data-k="done">'+esc2(x.done)+'</textarea></label></div>';
+   +'<label class="f">اتعمل فيه إيه<textarea data-k="done">'+esc2(x.done)+'</textarea></label></div>'
+   +'<input type="hidden" data-k="id" value="'+esc2(x.id||'')+'">';
   d.querySelector('.del').onclick=function(){d.remove();};
   return d;
 }
@@ -250,7 +255,15 @@ function paintEdit(){
   el('svS').onclick=function(){save('status',{status:{account:el('saccount').value.trim(),state:el('sstate').value,issues:el('sissues').value.trim(),actions:el('sactions').value.trim(),proposals:readRows(el('rowsP'))}},'msgS');};
   (w.items||[]).forEach(function(x){el('rowsW').appendChild(workRow(x));});
   el('addW').onclick=function(){el('rowsW').appendChild(workRow({}));};
-  el('svW').onclick=function(){save('work',{work:{items:readRows(el('rowsW'))}},'msgW');};
+  el('svW').onclick=function(){
+    var items=readRows(el('rowsW'));
+    var oldItems=(w.items||[]);
+    items.forEach(function(it){
+      if(!it.id){ it.id='w'+Date.now()+Math.random().toString(36).slice(2,7); }
+      for(var j=0;j<oldItems.length;j++){ if(oldItems[j].id===it.id && oldItems[j].decision){ it.decision=oldItems[j].decision; } }
+    });
+    save('work',{work:{items:items}},'msgW');
+  };
   (dl.items||[]).forEach(function(x){el('rowsD').appendChild(delivRow(x));});
   el('addD').onclick=function(){el('rowsD').appendChild(delivRow({}));};
   el('svD').onclick=function(){save('deliveries',{deliveries:{items:readRows(el('rowsD'))}},'msgD');};
@@ -287,12 +300,27 @@ function paintView(){
   var B='';
   var wi=(w.items||[]);
   if(!wi.length){B=emptyCard('فاضي — مستني');}
-  wi.forEach(function(x){
-    B+='<div class="vrow"><div class="vt">'+esc2(x.title||'أمر شغل')+'</div><div class="vk">'
-      +vp('العميل',x.client)+vp('التفاصيل',x.details)+vp('وصل لإيه',x.progress)+vp('اتعمل فيه إيه',x.done)
-      +'</div></div>';
+  wi.forEach(function(x,i){
+    var d=(x.decision&&x.decision.status)||'';
+    var badge=d==='approved'?'<span class="dbadge a">موافق ✓</span>':(d==='rejected'?'<span class="dbadge r">مرفوض</span>':'<span class="dbadge">مستني قرار</span>');
+    B+='<div class="vrow"><div class="vt">'+esc2(x.title||'أمر شغل')+badge+'</div><div class="vk">'
+      +vp('العميل',x.client)
+      +'<div class="vp"><span>تاريخ نزول المشروع:</span><b>'+(x.posted?ard(x.posted):'مش متسجل')+'</b></div>'
+      +'<div class="vp"><span>قدّمنا؟:</span><b>'+esc2(x.submitted||'مش محدد')+'</b></div>'
+      +vp('التفاصيل',x.details)+vp('وصل لإيه',x.progress)+vp('اتعمل فيه إيه',x.done)
+      +'</div>'
+      +(x.decision&&x.decision.note?'<div class="dnote">ملاحظة إسلام: '+esc2(x.decision.note)+'</div>':'')
+      +'<div class="dec"><button type="button" class="ok" data-wdec="approved" data-wi="'+i+'"'+(d==='approved'?' disabled':'')+'>موافق</button>'
+      +'<button type="button" class="no" data-wdec="rejected" data-wi="'+i+'"'+(d==='rejected'?' disabled':'')+'>رفض</button></div>'
+      +'<div class="msg"></div>'
+      +'</div>';
   });
   el('bd1').innerHTML=B;
+  el('bd1').querySelectorAll('[data-wdec]').forEach(function(b){
+    b.onclick=function(){
+      workDecide(+b.getAttribute('data-wi'), b.getAttribute('data-wdec'), b.parentNode.parentNode.querySelector('.msg'));
+    };
+  });
 
   var C='';
   var di=(dl.items||[]);
@@ -438,6 +466,17 @@ function writeDecision(i,status,note,msgEl){
   items[i].decision={status:status,note:note||'',at:new Date().toISOString(),by:(ME&&ME.email)||''};
   if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
   db.collection('agentCards').doc(SLUG).set({offers:{items:items},slug:SLUG,stamps:{offers:{at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.uid)||'',byName:NAME}}},{merge:true}).then(function(){
+    if(msgEl) msgEl.textContent='اتحفظ ✓';
+    return load();
+  }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
+}
+
+function workDecide(i,status,msgEl){
+  var items=((DATA&&DATA.work&&DATA.work.items)||[]).slice();
+  if(!items[i]) return;
+  items[i].decision={status:status,note:'',at:new Date().toISOString(),by:(ME&&ME.email)||''};
+  if(msgEl){msgEl.className='msg';msgEl.textContent='بنحفظ…';}
+  db.collection('agentCards').doc(SLUG).set({work:{items:items},slug:SLUG,stamps:{work:{at:firebase.firestore.FieldValue.serverTimestamp(),by:(ME&&ME.uid)||'',byName:NAME}}},{merge:true}).then(function(){
     if(msgEl) msgEl.textContent='اتحفظ ✓';
     return load();
   }).catch(function(e){ if(msgEl){msgEl.className='msg bad';msgEl.textContent='مقدرتش أحفظ: '+((e&&e.code)||'خطأ');} });
