@@ -1677,22 +1677,29 @@ module.exports = async function handler(req, res) {
       || slug === 'sara' || slug === 'omar' || slug === 'yassin'
       || slug === 'amr'
       || ADAM_SLUGS.indexOf(slug) > -1;
-    if (CARD_PAGE) return res.end(renderAserPage(Object.assign({}, payload, {
+    if (CARD_PAGE) {
+      const page = renderAserPage(Object.assign({}, payload, {
       collection: 'agentCards', doc: slug === 'amr' ? 'telegram' : slug, cards: ASER_CARDS,
       // صاحب الكارت بيدخل بإيميله هو؛ وكروت آسر لسه آسر يقدر يكتبها كمان.
       editEmail: [agentCardOwner(slug), ASER_SLUGS.indexOf(slug) > -1 ? ASER_EDIT_EMAIL : ''].filter(Boolean).join(','),
       seriesApprove: false,
       extra: ASER_SLUGS.indexOf(slug) > -1 ? { ownerUid: '', owner: 'aser' } : { ownerUid: '', owner: '' },
-    })));
+    }));
+      // كارت «أسئلة الصفوف» لصفحة وكيل تليجرام (عمرو) — الكروت عنده تحت agentCards/telegram.
+      const q = slug === 'amr' ? statusCards.questions('amr', 'telegram', 'agent.amr@codeai.local', esc) : '';
+      return res.end(q ? page.replace('</body>', q + '</body>') : page);
+    }
     if (slug === 'kareem') {
       const page = renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) }));
       const extra = await statusCards.render('kareem', [['status', 'كارت الحالة', '#0284C7'], ['issues', 'كارت المشاكل', '#DB2777']], esc);
-      return res.end(page.replace('<!--EXTRACARDS-->', extra));
+      const q = statusCards.questions('kareem', 'kareem', agentCardOwner('kareem'), esc);
+      return res.end(page.replace('<!--EXTRACARDS-->', extra + q));
     }
     if (slug === 'belal') {
       const page = renderBelal(Object.assign({}, payload, { email: agentCardOwner(slug) }));
       const extra = await statusCards.render('belal', [['fb2027', 'كارت حالة — محتوى فيسبوك ٢٠٢٧', '#7C3AED']], esc);
-      return res.end(page.replace('<!--EXTRACARDS-->', extra));
+      const q = statusCards.questions('belal', 'belal', agentCardOwner('belal'), esc);
+      return res.end(page.replace('<!--EXTRACARDS-->', extra + q));
     }
     if (slug === 'jobs') return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) })));
     if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) || WORK_EDIT_EMAIL[slug] || '' })));
