@@ -161,4 +161,78 @@ function questions(slug, docSlug, ownerEmail, esc) {
   return html + js;
 }
 
-module.exports = { render, questions, readCard, fmt };
+
+// نسخة بتتكتب في مستند الوكيل نفسه (agentCards/<slug>) بدل مجموعة cards — عشان الحساب
+// الأساسي للوكيل (اللي قواعد فايرستور بتسمح له يكتب المستند) يقدر يكتب كروته كلها.
+// الحقول: statusCard{text,at} · issuesCard{text,at} · questionsCard{a,b,c,at}
+function docFieldCards(slug, owners, esc) {
+  const id = 'd_' + slug;
+  const list = (owners || []).map((x) => String(x || '').toLowerCase()).filter(Boolean);
+  const card = (key, title, dot, slots) => {
+    const body = slots.map((sl) => `<div class="qslot"><b>${esc(sl.label)}</b><span class="none" id="${id}_${key}_${sl.k}">لسه متكتبش</span></div>`).join('');
+    const edit = slots.map((sl) => `<textarea id="${id}_${key}_ta_${sl.k}" placeholder="${esc(sl.label)}"></textarea>`).join('');
+    return `<div class="qc"><div class="qch"><i style="background:${dot}"></i><h2>${esc(title)}</h2>`
+      + `<span class="st none" id="${id}_${key}_st">لسه مفيش تحديث</span></div><div class="qcb">${body}`
+      + `<div id="${id}_${key}_edit" style="display:none">${edit}<button class="qsave" id="${id}_${key}_go">حفظ</button>`
+      + `<div class="qmsg" id="${id}_${key}_msg"></div></div></div></div>`;
+  };
+  const html = QCSS + card('status', 'كارت الحالة', '#0284C7', [{ k: 't', label: 'الحالة' }])
+    + card('issues', 'كارت المشاكل', '#DB2777', [{ k: 't', label: 'المشاكل' }])
+    + card('questions', 'أسئلة الصفوف', '#7C3AED', [{ k: 'a', label: 'نزل النهاردة' }, { k: 'b', label: 'اللي جاي بكره' }, { k: 'c', label: 'ناقص' }]);
+  const js = `<script>(function(){
+  var SLUG='${slug}', ID='${id}', OWNERS=${JSON.stringify(list)};
+  function el(x){return document.getElementById(ID+'_'+x);}
+  function fmtAt(at){ if(!at) return ''; try{ var d=(at.toDate?at.toDate():new Date(at)); return isNaN(d.getTime())?'':('آخر تحديث: '+d.toLocaleString('ar-EG')); }catch(e){ return ''; } }
+  function paint(){
+    var ref=db.collection('agentCards').doc(SLUG);
+    ref.get().then(function(s){
+      var d=(s.exists?s.data():{})||{};
+      ['status','issues'].forEach(function(k){
+        var f=d[k+'Card']||{}, box=el(k+'_t'), ta=el(k+'_ta_t'), st=el(k+'_st');
+        if(box){ box.textContent=f.text||'لسه متكتبش'; box.className=f.text?'':'none'; }
+        if(ta) ta.value=f.text||'';
+        if(st){ var a=fmtAt(f.at); st.className=a?'st':'st none'; st.textContent=a||'لسه مفيش تحديث'; }
+      });
+      var q=d.questionsCard||{};
+      [['a','a'],['b','b'],['c','c']].forEach(function(p){
+        var box=el('questions_'+p[0]), ta=el('questions_ta_'+p[1]);
+        if(box){ box.textContent=q[p[0]]||'لسه متكتبش'; box.className=q[p[0]]?'':'none'; }
+        if(ta) ta.value=q[p[0]]||'';
+      });
+      var qs=el('questions_st'); if(qs){ var a2=fmtAt(q.at); qs.className=a2?'st':'st none'; qs.textContent=a2||'لسه مفيش تحديث'; }
+      var u=(firebase.auth&&firebase.auth().currentUser)||null;
+      var em=String((u&&u.email)||'').toLowerCase();
+      if(u && OWNERS.indexOf(em)>-1){ ['status','issues','questions'].forEach(function(k){ var e=el(k+'_edit'); if(e) e.style.display='block'; }); }
+    }).catch(function(){});
+  }
+  var db=null;
+  function boot(){
+    if(typeof firebase==='undefined'||!firebase.firestore){ setTimeout(boot,400); return; }
+    db=firebase.firestore(); paint();
+    ['status','issues'].forEach(function(k){
+      var go=el(k+'_go'); if(!go) return;
+      go.onclick=function(){
+        var u=(firebase.auth&&firebase.auth().currentUser)||null;
+        if(!u){ el(k+'_msg').className='qmsg bad'; el(k+'_msg').textContent='سجّل دخول الأول.'; return; }
+        var patch={}; patch[k+'Card']={text:(el(k+'_ta_t').value||'').trim(), at:firebase.firestore.FieldValue.serverTimestamp(), by:String(u.email||'')};
+        go.disabled=true; el(k+'_msg').className='qmsg'; el(k+'_msg').textContent='بيتحفظ…';
+        db.collection('agentCards').doc(SLUG).set(patch,{merge:true}).then(function(){ go.disabled=false; el(k+'_msg').textContent='اتحفظ ✅'; paint(); })
+          .catch(function(e){ go.disabled=false; el(k+'_msg').className='qmsg bad'; el(k+'_msg').textContent='الحفظ فشل: '+((e&&e.code)||'صلاحية'); });
+      };
+    });
+    var qgo=el('questions_go');
+    if(qgo) qgo.onclick=function(){
+      var u=(firebase.auth&&firebase.auth().currentUser)||null;
+      if(!u){ el('questions_msg').className='qmsg bad'; el('questions_msg').textContent='سجّل دخول الأول.'; return; }
+      var patch={questionsCard:{a:(el('questions_ta_a').value||'').trim(),b:(el('questions_ta_b').value||'').trim(),c:(el('questions_ta_c').value||'').trim(),at:firebase.firestore.FieldValue.serverTimestamp(),by:String(u.email||'')}};
+      qgo.disabled=true; el('questions_msg').className='qmsg'; el('questions_msg').textContent='بيتحفظ…';
+      db.collection('agentCards').doc(SLUG).set(patch,{merge:true}).then(function(){ qgo.disabled=false; el('questions_msg').textContent='اتحفظ ✅'; paint(); })
+        .catch(function(e){ qgo.disabled=false; el('questions_msg').className='qmsg bad'; el('questions_msg').textContent='الحفظ فشل: '+((e&&e.code)||'صلاحية'); });
+    };
+  }
+  boot();
+})();</script>`;
+  return html + js;
+}
+
+module.exports = { render, questions, docFieldCards, readCard, fmt };

@@ -1691,9 +1691,10 @@ module.exports = async function handler(req, res) {
     }
     if (slug === 'kareem') {
       const page = renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) }));
-      const extra = await statusCards.render('kareem', [['status', 'كارت الحالة', '#0284C7'], ['issues', 'كارت المشاكل', '#DB2777']], esc);
-      const q = statusCards.questions('kareem', 'kareem', agentCardOwner('kareem'), esc);
-      return res.end(page.replace('<!--EXTRACARDS-->', extra + q));
+      // كروت كريم التلاتة (الحالة/المشاكل/أسئلة الصفوف) بتتكتب في مستند agentCards/kareem نفسه،
+      // لأن قواعد فايرستور بتسمح لحسابه الأساسي kareem.youtube@ يكتب المستند مش مجموعة cards.
+      const extra = statusCards.docFieldCards('kareem', ['kareem.youtube@agents.codeandai.app', 'agent.karim@codeai.local'], esc);
+      return res.end(page.replace('<!--EXTRACARDS-->', extra));
     }
     if (slug === 'belal') {
       const page = renderBelal(Object.assign({}, payload, { email: agentCardOwner(slug) }));
