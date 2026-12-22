@@ -388,6 +388,7 @@ function agentPages() {
 const readCard = require('./_lib/cardread');
 const renderAgentPage = require('./_lib/agentpage')({ adminDoc, esc, readCard });
 const renderAserPage = require('./_lib/aserpage')({ adminDoc, esc });
+const statusCards = require('./_lib/statuscards');
 
 // وكلاء آسر على اللوحة الحقيقية: إحدى عشر وكيل موجودين أصلًا في شجرة الوكلاء، وآسر هو اللي
 // بيتعامل عليهم. كروتهم من نوعين بس — كارت الحالة وكارت المشاكل — بمصفوفة بنود حرة
@@ -423,7 +424,7 @@ const WORK_EDIT_EMAIL = {
   mahmoud: 'agent.mahmoud@codeai.local',
 };
 // وكلاء آدم اللي صفحاتهم لسه فاضية: نفس صفحة الكارت الحر عشان يقدروا يضيفوا كروت.
-const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef'];
+const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef','tamer','ytfixes','competitors','lectures'];
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1244,15 +1245,16 @@ const AGENT_IMG = {
   'سامح': 'sameh', 'حسام': 'hossam', 'يوسف': 'youssef', 'خالد': 'khaled', 'إبراهيم': 'ibrahim',
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
   'حاتم': 'jobs',
+  'تامر': 'tamer', 'إصلاحات يوتيوب': 'ytfixes', 'المنافسين': 'competitors', 'المحاضرات': 'lectures',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
   edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
 };
 const AGENT_TREE = [
-  ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو']]],
+  ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو'], ['مدير السوشيال', 'تامر'], ['إصلاحات يوتيوب', 'إصلاحات يوتيوب']]],
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد'], ['صيد الشغل', 'حاتم']]],
-  ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين']]],
+  ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين'], ['المنافسين', 'المنافسين'], ['المحاضرات', 'المحاضرات']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
   ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
   ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
@@ -1680,8 +1682,16 @@ module.exports = async function handler(req, res) {
       seriesApprove: false,
       extra: ASER_SLUGS.indexOf(slug) > -1 ? { ownerUid: '', owner: 'aser' } : { ownerUid: '', owner: '' },
     })));
-    if (slug === 'kareem') return res.end(renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) })));
-    if (slug === 'belal') return res.end(renderBelal(Object.assign({}, payload, { email: agentCardOwner(slug) })));
+    if (slug === 'kareem') {
+      const page = renderKareem(Object.assign({}, payload, { email: agentCardOwner(slug) }));
+      const extra = await statusCards.render('kareem', [['status', 'كارت الحالة', '#0284C7'], ['issues', 'كارت المشاكل', '#DB2777']], esc);
+      return res.end(page.replace('<!--EXTRACARDS-->', extra));
+    }
+    if (slug === 'belal') {
+      const page = renderBelal(Object.assign({}, payload, { email: agentCardOwner(slug) }));
+      const extra = await statusCards.render('belal', [['fb2027', 'كارت حالة — محتوى فيسبوك ٢٠٢٧', '#7C3AED']], esc);
+      return res.end(page.replace('<!--EXTRACARDS-->', extra));
+    }
     if (slug === 'jobs') return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) })));
     if (WORK_SLUGS.has(slug)) return res.end(renderWorks(Object.assign({ slug: slug }, payload, { email: agentCardOwner(slug) || WORK_EDIT_EMAIL[slug] || '' })));
     // كارت على اللوحة الحقيقية: بنقراه بالسيرفر وندفنه في الصفحة، عشان الصفحة متحتاجش تسجيل دخول.
