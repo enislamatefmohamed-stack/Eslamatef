@@ -169,7 +169,7 @@ function sectionCard(g, sec, label, count) {
 // Level 2 card: one subject of the grade; it opens the article, not the exam.
 function subjectCard(e) {
   const s = subStyle(e.subject);
-  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${fmt(e.minutes)} دقيقة</i></span><span class="sca">المقال ←</span></a>`;
+  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${fmt(attemptMinutes(e))} دقيقة</i></span><span class="sca">المقال ←</span></a>`;
 }
 
 function indexBody() {
@@ -274,19 +274,30 @@ else{var n=0,tm=setInterval(function(){n++;var u=window.firebase&&firebase.auth&
 })();`;
 
 
+// An attempt serves the whole bank now, so the clock follows the questions: thirty seconds each,
+// never less than the article's own minutes. A bank that would run past three hours keeps its
+// current duration until Islam decides on it.
+const attemptMinutes = (e) => {
+  const q = Number(e.questions) || 0;
+  const own = Number(e.minutes) || 0;
+  const full = Math.ceil(q / 2);
+  return full > 180 ? own : Math.max(own, full);
+};
+
 // The stored article copy was written for a 25-question attempt. Every attempt now serves the whole
 // bank, so the two sentences that promise a slice are rewritten to say so; nothing else is touched.
 const fixArticleCopy = (a, e) => {
   const n = Number(e.questions) || 0;
+  const mins = attemptMinutes(e);
+  const secs = n ? Math.round((mins * 60) / n) : 0;
+  const title = String((a && a.title) || '').replace(/في \d+ دقيقة/g, `في ${mins} دقيقة`);
   const lead = String((a && a.lead) || '')
     .replace(/كل محاولة بتسحب \d+ سؤال منهم،/g, 'والاختبار بيعرض الأسئلة كلها في محاولة واحدة،')
-    .replace(/والمدة (\d+) دقيقة — يعني حوالي \d+ ثانية للسؤال/g,
-      (m, mins) => `والمدة ${mins} دقيقة — يعني حوالي ${n ? Math.round((Number(mins) * 60) / n) : 0} ثانية للسؤال`);
-  const tips = ((a && a.tips) || []).map((t) => String(t).replace(
-    /كل محاولة \d+ سؤال في (\d+) دقيقة \(حوالي \d+ ثانية للسؤال\)، والبنك فيه \d+ سؤال فكل محاولة غير اللي قبلها\./g,
-    (m, mins) => `${n} سؤال في ${mins} دقيقة (حوالي ${n ? Math.round((Number(mins) * 60) / n) : 0} ثانية للسؤال).`
-  ));
-  return Object.assign({}, a, { lead, tips });
+    .replace(/والمدة (\d+) دقيقة — يعني حوالي \d+ ثانية للسؤال/g, `والمدة ${mins} دقيقة — يعني حوالي ${secs} ثانية للسؤال`);
+  const tips = ((a && a.tips) || []).map((t) => String(t)
+    .replace(/كل محاولة \d+ سؤال في (\d+) دقيقة \(حوالي \d+ ثانية للسؤال\)، والبنك فيه \d+ سؤال فكل محاولة غير اللي قبلها\./g,
+      `${n} سؤال في ${mins} دقيقة (حوالي ${secs} ثانية للسؤال).`));
+  return Object.assign({}, a, { title, lead, tips });
 };
 
 function articleBody(e) {
@@ -309,7 +320,7 @@ function articleBody(e) {
 <p class="lead" style="margin:0">${esc(a.lead)}</p>
 <div class="stats">
 <div><b>${e.questions}</b><span>سؤال في الاختبار</span></div>
-<div><b>${e.minutes}</b><span>دقيقة للمدة</span></div>
+<div><b>${attemptMinutes(e)}</b><span>دقيقة للمدة</span></div>
 <div><b>تلقائي</b><span>تصحيح وكشف حلول</span></div>
 </div>
 </div>
@@ -323,7 +334,7 @@ ${chapters}
 <h2 class="h2">نصايح قبل ما تبدأ</h2>
 <div class="crd"><ul class="tips">${tips}</ul></div>
 </div>
-<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${e.questions} سؤال في ${e.minutes} دقيقة، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.`}</p>
+<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${e.questions} سؤال في ${attemptMinutes(e)} دقيقة، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.`}</p>
 ${NO_FILES.has(e.file) ? '' : `<a class="start" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a>`}
 </div>
 <div class="sect btns"><a class="btn2 ol" href="/exams/${g.slug}">رجوع لمواد ${esc(g.name)}</a></div>
@@ -371,7 +382,7 @@ module.exports = async function handler(req, res) {
       ld: {
         '@context': 'https://schema.org', '@type': 'Quiz',
         name: `${label(e)} — الترم الأول`, educationalLevel: g.name,
-        numberOfQuestions: e.questions, timeRequired: `PT${e.minutes}M`,
+        numberOfQuestions: e.questions, timeRequired: `PT${attemptMinutes(e)}M`,
         inLanguage: 'ar', url: `https://${host}${examPath(e)}`,
       },
       body: articleBody(e),

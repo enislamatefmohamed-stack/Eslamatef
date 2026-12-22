@@ -1137,7 +1137,6 @@ function examForm(e, slug) {
     <label>الترم<input type="number" name="term" value="${Number(e.term) || 1}" min="1" max="3"></label>
     <label>عدد الأسئلة في البنك<input type="number" name="questions" value="${Number(e.questions) || 0}"></label>
     <label>مدة الاختبار (دقيقة)<input type="number" name="minutes" value="${Number(e.minutes) || 0}"></label>
-    <label>أسئلة كل محاولة<input type="number" name="perAttempt" value="${Number(e.perAttempt) || 0}"></label>
     <label>الكتاب<input name="book" value="${esc(e.book || '')}"></label>
     <label>ملف الأسئلة/المشغّل<input name="file" value="${esc(e.file || '')}" placeholder="english-p3-term1"></label>
     <label class="wide">عنوان المقال<input name="atitle" value="${esc(a.title || '')}"></label>
@@ -1165,7 +1164,7 @@ async function eduSectionPage(host, slug, sec) {
   if (sec === 'exams') {
     const all = (Array.isArray(snap.exams) && snap.exams.length ? snap.exams : fileEdu().exams) || [];
     const mine = all.filter((e) => String(e.grade || '') === slug);
-    const blank = { grade: slug, term: 1, questions: 0, minutes: 0, perAttempt: 0, article: { title: '', lead: '', steps: [], tips: [] }, chapters: [] };
+    const blank = { grade: slug, term: 1, questions: 0, minutes: 0, article: { title: '', lead: '', steps: [], tips: [] }, chapters: [] };
     body = `${mine.map((e) => examBlock(e, slug)).join('') || '<div class="note">مفيش اختبارات للصف ده.</div>'}
       <details class="ed"><summary><span>+ إضافة اختبار جديد</span><i>فتح</i></summary>${examForm(blank, slug)}</details>`;
   } else {
