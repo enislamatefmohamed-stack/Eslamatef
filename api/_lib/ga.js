@@ -49,11 +49,17 @@ async function report(range) {
       return r.json();
     };
     const dr = [{ startDate: range, endDate: 'today' }];
-    const [totals, byDay, byCountry, byDevice] = await Promise.all([
+    const [totals, byDay, byCountry, byDevice, members] = await Promise.all([
       call({ dateRanges: dr, metrics: [{ name: 'sessions' }, { name: 'totalUsers' }, { name: 'screenPageViews' }] }),
       call({ dateRanges: dr, dimensions: [{ name: 'date' }], metrics: [{ name: 'sessions' }], orderBys: [{ dimension: { dimensionName: 'date' } }] }),
       call({ dateRanges: dr, dimensions: [{ name: 'country' }], metrics: [{ name: 'sessions' }], orderBys: [{ metric: { metricName: 'sessions' }, desc: true }], limit: 6 }),
       call({ dateRanges: dr, dimensions: [{ name: 'deviceCategory' }], metrics: [{ name: 'sessions' }] }),
+      // Members = distinct users who fired the site's member_visit event (auth.js, once per session).
+      call({
+        dateRanges: dr,
+        metrics: [{ name: 'totalUsers' }, { name: 'sessions' }],
+        dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'member_visit' } } },
+      }),
     ]);
     const rowsOf = (rep, dim) => (rep.rows || []).map((r) => ({ label: dim ? r.dimensionValues[0].value : '', value: Number(r.metricValues[0].value) || 0 }));
     const out = {
@@ -62,6 +68,7 @@ async function report(range) {
       days: rowsOf(byDay, true),
       countries: rowsOf(byCountry, true),
       devices: rowsOf(byDevice, true),
+      members: ((members.rows && members.rows[0] && members.rows[0].metricValues) || []).map((m) => Number(m.value) || 0),
     };
     cache = { at: Date.now(), key, data: out };
     return out;

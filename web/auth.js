@@ -37,6 +37,28 @@
     '@media(max-width:480px){.ea-acct{font-size:12px;padding:3px 9px 3px 3px;gap:6px;max-width:130px}.ea-av{width:26px;height:26px;font-size:12px}.ea-nm{max-width:72px}.ea-login{padding:7px 10px;font-size:12px;gap:5px}.ea-login svg{width:14px;height:14px}}'
   ].join('');
 
+  // GA4: a signed-in visit is counted once per browser session (sessionStorage), so the admin
+  // dashboard can split real visits into members and signed-out visitors. Signed-out visits stay
+  // in the normal page_view stream, so members + guests = all users.
+  var VISIT_KEY = 'ea_member_visit';
+  function gaEvent(name) {
+    try {
+      if (typeof window.gtag !== 'function') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+      }
+      window.gtag('event', name);
+    } catch (e) { }
+  }
+  function countMemberVisit(u) {
+    if (!u) return;
+    try {
+      if (sessionStorage.getItem(VISIT_KEY) === '1') return;
+      sessionStorage.setItem(VISIT_KEY, '1');
+    } catch (e) { }
+    gaEvent('member_visit');
+  }
+
   var state = { user: null, ready: false, err: null };
   var queue = [];
   var started = false;
@@ -225,6 +247,7 @@
           state.ready = true;
           render(state.user);
           flush();
+          countMemberVisit(state.user);
         }, function () {
           // Auth failed to answer: do not count this page load at all, so a broken session is
           // never recorded as a guest visit.

@@ -1466,12 +1466,17 @@ async function homePage(host, who, variant, days, vrange) {
     <td style="width:34px;text-align:center">${n}</td><td style="width:64px"><span class="chip g">نشط</span></td></tr>`;
   }).join('');
 
-  const VR = { 1: 'آخر ٢٤ ساعة', 7: 'آخر ٧ أيام', 30: 'آخر ٣٠ يوم', 365: 'آخر سنة' };
+  const VR = { 1: 'النهاردة', 7: 'آخر ٧ أيام', 30: 'آخر ٣٠ يوم', 365: 'آخر سنة' };
   const vdays = VR[Number(vrange)] ? Number(vrange) : 7;
   const GA = require('./_lib/ga');
-  const gaRange = vdays === 1 ? 'yesterday' : vdays === 7 ? '7daysAgo' : vdays === 30 ? '30daysAgo' : '365daysAgo';
+  const gaRange = vdays === 1 ? 'today' : vdays === 7 ? '7daysAgo' : vdays === 30 ? '30daysAgo' : '365daysAgo';
   const ga = await GA.report(gaRange).catch(() => ({ ok: false, error: 'x' }));
   const n = (x) => Number(x || 0).toLocaleString('en-US');
+  // Split of real visits: members (fired member_visit) vs signed-out visitors.
+  const gUsers = ga.ok ? Number((ga.totals || [])[1] || 0) : 0;
+  const gMem = ga.ok ? Number((ga.members || [])[0] || 0) : 0;
+  const gGuest = Math.max(0, gUsers - gMem);
+  const gMemPct = gUsers ? Math.round((gMem / gUsers) * 100) : 0;
   // كل أرقام الزوار من جوجل أناليتيكس بس. عدّاد الزوار القديم اللي كان بيسجّل كل فتح صفحة في
   // فايربيز (visits/{اليوم} عن طريق /api/track) اتشال بالكامل — ٢٠ ديسمبر ٢٠٢٦.
   const vTabs = [1, 7, 30, 365].map((d) => `<a class="${vdays === d ? 'on' : ''}" href="/admin?v=${d}">${VR[d]}</a>`).join('');
@@ -1484,7 +1489,12 @@ async function homePage(host, who, variant, days, vrange) {
   })();
   const gaCard = `<div class="cd gacd"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg> Google Analytics</h2>
     <div class="tabs vtabs">${vTabs}</div>
-    ${ga.ok ? `<div class="vt"><b>${n((ga.totals || [])[1])}</b><span>زائر · ${esc(VR[vdays])}</span></div>
+    ${ga.ok ? `<div class="vt"><b>${n(gUsers)}</b><span>زائر · ${esc(VR[vdays])}</span></div>
+    <div class="vsplit">
+      <div class="vsp"><i class="vm"></i><span>أعضاء مسجّلين</span><b>${n(gMem)}</b></div>
+      <div class="vsp"><i class="vg"></i><span>زوار مش مسجلين</span><b>${n(gGuest)}</b></div>
+    </div>
+    ${gUsers ? `<div class="vmini" style="margin:0 0 8px">${gMemPct}% من الزوار أعضاء مسجّلين</div>` : ''}
     <div class="vsplit">
       <div class="vsp"><i class="vm"></i><span>جلسات</span><b>${n((ga.totals || [])[0])}</b></div>
       <div class="vsp"><i class="vg"></i><span>مشاهدات صفحات</span><b>${n((ga.totals || [])[2])}</b></div>
