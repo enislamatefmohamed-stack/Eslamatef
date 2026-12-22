@@ -418,6 +418,7 @@ module.exports.GRADES = GRADES;
 module.exports.SUBJECTS = SUBJECTS;
 module.exports.playUrl = playUrl;
 module.exports.examPath = examPath;
+module.exports.fixArticleCopy = fixArticleCopy;
 module.exports.label = label;
 
 function notFound(res, host, path) {

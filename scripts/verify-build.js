@@ -17,6 +17,14 @@
  */
 'use strict';
 
+// The article title is rewritten at render time (thirty questions per attempt), so the guard has to
+// compare against the same title the page will show, not the stored one.
+const fixArticleTitle = (a, e) => {
+  try {
+    return require(path.join(ROOT, 'server/exams.js')).fixArticleCopy(a, e).title;
+  } catch (_) { return a.title; }
+};
+
 const fs = require('fs');
 const path = require('path');
 
@@ -243,7 +251,7 @@ async function checkRendered() {
         query: { p: 'exams', grade: e.grade, subject: e.subject },
         must: 200,
         label: `اختبار ${e.file}`,
-        expect: e.article && e.article.title,
+        expect: e.article && e.article.title && fixArticleTitle(e.article, e),
       });
     }
   }
