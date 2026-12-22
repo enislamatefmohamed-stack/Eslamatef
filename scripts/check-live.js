@@ -8,7 +8,7 @@
  * اللي بيتفحص:
  *   1. كل الصفحات: خريطة الموقع (sitemap.xml) + زحف على اللينكات الداخلية
  *      (الرئيسية، المقالات، الكورسات، الاختبارات، الأدوات، الألعاب، الصفحات).
- *   2. صفحات الاختبارات: /exams و/exams/<صف> و/exams/<صف>/<مادة> (المقالات).
+ *   2. صفحات الاختبارات: /exams و/exams/<صف> و/exams/<صف>/exams/<مادة> (المقالات).
  *   3. ملفات الاختبارات: كل زرار «ابدأ الاختبار» في اللايف لازم ملفاته (.html و.json)
  *      تكون شغالة، وكل ملف في الريبو لازم يكون منشور وسليم.
  *   4. ملفات الموقع المساعدة: manifest.json وnotifications.json وrobots.txt.
@@ -221,7 +221,8 @@ async function checkExamPages(exams, repoFiles) {
   if (grades) {
     jobs.push({ route: '/exams', type: 'index' });
     for (const g of grades) jobs.push({ route: `/exams/${g}`, type: 'grade' });
-    for (const e of exams.exams) jobs.push({ route: `/exams/${e.grade}/${e.subject}`, type: 'exam', exam: e });
+    // The exam article lives at the canonical /exams/<grade>/exams/<subject>; the short form 301s there.
+    for (const e of exams.exams) jobs.push({ route: `/exams/${e.grade}/exams/${e.subject}`, type: 'exam', exam: e });
   } else {
     jobs.push({ route: '/exams', type: 'index' });
   }
