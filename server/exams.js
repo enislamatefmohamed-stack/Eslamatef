@@ -169,7 +169,7 @@ function sectionCard(g, sec, label, count) {
 // Level 2 card: one subject of the grade; it opens the article, not the exam.
 function subjectCard(e) {
   const s = subStyle(e.subject);
-  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${fmt(attemptMinutes(e))} دقيقة</i></span><span class="sca">المقال ←</span></a>`;
+  return `<a class="sc" style="--c:${s[1]};--soft:${s[2]}" href="${examPath(e)}"><span class="scm">${s[0]}</span><span class="sct"><b>${esc(SUBJECTS[e.subject].name)}</b><i>بنك ${fmt(e.questions)} سؤال · ${PER_ATTEMPT} في المحاولة · ${ATTEMPT_MINUTES} دقيقة</i></span><span class="sca">المقال ←</span></a>`;
 }
 
 function indexBody() {
@@ -274,29 +274,23 @@ else{var n=0,tm=setInterval(function(){n++;var u=window.firebase&&firebase.auth&
 })();`;
 
 
-// An attempt serves the whole bank now, so the clock follows the questions: thirty seconds each,
-// never less than the article's own minutes. A bank that would run past three hours keeps its
-// current duration until Islam decides on it.
-const attemptMinutes = (e) => {
-  const q = Number(e.questions) || 0;
-  const own = Number(e.minutes) || 0;
-  const full = Math.ceil(q / 2);
-  return full > 180 ? own : Math.max(own, full);
-};
+// Every attempt is thirty questions out of the bank, fifteen minutes long — thirty seconds each.
+// The player draws a fresh thirty every time it starts or restarts, so an exam can be retaken.
+const PER_ATTEMPT = 30;
+const ATTEMPT_MINUTES = 15;
 
 // The stored article copy was written for a 25-question attempt. Every attempt now serves the whole
 // bank, so the two sentences that promise a slice are rewritten to say so; nothing else is touched.
 const fixArticleCopy = (a, e) => {
   const n = Number(e.questions) || 0;
-  const mins = attemptMinutes(e);
-  const secs = n ? Math.round((mins * 60) / n) : 0;
-  const title = String((a && a.title) || '').replace(/في \d+ دقيقة/g, `في ${mins} دقيقة`);
+  const title = String((a && a.title) || '').replace(/في \d+ دقيقة/g, `— ${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة`);
   const lead = String((a && a.lead) || '')
-    .replace(/كل محاولة بتسحب \d+ سؤال منهم،/g, 'والاختبار بيعرض الأسئلة كلها في محاولة واحدة،')
-    .replace(/والمدة (\d+) دقيقة — يعني حوالي \d+ ثانية للسؤال/g, `والمدة ${mins} دقيقة — يعني حوالي ${secs} ثانية للسؤال`);
-  const tips = ((a && a.tips) || []).map((t) => String(t)
-    .replace(/كل محاولة \d+ سؤال في (\d+) دقيقة \(حوالي \d+ ثانية للسؤال\)، والبنك فيه \d+ سؤال فكل محاولة غير اللي قبلها\./g,
-      `${n} سؤال في ${mins} دقيقة (حوالي ${secs} ثانية للسؤال).`));
+    .replace(/كل محاولة بتسحب \d+ سؤال منهم،|والاختبار بيعرض الأسئلة كلها في محاولة واحدة،/g, `وكل محاولة ${PER_ATTEMPT} سؤال من البنك،`)
+    .replace(/والمدة \d+ دقيقة — يعني حوالي \d+ ثانية للسؤال/g, `والمدة ${ATTEMPT_MINUTES} دقيقة — يعني حوالي ${Math.round((ATTEMPT_MINUTES * 60) / PER_ATTEMPT)} ثانية للسؤال`);
+  const tips = ((a && a.tips) || []).map((t) => String(t).replace(
+    /كل محاولة \d+ سؤال في \d+ دقيقة \(حوالي \d+ ثانية للسؤال\)، والبنك فيه \d+ سؤال فكل محاولة غير اللي قبلها\.|\d+ سؤال في \d+ دقيقة \(حوالي \d+ ثانية للسؤال\)\./g,
+    `${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة (حوالي ${Math.round((ATTEMPT_MINUTES * 60) / PER_ATTEMPT)} ثانية للسؤال)، والبنك فيه ${n} سؤال فكل محاولة غير اللي قبلها.`
+  ));
   return Object.assign({}, a, { title, lead, tips });
 };
 
@@ -319,8 +313,8 @@ function articleBody(e) {
 <h1 class="h1">${esc(a.title)}</h1>
 <p class="lead" style="margin:0">${esc(a.lead)}</p>
 <div class="stats">
-<div><b>${e.questions}</b><span>سؤال في الاختبار</span></div>
-<div><b>${attemptMinutes(e)}</b><span>دقيقة للمدة</span></div>
+<div><b>${PER_ATTEMPT}</b><span>سؤال في المحاولة</span></div>
+<div><b>${ATTEMPT_MINUTES}</b><span>دقيقة للمحاولة</span></div>
 <div><b>تلقائي</b><span>تصحيح وكشف حلول</span></div>
 </div>
 </div>
@@ -334,7 +328,7 @@ ${chapters}
 <h2 class="h2">نصايح قبل ما تبدأ</h2>
 <div class="crd"><ul class="tips">${tips}</ul></div>
 </div>
-<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${e.questions} سؤال في ${attemptMinutes(e)} دقيقة، والتصحيح وكشف الحلول بيظهروا أول ما تسلّم.`}</p>
+<div class="cta"><b>${NO_FILES.has(e.file) ? 'الاختبار مش متاح دلوقتي' : 'جاهز تبدأ؟'}</b><p>${NO_FILES.has(e.file) ? `ملفات اختبار ${esc(SUBJECTS[e.subject].name)} مش موجودة على الموقع حالياً، والمقال فيه تفاصيله وطريقة حله.` : `${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة من بنك ${fmt(e.questions)} سؤال، وكل محاولة غير اللي قبلها.`}</p>
 ${NO_FILES.has(e.file) ? '' : `<a class="start" href="${playUrl(e)}" target="_blank" rel="noopener">ابدأ الاختبار</a>`}
 </div>
 <div class="sect btns"><a class="btn2 ol" href="/exams/${g.slug}">رجوع لمواد ${esc(g.name)}</a></div>
@@ -382,7 +376,7 @@ module.exports = async function handler(req, res) {
       ld: {
         '@context': 'https://schema.org', '@type': 'Quiz',
         name: `${label(e)} — الترم الأول`, educationalLevel: g.name,
-        numberOfQuestions: e.questions, timeRequired: `PT${attemptMinutes(e)}M`,
+        numberOfQuestions: e.questions, timeRequired: `PT${ATTEMPT_MINUTES}M`,
         inLanguage: 'ar', url: `https://${host}${examPath(e)}`,
       },
       body: articleBody(e),

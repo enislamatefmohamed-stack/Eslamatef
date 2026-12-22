@@ -2,7 +2,7 @@
  "subject": "العلوم",
  "grade": "الصف الخامس الابتدائي",
  "term": "الترم الأول",
- "durationMinutes": 100,
+ "durationMinutes": 15,
  "questions": [
   {
    "id": "SC5-001",

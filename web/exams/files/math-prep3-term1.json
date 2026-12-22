@@ -2,7 +2,7 @@
  "subject": "الرياضيات",
  "grade": "الصف الثالث الإعدادي",
  "term": "الترم الأول",
- "durationMinutes": 90,
+ "durationMinutes": 15,
  "questions": [
   {
    "id": "p3pt1-001",
