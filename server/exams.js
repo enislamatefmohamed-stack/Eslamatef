@@ -283,7 +283,9 @@ const ATTEMPT_MINUTES = 15;
 // bank, so the two sentences that promise a slice are rewritten to say so; nothing else is touched.
 const fixArticleCopy = (a, e) => {
   const n = Number(e.questions) || 0;
-  const title = String((a && a.title) || '').replace(/في \d+ دقيقة/g, `— ${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة`);
+  const rawTitle = String((a && a.title) || '');
+  const stamp = `${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة`;
+  const title = rawTitle.includes(stamp) ? rawTitle : rawTitle.replace(/في \d+ دقيقة/g, `— ${stamp}`);
   const lead = String((a && a.lead) || '')
     .replace(/كل محاولة بتسحب \d+ سؤال منهم،|والاختبار بيعرض الأسئلة كلها في محاولة واحدة،/g, `وكل محاولة ${PER_ATTEMPT} سؤال من البنك،`)
     .replace(/والمدة \d+ دقيقة — يعني حوالي \d+ ثانية للسؤال/g, `والمدة ${ATTEMPT_MINUTES} دقيقة — يعني حوالي ${Math.round((ATTEMPT_MINUTES * 60) / PER_ATTEMPT)} ثانية للسؤال`);
