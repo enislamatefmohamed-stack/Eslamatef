@@ -377,7 +377,7 @@ module.exports = async function handler(req, res) {
     const e = asExam;
     return send(res, 200, page({
       host, path: examPath(e), current: '/exams',
-      title: `${e.article.title} | Eslam Atef`,
+      title: `${fixArticleCopy(e.article, e).title} | Eslam Atef`,
       description: fixArticleCopy(e.article, e).lead.slice(0, 300),
       ld: {
         '@context': 'https://schema.org', '@type': 'Quiz',
