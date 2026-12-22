@@ -356,7 +356,7 @@ function cssBlock(s) {
 // Agents whose photo is not in web/agents yet: the list shows the initial instead of a broken image.
 const AGENT_NO_PHOTO = new Set([]);
 // كروت ظاهرة على اللوحة بس مقفولة: مش بتفتح.
-const LOCKED_SLUGS = new Set(['maryam','youssef']);
+const LOCKED_SLUGS = new Set(['maryam']);
 const AGENT_ACCOUNTS = {
   kareem: { email: 'kareem.youtube@agents.codeandai.app', ownerUid: 'DHmrsjVdg4eJwSzyndyAwnMVer13' },
   yassin: { email: 'agent.yassin@codeai.local', ownerUid: '' },
@@ -424,7 +424,7 @@ const WORK_EDIT_EMAIL = {
   mahmoud: 'agent.mahmoud@codeai.local',
 };
 // وكلاء آدم اللي صفحاتهم لسه فاضية: نفس صفحة الكارت الحر عشان يقدروا يضيفوا كروت.
-const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef','tamer','ytfixes','competitors','lectures'];
+const ADAM_SLUGS = ['taha','ahmed','mina','sameh','maryam','youssef','tamer','ytfixes','competitors','lectures','threed'];
 
 const PANEL_CSS = `<style>
 *{box-sizing:border-box}
@@ -1246,6 +1246,7 @@ const AGENT_IMG = {
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
   'حاتم': 'jobs',
   'تامر': 'tamer', 'إصلاحات يوتيوب': 'ytfixes', 'المنافسين': 'competitors', 'المحاضرات': 'lectures',
+  'الشخصيات 3D': 'threed',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
@@ -1256,7 +1257,7 @@ const AGENT_TREE = [
   ['freelance', 'الفريلانسر', [['كفيل', 'محمود'], ['مستقل', 'مدحت'], ['أمازون', 'هشام'], ['الهكر', 'زياد'], ['صيد الشغل', 'حاتم']]],
   ['site', 'الموقع', [['المقالات', 'سارة'], ['البرمجة', 'عمر'], ['SEO', 'ياسين'], ['المنافسين', 'المنافسين'], ['المحاضرات', 'المحاضرات']]],
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
-  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف']]],
+  ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف'], ['الشخصيات 3D', 'الشخصيات 3D']]],
   ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
 ];
 
