@@ -33,6 +33,17 @@ const AGENT_CARD_OWNERS = {
   khaled: 'agent.khaled@codeai.local',
   ibrahim: 'agent.ibrahim@codeai.local',
   fady: 'agent.fady@codeai.local',
+  // الوكلاء الجداد (٢٣ ديسمبر ٢٠٢٦)
+  tamer: 'agent.tamer@codeai.local',
+  ytfixes: 'agent.ytfixes@codeai.local',
+  competitors: 'agent.competitors@codeai.local',
+  lectures: 'agent.lectures@codeai.local',
+  community: 'agent.community@codeai.local',
+  threed: 'agent.threed@codeai.local',
+  portfolio: 'agent.portfolio@codeai.local',
+  health: 'agent.health@codeai.local',
+  films: 'agent.films@codeai.local',
+  loay: 'agent.loay@codeai.local',
   // وكلاء آدم اللي صفحاتهم لسه فاضية
   jobs: 'agent.jobs@codeai.local',
   taha: 'agent.taha@codeai.local',
