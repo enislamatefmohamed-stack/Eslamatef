@@ -6,6 +6,10 @@
 //   /read/article/:id          one article
 //   /read/course/:id           one course + lesson list
 //   /read/lesson/:cid/:lid     one lesson
+let SEO = { articles: {}, pages: {} };
+try { SEO = require('../server/seo.json'); } catch (e) { /* no overrides file */ }
+const seoArt = (id) => (SEO.articles && SEO.articles[id]) || {};
+
 const PNG_KEEP = new Set(['images/articles/37/4.png', 'images/articles/47/2.png']);
 const PNG_TOKEN = /[^\s"'`()<>,[\]{}=|;\\]+/g;
 const PNG_MATCH = /[^\s"'`()<>,[\]{}=|;\\]*\.png/gi;
@@ -288,6 +292,7 @@ module.exports = async function handler(req, res) {
       const x = arts.find((y) => y._id === a && live(y));
       if (!x) return send(res, 404, page({ host, path: req.url, title: 'غير موجود', description: '', body: '<main class="wrap n"><h1>الصفحة غير موجودة</h1><a class="btn" href="/read">كل المحتوى</a></main>' }), 'no-store');
       const d = parseDoc(x.content || x.htmlCode);
+      const so = seoArt(a);
       const title = x.title || d.title;
       let related = [];
       try { related = relatedArticles(arts, x); } catch (e) { related = []; }
@@ -295,8 +300,8 @@ module.exports = async function handler(req, res) {
       const body = `<main class="wrap n"><div class="crumbs"><a href="/read">الرئيسية</a> / <a href="/read#articles">المقالات</a></div><article class="panel prose">${d.body.replace(/<h1[\s\S]*?<\/h1>/i, '').replace(/<h1/gi, '<h2').replace(/<\/h1>/gi, '</h2>')}</article>
 ${relatedBlock(related)}</main>`;
       const image = imgUrl(x.imageUrl || x.image, host);
-      return send(res, 200, page({ host, path: `/read/article/${encodeURIComponent(a)}`, title: `${title} | منصة إسلام عاطف`,
-        description: desc(x.summary || d.text), body, image, hero, ogType: 'article',
+      return send(res, 200, page({ host, path: `/read/article/${encodeURIComponent(a)}`, title: so.t || `${title} | منصة إسلام عاطف`,
+        description: so.d || desc(x.summary || d.text), body, image, hero, ogType: 'article',
         ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } } }), CACHE);
     }
     if ((kind === 'course' && a) || (kind === 'lesson' && a && b)) {
@@ -330,3 +335,4 @@ ${yt ? `<p><a class="btn" href="${esc(yt)}" rel="noopener">شاهد الفيدي
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
 };
+
