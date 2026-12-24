@@ -574,8 +574,8 @@ body{background:#F2F7FD}
 .dbh i{font-style:normal;font-size:12px;font-weight:900;color:var(--c,#0284C7)}
 .cv{flex:none;font-size:13px;color:#94A3B8}
 .dblk[open] .cv{transform:rotate(180deg)}
-.dblk .arow{margin:0 12px}
-.dblk .arow:last-child{margin-bottom:10px}
+.drows{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 10px;padding:2px 12px 12px}
+.dblk .arow{margin:0}
 .arow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-radius:10px;text-decoration:none;color:inherit}
 .arow:hover{background:#F8FBFF}
 .aav{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#E0F2FE;color:#0369A1;display:grid;place-items:center;font-size:11px;font-weight:900}
@@ -1265,19 +1265,18 @@ const AGENT_TREE = [
 function agentsPage() {
   const card = (label, value, sub, color, bg, ic) => `<div class="k4c"><div class="k4i" style="background:${bg};color:${color}">${ic}</div>
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
-  const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" style="--c:${DEPT_COLORS[id] || '#0284C7'}">
+  const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" open style="--c:${DEPT_COLORS[id] || '#0284C7'}">
       <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
-      ${subs.map(([sub, person]) => {
+      <div class="drows">${subs.map(([sub, person]) => {
         const slug = AGENT_IMG[person] || '';
         const locked = LOCKED_SLUGS.has(slug);
         const inner = `<span class="aav" style="background:${(DEPT_COLORS[id] || '#0284C7')}1F;color:${DEPT_COLORS[id] || '#0284C7'}">${slug && !AGENT_NO_PHOTO.has(slug) ? `<img src="/agents/${slug}.webp" alt="" loading="lazy" width="34" height="34">` : esc(String(person || '؟').slice(0, 1))}</span>
         <span class="anm"><b>${esc(person || '')}</b><i>${esc(sub)}${locked ? ' · مقفول' : ''}</i></span>
-        <span class="abar"><i style="width:0%"></i></span>
         <span class="cv" style="font-size:11px">${locked ? '🔒' : '‹'}</span>`;
         return locked
           ? `<span class="arow" title="الكارت مقفول" style="opacity:.5;cursor:not-allowed">${inner}</span>`
           : `<a class="arow" href="/admin/a/${slug}">${inner}</a>`;
-      }).join('')}
+      }).join('')}</div>
     </details>`).join('');
   const inner = `<div class="cd">
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
