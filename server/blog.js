@@ -2,6 +2,11 @@
 // Server-rendered from Firestore, same data as the Flutter articles page.
 const { esc, list, getDoc, live, thumb, original, page, send, PROJECT, KEY, CACHE, SHORT_CACHE } = require('../api/_lib/site');
 
+let SEO = { articles: {}, pages: {} };
+try { SEO = require('./seo.json'); } catch (e) { /* no overrides file */ }
+const seoArt = (id) => (SEO.articles && SEO.articles[id]) || {};
+const seoPage = (p) => (SEO.pages && SEO.pages[p]) || {};
+
 const DOC = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/articles`;
 const F = ['title', 'category', 'imageUrl', 'image', 'thumbnail', 'cover', 'displayOrder', 'order', 'createdAt', 'summary', 'isPublished', 'status', 'scheduledPublishDate'];
 
@@ -266,8 +271,8 @@ module.exports = async function handler(req, res) {
 <div class="emp" id="emp" hidden><h3>لم يتم العثور على مقالات تطابق بحثك</h3><p>سيتم إضافة مقالات وتدوينات ممتعة قريباً جداً، ترقبوا كل جديد!</p></div>`;
       return send(res, 200, page({
         host, path: '/blog', current: '/blog', body, extraJs: LIST_JS,
-        title: 'المقالات والتدوينات التقنية | منصة إسلام عاطف',
-        description: 'شروحات مقالية متخصصة وأدلة إرشادية في علوم الحاسب والبرمجة والذكاء الاصطناعي مع م. إسلام عاطف.',
+        title: seoPage('/blog').t || 'المقالات والتدوينات التقنية | منصة إسلام عاطف',
+        description: seoPage('/blog').d || 'شروحات مقالية متخصصة وأدلة إرشادية في علوم الحاسب والبرمجة والذكاء الاصطناعي مع م. إسلام عاطف.',
         preload: A[0] && coverOf(A[0]) ? `<link rel="preload" as="image" href="${esc(thumb(coverOf(A[0])))}" fetchpriority="high">` : '',
       }));
     }
@@ -294,11 +299,12 @@ module.exports = async function handler(req, res) {
 ${head}${art}</main>${rel}`;
     return send(res, 200, page({
       host, path: `/blog/${encodeURIComponent(x._id)}`, current: '/blog', body, extraJs: SHARE_JS, image,
-      title: `${x.title || 'مقال'} | منصة إسلام عاطف`,
-      description: String(x.summary || d.text).slice(0, 155),
+      title: seoArt(x._id).t || `${x.title || 'مقال'} | منصة إسلام عاطف`,
+      description: seoArt(x._id).d || String(x.summary || d.text).slice(0, 155),
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: x.title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } },
     }), SHORT_CACHE);
   } catch (e) {
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
 };
+
