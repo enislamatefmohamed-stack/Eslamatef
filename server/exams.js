@@ -5,6 +5,9 @@
 //   /exams/<grade>/exams/<subject>  → the exam article, with «ابدأ الاختبار» at its end
 // Everything shown comes from Firestore: the exams collection, and eduContent for the pieces
 // pasted from the site. server/data/exams.json is only the grade/subject structure now.
+let SEO0 = { pages: {} };
+try { SEO0 = require('./seo.json'); } catch (err) { /* no overrides */ }
+const seoPage = (p) => (SEO0.pages && SEO0.pages[p]) || {};
 const { esc, page, send, CACHE } = require('../api/_lib/site');
 const { sanitizeHtml, textOf } = require('../api/_lib/sanitize');
 const DATA = require('./data/exams.json');
@@ -352,8 +355,8 @@ module.exports = async function handler(req, res) {
   if (!gradeSlug) {
     return send(res, 200, page({
       host, path: '/exams', current: '/exams',
-      title: 'تعليم — الدروس والمراجعات والكتب والاختبارات الإلكترونية والتقييمات | Eslam Atef',
-      description: 'قسم تعليم: اختار صفك، وبعدها الدروس أو المراجعات أو الكتب أو الاختبارات الإلكترونية أو التقييمات.',
+      title: seoPage('/exams').t || 'تعليم — الدروس والمراجعات والكتب والاختبارات الإلكترونية والتقييمات | Eslam Atef',
+      description: seoPage('/exams').d || 'قسم تعليم: اختار صفك، وبعدها الدروس أو المراجعات أو الكتب أو الاختبارات الإلكترونية أو التقييمات.',
       body: indexBody(),
     }), CACHE);
   }
@@ -429,3 +432,4 @@ function notFound(res, host, path) {
     body: `<div style="max-width:600px;margin:60px auto;text-align:center;padding:0 16px"><h1 style="font-size:22px">الاختبار ده مش موجود</h1><p><a class="btn2 cy" style="display:inline-flex;text-decoration:none" href="/exams">رجوع لقسم تعليم</a></p></div>`,
   }), 'no-store');
 }
+

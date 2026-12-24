@@ -297,6 +297,10 @@ function appBody(host) {
 </main>`;
 }
 
+let SEO0 = { pages: {} };
+try { SEO0 = require('./seo.json'); } catch (e) { /* no overrides */ }
+const seoPage = (x) => (SEO0.pages && SEO0.pages[x]) || {};
+
 const PAGES = {
   about: { title: 'من نحن — رسالتنا ورؤيتنا | منصة إسلام عاطف', desc: 'أكاديمية إسلام عاطف | Code & AI: نبني عقول الغد البرمجية ونصنع رواد الذكاء الاصطناعي. رسالتنا، ركائزنا، ورحلة الطالب معنا خطوة بخطوة.', body: aboutBody },
   contact: { title: 'تواصل معنا — قنوات الدعم الفني المباشر | منصة إسلام عاطف', desc: 'تواصل مع م. إسلام عاطف وفريق أكاديمية Eslam Atef | Code & AI عبر واتساب أو تيليجرام أو البريد الإلكتروني، أو أرسل استفسارك مباشرة من النموذج.', body: contactBody },
@@ -393,8 +397,9 @@ module.exports = async function handler(req, res) {
 
   if (name === 'lessons' || name === 'curricula') {
     const body = await lessonsBody(host);
-    return send(res, 200, page({ host, path: '/' + name, current: '', title: 'المناهج والدروس | Eslam Atef',
-      description: 'مكتبة المناهج والشروحات التفاعلية: مناهج دراسية وفيديوهات تعليمية مع شرح تفصيلي واختبار لكل درس.', body }), CACHE);
+    const sp2 = seoPage('/' + name);
+    return send(res, 200, page({ host, path: '/' + name, current: '', title: sp2.t || 'المناهج والدروس | Eslam Atef',
+      description: sp2.d || 'مكتبة المناهج والشروحات التفاعلية: مناهج دراسية وفيديوهات تعليمية مع شرح تفصيلي واختبار لكل درس.', body }), CACHE);
   }
 
   if (!PAGES[name]) {
@@ -408,3 +413,4 @@ module.exports = async function handler(req, res) {
     body: P.body(host), extraJs: extra,
   }), CACHE);
 };
+
