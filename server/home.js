@@ -152,12 +152,16 @@ s.addEventListener('touchend',function(){setTimeout(function(){pause=false;pos=-
 var last=0;function tick(t){if(vis&&!pause&&t-last>38){last=t;var max=s.scrollWidth-s.clientWidth;pos+=1;if(pos>=max)pos=0;s.scrollLeft=-pos}requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
 })();`;
 
-  const title = 'منصة إسلام عاطف | تعليم علوم الحاسب والبرمجة والذكاء الاصطناعي — Code & AI';
+  let SEO = { pages: {} };
+  try { SEO = require('./seo.json'); } catch (e) { /* no overrides file */ }
+  const sp = (SEO.pages && SEO.pages['/']) || {};
+  const title = sp.t || 'منصة إسلام عاطف | تعليم علوم الحاسب والبرمجة والذكاء الاصطناعي — Code & AI';
   return send(res, 200, page({
     host, path: '/', title, current: '/', extraJs: js,
-    description: 'تعلم علوم الحاسب، البرمجة بلغة بايثون ودارت، وتطبيقات الذكاء الاصطناعي مع مستر إسلام عاطف. مسارات تفاعلية من الصفر للاحتراف ومشاريع تؤهلك لسوق العمل.',
+    description: sp.d || 'تعلم علوم الحاسب، البرمجة بلغة بايثون ودارت، وتطبيقات الذكاء الاصطناعي مع مستر إسلام عاطف. مسارات تفاعلية من الصفر للاحتراف ومشاريع تؤهلك لسوق العمل.',
     preload: '<link rel="preload" as="image" href="/t/assets/images/hero_classroom.webp" type="image/webp" fetchpriority="high">',
     ld: HOME_LD,
     body,
   }));
 };
+
