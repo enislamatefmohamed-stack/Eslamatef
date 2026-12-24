@@ -1263,8 +1263,11 @@ const AGENT_TREE = [
 function agentsPage() {
   const card = (label, value, sub, color, bg, ic) => `<div class="k4c"><div class="k4i" style="background:${bg};color:${color}">${ic}</div>
     <b>${value}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  // الأعداد من نفس مصدر القائمة: شجرة الوكلاء نفسها.
+  const allAgents = AGENT_TREE.reduce((n, d) => n + d[2].length, 0);
+  const lockedCount = AGENT_TREE.reduce((n, d) => n + d[2].filter(([, person]) => LOCKED_SLUGS.has(AGENT_IMG[person] || '')).length, 0);
   const blocks = AGENT_TREE.map(([id, name, subs]) => `<details class="dblk" open style="--c:${DEPT_COLORS[id] || '#0284C7'}">
-      <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>0</i><span class="cv">⌄</span></summary>
+      <summary class="dbh"><span class="dbi">${esc(name.slice(0, 1))}</span><span class="dbt">${esc(name)}</span><i>${subs.length}</i><span class="cv">⌄</span></summary>
       <div class="drows">${subs.map(([sub, person]) => {
         const slug = AGENT_IMG[person] || '';
         const locked = LOCKED_SLUGS.has(slug);
@@ -1280,10 +1283,10 @@ function agentsPage() {
     <div class="abn"><div><h2 style="margin:0">إدارة الوكلاء</h2>
       <p class="note" style="margin:6px 0 0">الأقسام الرئيسية والأقسام الفرعية — المنظر والهيكل بس، من غير تعيين وكلاء ولا بيانات.</p></div></div>
     <div class="k4">
-      ${card('إجمالي الوكلاء', '0', '', '#0284C7', '#E0F2FE', SI.users)}
-      ${card('وكلاء نشطين', '0', '', '#059669', '#E9F9EE', SI.users)}
-      ${card('مهام قيد التنفيذ', '0', '', '#7C3AED', '#F3E8FF', SI.doc)}
-      ${card('تحتاج مراجعة', '0', '', '#D97706', '#FEF3C7', SI.doc)}
+      ${card('إجمالي الوكلاء', String(allAgents), '', '#0284C7', '#E0F2FE', SI.users)}
+      ${card('وكلاء بصفحة مفتوحة', String(allAgents - lockedCount), '', '#059669', '#E9F9EE', SI.users)}
+      ${card('وكلاء بصفحة مقفولة', String(lockedCount), '', '#7C3AED', '#F3E8FF', SI.doc)}
+      ${card('الأقسام', String(AGENT_TREE.length), '', '#D97706', '#FEF3C7', SI.doc)}
     </div>
     <div class="dgrid">${blocks}</div>
     <div class="cd" style="margin-top:12px">
