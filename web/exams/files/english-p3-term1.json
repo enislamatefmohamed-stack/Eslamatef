@@ -359,14 +359,14 @@
    "id": "en3-u2-10",
    "q": "The letter \"x\" in \"exam\" sounds like ...... .",
    "options": [
-    "/ks/",
-    "/gz/",
-    "/z/",
-    "/s/"
+    "[ks]",
+    "[gz]",
+    "[z]",
+    "[s]"
    ],
    "answer": 1,
-   "explain": "x في exam صوتها /gz/.",
-   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٤ (Phonics: Letter x = /gz/)"
+   "explain": "x في exam صوتها [gz].",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٤ (Phonics: Letter x = [gz])"
   },
   {
    "id": "en3-u2-11",
@@ -398,14 +398,14 @@
    "id": "en3-u2-13",
    "q": "The digraph \"ph\" sounds like ...... .",
    "options": [
-    "/f/",
-    "/v/",
-    "/p/",
-    "/h/"
+    "[f]",
+    "[v]",
+    "[p]",
+    "[h]"
    ],
    "answer": 0,
-   "explain": "ph صوتها /f/ زي phone.",
-   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٧ (Phonics: Digraph ph = /f/)"
+   "explain": "ph صوتها [f] زي phone.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٢، صفحة ٣٧ (Phonics: Digraph ph = [f])"
   },
   {
    "id": "en3-u2-14",
@@ -580,14 +580,14 @@
    "id": "en3-u3-09",
    "q": "The digraph \"ck\" sounds like ...... .",
    "options": [
-    "/tʃ/",
-    "/k/",
-    "/g/",
-    "/s/"
+    "[tʃ]",
+    "[k]",
+    "[g]",
+    "[s]"
    ],
    "answer": 1,
-   "explain": "ck صوتها /k/ زي duck.",
-   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٢ (Phonics: Digraph ck = /k/)"
+   "explain": "ck صوتها [k] زي duck.",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٣، صفحة ٥٢ (Phonics: Digraph ck = [k])"
   },
   {
    "id": "en3-u3-10",
@@ -801,14 +801,14 @@
    "id": "en3-u4-08",
    "q": "The hard \"c\" in \"cat\" sounds like ...... .",
    "options": [
-    "/k/",
-    "/tʃ/",
-    "/s/",
-    "/g/"
+    "[k]",
+    "[tʃ]",
+    "[s]",
+    "[g]"
    ],
    "answer": 0,
-   "explain": "حرف c قبل a بيبقى /k/.",
-   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Phonics: Hard c = /k/)"
+   "explain": "حرف c قبل a بيبقى [k].",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٤ (Phonics: Hard c = [k])"
   },
   {
    "id": "en3-u4-09",
@@ -1048,14 +1048,14 @@
    "id": "en3-u5-09",
    "q": "The soft \"g\" in \"giraffe\" sounds like ...... .",
    "options": [
-    "/dʒ/",
-    "/s/",
-    "/k/",
-    "/g/"
+    "[dʒ]",
+    "[s]",
+    "[k]",
+    "[g]"
    ],
    "answer": 0,
-   "explain": "g قبل i بتطلع /dʒ/.",
-   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٢ (Phonics: Soft g = /dʒ/)"
+   "explain": "g قبل i بتطلع [dʒ].",
+   "source": "كتاب الوزارة، الصف الثالث الابتدائي — الوحدة ٥، صفحة ٩٢ (Phonics: Soft g = [dʒ])"
   },
   {
    "id": "en3-u5-10",
@@ -1509,7 +1509,7 @@
     "good"
    ],
    "answer": 2,
-   "explain": "g في giraffe ناعمة /dʒ/.",
+   "explain": "g في giraffe ناعمة [dʒ].",
    "source": "كتاب الوزارة، الصف الثالث الابتدائي — مراجعة الوحدات ٤–٦، صفحة ١١٤ (Review 2)"
   }
  ]
