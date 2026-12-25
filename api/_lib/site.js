@@ -330,7 +330,7 @@ const CACHE = 'public, max-age=0, must-revalidate, s-maxage=600, stale-while-rev
 // Pages that read their document live use a short edge cache so an edit reaches visitors in about a minute.
 const SHORT_CACHE = 'public, max-age=0, must-revalidate, s-maxage=60, stale-while-revalidate=240';
 
-function page({ host, path, title, description, body, current, ld, image, preload, extraJs, noFab }) {
+function page({ host, path, title, description, body, current, ld, image, preload, extraJs, noFab, noindex }) {
   const url = `https://${host}${path}`;
   // /admin loads the Firebase SDK itself for the staff sign-in; loading the site-wide
   // session script there would initialise a second app and fight over the popup.
@@ -340,7 +340,7 @@ function page({ host, path, title, description, body, current, ld, image, preloa
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${esc(url)}">
 <meta name="google-site-verification" content="googleaddb405a7a55dda6">
 <meta name="theme-color" content="#0284C7">
