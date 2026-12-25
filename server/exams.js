@@ -164,6 +164,16 @@ function gradeCard(g, i) {
   return `<a class="gc" href="/exams/${g.slug}"><span class="gcn">${i + 1}</span><span class="gct"><b>${esc(g.name)}</b><i>${esc(sectionLabel('exams'))} · ${esc(sectionLabel('lessons'))} · ${esc(sectionLabel('books'))}</i></span><span class="gca">افتح ←</span></a>`;
 }
 
+// How much is inside a section, for the card under the grade.
+function secCount(g, sec) {
+  if (sec === 'exams') {
+    const n = examsOf(g.slug).length;
+    return n ? `${fmt(n)} مواد` : '';
+  }
+  const n = eduOf(g.slug, sec).length;
+  return n ? `${fmt(n)} عنصر` : '';
+}
+
 // Level 2: the grade's five sections and nothing else.
 function sectionCard(g, sec, label, count) {
   return `<a class="sc" style="--c:var(--p);--soft:var(--hov)" href="/exams/${g.slug}/${sec}"><span class="scm">›</span><span class="sct"><b>${esc(label)}</b>${count ? `<i>${count}</i>` : ''}</span><span class="sca">افتح ←</span></a>`;
@@ -192,8 +202,9 @@ function gradeBody(g) {
 <div class="ctr sect" style="margin-top:16px">
 <span class="pill2">${esc(g.name)}</span>
 <h1 class="h1">${esc(g.name)}</h1>
+<p class="lead" style="margin:10px auto 0">قسم ${esc(g.name)} فيه خمس حاجات: الدروس، المراجعات، الكتب، الاختبارات الإلكترونية، والتقييمات. كل قسم بيتفتح على مواد ${esc(g.name)} (${esc(examsOf(g.slug).map((e) => SUBJECTS[e.subject].name).join(' · ') || 'المواد')})، وبنك أسئلة ${esc(g.name)} فيه ${fmt(bankOf(examsOf(g.slug)))} سؤال.</p>
 </div>
-<div class="scs">${SECTIONS.map(([k, l]) => sectionCard(g, k, l, 0)).join('')}</div>
+<div class="scs">${SECTIONS.map(([k, l]) => sectionCard(g, k, l, secCount(g, k))).join('')}</div>
 <div class="sect btns"><a class="btn2 ol" href="/exams">كل الصفوف</a></div>
 </div>`;
 }
@@ -204,21 +215,86 @@ function eduCard(d) {
   return `<article class="edu">${title ? `<h2 class="h2">${esc(title)}</h2>` : ''}<div class="edub">${sanitizeHtml(d.html)}</div></article>`;
 }
 
+
+// Static copy for each section: the page must carry real text even before anything is pasted
+// in, so Google and a first-time visitor both see what the section is for.
+const SECTION_LEAD = (g, sec) => {
+  const list = examsOf(g.slug);
+  const map = {
+    lessons: `دروس ${g.name}: شرح مبسط لكل مادة على المنصة، مرتب حسب المنهج، مع أمثلة محلولة وتمارين قصيرة في آخر كل درس.`,
+    reviews: `مراجعات ${g.name}: ملخصات سريعة وأهم النقاط اللي بتتكرر في الامتحانات، مادة مادة، عشان تراجع في وقت قصير قبل الامتحان.`,
+    books: `كتب ${g.name}: ملفات الكتاب المدرسي وملحقاته لكل مادة، تقدر تقراها أو تحملها وتذاكر منها.`,
+    exams: `اختبارات ${g.name} الإلكترونية: ${fmt(list.length)} مادة، وبنك أسئلة فيه ${fmt(bankOf(list))} سؤال. كل محاولة بتجيب ${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة، والأسئلة بتتغير من محاولة للتانية.`,
+    ratings: `تقييمات ${g.name}: تقييمات قصيرة بتقيس مستوى الطالب في كل مادة، وبتوريك نقط القوة والضعف قبل الامتحان.`,
+  };
+  return map[sec] || `${sectionLabel(sec)} — ${g.name}.`;
+};
+
+// What the visitor finds in each section, in plain words: real information, not filler.
+const SECTION_TIPS = (g, sec) => {
+  const list = examsOf(g.slug);
+  const subjects = list.map((e) => SUBJECTS[e.subject].name).join(' · ');
+  const map = {
+    lessons: [
+      `الشرح مقسّم على مواد ${g.name}: ${subjects}.`,
+      'كل درس بيبدأ بفكرة واحدة، وبعده مثال محلول وتمرين قصير.',
+      'ترتيب الدروس ماشي على المنهج، فتقدر تبدأ من أول وحدة وتكمل.',
+    ],
+    reviews: [
+      `مراجعة لكل مادة من مواد ${g.name}: ${subjects}.`,
+      'أهم التعريفات والقوانين في نقاط قصيرة.',
+      'أسئلة متوقعة في آخر كل مراجعة، وإجاباتها.',
+    ],
+    books: [
+      `كتاب كل مادة من مواد ${g.name}: ${subjects}.`,
+      'الملفات بصيغة تقدر تقراها على الموبايل أو تطبعها.',
+      'الكتاب هو المرجع اللي بتتبني عليه المراجعات والاختبارات.',
+    ],
+    exams: [
+      `بنك أسئلة لكل مادة من مواد ${g.name}: ${subjects}.`,
+      `كل محاولة ${PER_ATTEMPT} سؤال في ${ATTEMPT_MINUTES} دقيقة، والأسئلة بتتغير من محاولة للتانية.`,
+      'بعد كل محاولة بتشوف الإجابة الصح وشرحها، ودرجتك بتتحفظ في حسابك.',
+    ],
+    ratings: [
+      `تقييم قصير لكل مادة من مواد ${g.name}: ${subjects}.`,
+      'أسئلة قليلة بتقيس مستوى الطالب في وقت قصير.',
+      'النتيجة بتوريك المادة اللي محتاجة مراجعة أكتر.',
+    ],
+  };
+  return map[sec] || [];
+};
+
+// The grade's subjects, so every section page links to the articles that carry the content.
+function subjectsBlock(g, sec) {
+  if (sec === 'exams') return '';
+  const list = examsOf(g.slug);
+  if (!list.length) return '';
+  return `<div class="sect"><h2 class="h2">مواد ${esc(g.name)}</h2><p class="h2s">اختار المادة تشوف المقال وبنك الأسئلة.</p><div class="scs">${list.map(subjectCard).join('')}</div></div>`;
+}
+
+// The other four sections of the same grade, so the page is never a dead end.
+function sectionsBlock(g, sec) {
+  const others = SECTIONS.filter(([k]) => k !== sec);
+  return `<div class="sect"><h2 class="h2">أقسام ${esc(g.name)}</h2><div class="scs">${others.map(([k, l]) => `<a class="sc" style="--c:var(--p);--soft:var(--hov)" href="/exams/${g.slug}/${k}"><span class="scm">›</span><span class="sct"><b>${esc(l)}</b></span><span class="sca">افتح ←</span></a>`).join('')}</div></div>`;
+}
+
 function sectionBody(g, sec) {
   const label = sectionLabel(sec);
   const exams = sec === 'exams' ? examsOf(g.slug) : [];
   const items = eduOf(g.slug, sec);
-  const empty = !exams.length && !items.length;
   const addBtn = `<a class="btn2 cy add" id="eduAdd" href="/exams/${g.slug}/${sec}/add" hidden>+ إضافة</a>`;
   return `<style>${CSS}</style><div class="wrap">
 <div class="crumb"><a href="/">الرئيسية</a><span>›</span><a href="/exams">تعليم</a><span>›</span><a href="/exams/${g.slug}">${esc(g.name)}</a><span>›</span><span>${esc(label)}</span></div>
 <div class="sect" style="margin-top:16px">
 <span class="pill2">${esc(g.name)} · ${esc(label)}</span>
 <h1 class="h1">${esc(label)} — ${esc(g.name)}</h1>
+<p class="lead" style="margin:10px auto 0">${esc(SECTION_LEAD(g, sec))}</p>
 </div>
+<div class="sect crd"><h2 class="h2">إيه اللي هتلاقيه هنا</h2><ul class="tips">${SECTION_TIPS(g, sec).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 ${exams.length ? `<div class="scs">${exams.map(subjectCard).join('')}</div>` : ''}
 ${items.length ? `<div class="edus">${items.map(eduCard).join('')}</div>` : ''}
-${empty ? '<div class="crd"><p class="lead" style="margin:0">مفيش محتوى بعد.</p></div>' : ''}
+${subjectsBlock(g, sec)}
+${sectionsBlock(g, sec)}
 <div class="sect btns">${addBtn}<a class="btn2 ol" href="/exams/${g.slug}">رجوع ل${esc(g.name)}</a></div>
 </div>`;
 }
@@ -403,7 +479,7 @@ module.exports = async function handler(req, res) {
     return send(res, 200, page({
       host, path: `/exams/${g.slug}/${sectionSlug}/add`, current: '/exams',
       title: `إضافة محتوى — ${g.name} · ${sectionLabel(sectionSlug)}`, description: '',
-      body: addBody(g, sectionSlug), extraJs: EDU_JS, noFab: true,
+      body: addBody(g, sectionSlug), extraJs: EDU_JS, noFab: true, noindex: true,
     }), 'no-store');
   }
 
@@ -432,4 +508,3 @@ function notFound(res, host, path) {
     body: `<div style="max-width:600px;margin:60px auto;text-align:center;padding:0 16px"><h1 style="font-size:22px">الاختبار ده مش موجود</h1><p><a class="btn2 cy" style="display:inline-flex;text-decoration:none" href="/exams">رجوع لقسم تعليم</a></p></div>`,
   }), 'no-store');
 }
-
