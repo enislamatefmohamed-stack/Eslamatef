@@ -85,7 +85,7 @@ module.exports = async function handler(req, res) {
   // Google already knows these pages through internal links; listing them makes the sitemap complete.
   try {
     const ex = require('../server/data/exams.json');
-    const EXAMS_UPDATED = '2026-12-20';
+    const EXAMS_UPDATED = '2026-12-25';
     const gradeSlugs = (ex.grades || []).map((g) => g && g.slug).filter(Boolean);
     const pairs = [];
     const seenPair = new Set();
@@ -99,6 +99,12 @@ module.exports = async function handler(req, res) {
     urlEntries.push({ loc: `${baseUrl}/exams`, lastmod: EXAMS_UPDATED, changefreq: 'weekly', priority: '0.85' });
     for (const g of gradeSlugs) {
       urlEntries.push({ loc: `${baseUrl}/exams/${encodeURIComponent(g)}`, lastmod: EXAMS_UPDATED, changefreq: 'weekly', priority: '0.80' });
+    }
+    // The five sections of every grade are real pages with their own content and links.
+    for (const g of gradeSlugs) {
+      for (const sec of ['lessons', 'reviews', 'books', 'exams', 'ratings']) {
+        urlEntries.push({ loc: `${baseUrl}/exams/${encodeURIComponent(g)}/${sec}`, lastmod: EXAMS_UPDATED, changefreq: 'weekly', priority: '0.70' });
+      }
     }
     for (const e of pairs) {
       urlEntries.push({ loc: `${baseUrl}/exams/${encodeURIComponent(e.grade)}/exams/${encodeURIComponent(e.subject)}`, lastmod: EXAMS_UPDATED, changefreq: 'monthly', priority: '0.75' });
