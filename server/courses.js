@@ -136,7 +136,9 @@ module.exports = async function handler(req, res) {
   const lid = q.lesson || q.lessonId || q.l || u.searchParams.get('lesson') || u.searchParams.get('lessonId') || u.searchParams.get('l') || '';
   // A course that is not shown yet keeps no course page, but a lesson that is already published
   // still opens by its own link, so the content can be shared before the course is shown.
-  if (cid && RETIRED.has(cid)) { res.statusCode = 302; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate'); return res.end(); }
+  // A retired course is closed for good: 301, not 302, so Google drops the URL instead of
+  // keeping a temporary redirect alive (Islam, 25 Dec: 05_ai_tools is closed and gone).
+  if (cid && RETIRED.has(cid)) { res.statusCode = 301; res.setHeader('Location', '/courses'); res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400'); return res.end(); }
   // One URL per course/lesson: the legacy query form is a permanent alias of the path form.
   const fromQuery = !!((q.course || q.courseId || q.c || u.searchParams.get('course') || u.searchParams.get('courseId') || u.searchParams.get('c') || u.searchParams.get('id')));
   if (cid && fromQuery && !q.clean && !(q.raw || u.searchParams.get('raw'))) {
@@ -218,4 +220,3 @@ ${modules(lessons, cid).map(([t, ls]) => `<section class="mod"><h2>${esc(t)}<sma
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
 };
-
