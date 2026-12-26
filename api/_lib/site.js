@@ -281,7 +281,7 @@ const DRAWER = [['الرئيسية', '/', ICON.home], ['الكورسات', '/cou
   ['تعليم', '/exams', ICON.quiz],
   ['الألعاب', '/games', ICON.game], ['الأدوات', '/tools', ICON.tool], ['التطبيق', '/app', ICON.app], ['من نحن', '/about', ICON.info],
   ['سياسة الاستخدام', '/privacy', ICON.policy], ['تواصل معنا', '/contact', ICON.support]];
-const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['تعليم', '/exams'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
+const FOOT = [['الكورسات', '/courses'], ['المقالات', '/blog'], ['تعليم', '/exams'], ['المناهج', '/curricula'], ['الدروس', '/lessons'], ['التحدي', '/challenge'], ['الألعاب', '/games'], ['الأدوات', '/tools'], ['التطبيق', '/app'], ['من نحن', '/about'], ['سياسة الاستخدام', '/privacy'], ['تواصل معنا', '/contact']];
 
 function header(current, hideAccount) {
   return `<header class="top"><div class="in">
