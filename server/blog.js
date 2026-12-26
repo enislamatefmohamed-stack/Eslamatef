@@ -53,6 +53,8 @@ function parseDoc(html, keepH1) {
   html = html || '';
   const m = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   let body = m ? m[1] : html;
+  // The stored page may carry its own <head> with <title> and <meta>; keep it out of the body.
+  body = body.replace(/<head[\s>][\s\S]*?<\/head>/gi, '').replace(/<title[\s>][\s\S]*?<\/title>/gi, '');
   body = body.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<iframe[\s\S]*?<\/iframe>/gi, '').replace(/\son\w+="[^"]*"/gi, '').replace(/javascript:/gi, '');
   let n = 0;
@@ -299,8 +301,8 @@ module.exports = async function handler(req, res) {
 ${head}${art}</main>${rel}`;
     return send(res, 200, page({
       host, path: `/blog/${encodeURIComponent(x._id)}`, current: '/blog', body, extraJs: SHARE_JS, image,
-      title: seoArt(x._id).t || `${x.title || 'مقال'} | منصة إسلام عاطف`,
-      description: seoArt(x._id).d || String(x.summary || d.text).slice(0, 155),
+      title: x.seoTitle || seoArt(x._id).t || `${x.title || 'مقال'} | منصة إسلام عاطف`,
+      description: x.seoDescription || seoArt(x._id).d || String(x.summary || d.text).slice(0, 155),
       ld: { '@context': 'https://schema.org', '@type': 'Article', headline: x.title, inLanguage: 'ar', datePublished: x.createdAt, image: image || undefined, author: { '@type': 'Person', name: 'Eslam Atef' } },
     }), SHORT_CACHE);
   } catch (e) {
