@@ -119,8 +119,12 @@ module.exports = async function handler(req, res) {
   const kind = (q.kind || (u.pathname.startsWith('/tools') ? 'tools' : 'games'));
   // One URL per library: /games/ and /tools/ are the same pages as /games and /tools.
   if (/^\/(games|tools)\/$/.test(u.pathname)) {
+    // Drop the internal rewrite params (p, kind) so the public URL stays clean.
+    const sp = new URLSearchParams(u.search || '');
+    sp.delete('p'); sp.delete('kind');
+    const qs = sp.toString();
     res.statusCode = 301;
-    res.setHeader('Location', u.pathname.replace(/\/+$/, '') + (u.search || ''));
+    res.setHeader('Location', u.pathname.replace(/\/+$/, '') + (qs ? '?' + qs : ''));
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     return res.end();
   }
