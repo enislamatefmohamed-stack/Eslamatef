@@ -21,7 +21,9 @@ function val(f) {
   if ('mapValue' in f) { const o = {}; const m = f.mapValue.fields || {}; for (const k in m) o[k] = val(m[k]); return o; }
   return undefined;
 }
-const getOne = (id) => getDoc('articles', id, { live: true }); // the article page shows a database edit at once
+// Snapshot first, one live read only when the id is not in the snapshot yet: a crawler never
+// waits on Firestore, so a quota spike can no longer serve an empty shell to Google.
+const getOne = (id) => getDoc('articles', id);
 
 const num = (v, d) => (typeof v === 'number' ? v : d);
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -252,6 +254,13 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     return res.end();
   }
+  // /blog?id= with an empty id is the same page as /blog: one URL, one 301.
+  if (!id && idFromQuery && !q.clean) {
+    res.statusCode = 301;
+    res.setHeader('Location', '/blog');
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    return res.end();
+  }
   try {
     if (!id) {
       const arts = await list('articles', F);
@@ -309,4 +318,3 @@ ${head}${art}</main>${rel}`;
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
 };
-
