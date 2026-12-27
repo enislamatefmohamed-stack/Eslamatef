@@ -77,6 +77,7 @@ module.exports = async function handler(req, res) {
     { loc: `${baseUrl}/challenge`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.60' },
     { loc: `${baseUrl}/profile`, lastmod: PAGES_UPDATED, changefreq: 'monthly', priority: '0.50' },
     { loc: `${baseUrl}/games/code-ai-games.html`, lastmod: GAMES_UPDATED, changefreq: 'weekly', priority: '0.80' },
+    { loc: `${baseUrl}/games/bug-hunter.html`, lastmod: GAMES_UPDATED, changefreq: 'monthly', priority: '0.70' },
     ...['codeai-audfix','codeai-b64','codeai-compress','codeai-converter','codeai-cycle','codeai-htmled','codeai-img2pdf','codeai-pdf','codeai-pdfcomp','codeai-pdfimg','codeai-pdftext','codeai-pomo','codeai-pyexp','codeai-qr','codeai-recorder','codeai-repeat','codeai-sitemap','codeai-tclean']
       .map((t) => ({ loc: `${baseUrl}/tools/${t}.html`, lastmod: TOOLS_UPDATED, changefreq: 'monthly', priority: '0.70' })),
   ];
