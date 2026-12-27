@@ -117,6 +117,13 @@ module.exports = async function handler(req, res) {
   const u = new URL(req.url, 'http://x');
   const q = req.query || {};
   const kind = (q.kind || (u.pathname.startsWith('/tools') ? 'tools' : 'games'));
+  // One URL per library: /games/ and /tools/ are the same pages as /games and /tools.
+  if (/^\/(games|tools)\/$/.test(u.pathname)) {
+    res.statusCode = 301;
+    res.setHeader('Location', u.pathname.replace(/\/+$/, '') + (u.search || ''));
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    return res.end();
+  }
   await refreshContent();
   try {
     if (kind === 'tools') {
