@@ -248,6 +248,8 @@ module.exports = async function handler(req, res) {
   const id = (req.query && (req.query.id || req.query.article || req.query.articleId)) || u.searchParams.get('id') || u.searchParams.get('article') || '';
   // One URL per article: the legacy query form /blog?id=X is a permanent alias of /blog/X.
   const idFromQuery = !!((req.query && (req.query.id || req.query.article || req.query.articleId)) || u.searchParams.get('id') || u.searchParams.get('article'));
+  // The key may be present with an empty value (/blog?id=), which is still the legacy query form.
+  const hasIdKey = !!(u.searchParams.has('id') || u.searchParams.has('article') || (req.query && ('id' in req.query || 'article' in req.query)));
   if (id && idFromQuery && !q.clean) {
     res.statusCode = 301;
     res.setHeader('Location', `/blog/${encodeURIComponent(id)}`);
@@ -255,7 +257,7 @@ module.exports = async function handler(req, res) {
     return res.end();
   }
   // /blog?id= with an empty id is the same page as /blog: one URL, one 301.
-  if (!id && idFromQuery && !q.clean) {
+  if (!id && hasIdKey && !q.clean) {
     res.statusCode = 301;
     res.setHeader('Location', '/blog');
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
