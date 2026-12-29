@@ -70,7 +70,7 @@ body{background:radial-gradient(1100px 260px at 82% -70px,rgba(56,189,248,.30),t
   const BODY = `<div class="aw">
   <div class="top">
     <span class="avfb">__INITIAL__</span>
-    <span><b>__NAME__</b><small>__DEPT__ · __SUB__</small></span>
+    <span><b>__NAME__</b><small>__DEPTSUB__</small></span>
     <a class="lo" href="/admin/logout" id="logout" style="display:none">خروج</a>
   </div>
   <div class="ro" id="roline" style="display:none"></div>
@@ -323,9 +323,12 @@ auth.onAuthStateChanged(function(u){
 </script>`;
 
   return function renderAserPage(cfg) {
+    // القسم والسطر الفرعي في سطر واحد؛ لو الاتنين بنفس النص يظهر القسم مرة واحدة.
+    const deptsub = esc(cfg.dept || '') + (cfg.sub && cfg.sub !== cfg.dept ? ' · ' + esc(cfg.sub) : '');
     const html = BODY
       .split('__INITIAL__').join(esc(String(cfg.name || '؟').slice(0, 1)))
       .split('__NAME__').join(esc(cfg.name))
+      .split('__DEPTSUB__').join(deptsub)
       .split('__DEPT__').join(esc(cfg.dept || ''))
       .split('__SUB__').join(esc(cfg.sub || ''));
     const js = JS
