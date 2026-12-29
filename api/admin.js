@@ -398,6 +398,7 @@ const ASER_AGENTS = [
   ['hoda', 'التعليم'], ['dina', 'التعليم'], ['tarek', 'التعليم'], ['nour', 'التعليم'], ['ramy', 'التعليم'],
   ['laila', 'الكورسات'], ['hossam', 'البرامج التعليمية'],
   ['khaled', 'البرمجة'], ['ibrahim', 'البرمجة'], ['fady', 'البرمجة'],
+  ['initiatives', 'المبادرات'],
 ];
 const ASER_SLUGS = ASER_AGENTS.map((x) => x[0]);
 const ASER_CARDS = [
@@ -1246,10 +1247,11 @@ const AGENT_IMG = {
   'فادي': 'fady', 'هدى': 'hoda', 'دينا': 'dina', 'نور': 'nour', 'ليلى': 'laila', 'مريم': 'maryam',
   'حاتم': 'jobs',
   'الشخصيات 3D': 'threed',
+  'وكيل المبادرات': 'initiatives',
 };
 const DEPT_COLORS = {
   social: '#0284C7', freelance: '#D97706', site: '#0D9488', odk: '#7C3AED',
-  edu: '#16A34A', content: '#DB2777', it: '#4F46E5',
+  edu: '#16A34A', content: '#DB2777', it: '#4F46E5', initiatives: '#0891B2',
 };
 const AGENT_TREE = [
   ['social', 'السوشيال', [['يوتيوب', 'كريم'], ['فيسبوك', 'بلال'], ['تليجرام', 'عمرو'], ]],
@@ -1258,6 +1260,7 @@ const AGENT_TREE = [
   ['edu', 'التعليم', [['العربي', 'هدى'], ['الإنجليزي', 'دينا'], ['الرياضيات', 'طارق'], ['العلوم', 'نور'], ['الدراسات', 'رامي']]],
   ['content', 'منشئ المحتوى', [['الكورسات', 'ليلى'], ['البودكاست', 'سامح'], ['البرامج التعليمية', 'حسام'], ['القصص', 'مريم'], ['الأفلام', 'يوسف'], ['الشخصيات 3D', 'الشخصيات 3D'], ]],
   ['it', 'IT & Informatics', [['تطبيقات', 'خالد'], ['مواقع', 'إبراهيم'], ['برامج', 'فادي']]],
+  ['initiatives', 'المبادرات', [['المبادرات', 'وكيل المبادرات']]],
 ];
 
 function agentsPage() {
@@ -1291,7 +1294,7 @@ function agentsPage() {
     <div class="dgrid">${blocks}</div>
     <div class="cd" style="margin-top:12px">
       <div class="abn"><div><h2 style="margin:0">وكلاء آسر</h2>
-        <p class="note" style="margin:6px 0 0">أحد عشر وكيل — هكر · التعليم · الكورسات · البرامج التعليمية · البرمجة — لكل واحد كارت الحالة وكارت المشاكل، وآسر هو اللي بيكتب فيهم.</p></div></div>
+        <p class="note" style="margin:6px 0 0">اثنا عشر وكيل — هكر · التعليم · الكورسات · البرامج التعليمية · البرمجة — لكل واحد كارت الحالة وكارت المشاكل، وآسر هو اللي بيكتب فيهم.</p></div></div>
       <div>${ASER_AGENTS.map(([id, dept]) => `<a class="arow" href="/admin/a/${id}"><span class="aav" style="background:#0284C71F;color:#0284C7"><img src="/agents/${id}.webp" alt="" loading="lazy" width="34" height="34" onerror="this.style.display='none'"></span>
         <span class="anm"><b>${esc((agentPages()[id] || {}).name || id)}</b><i>${esc(dept)}</i></span>
         <span class="cv" style="font-size:11px">‹</span></a>`).join('')}</div>
