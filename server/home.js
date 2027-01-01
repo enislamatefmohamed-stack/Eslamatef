@@ -8,6 +8,7 @@ const EX = require('./exams');
 // The platform's official courses (same list the app shows). Hidden/removed courses stay out.
 const COURSES = [
   { id: '01_cs_fundamentals', title: 'البرمجة والذكاء الاصطناعي للأطفال | من الصفر للاحتراف', category: 'الكورس التأسيسي الشامل', badge: 'متاح الآن بالكامل ', image: 'assets/images/courses/course_01.webp' },
+  { id: '06_ai_agents', title: 'كورس وكلاء الذكاء الاصطناعي', category: 'الذكاء الاصطناعي', badge: 'متاح الآن ', image: 'assets/images/courses/course_06.webp' },
 ];
 const HIDDEN = new Set(['03_scratch', '08_roblox_lua', '02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity']);
 const courseColor = (id) => /algorithm/.test(id) ? '#8B5CF6' : /python/.test(id) ? '#10B981' : /agent/.test(id) ? '#EC4899' : /tools/.test(id) ? '#F59E0B' : '#00E5FF';
