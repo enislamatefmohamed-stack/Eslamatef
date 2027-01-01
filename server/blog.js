@@ -197,8 +197,10 @@ const CSS = `
 .ar.wide{max-width:1000px}
 .art{overflow-wrap:anywhere;border-radius:20px;overflow:hidden}.art img{max-width:100%;height:auto}
 .art pre,.prose pre{max-width:100%}.art table{max-width:100%;display:block;overflow:auto;border-collapse:collapse;table-layout:auto}.art th,.art td{min-width:150px!important;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important;vertical-align:top}.art .table-responsive{overflow-x:auto;max-width:100%}
-.art .article-header,.art .article-header h1,.art .article-header h2{color:#fff}
-.art .article-header p,.art .article-header div,.art .article-header span,.art .article-header li,.art .article-header small{color:#e2e8f0}
+.art .article-header,.art .article-header h1,.art .article-header h2{color:var(--ink)}
+.ar .art .article-header,.ar .art .article-header h1,.ar .art .article-header h2{color:var(--ink)}
+.art .article-header p,.art .article-header div,.art .article-header span,.art .article-header li,.art .article-header small{color:var(--mut2)}
+.ar .art .article-header p,.ar .art .article-header div,.ar .art .article-header span,.ar .art .article-header li,.ar .art .article-header small{color:var(--mut2)}
 .ar{max-width:900px;margin:0 auto;padding:18px 14px 0}
 .ar .top2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .ar .bk2{color:var(--p);font-weight:800;font-size:14px}
