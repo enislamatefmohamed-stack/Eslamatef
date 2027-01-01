@@ -76,11 +76,11 @@ const live = (x) => x.isPublished !== false && x.status !== 'مسودة' &&
 
 // Courses no longer offered on the platform: their Firestore records stay, but they are
 // hidden from the crawlable pages so the site only lists the courses that are actually running.
-const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
+const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua']);
 
 // Old course URLs whose course is no longer public must not 301 into a 404. Their lesson URLs
 // go to the course list; every old course URL itself goes to /courses.
-const LEGACY_COURSES = new Set(['03_scratch', '06_roblox', '08_roblox_lua', '06_ai_agents',
+const LEGACY_COURSES = new Set(['03_scratch', '06_roblox', '08_roblox_lua',
   '02_algorithms', '04_python', '05_ai_tools', '07_cybersecurity']);
 
 // Pull title + body text out of a stored full HTML document.
@@ -335,4 +335,3 @@ ${yt ? `<p><a class="btn" href="${esc(yt)}" rel="noopener">شاهد الفيدي
     return send(res, 500, '<!DOCTYPE html><meta charset="utf-8"><p>خطأ مؤقت، حاول لاحقا</p>', 'no-store');
   }
 };
-
