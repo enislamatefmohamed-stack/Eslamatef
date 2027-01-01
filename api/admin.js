@@ -1414,7 +1414,7 @@ async function homePage(host, who, variant, days, vrange) {
   const drafts = articles.length - pub.length;
   // Exactly what the site's course list shows (see api/read.js): not hidden, not in the hidden-id
   // list, and at least one published lesson. Four of the five course documents fail this today.
-  const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua', '06_ai_agents']);
+  const HIDDEN_COURSES = new Set(['03_scratch', '08_roblox_lua']);
   const visCourses = courses
     .filter((c) => !(c.isHidden === true || c.hidden === true || c.isPublished === false))
     .filter((c) => !HIDDEN_COURSES.has(c._id))
