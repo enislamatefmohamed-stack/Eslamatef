@@ -21,14 +21,14 @@ for cid in COURSES:
 def which_course(title):
     if 'البرمجة والذكاء الاصطناعي للأطفال' in title:
         return '01_cs_fundamentals'
-    if 'الذكاء الاصطناعي' in title:
+    if 'ذكاء اصطناعي' in title or 'الذكاء الاصطناعي' in title:
         return '06_ai_agents'
     return '?'
 
 rss = g(f'https://www.youtube.com/feeds/videos.xml?channel_id={CH}')
 for e in re.findall(r'<entry>.*?</entry>', rss, re.S):
     vid = re.search(r'<yt:videoId>(.*?)<', e).group(1); t = re.search(r'<title>(.*?)</title>', e).group(1)
-    m = re.search(r'المحاضرة\s*(\d+)', t)
+    m = re.search(r'(?:المحاضرة|الدرس)\s*(\d+)', t)
     cid = which_course(t)
     if m and cid != '?' and vid not in have:
         d = re.search(r'<media:description>(.*?)</media:description>', e, re.S)
